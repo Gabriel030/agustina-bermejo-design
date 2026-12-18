@@ -1,0 +1,856 @@
+[
+ {
+  "route": "inicio",
+  "viewport": 1280,
+  "items": 82,
+  "instances": 92,
+  "noComponent": 8
+ },
+ {
+  "route": "inicio",
+  "viewport": 390,
+  "items": 74,
+  "instances": 83,
+  "noComponent": 7
+ },
+ {
+  "route": "carreras",
+  "viewport": 1280,
+  "items": 35,
+  "instances": 38,
+  "noComponent": 4
+ },
+ {
+  "route": "carreras",
+  "viewport": 390,
+  "items": 26,
+  "instances": 29,
+  "noComponent": 3
+ },
+ {
+  "route": "cursos",
+  "viewport": 1280,
+  "items": 40,
+  "instances": 42,
+  "noComponent": 5
+ },
+ {
+  "route": "cursos",
+  "viewport": 390,
+  "items": 31,
+  "instances": 33,
+  "noComponent": 4
+ },
+ {
+  "route": "calendario",
+  "viewport": 1280,
+  "items": 74,
+  "instances": 148,
+  "noComponent": 7
+ },
+ {
+  "route": "calendario",
+  "viewport": 390,
+  "items": 61,
+  "instances": 70,
+  "noComponent": 5
+ },
+ {
+  "route": "certificados",
+  "viewport": 1280,
+  "items": 36,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "certificados",
+  "viewport": 390,
+  "items": 27,
+  "instances": 29,
+  "noComponent": 4
+ },
+ {
+  "route": "pagos",
+  "viewport": 1280,
+  "items": 78,
+  "instances": 178,
+  "noComponent": 5
+ },
+ {
+  "route": "pagos",
+  "viewport": 390,
+  "items": 55,
+  "instances": 137,
+  "noComponent": 4
+ },
+ {
+  "route": "oferta",
+  "viewport": 1280,
+  "items": 45,
+  "instances": 56,
+  "noComponent": 4
+ },
+ {
+  "route": "oferta",
+  "viewport": 390,
+  "items": 37,
+  "instances": 47,
+  "noComponent": 3
+ },
+ {
+  "route": "reuniones",
+  "viewport": 1280,
+  "items": 37,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "reuniones",
+  "viewport": 390,
+  "items": 28,
+  "instances": 30,
+  "noComponent": 4
+ },
+ {
+  "route": "perfil",
+  "viewport": 1280,
+  "items": 43,
+  "instances": 47,
+  "noComponent": 7
+ },
+ {
+  "route": "perfil",
+  "viewport": 390,
+  "items": 33,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "materia-dm01-asistencia",
+  "viewport": 1280,
+  "items": 84,
+  "instances": 128,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm01-asistencia",
+  "viewport": 390,
+  "items": 76,
+  "instances": 117,
+  "noComponent": 10
+ },
+ {
+  "route": "carrera-1",
+  "viewport": 1280,
+  "items": 69,
+  "instances": 89,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1",
+  "viewport": 390,
+  "items": 64,
+  "instances": 80,
+  "noComponent": 6
+ },
+ {
+  "route": "cuota-1",
+  "viewport": 1280,
+  "items": 54,
+  "instances": 62,
+  "noComponent": 10
+ },
+ {
+  "route": "cuota-1",
+  "viewport": 390,
+  "items": 45,
+  "instances": 53,
+  "noComponent": 8
+ },
+ {
+  "route": "pagos-deuda",
+  "viewport": 1280,
+  "items": 83,
+  "instances": 183,
+  "noComponent": 5
+ },
+ {
+  "route": "pagos-deuda",
+  "viewport": 390,
+  "items": 60,
+  "instances": 142,
+  "noComponent": 4
+ },
+ {
+  "route": "pagos-sin-deuda",
+  "viewport": 1280,
+  "items": 78,
+  "instances": 178,
+  "noComponent": 5
+ },
+ {
+  "route": "pagos-sin-deuda",
+  "viewport": 390,
+  "items": 55,
+  "instances": 137,
+  "noComponent": 4
+ },
+ {
+  "route": "pagos-anio",
+  "viewport": 1280,
+  "items": 83,
+  "instances": 183,
+  "noComponent": 5
+ },
+ {
+  "route": "pagos-anio",
+  "viewport": 390,
+  "items": 60,
+  "instances": 142,
+  "noComponent": 4
+ },
+ {
+  "route": "pago-medio-1-con-tarjeta",
+  "viewport": 1280,
+  "items": 69,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "pago-medio-1-con-tarjeta",
+  "viewport": 390,
+  "items": 60,
+  "instances": 69,
+  "noComponent": 8
+ },
+ {
+  "route": "pago-medio-1-proximamente",
+  "viewport": 1280,
+  "items": 70,
+  "instances": 79,
+  "noComponent": 10
+ },
+ {
+  "route": "pago-medio-1-proximamente",
+  "viewport": 390,
+  "items": 61,
+  "instances": 70,
+  "noComponent": 8
+ },
+ {
+  "route": "pago-medio-1-sin-medios",
+  "viewport": 1280,
+  "items": 74,
+  "instances": 83,
+  "noComponent": 10
+ },
+ {
+  "route": "pago-medio-1-sin-medios",
+  "viewport": 390,
+  "items": 65,
+  "instances": 74,
+  "noComponent": 8
+ },
+ {
+  "route": "pago-tarjeta-1",
+  "viewport": 1280,
+  "items": 48,
+  "instances": 51,
+  "noComponent": 6
+ },
+ {
+  "route": "pago-tarjeta-1",
+  "viewport": 390,
+  "items": 39,
+  "instances": 42,
+  "noComponent": 5
+ },
+ {
+  "route": "pago-exitoso-1",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 47,
+  "noComponent": 6
+ },
+ {
+  "route": "pago-exitoso-1",
+  "viewport": 390,
+  "items": 35,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "pago-fallido-1",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 47,
+  "noComponent": 6
+ },
+ {
+  "route": "pago-fallido-1",
+  "viewport": 390,
+  "items": 35,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "cuota-1-revision",
+  "viewport": 1280,
+  "items": 60,
+  "instances": 75,
+  "noComponent": 12
+ },
+ {
+  "route": "cuota-1-revision",
+  "viewport": 390,
+  "items": 48,
+  "instances": 66,
+  "noComponent": 8
+ },
+ {
+  "route": "cuota-1-aprobado",
+  "viewport": 1280,
+  "items": 64,
+  "instances": 77,
+  "noComponent": 13
+ },
+ {
+  "route": "cuota-1-aprobado",
+  "viewport": 390,
+  "items": 51,
+  "instances": 68,
+  "noComponent": 9
+ },
+ {
+  "route": "cuota-1-parcial",
+  "viewport": 1280,
+  "items": 64,
+  "instances": 77,
+  "noComponent": 13
+ },
+ {
+  "route": "cuota-1-parcial",
+  "viewport": 390,
+  "items": 51,
+  "instances": 68,
+  "noComponent": 9
+ },
+ {
+  "route": "cuota-2-aplicado",
+  "viewport": 1280,
+  "items": 65,
+  "instances": 78,
+  "noComponent": 12
+ },
+ {
+  "route": "cuota-2-aplicado",
+  "viewport": 390,
+  "items": 53,
+  "instances": 69,
+  "noComponent": 8
+ },
+ {
+  "route": "cuota-1-rechazado",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 81,
+  "noComponent": 15
+ },
+ {
+  "route": "cuota-1-rechazado",
+  "viewport": 390,
+  "items": 53,
+  "instances": 72,
+  "noComponent": 9
+ },
+ {
+  "route": "cuota-1-rechazado-fecha",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 81,
+  "noComponent": 15
+ },
+ {
+  "route": "cuota-1-rechazado-fecha",
+  "viewport": 390,
+  "items": 53,
+  "instances": 72,
+  "noComponent": 9
+ },
+ {
+  "route": "cuota-1-vencida",
+  "viewport": 1280,
+  "items": 66,
+  "instances": 85,
+  "noComponent": 12
+ },
+ {
+  "route": "cuota-1-vencida",
+  "viewport": 390,
+  "items": 54,
+  "instances": 76,
+  "noComponent": 8
+ },
+ {
+  "route": "cuota-1-mora-antes",
+  "viewport": 1280,
+  "items": 67,
+  "instances": 94,
+  "noComponent": 14
+ },
+ {
+  "route": "cuota-1-mora-antes",
+  "viewport": 390,
+  "items": 52,
+  "instances": 85,
+  "noComponent": 8
+ },
+ {
+  "route": "cuota-1-mora-despues",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 94,
+  "noComponent": 14
+ },
+ {
+  "route": "cuota-1-mora-despues",
+  "viewport": 390,
+  "items": 53,
+  "instances": 85,
+  "noComponent": 8
+ },
+ {
+  "route": "inscripcion-sin-bloqueos",
+  "viewport": 1280,
+  "items": 81,
+  "instances": 112,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-sin-bloqueos",
+  "viewport": 390,
+  "items": 77,
+  "instances": 103,
+  "noComponent": 4
+ },
+ {
+  "route": "inscripcion-matricula-impaga",
+  "viewport": 1280,
+  "items": 62,
+  "instances": 117,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-matricula-impaga",
+  "viewport": 390,
+  "items": 58,
+  "instances": 108,
+  "noComponent": 4
+ },
+ {
+  "route": "inscripcion-matricula-revision",
+  "viewport": 1280,
+  "items": 62,
+  "instances": 117,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-matricula-revision",
+  "viewport": 390,
+  "items": 58,
+  "instances": 108,
+  "noComponent": 4
+ },
+ {
+  "route": "inscripcion-matricula-anulada",
+  "viewport": 1280,
+  "items": 61,
+  "instances": 116,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-matricula-anulada",
+  "viewport": 390,
+  "items": 59,
+  "instances": 107,
+  "noComponent": 4
+ },
+ {
+  "route": "bloqueado-deuda",
+  "viewport": 1280,
+  "items": 64,
+  "instances": 119,
+  "noComponent": 5
+ },
+ {
+  "route": "bloqueado-deuda",
+  "viewport": 390,
+  "items": 60,
+  "instances": 110,
+  "noComponent": 4
+ },
+ {
+  "route": "inscripcion-lista-espera",
+  "viewport": 1280,
+  "items": 79,
+  "instances": 110,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-lista-espera",
+  "viewport": 390,
+  "items": 76,
+  "instances": 101,
+  "noComponent": 4
+ },
+ {
+  "route": "inscripcion-exito",
+  "viewport": 1280,
+  "items": 80,
+  "instances": 116,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-exito",
+  "viewport": 390,
+  "items": 76,
+  "instances": 107,
+  "noComponent": 4
+ },
+ {
+  "route": "carrera-1-matricula",
+  "viewport": 1280,
+  "items": 73,
+  "instances": 94,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-matricula",
+  "viewport": 390,
+  "items": 68,
+  "instances": 85,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-mesas",
+  "viewport": 1280,
+  "items": 70,
+  "instances": 83,
+  "noComponent": 7
+ },
+ {
+  "route": "carrera-1-mesas",
+  "viewport": 390,
+  "items": 63,
+  "instances": 74,
+  "noComponent": 7
+ },
+ {
+  "route": "carrera-1-lista-espera",
+  "viewport": 1280,
+  "items": 75,
+  "instances": 97,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-lista-espera",
+  "viewport": 390,
+  "items": 69,
+  "instances": 88,
+  "noComponent": 6
+ },
+ {
+  "route": "materia-dm02-asistencia",
+  "viewport": 1280,
+  "items": 78,
+  "instances": 99,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm02-asistencia",
+  "viewport": 390,
+  "items": 68,
+  "instances": 88,
+  "noComponent": 10
+ },
+ {
+  "route": "materia-dm02-asistencia-riesgo",
+  "viewport": 1280,
+  "items": 86,
+  "instances": 110,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm02-asistencia-riesgo",
+  "viewport": 390,
+  "items": 77,
+  "instances": 99,
+  "noComponent": 10
+ },
+ {
+  "route": "materia-dm02-asistencia-pendiente",
+  "viewport": 1280,
+  "items": 76,
+  "instances": 96,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm02-asistencia-pendiente",
+  "viewport": 390,
+  "items": 66,
+  "instances": 85,
+  "noComponent": 10
+ },
+ {
+  "route": "materia-dm02-asistencia-rechazada",
+  "viewport": 1280,
+  "items": 79,
+  "instances": 101,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm02-asistencia-rechazada",
+  "viewport": 390,
+  "items": 69,
+  "instances": 90,
+  "noComponent": 10
+ },
+ {
+  "route": "materia-dm02-asistencia-justificada",
+  "viewport": 1280,
+  "items": 76,
+  "instances": 96,
+  "noComponent": 14
+ },
+ {
+  "route": "materia-dm02-asistencia-justificada",
+  "viewport": 390,
+  "items": 66,
+  "instances": 85,
+  "noComponent": 10
+ },
+ {
+  "route": "carreras-vacio",
+  "viewport": 1280,
+  "items": 37,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "carreras-vacio",
+  "viewport": 390,
+  "items": 28,
+  "instances": 30,
+  "noComponent": 4
+ },
+ {
+  "route": "carreras-carga",
+  "viewport": 1280,
+  "items": 32,
+  "instances": 36,
+  "noComponent": 4
+ },
+ {
+  "route": "carreras-carga",
+  "viewport": 390,
+  "items": 23,
+  "instances": 27,
+  "noComponent": 3
+ },
+ {
+  "route": "carreras-error",
+  "viewport": 1280,
+  "items": 37,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "carreras-error",
+  "viewport": 390,
+  "items": 28,
+  "instances": 30,
+  "noComponent": 4
+ },
+ {
+  "route": "notas-credito",
+  "viewport": 1280,
+  "items": 41,
+  "instances": 43,
+  "noComponent": 6
+ },
+ {
+  "route": "notas-credito",
+  "viewport": 390,
+  "items": 32,
+  "instances": 34,
+  "noComponent": 5
+ },
+ {
+  "route": "cuota-matricula",
+  "viewport": 1280,
+  "items": 54,
+  "instances": 62,
+  "noComponent": 11
+ },
+ {
+  "route": "cuota-matricula",
+  "viewport": 390,
+  "items": 44,
+  "instances": 53,
+  "noComponent": 9
+ },
+ {
+  "route": "oferta-tec-produccion-eventos",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 48,
+  "noComponent": 7
+ },
+ {
+  "route": "oferta-tec-produccion-eventos",
+  "viewport": 390,
+  "items": 34,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "oferta-curso-gestion-museos",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 48,
+  "noComponent": 7
+ },
+ {
+  "route": "oferta-curso-gestion-museos",
+  "viewport": 390,
+  "items": 34,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "oferta-curso-comunicacion-cultural",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 48,
+  "noComponent": 7
+ },
+ {
+  "route": "oferta-curso-comunicacion-cultural",
+  "viewport": 390,
+  "items": 34,
+  "instances": 39,
+  "noComponent": 5
+ },
+ {
+  "route": "materia-dm01",
+  "viewport": 1280,
+  "items": 49,
+  "instances": 60,
+  "noComponent": 7
+ },
+ {
+  "route": "materia-dm01",
+  "viewport": 390,
+  "items": 39,
+  "instances": 51,
+  "noComponent": 5
+ },
+ {
+  "route": "materia-dm02",
+  "viewport": 1280,
+  "items": 45,
+  "instances": 56,
+  "noComponent": 7
+ },
+ {
+  "route": "materia-dm02",
+  "viewport": 390,
+  "items": 35,
+  "instances": 47,
+  "noComponent": 5
+ },
+ {
+  "route": "pago-medio-1",
+  "viewport": 1280,
+  "items": 69,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "pago-medio-1",
+  "viewport": 390,
+  "items": 60,
+  "instances": 69,
+  "noComponent": 8
+ },
+ {
+  "route": "materia-dm03",
+  "viewport": 1280,
+  "items": 49,
+  "instances": 60,
+  "noComponent": 7
+ },
+ {
+  "route": "materia-dm03",
+  "viewport": 390,
+  "items": 39,
+  "instances": 51,
+  "noComponent": 5
+ },
+ {
+  "route": "pago-transferencia-1",
+  "viewport": 1280,
+  "items": 55,
+  "instances": 72,
+  "noComponent": 7
+ },
+ {
+  "route": "pago-transferencia-1",
+  "viewport": 390,
+  "items": 48,
+  "instances": 63,
+  "noComponent": 6
+ },
+ {
+  "route": "inscripcion-materias",
+  "viewport": 1280,
+  "items": 81,
+  "instances": 112,
+  "noComponent": 5
+ },
+ {
+  "route": "inscripcion-materias",
+  "viewport": 390,
+  "items": 77,
+  "instances": 103,
+  "noComponent": 4
+ },
+ {
+  "route": "carrera-1-matricula-revision",
+  "viewport": 1280,
+  "items": 73,
+  "instances": 94,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-matricula-revision",
+  "viewport": 390,
+  "items": 68,
+  "instances": 85,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-matricula-anulada",
+  "viewport": 1280,
+  "items": 72,
+  "instances": 93,
+  "noComponent": 6
+ },
+ {
+  "route": "carrera-1-matricula-anulada",
+  "viewport": 390,
+  "items": 67,
+  "instances": 84,
+  "noComponent": 6
+ }
+]

@@ -1,0 +1,302 @@
+{
+ "version": "2026-12-15",
+ "fuente": "especificacion/catalogo-componentes.md",
+ "catalogo": {
+  "entradas": 58,
+  "existen": 45,
+  "parciales": 1,
+  "no_existen": 12
+ },
+ "nota": "estado y resuelto_por de existentes_con_desvios se editan a mano cuando D-T30 decide y la medida se alinea (resuelto_por: componente | diseño | aceptado). Para nuevos con detecta.manual, poner estado creado a mano.",
+ "nuevos": [
+  {
+   "id": "lista-clave-valor",
+   "nombre": "Lista clave-valor (.kv)",
+   "detecta": {
+    "archivo": "frontend/src/components/DescriptionList.jsx"
+   },
+   "tarea": "UI-T31",
+   "estado": "pendiente"
+  },
+  {
+   "id": "caja-de-fecha",
+   "nombre": "Caja de fecha (.date-box)",
+   "detecta": {
+    "archivo": "frontend/src/components/DateBox.jsx"
+   },
+   "tarea": "UI-T31",
+   "estado": "pendiente"
+  },
+  {
+   "id": "avatar",
+   "nombre": "Avatar con iniciales",
+   "detecta": {
+    "archivo": "frontend/src/components/Avatar.jsx"
+   },
+   "tarea": "UI-T31",
+   "estado": "pendiente"
+  },
+  {
+   "id": "saludo-inicio",
+   "nombre": "Saludo de Inicio (.greet)",
+   "detecta": {
+    "manual": true
+   },
+   "tarea": "UI-T31",
+   "nota": "verificar antes de crear",
+   "estado": "pendiente"
+  },
+  {
+   "id": "opcion-en-tarjeta",
+   "nombre": "Opción en tarjeta (.opt)",
+   "detecta": {
+    "archivo": "frontend/src/components/ChoiceCard.jsx"
+   },
+   "tarea": "UI-T31",
+   "estado": "pendiente"
+  },
+  {
+   "id": "pie-de-tabla",
+   "nombre": "Pie de tabla Mostrando X–Y de N",
+   "detecta": {
+    "paquete": "PR-16"
+   },
+   "tarea": "UI-T05",
+   "estado": "pendiente"
+  },
+  {
+   "id": "empty-state-tile",
+   "nombre": "EmptyState con tile de ícono lucide",
+   "detecta": {
+    "paquete": "PR-6"
+   },
+   "tarea": "UI-T03",
+   "estado": "pendiente"
+  },
+  {
+   "id": "notice-icono",
+   "nombre": "Notice con borde e ícono",
+   "detecta": {
+    "tarea_cerrada": "UI-T24"
+   },
+   "tarea": "UI-T24",
+   "estado": "pendiente"
+  },
+  {
+   "id": "segmentado-contador",
+   "nombre": "Segmentado con contador en píldora",
+   "detecta": {
+    "manual": true
+   },
+   "tarea": "UI-T31",
+   "nota": "depende de D-T30",
+   "estado": "pendiente"
+  },
+  {
+   "id": "grilla-calendario",
+   "nombre": "Grilla de calendario del prototipo",
+   "detecta": {
+    "paquete": "PR-26"
+   },
+   "tarea": "UI-T12",
+   "estado": "pendiente"
+  },
+  {
+   "id": "cabecera-perfil",
+   "nombre": "Cabecera de perfil (.profile)",
+   "detecta": {
+    "manual": true
+   },
+   "tarea": "UI-T31",
+   "estado": "pendiente"
+  },
+  {
+   "id": "panel-estados-demo",
+   "nombre": "Panel Estados de demo (.demo)",
+   "detecta": {
+    "excluido": true
+   },
+   "tarea": null,
+   "nota": "solo prototipo; no se implementa",
+   "estado": "excluido"
+  }
+ ],
+ "existentes_con_desvios": [
+  {
+   "componente": "Button",
+   "desvios_documentados": 3,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .btn.sm = 32px -> real size=\"default\" (32px); real size=\"sm\" es 28px."
+  },
+  {
+   "componente": "StatusPill",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .pill: alto fijo 24px, px 10, gap 4, icono 13px -> real: alto por contenido (~26px), px 12, gap 6, icono 14px."
+  },
+  {
+   "componente": "Tabs (variant=\"line\")",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .tab: padding 12px 14px, alto ~43px; real: min-h-11 (44px) px-3 (12px)."
+  },
+  {
+   "componente": "TabCount",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .seg .cnt: 12px bold, px 6, min-w 20 -> real: 11px, h 16, px 4."
+  },
+  {
+   "componente": "KpiSegmentedGroup + KpiFilterChip variant=\"segmented\"",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .seg: fondo neutral-bg, sin borde, botones de 30px, contador en pildora -> real: fondo surface con borde, chips de 44px, contador numerico en fuente Sora bold SIN pildora. ES UNA DIFERENCIA VISIBLE; hay que decidir cual manda (la real es la implementable sin tocar componente)."
+  },
+  {
+   "componente": "ChoiceChip",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .chip: alto 28px con borde 1px y texto 13px/600; real ChoiceChip NO tiene borde y su alto es por contenido (13px*1.5+8 = 27.5px aprox., no medido)."
+  },
+  {
+   "componente": "DataTable (+ ui/table)",
+   "desvios_documentados": 4,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo th/td: padding 0 16px, th 40px, td alto fijo 48px (--row-h) -> real: px 8px, td sin alto fijo (contenido+16)."
+  },
+  {
+   "componente": "ColumnFilter (filtro de encabezado)",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .thf button 24x24; el disparador real es mas chico (icono 14px) y su area tactil la define el boton interno (no medido)."
+  },
+  {
+   "componente": "TableToolbar (+ buscador con icono)",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .search: 36px alto, max-width 420 -> real: 32px (44 en movil), max 448."
+  },
+  {
+   "componente": "Paginador",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .pager: footer dentro de la tarjeta con borde superior y texto 'Mostrando X–Y de N' a la izquierda -> real: botones centrados 'Anterior/Siguiente', sin borde ni 'Mostrando'. ModoServidor solo muestra 'N resultados'. La regla 5 de criterio-consistencia ('Mostrando X–Y de N') NO tiene componente: hay que crear TablePagination o ajustar la regla."
+  },
+  {
+   "componente": "Notice",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .notice: borde 1px del color del tono, icono lucide 18px, padding 14x16, texto 14/13px, titulo .nt bold -> real: SIN borde, SIN icono, padding 12x10, 12.5px. Hay que extender Notice (prop icon + border) o aceptar el real. DIFERENCIA VISIBLE."
+  },
+  {
+   "componente": "EmptyState",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .empty: tile 48x48 con icono lucide 24px sobre --accent-soft, titulo 16px, descripcion max 380, padding 32/24 -> real: emoji sin tile, titulo 15px. NO existe EmptyState con icono lucide en tile: hay que crearlo (o extender EmptyState con prop iconTile) para cumplir criterio-consistencia §7."
+  },
+  {
+   "componente": "LoadErrorState",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo error: Card con tile rojo, icono alert y boton 'Reintentar' outline -> real: emoji ⚠️ y boton default (relleno primary/80)."
+  },
+  {
+   "componente": "StatCard",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .stat: padding 16x20, label 12px/700 ink-soft con icono a la izquierda, valor 28px Sora, caption 13px -> real: padding 20 todo, label 11px ink-faint SIN icono, contenido libre."
+  },
+  {
+   "componente": "Skeleton",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .sk: radius --r-card (12) y gradiente 1.2s; real: rounded-control (8) salvo que se pase rounded-card."
+  },
+  {
+   "componente": "InfoTip",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .infotip 24x24 con icono 16 --ink-faint, popover 280px -> real 20x20 con icono 14, popover 256px."
+  },
+  {
+   "componente": "Dialog",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .dialog: max-width 460, padding 24, titulo 18px/700, footer sin fondo ni borde -> real: 384px, padding 16, titulo 16px/500, footer con borde y fondo muted/50, boton cerrar X."
+  },
+  {
+   "componente": "Input",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo input/select: 36px alto -> real 32px (h-8). Texto 16px en movil por defecto."
+  },
+  {
+   "componente": "Label",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo label.f: 12px/700 ink-soft, margin 14/6 -> real: 14px/500 color heredado."
+  },
+  {
+   "componente": "TopNav (barra superior desktop)",
+   "desvios_documentados": 4,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .topnav: alto fijo 56, items 13px sin min-height; real: min-h-11 por item, barra min-h-14."
+  },
+  {
+   "componente": "TopHeader + MobileMenu (encabezado movil)",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo movil: la misma .topnav con hamburguesa 40x40 y menu desplegable inline; real: tarjeta de encabezado con titulo de pantalla + drawer lateral."
+  },
+  {
+   "componente": "RoleShell / main (contenedor de pantalla)",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .wrap: max-width 1248 padding 16 (12 en <=768) y scroll de body; .page padding-top 20 pb 48 -> real: contenedor max 1248 via PageContainer, main px-4 py-5/6."
+  },
+  {
+   "componente": "PageContainer + PageTitle (encabezado de pantalla)",
+   "desvios_documentados": 2,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .ph h1: line-height 1.2 sin tracking, gap titulo/desc 4px, margin-bottom 20px -> real: tracking-tight, gap 2px, separacion al contenido gap-6 (24px)."
+  },
+  {
+   "componente": "Toaster",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo .toast: centrado abajo, fondo --ink invertido -> real: abajo-derecha, fondo surface con borde, icono por tipo."
+  },
+  {
+   "componente": "ThemeToggle",
+   "desvios_documentados": 1,
+   "estado": "pendiente",
+   "resuelto_por": null,
+   "ejemplo": "Prototipo 56x28 con perilla 22px; real pista 56x32 con perilla 24px."
+  }
+ ],
+ "existentes_total": 45
+}

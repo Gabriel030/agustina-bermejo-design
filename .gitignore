@@ -1,0 +1,20 @@
+# --- Regenerable (ver README: "Qué no se versiona y cómo regenerarlo") ---
+node_modules/
+.cache/
+.DS_Store
+*.log
+*.bak-*
+*.bak
+generador-lienzos/build-*/
+generador-lienzos/cache-*/
+generador-lienzos/comprobante.pdf
+# Capturas de anatomía y diffs (se regeneran con especificacion/anatomia.mjs y visual-diff.mjs)
+especificacion/**/*.png
+especificacion/visual-contract/resultados/
+# Capturas intermedias de evidencia
+evidencia/
+# Secretos / entorno local
+.env
+.env.*
+!.env.example
+penpot/credenciales-locales.txt

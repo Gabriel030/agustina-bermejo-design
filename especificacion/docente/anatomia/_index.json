@@ -1,0 +1,548 @@
+[
+ {
+  "route": "inicio",
+  "viewport": 1280,
+  "items": 87,
+  "instances": 119,
+  "noComponent": 8
+ },
+ {
+  "route": "inicio",
+  "viewport": 390,
+  "items": 84,
+  "instances": 112,
+  "noComponent": 8
+ },
+ {
+  "route": "comisiones",
+  "viewport": 1280,
+  "items": 110,
+  "instances": 162,
+  "noComponent": 9
+ },
+ {
+  "route": "comisiones",
+  "viewport": 390,
+  "items": 74,
+  "instances": 118,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia",
+  "viewport": 1280,
+  "items": 42,
+  "instances": 43,
+  "noComponent": 5
+ },
+ {
+  "route": "asistencia",
+  "viewport": 390,
+  "items": 34,
+  "instances": 36,
+  "noComponent": 4
+ },
+ {
+  "route": "mesas",
+  "viewport": 1280,
+  "items": 88,
+  "instances": 138,
+  "noComponent": 7
+ },
+ {
+  "route": "mesas",
+  "viewport": 390,
+  "items": 55,
+  "instances": 94,
+  "noComponent": 5
+ },
+ {
+  "route": "calendario",
+  "viewport": 1280,
+  "items": 79,
+  "instances": 173,
+  "noComponent": 7
+ },
+ {
+  "route": "calendario",
+  "viewport": 390,
+  "items": 93,
+  "instances": 272,
+  "noComponent": 5
+ },
+ {
+  "route": "perfil",
+  "viewport": 1280,
+  "items": 42,
+  "instances": 45,
+  "noComponent": 7
+ },
+ {
+  "route": "perfil",
+  "viewport": 390,
+  "items": 33,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "comision-dm04",
+  "viewport": 1280,
+  "items": 58,
+  "instances": 74,
+  "noComponent": 11
+ },
+ {
+  "route": "comision-dm04",
+  "viewport": 390,
+  "items": 49,
+  "instances": 67,
+  "noComponent": 8
+ },
+ {
+  "route": "asistencia-dm01",
+  "viewport": 1280,
+  "items": 96,
+  "instances": 383,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia-dm01",
+  "viewport": 390,
+  "items": 70,
+  "instances": 354,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-m1",
+  "viewport": 1280,
+  "items": 83,
+  "instances": 153,
+  "noComponent": 7
+ },
+ {
+  "route": "mesa-m1",
+  "viewport": 390,
+  "items": 61,
+  "instances": 128,
+  "noComponent": 6
+ },
+ {
+  "route": "notas-dm01",
+  "viewport": 1280,
+  "items": 98,
+  "instances": 311,
+  "noComponent": 9
+ },
+ {
+  "route": "notas-dm01",
+  "viewport": 390,
+  "items": 76,
+  "instances": 280,
+  "noComponent": 8
+ },
+ {
+  "route": "inicio-al-dia",
+  "viewport": 1280,
+  "items": 82,
+  "instances": 113,
+  "noComponent": 8
+ },
+ {
+  "route": "inicio-al-dia",
+  "viewport": 390,
+  "items": 77,
+  "instances": 106,
+  "noComponent": 7
+ },
+ {
+  "route": "comisiones-vacio",
+  "viewport": 1280,
+  "items": 36,
+  "instances": 37,
+  "noComponent": 5
+ },
+ {
+  "route": "comisiones-vacio",
+  "viewport": 390,
+  "items": 28,
+  "instances": 30,
+  "noComponent": 4
+ },
+ {
+  "route": "comisiones-carga",
+  "viewport": 1280,
+  "items": 31,
+  "instances": 35,
+  "noComponent": 4
+ },
+ {
+  "route": "comisiones-carga",
+  "viewport": 390,
+  "items": 23,
+  "instances": 28,
+  "noComponent": 3
+ },
+ {
+  "route": "comisiones-error",
+  "viewport": 1280,
+  "items": 36,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "comisiones-error",
+  "viewport": 390,
+  "items": 29,
+  "instances": 31,
+  "noComponent": 5
+ },
+ {
+  "route": "asistencia-ev05",
+  "viewport": 1280,
+  "items": 41,
+  "instances": 42,
+  "noComponent": 5
+ },
+ {
+  "route": "asistencia-ev05",
+  "viewport": 390,
+  "items": 33,
+  "instances": 35,
+  "noComponent": 4
+ },
+ {
+  "route": "asistencia-dm01-20261209",
+  "viewport": 1280,
+  "items": 93,
+  "instances": 354,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia-dm01-20261209",
+  "viewport": 390,
+  "items": 64,
+  "instances": 324,
+  "noComponent": 6
+ },
+ {
+  "route": "notas-dm07",
+  "viewport": 1280,
+  "items": 41,
+  "instances": 43,
+  "noComponent": 6
+ },
+ {
+  "route": "notas-dm07",
+  "viewport": 390,
+  "items": 33,
+  "instances": 36,
+  "noComponent": 5
+ },
+ {
+  "route": "notas-dm04",
+  "viewport": 1280,
+  "items": 101,
+  "instances": 296,
+  "noComponent": 9
+ },
+ {
+  "route": "notas-dm04",
+  "viewport": 390,
+  "items": 78,
+  "instances": 265,
+  "noComponent": 8
+ },
+ {
+  "route": "pedidos-vacio",
+  "viewport": 1280,
+  "items": 40,
+  "instances": 41,
+  "noComponent": 6
+ },
+ {
+  "route": "pedidos-vacio",
+  "viewport": 390,
+  "items": 32,
+  "instances": 34,
+  "noComponent": 5
+ },
+ {
+  "route": "mesas-vacio",
+  "viewport": 1280,
+  "items": 35,
+  "instances": 36,
+  "noComponent": 5
+ },
+ {
+  "route": "mesas-vacio",
+  "viewport": 390,
+  "items": 27,
+  "instances": 29,
+  "noComponent": 4
+ },
+ {
+  "route": "mesas-carga",
+  "viewport": 1280,
+  "items": 31,
+  "instances": 35,
+  "noComponent": 4
+ },
+ {
+  "route": "mesas-carga",
+  "viewport": 390,
+  "items": 23,
+  "instances": 28,
+  "noComponent": 3
+ },
+ {
+  "route": "mesas-error",
+  "viewport": 1280,
+  "items": 36,
+  "instances": 38,
+  "noComponent": 5
+ },
+ {
+  "route": "mesas-error",
+  "viewport": 390,
+  "items": 29,
+  "instances": 31,
+  "noComponent": 5
+ },
+ {
+  "route": "mesa-m5",
+  "viewport": 1280,
+  "items": 40,
+  "instances": 41,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-m5",
+  "viewport": 390,
+  "items": 32,
+  "instances": 34,
+  "noComponent": 5
+ },
+ {
+  "route": "comision-dm09",
+  "viewport": 1280,
+  "items": 58,
+  "instances": 74,
+  "noComponent": 11
+ },
+ {
+  "route": "comision-dm09",
+  "viewport": 390,
+  "items": 49,
+  "instances": 67,
+  "noComponent": 8
+ },
+ {
+  "route": "comision-dm01",
+  "viewport": 1280,
+  "items": 58,
+  "instances": 74,
+  "noComponent": 11
+ },
+ {
+  "route": "comision-dm01",
+  "viewport": 390,
+  "items": 49,
+  "instances": 67,
+  "noComponent": 8
+ },
+ {
+  "route": "comision-ev05",
+  "viewport": 1280,
+  "items": 54,
+  "instances": 70,
+  "noComponent": 10
+ },
+ {
+  "route": "comision-ev05",
+  "viewport": 390,
+  "items": 45,
+  "instances": 63,
+  "noComponent": 7
+ },
+ {
+  "route": "comision-ev02",
+  "viewport": 1280,
+  "items": 58,
+  "instances": 74,
+  "noComponent": 11
+ },
+ {
+  "route": "comision-ev02",
+  "viewport": 390,
+  "items": 49,
+  "instances": 67,
+  "noComponent": 8
+ },
+ {
+  "route": "comision-dm07",
+  "viewport": 1280,
+  "items": 58,
+  "instances": 74,
+  "noComponent": 11
+ },
+ {
+  "route": "comision-dm07",
+  "viewport": 390,
+  "items": 49,
+  "instances": 67,
+  "noComponent": 8
+ },
+ {
+  "route": "pedidos",
+  "viewport": 1280,
+  "items": 94,
+  "instances": 125,
+  "noComponent": 8
+ },
+ {
+  "route": "pedidos",
+  "viewport": 390,
+  "items": 57,
+  "instances": 81,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-m4",
+  "viewport": 1280,
+  "items": 87,
+  "instances": 160,
+  "noComponent": 7
+ },
+ {
+  "route": "mesa-m4",
+  "viewport": 390,
+  "items": 67,
+  "instances": 133,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-m2",
+  "viewport": 1280,
+  "items": 80,
+  "instances": 128,
+  "noComponent": 7
+ },
+ {
+  "route": "mesa-m2",
+  "viewport": 390,
+  "items": 58,
+  "instances": 103,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-m3",
+  "viewport": 1280,
+  "items": 77,
+  "instances": 113,
+  "noComponent": 7
+ },
+ {
+  "route": "mesa-m3",
+  "viewport": 390,
+  "items": 55,
+  "instances": 88,
+  "noComponent": 6
+ },
+ {
+  "route": "asistencia-dm01-20261214",
+  "viewport": 1280,
+  "items": 96,
+  "instances": 383,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia-dm01-20261214",
+  "viewport": 390,
+  "items": 70,
+  "instances": 354,
+  "noComponent": 6
+ },
+ {
+  "route": "notas-dm09",
+  "viewport": 1280,
+  "items": 95,
+  "instances": 321,
+  "noComponent": 8
+ },
+ {
+  "route": "notas-dm09",
+  "viewport": 390,
+  "items": 68,
+  "instances": 290,
+  "noComponent": 6
+ },
+ {
+  "route": "asistencia-ev02",
+  "viewport": 1280,
+  "items": 92,
+  "instances": 363,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia-ev02",
+  "viewport": 390,
+  "items": 63,
+  "instances": 333,
+  "noComponent": 6
+ },
+ {
+  "route": "asistencia-dm07",
+  "viewport": 1280,
+  "items": 93,
+  "instances": 285,
+  "noComponent": 7
+ },
+ {
+  "route": "asistencia-dm07",
+  "viewport": 390,
+  "items": 64,
+  "instances": 255,
+  "noComponent": 6
+ },
+ {
+  "route": "pedido-p1",
+  "viewport": 1280,
+  "items": 51,
+  "instances": 62,
+  "noComponent": 9
+ },
+ {
+  "route": "pedido-p1",
+  "viewport": 390,
+  "items": 43,
+  "instances": 55,
+  "noComponent": 8
+ },
+ {
+  "route": "pedido-p2",
+  "viewport": 1280,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 11
+ },
+ {
+  "route": "pedido-p2",
+  "viewport": 390,
+  "items": 38,
+  "instances": 52,
+  "noComponent": 8
+ },
+ {
+  "route": "pedido-p3",
+  "viewport": 1280,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 11
+ },
+ {
+  "route": "pedido-p3",
+  "viewport": 390,
+  "items": 38,
+  "instances": 52,
+  "noComponent": 8
+ }
+]

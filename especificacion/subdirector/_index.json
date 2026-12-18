@@ -1,0 +1,699 @@
+[
+ {
+  "route": "inicio",
+  "file": "inicio.spec.json",
+  "bytes": 167064,
+  "nodes1280": 173,
+  "off": 5
+ },
+ {
+  "route": "main",
+  "file": "main.spec.json",
+  "bytes": 167060,
+  "nodes1280": 173,
+  "off": 5
+ },
+ {
+  "route": "alumnos",
+  "file": "alumnos.spec.json",
+  "bytes": 358126,
+  "nodes1280": 362,
+  "off": 12
+ },
+ {
+  "route": "personal",
+  "file": "personal.spec.json",
+  "bytes": 194931,
+  "nodes1280": 210,
+  "off": 12
+ },
+ {
+  "route": "invitaciones",
+  "file": "invitaciones.spec.json",
+  "bytes": 135378,
+  "nodes1280": 150,
+  "off": 8
+ },
+ {
+  "route": "comunicaciones",
+  "file": "comunicaciones.spec.json",
+  "bytes": 174333,
+  "nodes1280": 180,
+  "off": 12
+ },
+ {
+  "route": "solicitudes-ingreso",
+  "file": "solicitudes-ingreso.spec.json",
+  "bytes": 162698,
+  "nodes1280": 167,
+  "off": 12
+ },
+ {
+  "route": "listas-espera",
+  "file": "listas-espera.spec.json",
+  "bytes": 191017,
+  "nodes1280": 192,
+  "off": 8
+ },
+ {
+  "route": "crm-resumen",
+  "file": "crm-resumen.spec.json",
+  "bytes": 160584,
+  "nodes1280": 192,
+  "off": 5
+ },
+ {
+  "route": "crm-tablero",
+  "file": "crm-tablero.spec.json",
+  "bytes": 125220,
+  "nodes1280": 130,
+  "off": 5
+ },
+ {
+  "route": "crm-interesados",
+  "file": "crm-interesados.spec.json",
+  "bytes": 290574,
+  "nodes1280": 280,
+  "off": 8
+ },
+ {
+  "route": "crm-mis-tareas",
+  "file": "crm-mis-tareas.spec.json",
+  "bytes": 126289,
+  "nodes1280": 136,
+  "off": 8
+ },
+ {
+  "route": "crm-contactos",
+  "file": "crm-contactos.spec.json",
+  "bytes": 205564,
+  "nodes1280": 204,
+  "off": 8
+ },
+ {
+  "route": "crm-presupuesto",
+  "file": "crm-presupuesto.spec.json",
+  "bytes": 160854,
+  "nodes1280": 175,
+  "off": 8
+ },
+ {
+  "route": "gestion-academica",
+  "file": "gestion-academica.spec.json",
+  "bytes": 433487,
+  "nodes1280": 461,
+  "off": 8
+ },
+ {
+  "route": "mesas",
+  "file": "mesas.spec.json",
+  "bytes": 158131,
+  "nodes1280": 159,
+  "off": 12
+ },
+ {
+  "route": "cierres",
+  "file": "cierres.spec.json",
+  "bytes": 253435,
+  "nodes1280": 257,
+  "off": 12
+ },
+ {
+  "route": "solicitudes-asistencia",
+  "file": "solicitudes-asistencia.spec.json",
+  "bytes": 204915,
+  "nodes1280": 212,
+  "off": 12
+ },
+ {
+  "route": "en-riesgo",
+  "file": "en-riesgo.spec.json",
+  "bytes": 270120,
+  "nodes1280": 283,
+  "off": 12
+ },
+ {
+  "route": "periodos",
+  "file": "periodos.spec.json",
+  "bytes": 165435,
+  "nodes1280": 172,
+  "off": 8
+ },
+ {
+  "route": "feriados",
+  "file": "feriados.spec.json",
+  "bytes": 385461,
+  "nodes1280": 336,
+  "off": 11
+ },
+ {
+  "route": "reportes",
+  "file": "reportes.spec.json",
+  "bytes": 130464,
+  "nodes1280": 124,
+  "off": 5
+ },
+ {
+  "route": "facturacion",
+  "file": "facturacion.spec.json",
+  "bytes": 432407,
+  "nodes1280": 457,
+  "off": 8
+ },
+ {
+  "route": "simulador",
+  "file": "simulador.spec.json",
+  "bytes": 64180,
+  "nodes1280": 67,
+  "off": 5
+ },
+ {
+  "route": "descuentos",
+  "file": "descuentos.spec.json",
+  "bytes": 175355,
+  "nodes1280": 183,
+  "off": 8
+ },
+ {
+  "route": "precios",
+  "file": "precios.spec.json",
+  "bytes": 270369,
+  "nodes1280": 277,
+  "off": 8
+ },
+ {
+  "route": "recordatorios",
+  "file": "recordatorios.spec.json",
+  "bytes": 158418,
+  "nodes1280": 157,
+  "off": 13
+ },
+ {
+  "route": "medios-de-pago",
+  "file": "medios-de-pago.spec.json",
+  "bytes": 132113,
+  "nodes1280": 145,
+  "off": 8
+ },
+ {
+  "route": "emision-mensual",
+  "file": "emision-mensual.spec.json",
+  "bytes": 112053,
+  "nodes1280": 120,
+  "off": 9
+ },
+ {
+  "route": "financiero",
+  "file": "financiero.spec.json",
+  "bytes": 137843,
+  "nodes1280": 159,
+  "off": 6
+ },
+ {
+  "route": "egresos-por-verificar",
+  "file": "egresos-por-verificar.spec.json",
+  "bytes": 130561,
+  "nodes1280": 140,
+  "off": 12
+ },
+ {
+  "route": "egresos",
+  "file": "egresos.spec.json",
+  "bytes": 168159,
+  "nodes1280": 168,
+  "off": 14
+ },
+ {
+  "route": "constancias",
+  "file": "constancias.spec.json",
+  "bytes": 111577,
+  "nodes1280": 117,
+  "off": 12
+ },
+ {
+  "route": "plantilla-certificados",
+  "file": "plantilla-certificados.spec.json",
+  "bytes": 116151,
+  "nodes1280": 109,
+  "off": 14
+ },
+ {
+  "route": "firmantes",
+  "file": "firmantes.spec.json",
+  "bytes": 111224,
+  "nodes1280": 124,
+  "off": 8
+ },
+ {
+  "route": "aprobaciones",
+  "file": "aprobaciones.spec.json",
+  "bytes": 127250,
+  "nodes1280": 143,
+  "off": 12
+ },
+ {
+  "route": "roles-y-permisos",
+  "file": "roles-y-permisos.spec.json",
+  "bytes": 480986,
+  "nodes1280": 583,
+  "off": 9
+ },
+ {
+  "route": "aprobaciones-notas",
+  "file": "aprobaciones-notas.spec.json",
+  "bytes": 190879,
+  "nodes1280": 193,
+  "off": 10
+ },
+ {
+  "route": "perfil",
+  "file": "perfil.spec.json",
+  "bytes": 61079,
+  "nodes1280": 63,
+  "off": 5
+ },
+ {
+  "route": "mesa-1",
+  "file": "mesa-1.spec.json",
+  "bytes": 156795,
+  "nodes1280": 170,
+  "off": 8
+ },
+ {
+  "route": "corrida-30",
+  "file": "corrida-30.spec.json",
+  "bytes": 137511,
+  "nodes1280": 153,
+  "off": 8
+ },
+ {
+  "route": "corrida-31",
+  "file": "corrida-31.spec.json",
+  "bytes": 148189,
+  "nodes1280": 163,
+  "off": 9
+ },
+ {
+  "route": "facturacion-carga",
+  "file": "facturacion-carga.spec.json",
+  "bytes": 47541,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "facturacion-error",
+  "file": "facturacion-error.spec.json",
+  "bytes": 49760,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-vacio",
+  "file": "aprobaciones-vacio.spec.json",
+  "bytes": 47123,
+  "nodes1280": 52,
+  "off": 5
+ },
+ {
+  "route": "corridas-carga",
+  "file": "corridas-carga.spec.json",
+  "bytes": 47229,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "egresos-vacio",
+  "file": "egresos-vacio.spec.json",
+  "bytes": 47372,
+  "nodes1280": 52,
+  "off": 5
+ },
+ {
+  "route": "alumnos-error",
+  "file": "alumnos-error.spec.json",
+  "bytes": 52631,
+  "nodes1280": 57,
+  "off": 5
+ },
+ {
+  "route": "ajustes-instituto",
+  "file": "ajustes-instituto.spec.json",
+  "bytes": 48644,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "preceptores",
+  "file": "preceptores.spec.json",
+  "bytes": 48829,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "bloqueo-deuda",
+  "file": "bloqueo-deuda.spec.json",
+  "bytes": 48712,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "constancias-excepcion",
+  "file": "constancias-excepcion.spec.json",
+  "bytes": 48723,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-notas-carga",
+  "file": "aprobaciones-notas-carga.spec.json",
+  "bytes": 49826,
+  "nodes1280": 58,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-notas-error",
+  "file": "aprobaciones-notas-error.spec.json",
+  "bytes": 52037,
+  "nodes1280": 58,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-notas-vacio",
+  "file": "aprobaciones-notas-vacio.spec.json",
+  "bytes": 49631,
+  "nodes1280": 56,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-notas-sin-permiso",
+  "file": "aprobaciones-notas-sin-permiso.spec.json",
+  "bytes": 51577,
+  "nodes1280": 57,
+  "off": 5
+ },
+ {
+  "route": "aprobaciones-notas-conflicto",
+  "file": "aprobaciones-notas-conflicto.spec.json",
+  "bytes": 188975,
+  "nodes1280": 190,
+  "off": 10,
+  "redirect": "aprobaciones-notas"
+ },
+ {
+  "route": "roles-y-permisos-carga",
+  "file": "roles-y-permisos-carga.spec.json",
+  "bytes": 48602,
+  "nodes1280": 56,
+  "off": 5
+ },
+ {
+  "route": "roles-y-permisos-error",
+  "file": "roles-y-permisos-error.spec.json",
+  "bytes": 49517,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "roles-y-permisos-sin-permiso",
+  "file": "roles-y-permisos-sin-permiso.spec.json",
+  "bytes": 49079,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "roles-y-permisos-sin-guardar",
+  "file": "roles-y-permisos-sin-guardar.spec.json",
+  "bytes": 485303,
+  "nodes1280": 587,
+  "off": 9
+ },
+ {
+  "route": "roles-y-permisos-vacio",
+  "file": "roles-y-permisos-vacio.spec.json",
+  "bytes": 47195,
+  "nodes1280": 52,
+  "off": 5
+ },
+ {
+  "route": "reportes-carga",
+  "file": "reportes-carga.spec.json",
+  "bytes": 47240,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "reportes-error",
+  "file": "reportes-error.spec.json",
+  "bytes": 49451,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "reportes-sin-permiso",
+  "file": "reportes-sin-permiso.spec.json",
+  "bytes": 49104,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "reportes-matriz-sin-exportacion",
+  "file": "reportes-matriz-sin-exportacion.spec.json",
+  "bytes": 206452,
+  "nodes1280": 214,
+  "off": 8
+ },
+ {
+  "route": "crm-contactos-vacio",
+  "file": "crm-contactos-vacio.spec.json",
+  "bytes": 74643,
+  "nodes1280": 91,
+  "off": 8
+ },
+ {
+  "route": "crm-contactos-error",
+  "file": "crm-contactos-error.spec.json",
+  "bytes": 49458,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "nota-de-credito-14-1400",
+  "file": "nota-de-credito-14-1400.spec.json",
+  "bytes": 75344,
+  "nodes1280": 76,
+  "off": 6
+ },
+ {
+  "route": "reembolso-14",
+  "file": "reembolso-14.spec.json",
+  "bytes": 67712,
+  "nodes1280": 69,
+  "off": 6
+ },
+ {
+  "route": "reembolso-7",
+  "file": "reembolso-7.spec.json",
+  "bytes": 74274,
+  "nodes1280": 76,
+  "off": 6
+ },
+ {
+  "route": "cargar-comprobante-7",
+  "file": "cargar-comprobante-7.spec.json",
+  "bytes": 71086,
+  "nodes1280": 72,
+  "off": 7
+ },
+ {
+  "route": "otorgar-descuento-7",
+  "file": "otorgar-descuento-7.spec.json",
+  "bytes": 67745,
+  "nodes1280": 69,
+  "off": 6
+ },
+ {
+  "route": "crm-tablero-sin-permiso",
+  "file": "crm-tablero-sin-permiso.spec.json",
+  "bytes": 53381,
+  "nodes1280": 56,
+  "off": 5
+ },
+ {
+  "route": "alumno-7",
+  "file": "alumno-7.spec.json",
+  "bytes": 84567,
+  "nodes1280": 87,
+  "off": 6
+ },
+ {
+  "route": "cuenta-7",
+  "file": "cuenta-7.spec.json",
+  "bytes": 280975,
+  "nodes1280": 275,
+  "off": 8
+ },
+ {
+  "route": "alumno-12",
+  "file": "alumno-12.spec.json",
+  "bytes": 90960,
+  "nodes1280": 92,
+  "off": 5
+ },
+ {
+  "route": "emision-mensual-en-curso",
+  "file": "emision-mensual-en-curso.spec.json",
+  "bytes": 368774,
+  "nodes1280": 362,
+  "off": 9,
+  "redirect": "emision-mensual"
+ },
+ {
+  "route": "emision-mensual-fallida",
+  "file": "emision-mensual-fallida.spec.json",
+  "bytes": 371125,
+  "nodes1280": 362,
+  "off": 8,
+  "redirect": "emision-mensual"
+ },
+ {
+  "route": "corrida-29",
+  "file": "corrida-29.spec.json",
+  "bytes": 217925,
+  "nodes1280": 237,
+  "off": 8
+ },
+ {
+  "route": "alumnos-carga",
+  "file": "alumnos-carga.spec.json",
+  "bytes": 52191,
+  "nodes1280": 60,
+  "off": 5
+ },
+ {
+  "route": "solicitudes-ingreso-vacio",
+  "file": "solicitudes-ingreso-vacio.spec.json",
+  "bytes": 58258,
+  "nodes1280": 60,
+  "off": 11
+ },
+ {
+  "route": "solicitudes-ingreso-error",
+  "file": "solicitudes-ingreso-error.spec.json",
+  "bytes": 162710,
+  "nodes1280": 167,
+  "off": 12
+ },
+ {
+  "route": "listas-espera-sin-permiso",
+  "file": "listas-espera-sin-permiso.spec.json",
+  "bytes": 191041,
+  "nodes1280": 192,
+  "off": 8
+ },
+ {
+  "route": "crm-contactos-carga",
+  "file": "crm-contactos-carga.spec.json",
+  "bytes": 47235,
+  "nodes1280": 54,
+  "off": 5
+ },
+ {
+  "route": "mesas-vacio",
+  "file": "mesas-vacio.spec.json",
+  "bytes": 158143,
+  "nodes1280": 159,
+  "off": 12
+ },
+ {
+  "route": "solicitudes-asistencia-error",
+  "file": "solicitudes-asistencia-error.spec.json",
+  "bytes": 204899,
+  "nodes1280": 212,
+  "off": 12
+ },
+ {
+  "route": "feriados-2027",
+  "file": "feriados-2027.spec.json",
+  "bytes": 211095,
+  "nodes1280": 184,
+  "off": 10,
+  "redirect": "feriados"
+ },
+ {
+  "route": "periodo-5",
+  "file": "periodo-5.spec.json",
+  "bytes": 83399,
+  "nodes1280": 96,
+  "off": 8
+ },
+ {
+  "route": "reportes-matriz",
+  "file": "reportes-matriz.spec.json",
+  "bytes": 204088,
+  "nodes1280": 211,
+  "off": 8
+ },
+ {
+  "route": "reportes-matriz-error",
+  "file": "reportes-matriz-error.spec.json",
+  "bytes": 55139,
+  "nodes1280": 61,
+  "off": 5
+ },
+ {
+  "route": "cuenta-14",
+  "file": "cuenta-14.spec.json",
+  "bytes": 278245,
+  "nodes1280": 273,
+  "off": 8
+ },
+ {
+  "route": "financiero-vacio",
+  "file": "financiero-vacio.spec.json",
+  "bytes": 47027,
+  "nodes1280": 52,
+  "off": 5
+ },
+ {
+  "route": "pedido-2",
+  "file": "pedido-2.spec.json",
+  "bytes": 79818,
+  "nodes1280": 89,
+  "off": 5
+ },
+ {
+  "route": "pedido-3",
+  "file": "pedido-3.spec.json",
+  "bytes": 72973,
+  "nodes1280": 82,
+  "off": 5
+ },
+ {
+  "route": "verificacion-2",
+  "file": "verificacion-2.spec.json",
+  "bytes": 72933,
+  "nodes1280": 83,
+  "off": 5
+ },
+ {
+  "route": "verificacion-3",
+  "file": "verificacion-3.spec.json",
+  "bytes": 72948,
+  "nodes1280": 83,
+  "off": 5
+ },
+ {
+  "route": "auditoria",
+  "file": "auditoria.spec.json",
+  "bytes": 48474,
+  "nodes1280": 53,
+  "off": 5
+ },
+ {
+  "route": "cierre-3",
+  "file": "cierre-3.spec.json",
+  "bytes": 346109,
+  "nodes1280": 389,
+  "off": 8
+ }
+]

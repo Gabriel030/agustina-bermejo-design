@@ -1,0 +1,538 @@
+[
+ {
+  "f": "academic-structure/components/CoverageTargetsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "academic-structure/components/PreceptorReplacementsPanel.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "academic-structure/components/plan-versions/PlanVersionsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "academic-structure/pages/AdministrativoSubjects.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "academic-structure/pages/DirectorOfertaCicloDetalle.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "academic-structure/pages/DirectorOfertaPorAprobar.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "academic-structure/pages/PreceptorPeriodos.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": true,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "announcements/components/RosterSegmento.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "announcements/components/TablaAvisos.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "announcements/pages/StaffAnnouncementReaders.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "announcements/pages/StaffSectionAnnouncements.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "attendance/components/FaltasDeMateria.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "attendance/components/MisPedidosDeAsistencia.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "attendance/components/TabAlumnos.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "attendance/pages/AttendanceRiskListPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "audit/pages/AuditLogPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "backups/components/BackupTiersTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/authorization/AuthorizationInboxPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/credit-notes/MyCreditNotesPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/credit-notes/StudentCreditNotesSection.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/discounts/DefinitionsSection.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/discounts/GrantedDiscountsTab.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/discounts/LostBenefitsSection.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/discounts/StudentDiscountsSection.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "billing/monthly-run/MonthlyRunHistoryTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/monthly-run/MonthlyRunItemsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/payment-methods/PaymentMethodsAuditTab.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/payment-reversals/StudentPaymentsCard.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/refunds/RefundsSection.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/reminders/ContactListTab.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/reminders/ExceptionsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/reminders/SimulatedMailsPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/reminders/VersionHistory.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/runs/NightlyRunsTab.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "billing/runs/StepItemsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "broadcasts/pages/BroadcastDetailPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "broadcasts/pages/BroadcastListPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "crm/pages/Interesados.jsx",
+  "pageSize": false,
+  "pagination": true,
+  "manual": true,
+  "colFilters": true,
+  "filterMeta": true
+ },
+ {
+  "f": "crm/pages/MisTareas.jsx",
+  "pageSize": false,
+  "pagination": true,
+  "manual": true,
+  "colFilters": true,
+  "filterMeta": true
+ },
+ {
+  "f": "crm/pages/Presupuesto.jsx",
+  "pageSize": false,
+  "pagination": true,
+  "manual": true,
+  "colFilters": true,
+  "filterMeta": true
+ },
+ {
+  "f": "crm/pages/PresupuestoDetalle.jsx",
+  "pageSize": false,
+  "pagination": true,
+  "manual": true,
+  "colFilters": true,
+  "filterMeta": true
+ },
+ {
+  "f": "data-import/components/ImportReviewStep.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "data-import/pages/DataImportListPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "enrollment/components/CourseSubjectPanel.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "enrollment/components/TabMisSolicitudes.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "enrollment/pages/ListaDeEsperaDetalle.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": true,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "enrollment/pages/ListasDeEspera.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "enrollment/pages/SolicitudesDeIngreso.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "evaluation/components/ClosureSheetTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": true,
+  "filterMeta": false
+ },
+ {
+  "f": "evaluation/components/ExamCertificatesTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "evaluation/pages/ClosureListPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "evaluation/pages/DirectorAprobacionesNotas.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "graduation/certificate-exceptions/components/ExceptionsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "graduation/certificates/components/EligibleGraduatesTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "graduation/certificates/components/ImportedReviewTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "graduation/certificates/components/IssuedCertificatesTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "graduation/certificates/pages/StaffRegularCertificates.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "identity/pages/tabs/AcademicoTab.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "identity/pages/tabs/EvaluacionTab.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "informative-sessions/components/SessionsList.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "notifications/invitation-waves/components/RecipientsTable.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "notifications/invitation-waves/pages/InvitationWaveListPage.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "platform/components/FeatureChangesHistory.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "workspace/components/StudentCurrentSubjects.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "workspace/pages/AlumnoMateriaDetalle.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": false
+ },
+ {
+  "f": "workspace/pages/DocenteMisComisiones.jsx",
+  "pageSize": true,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ },
+ {
+  "f": "workspace/pages/StaffSectionRoster.jsx",
+  "pageSize": false,
+  "pagination": false,
+  "manual": false,
+  "colFilters": false,
+  "filterMeta": true
+ }
+]

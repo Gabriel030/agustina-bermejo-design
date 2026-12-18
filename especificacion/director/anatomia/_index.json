@@ -1,0 +1,380 @@
+[
+ {
+  "route": "alumno-1",
+  "viewport": 1280,
+  "items": 64,
+  "instances": 79,
+  "noComponent": 12
+ },
+ {
+  "route": "alumno-1",
+  "viewport": 390,
+  "items": 49,
+  "instances": 60,
+  "noComponent": 10
+ },
+ {
+  "route": "interesado-1",
+  "viewport": 1280,
+  "items": 92,
+  "instances": 111,
+  "noComponent": 15
+ },
+ {
+  "route": "interesado-1",
+  "viewport": 390,
+  "items": 66,
+  "instances": 77,
+  "noComponent": 12
+ },
+ {
+  "route": "crm-contactos-carga",
+  "viewport": 1280,
+  "items": 44,
+  "instances": 56,
+  "noComponent": 8
+ },
+ {
+  "route": "crm-contactos-carga",
+  "viewport": 390,
+  "items": 30,
+  "instances": 37,
+  "noComponent": 7
+ },
+ {
+  "route": "crm-contactos-vacio",
+  "viewport": 1280,
+  "items": 75,
+  "instances": 93,
+  "noComponent": 11
+ },
+ {
+  "route": "crm-contactos-vacio",
+  "viewport": 390,
+  "items": 44,
+  "instances": 47,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-contactos-error",
+  "viewport": 1280,
+  "items": 48,
+  "instances": 56,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-contactos-error",
+  "viewport": 390,
+  "items": 35,
+  "instances": 37,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-contactos-sin-permiso",
+  "viewport": 1280,
+  "items": 47,
+  "instances": 54,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-contactos-sin-permiso",
+  "viewport": 390,
+  "items": 33,
+  "instances": 35,
+  "noComponent": 8
+ },
+ {
+  "route": "oferta-k1",
+  "viewport": 1280,
+  "items": 72,
+  "instances": 88,
+  "noComponent": 11
+ },
+ {
+  "route": "oferta-k1",
+  "viewport": 390,
+  "items": 47,
+  "instances": 50,
+  "noComponent": 9
+ },
+ {
+  "route": "periodo-nuevo-sin-feriados",
+  "viewport": 1280,
+  "items": 51,
+  "instances": 70,
+  "noComponent": 9
+ },
+ {
+  "route": "periodo-nuevo-sin-feriados",
+  "viewport": 390,
+  "items": 38,
+  "instances": 51,
+  "noComponent": 8
+ },
+ {
+  "route": "anios-lectivos-sin-modulo",
+  "viewport": 1280,
+  "items": 50,
+  "instances": 58,
+  "noComponent": 10
+ },
+ {
+  "route": "anios-lectivos-sin-modulo",
+  "viewport": 390,
+  "items": 37,
+  "instances": 39,
+  "noComponent": 9
+ },
+ {
+  "route": "anios-lectivos-error",
+  "viewport": 1280,
+  "items": 51,
+  "instances": 60,
+  "noComponent": 10
+ },
+ {
+  "route": "anios-lectivos-error",
+  "viewport": 390,
+  "items": 39,
+  "instances": 41,
+  "noComponent": 10
+ },
+ {
+  "route": "reportes-sin-permiso",
+  "viewport": 1280,
+  "items": 46,
+  "instances": 54,
+  "noComponent": 9
+ },
+ {
+  "route": "reportes-sin-permiso",
+  "viewport": 390,
+  "items": 33,
+  "instances": 35,
+  "noComponent": 8
+ },
+ {
+  "route": "reportes-matriz-de-estados-carga",
+  "viewport": 1280,
+  "items": 52,
+  "instances": 73,
+  "noComponent": 9
+ },
+ {
+  "route": "reportes-matriz-de-estados-carga",
+  "viewport": 390,
+  "items": 40,
+  "instances": 54,
+  "noComponent": 9
+ },
+ {
+  "route": "reportes-matriz-de-estados-error",
+  "viewport": 1280,
+  "items": 53,
+  "instances": 63,
+  "noComponent": 9
+ },
+ {
+  "route": "reportes-matriz-de-estados-error",
+  "viewport": 390,
+  "items": 41,
+  "instances": 44,
+  "noComponent": 9
+ },
+ {
+  "route": "reportes-matriz-de-estados-sin-exportacion",
+  "viewport": 1280,
+  "items": 133,
+  "instances": 280,
+  "noComponent": 13
+ },
+ {
+  "route": "reportes-matriz-de-estados-sin-exportacion",
+  "viewport": 390,
+  "items": 81,
+  "instances": 232,
+  "noComponent": 11
+ },
+ {
+  "route": "reportes-matriz-de-estados-exportacion-error",
+  "viewport": 1280,
+  "items": 135,
+  "instances": 281,
+  "noComponent": 13
+ },
+ {
+  "route": "reportes-matriz-de-estados-exportacion-error",
+  "viewport": 390,
+  "items": 83,
+  "instances": 233,
+  "noComponent": 11
+ },
+ {
+  "route": "ciclo-12-error",
+  "viewport": 1280,
+  "items": 53,
+  "instances": 61,
+  "noComponent": 9
+ },
+ {
+  "route": "ciclo-12-error",
+  "viewport": 390,
+  "items": 40,
+  "instances": 42,
+  "noComponent": 8
+ },
+ {
+  "route": "bloqueo-por-deuda-espejo",
+  "viewport": 1280,
+  "items": 197,
+  "instances": 274,
+  "noComponent": 22
+ },
+ {
+  "route": "bloqueo-por-deuda-espejo",
+  "viewport": 390,
+  "items": 147,
+  "instances": 221,
+  "noComponent": 21
+ },
+ {
+  "route": "medios-de-pago-conflicto",
+  "viewport": 1280,
+  "items": 92,
+  "instances": 133,
+  "noComponent": 15
+ },
+ {
+  "route": "medios-de-pago-conflicto",
+  "viewport": 390,
+  "items": 75,
+  "instances": 114,
+  "noComponent": 14
+ },
+ {
+  "route": "medios-de-pago-sin-permiso",
+  "viewport": 1280,
+  "items": 46,
+  "instances": 54,
+  "noComponent": 9
+ },
+ {
+  "route": "medios-de-pago-sin-permiso",
+  "viewport": 390,
+  "items": 33,
+  "instances": 35,
+  "noComponent": 8
+ },
+ {
+  "route": "emision-mensual-error",
+  "viewport": 1280,
+  "items": 51,
+  "instances": 61,
+  "noComponent": 10
+ },
+ {
+  "route": "emision-mensual-error",
+  "viewport": 390,
+  "items": 39,
+  "instances": 42,
+  "noComponent": 10
+ },
+ {
+  "route": "corridas-de-facturacion",
+  "viewport": 1280,
+  "items": 91,
+  "instances": 137,
+  "noComponent": 12
+ },
+ {
+  "route": "corridas-de-facturacion",
+  "viewport": 390,
+  "items": 57,
+  "instances": 107,
+  "noComponent": 10
+ },
+ {
+  "route": "financiero-vacio",
+  "viewport": 1280,
+  "items": 149,
+  "instances": 287,
+  "noComponent": 12
+ },
+ {
+  "route": "financiero-vacio",
+  "viewport": 390,
+  "items": 132,
+  "instances": 272,
+  "noComponent": 11
+ },
+ {
+  "route": "financiero-sin-modulo",
+  "viewport": 1280,
+  "items": 46,
+  "instances": 54,
+  "noComponent": 9
+ },
+ {
+  "route": "financiero-sin-modulo",
+  "viewport": 390,
+  "items": 33,
+  "instances": 35,
+  "noComponent": 8
+ },
+ {
+  "route": "financiero-deudores-vacio",
+  "viewport": 1280,
+  "items": 178,
+  "instances": 348,
+  "noComponent": 37
+ },
+ {
+  "route": "financiero-deudores-vacio",
+  "viewport": 390,
+  "items": 155,
+  "instances": 301,
+  "noComponent": 39
+ },
+ {
+  "route": "financiero-deudores-error",
+  "viewport": 1280,
+  "items": 152,
+  "instances": 310,
+  "noComponent": 36
+ },
+ {
+  "route": "financiero-deudores-error",
+  "viewport": 390,
+  "items": 146,
+  "instances": 291,
+  "noComponent": 39
+ },
+ {
+  "route": "egresos-vacio",
+  "viewport": 1280,
+  "items": 78,
+  "instances": 95,
+  "noComponent": 11
+ },
+ {
+  "route": "egresos-vacio",
+  "viewport": 390,
+  "items": 50,
+  "instances": 55,
+  "noComponent": 9
+ },
+ {
+  "route": "importacion-inicial-facturacion-activa",
+  "viewport": 1280,
+  "items": 109,
+  "instances": 182,
+  "noComponent": 11
+ },
+ {
+  "route": "importacion-inicial-facturacion-activa",
+  "viewport": 390,
+  "items": 81,
+  "instances": 161,
+  "noComponent": 9
+ }
+]

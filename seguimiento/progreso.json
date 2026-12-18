@@ -1,0 +1,2456 @@
+{
+ "generado": "2026-12-16T02:17:01.225Z",
+ "fecha": "2026-12-15",
+ "repo": "Gabriel030/agustina-bermejo-app",
+ "tareas_resumen": {
+  "global_pct": 0.9,
+  "desbloqueadas_pct": 3,
+  "peso_total": 135,
+  "peso_bloqueado_por_decision": 94,
+  "tareas_total": 36,
+  "cerradas": 0,
+  "en_curso": 3,
+  "bloqueadas_decision": 21,
+  "esperando_dependencia": 4,
+  "listas": 8
+ },
+ "tareas": [
+  {
+   "id": "UI-T01",
+   "issue": 2131,
+   "titulo": "Banner de términos solo en Inicio",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T01"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T02",
+   "issue": 2132,
+   "titulo": "Un solo dueño del encabezado",
+   "peso": 4,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-3"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T03",
+   "issue": 2133,
+   "titulo": "EmptyState con ícono lucide y 3 variantes",
+   "peso": 18,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T03"
+   ],
+   "depsPendientes": [
+    "PR-6"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T04",
+   "issue": 2134,
+   "titulo": "Kit de filtros de tabla",
+   "peso": 12,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T04"
+   ],
+   "depsPendientes": [
+    "PR-6",
+    "PR-16"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T05",
+   "issue": 2135,
+   "titulo": "Paginación estándar con Mostrando X–Y de N",
+   "peso": 3,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T06",
+   "issue": 2136,
+   "titulo": "Listados de personas del staff a DataTable",
+   "peso": 8,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-16",
+    "PR-21"
+   ],
+   "maven": true,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T07",
+   "issue": 2137,
+   "titulo": "Pills: rol neutro y alertas visibles",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-21"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T08",
+   "issue": 2138,
+   "titulo": "Pestañas, segmentado y chips",
+   "peso": 7,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T09",
+   "issue": 2139,
+   "titulo": "StatCard único",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T09"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T10",
+   "issue": 2140,
+   "titulo": "InfoTip único y Notice para condiciones permanentes",
+   "peso": 3,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T11",
+   "issue": 2141,
+   "titulo": "Buscador único",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T11"
+   ],
+   "depsPendientes": [
+    "PR-17"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T12",
+   "issue": 2142,
+   "titulo": "Calendario único",
+   "peso": 6,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T12"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T13",
+   "issue": 2143,
+   "titulo": "Acciones por fila",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T13"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T14",
+   "issue": 2144,
+   "titulo": "Jerarquía de botones",
+   "peso": 1,
+   "pct": 50,
+   "estado": "en_curso",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T15",
+   "issue": 2145,
+   "titulo": "Nada deshabilitado sin explicar",
+   "peso": 1,
+   "pct": 25,
+   "estado": "en_curso",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-4",
+    "PR-14"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T16",
+   "issue": 2146,
+   "titulo": "Barra superior a 1280 px",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": "D-T16 solo si wide no alcanza; falta confirmar renderizando a 1280 px"
+  },
+  {
+   "id": "UI-T17",
+   "issue": 2147,
+   "titulo": "Formularios en Esquemas de evaluación",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T17"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T18",
+   "issue": 2148,
+   "titulo": "Cabecera de DataTable compact",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T19",
+   "issue": 2149,
+   "titulo": "Microcopy",
+   "peso": 1,
+   "pct": 50,
+   "estado": "en_curso",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T20",
+   "issue": 2150,
+   "titulo": "Vista previa del PDF rota (CSP frame-src blob:)",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T20"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T21",
+   "issue": 2151,
+   "titulo": "BandejaTramites a PageContainer + DataTable + TableToolbar",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-16"
+   ],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T22",
+   "issue": 2152,
+   "titulo": "Estados vacíos: copy, CTA duplicada y Limpiar",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisionesPendientes": [],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T23",
+   "issue": 2153,
+   "titulo": "Paginación de listados que crecen sin tope",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-16"
+   ],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T24",
+   "issue": 2154,
+   "titulo": "Notice con ícono y título; avisos hechos a mano",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T24"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T25",
+   "issue": 2155,
+   "titulo": "Patrón único para cambiar una configuración",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T25"
+   ],
+   "depsPendientes": [
+    "UI-T17"
+   ],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T26",
+   "issue": 2156,
+   "titulo": "Filtros de estado y pestañas mal usadas",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T08"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T27",
+   "issue": 2157,
+   "titulo": "Mesas de examen: listado, menú de acciones y motivos",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T27"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T28",
+   "issue": 2158,
+   "titulo": "Microcopy y candidatas a ⓘ (Administrativo/Director)",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T28"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T29",
+   "issue": 2159,
+   "titulo": "Nombres duplicados o ambiguos entre pantallas",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T29"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T30",
+   "issue": 2160,
+   "titulo": "Medidas de componentes: alinear con el diseño",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T30"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T31",
+   "issue": 2161,
+   "titulo": "Crear los 12 componentes que no existen",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T31"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T32",
+   "issue": 2162,
+   "titulo": "Breakpoint móvil: 768 px contra 1024 px",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T32"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T33",
+   "issue": 2163,
+   "titulo": "AlumnoPagos lista inscripciones y el diseño lista cuotas",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T33"
+   ],
+   "depsPendientes": [],
+   "maven": true,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T34",
+   "issue": 2164,
+   "titulo": "Adoptar visual-diff como criterio de aceptación",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T34"
+   ],
+   "depsPendientes": [],
+   "maven": false,
+   "tamFuente": "provisional",
+   "nota": null
+  },
+  {
+   "id": "UI-T35",
+   "issue": 2165,
+   "titulo": "Pantallas nuevas del Alumno del prototipo ampliado",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueada_decision",
+   "decisionesPendientes": [
+    "D-T35"
+   ],
+   "depsPendientes": [
+    "UI-T33",
+    "UI-T34"
+   ],
+   "maven": true,
+   "tamFuente": "fuente",
+   "nota": null
+  },
+  {
+   "id": "UI-T36",
+   "issue": 2166,
+   "titulo": "Navegación: migas, flecha volver y gesto atrás",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisionesPendientes": [],
+   "depsPendientes": [
+    "PR-3"
+   ],
+   "maven": false,
+   "tamFuente": "fuente",
+   "nota": null
+  }
+ ],
+ "paquetes": [
+  {
+   "id": "PR-9",
+   "tarea": "UI-T01",
+   "issue": 2131,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T01"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-3",
+   "tarea": "UI-T02",
+   "issue": 2132,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-12",
+   "tarea": "UI-T02",
+   "issue": 2132,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T02"
+   ],
+   "deps": [
+    "PR-3"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-6",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T03b-1",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [
+    "PR-6"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T03b-2",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [
+    "PR-6"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T03b-3",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [
+    "PR-6"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T03b-4",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [
+    "PR-6"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T03b-5",
+   "tarea": "UI-T03",
+   "issue": 2133,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [
+    "PR-6"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-17",
+   "tarea": "UI-T04",
+   "issue": 2134,
+   "ola": 3,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T04"
+   ],
+   "deps": [
+    "PR-6",
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-18",
+   "tarea": "UI-T04",
+   "issue": 2134,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T04"
+   ],
+   "deps": [
+    "PR-6",
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-19",
+   "tarea": "UI-T04",
+   "issue": 2134,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T04"
+   ],
+   "deps": [
+    "PR-6",
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-20",
+   "tarea": "UI-T04",
+   "issue": 2134,
+   "ola": 3,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T04"
+   ],
+   "deps": [
+    "PR-6",
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-16",
+   "tarea": "UI-T05",
+   "issue": 2135,
+   "ola": 1,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-21",
+   "tarea": "UI-T06",
+   "issue": 2136,
+   "ola": 4,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-22",
+   "tarea": "UI-T06",
+   "issue": 2136,
+   "ola": 4,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-16",
+    "PR-21"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-2",
+   "tarea": "UI-T07",
+   "issue": 2137,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-22",
+   "tarea": "UI-T07",
+   "issue": 2137,
+   "ola": 4,
+   "tam": "S",
+   "peso": 0,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-21"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-5",
+   "tarea": "UI-T08",
+   "issue": 2138,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T08b",
+   "tarea": "UI-T08",
+   "issue": 2138,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T08c",
+   "tarea": "UI-T08",
+   "issue": 2138,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T08"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-13",
+   "tarea": "UI-T09",
+   "issue": 2139,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T09"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-14",
+   "tarea": "UI-T10",
+   "issue": 2140,
+   "ola": 1,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-23",
+   "tarea": "UI-T11",
+   "issue": 2141,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T11"
+   ],
+   "deps": [
+    "PR-17"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T12a",
+   "tarea": "UI-T12",
+   "issue": 2142,
+   "ola": 2,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T12"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-26",
+   "tarea": "UI-T12",
+   "issue": 2142,
+   "ola": 4,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T12"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-24",
+   "tarea": "UI-T13",
+   "issue": 2143,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T13"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-4",
+   "tarea": "UI-T14",
+   "issue": 2144,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 50,
+   "estado": "en_pr",
+   "decisiones": [],
+   "deps": [],
+   "prs": [
+    {
+     "numero": 2129,
+     "estado": "OPEN",
+     "url": "https://github.com/Gabriel030/agustina-bermejo-app/pull/2129"
+    }
+   ]
+  },
+  {
+   "id": "PR-4",
+   "tarea": "UI-T15",
+   "issue": 2145,
+   "ola": 1,
+   "tam": "S",
+   "peso": 0.5,
+   "pct": 50,
+   "estado": "en_pr",
+   "decisiones": [],
+   "deps": [],
+   "prs": [
+    {
+     "numero": 2129,
+     "estado": "OPEN",
+     "url": "https://github.com/Gabriel030/agustina-bermejo-app/pull/2129"
+    }
+   ]
+  },
+  {
+   "id": "PR-15",
+   "tarea": "UI-T15",
+   "issue": 2145,
+   "ola": 2,
+   "tam": "S",
+   "peso": 0.5,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-4",
+    "PR-14"
+   ],
+   "prs": []
+  },
+  {
+   "id": "PR-1a",
+   "tarea": "UI-T16",
+   "issue": 2146,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T17-1",
+   "tarea": "UI-T17",
+   "issue": 2147,
+   "ola": 4,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T17"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-25",
+   "tarea": "UI-T18",
+   "issue": 2148,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "PR-4",
+   "tarea": "UI-T19",
+   "issue": 2149,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 50,
+   "estado": "en_pr",
+   "decisiones": [],
+   "deps": [],
+   "prs": [
+    {
+     "numero": 2129,
+     "estado": "OPEN",
+     "url": "https://github.com/Gabriel030/agustina-bermejo-app/pull/2129"
+    }
+   ]
+  },
+  {
+   "id": "PR-1b",
+   "tarea": "UI-T20",
+   "issue": 2150,
+   "ola": 2,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T20"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T21",
+   "tarea": "UI-T21",
+   "issue": 2151,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T22",
+   "tarea": "UI-T22",
+   "issue": 2152,
+   "ola": 1,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "lista",
+   "decisiones": [],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T23",
+   "tarea": "UI-T23",
+   "issue": 2153,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-16"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T24",
+   "tarea": "UI-T24",
+   "issue": 2154,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T24"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T25",
+   "tarea": "UI-T25",
+   "issue": 2155,
+   "ola": 4,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T25"
+   ],
+   "deps": [
+    "UI-T17"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T26",
+   "tarea": "UI-T26",
+   "issue": 2156,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T08"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T27",
+   "tarea": "UI-T27",
+   "issue": 2157,
+   "ola": 3,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T27"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T28",
+   "tarea": "UI-T28",
+   "issue": 2158,
+   "ola": 2,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T28"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T29",
+   "tarea": "UI-T29",
+   "issue": 2159,
+   "ola": 2,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T29"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T30",
+   "tarea": "UI-T30",
+   "issue": 2160,
+   "ola": 3,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T30"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T31",
+   "tarea": "UI-T31",
+   "issue": 2161,
+   "ola": 3,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T31"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T32",
+   "tarea": "UI-T32",
+   "issue": 2162,
+   "ola": 3,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T32"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T33",
+   "tarea": "UI-T33",
+   "issue": 2163,
+   "ola": 4,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T33"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T34",
+   "tarea": "UI-T34",
+   "issue": 2164,
+   "ola": 2,
+   "tam": "S",
+   "peso": 1,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T34"
+   ],
+   "deps": [],
+   "prs": []
+  },
+  {
+   "id": "T35",
+   "tarea": "UI-T35",
+   "issue": 2165,
+   "ola": 4,
+   "tam": "L",
+   "peso": 5,
+   "pct": 0,
+   "estado": "bloqueado_decision",
+   "decisiones": [
+    "D-T35"
+   ],
+   "deps": [
+    "UI-T33",
+    "UI-T34"
+   ],
+   "prs": []
+  },
+  {
+   "id": "T36",
+   "tarea": "UI-T36",
+   "issue": 2166,
+   "ola": 2,
+   "tam": "M",
+   "peso": 3,
+   "pct": 0,
+   "estado": "esperando_dependencia",
+   "decisiones": [],
+   "deps": [
+    "PR-3"
+   ],
+   "prs": []
+  }
+ ],
+ "olas": [
+  {
+   "ola": 1,
+   "paquetes": 9,
+   "pct": 8.6,
+   "hechos": 0,
+   "en_pr": 1,
+   "bloqueados": 0,
+   "esperando": 0,
+   "listos": 8
+  },
+  {
+   "ola": 2,
+   "paquetes": 16,
+   "pct": 0,
+   "hechos": 0,
+   "en_pr": 0,
+   "bloqueados": 11,
+   "esperando": 4,
+   "listos": 1
+  },
+  {
+   "ola": 3,
+   "paquetes": 16,
+   "pct": 0,
+   "hechos": 0,
+   "en_pr": 0,
+   "bloqueados": 16,
+   "esperando": 0,
+   "listos": 0
+  },
+  {
+   "ola": 4,
+   "paquetes": 7,
+   "pct": 0,
+   "hechos": 0,
+   "en_pr": 0,
+   "bloqueados": 5,
+   "esperando": 2,
+   "listos": 0
+  }
+ ],
+ "prs": [
+  {
+   "numero": 2129,
+   "titulo": "fix(frontend): jerarquía de botones, deshabilitados con motivo y microcopy (UI alineación PR-4)",
+   "estado": "OPEN",
+   "url": "https://github.com/Gabriel030/agustina-bermejo-app/pull/2129",
+   "ids": [
+    "PR-4"
+   ],
+   "cierra": []
+  }
+ ],
+ "celdas": {
+  "conforme": 21,
+  "divergente": 405,
+  "no_aplica": 27,
+  "no_verificado": 925,
+  "total": 1378,
+  "aplicables": 1351,
+  "verificadas": 426,
+  "conformes_pct": 1.6,
+  "cobertura_pct": 31.5,
+  "conformes_de_verificadas_pct": 4.9
+ },
+ "por_rol": [
+  {
+   "rol": "alumno",
+   "pantallas": 7,
+   "conforme": 0,
+   "divergente": 24,
+   "no_aplica": 3,
+   "no_verificado": 64,
+   "total": 91,
+   "aplicables": 88,
+   "verificadas": 24,
+   "conformes_pct": 0,
+   "cobertura_pct": 27.3,
+   "conformes_de_verificadas_pct": 0,
+   "sin_divergencias_conocidas": 0,
+   "totalmente_conformes": 0
+  },
+  {
+   "rol": "docente",
+   "pantallas": 4,
+   "conforme": 0,
+   "divergente": 20,
+   "no_aplica": 0,
+   "no_verificado": 32,
+   "total": 52,
+   "aplicables": 52,
+   "verificadas": 20,
+   "conformes_pct": 0,
+   "cobertura_pct": 38.5,
+   "conformes_de_verificadas_pct": 0,
+   "sin_divergencias_conocidas": 0,
+   "totalmente_conformes": 0
+  },
+  {
+   "rol": "preceptor",
+   "pantallas": 15,
+   "conforme": 4,
+   "divergente": 48,
+   "no_aplica": 0,
+   "no_verificado": 143,
+   "total": 195,
+   "aplicables": 195,
+   "verificadas": 52,
+   "conformes_pct": 2.1,
+   "cobertura_pct": 26.7,
+   "conformes_de_verificadas_pct": 7.7,
+   "sin_divergencias_conocidas": 0,
+   "totalmente_conformes": 0
+  },
+  {
+   "rol": "administrativo",
+   "pantallas": 36,
+   "conforme": 8,
+   "divergente": 141,
+   "no_aplica": 8,
+   "no_verificado": 311,
+   "total": 468,
+   "aplicables": 460,
+   "verificadas": 149,
+   "conformes_pct": 1.7,
+   "cobertura_pct": 32.4,
+   "conformes_de_verificadas_pct": 5.4,
+   "sin_divergencias_conocidas": 0,
+   "totalmente_conformes": 0
+  },
+  {
+   "rol": "director",
+   "pantallas": 44,
+   "conforme": 9,
+   "divergente": 172,
+   "no_aplica": 16,
+   "no_verificado": 375,
+   "total": 572,
+   "aplicables": 556,
+   "verificadas": 181,
+   "conformes_pct": 1.6,
+   "cobertura_pct": 32.6,
+   "conformes_de_verificadas_pct": 5,
+   "sin_divergencias_conocidas": 0,
+   "totalmente_conformes": 0
+  }
+ ],
+ "por_criterio": [
+  {
+   "id": "tabla",
+   "nombre": "Tabla: filtro y orden por columna, barra única",
+   "seccion": "§1",
+   "conforme": 6,
+   "divergente": 27,
+   "no_aplica": 7,
+   "no_verificado": 66,
+   "total": 106,
+   "aplicables": 99,
+   "verificadas": 33,
+   "conformes_pct": 6.1,
+   "cobertura_pct": 33.3,
+   "conformes_de_verificadas_pct": 18.2
+  },
+  {
+   "id": "seleccion_estado",
+   "nombre": "Selección de estado del listado",
+   "seccion": "§2",
+   "conforme": 14,
+   "divergente": 24,
+   "no_aplica": 6,
+   "no_verificado": 62,
+   "total": 106,
+   "aplicables": 100,
+   "verificadas": 38,
+   "conformes_pct": 14,
+   "cobertura_pct": 38,
+   "conformes_de_verificadas_pct": 36.8
+  },
+  {
+   "id": "acciones_fila",
+   "nombre": "Acciones por fila",
+   "seccion": "§3",
+   "conforme": 0,
+   "divergente": 16,
+   "no_aplica": 7,
+   "no_verificado": 83,
+   "total": 106,
+   "aplicables": 99,
+   "verificadas": 16,
+   "conformes_pct": 0,
+   "cobertura_pct": 16.2,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "botones",
+   "nombre": "Botones: una primaria, deshabilitado con motivo",
+   "seccion": "§4",
+   "conforme": 1,
+   "divergente": 20,
+   "no_aplica": 0,
+   "no_verificado": 85,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 21,
+   "conformes_pct": 0.9,
+   "cobertura_pct": 19.8,
+   "conformes_de_verificadas_pct": 4.8
+  },
+  {
+   "id": "pills",
+   "nombre": "Pills: color solo para estado",
+   "seccion": "§5",
+   "conforme": 0,
+   "divergente": 12,
+   "no_aplica": 0,
+   "no_verificado": 94,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 12,
+   "conformes_pct": 0,
+   "cobertura_pct": 11.3,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "encabezado",
+   "nombre": "Encabezado con un solo dueño",
+   "seccion": "§6",
+   "conforme": 0,
+   "divergente": 24,
+   "no_aplica": 0,
+   "no_verificado": 82,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 24,
+   "conformes_pct": 0,
+   "cobertura_pct": 22.6,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "vacios_avisos",
+   "nombre": "Vacíos, avisos y ayuda",
+   "seccion": "§7",
+   "conforme": 0,
+   "divergente": 102,
+   "no_aplica": 0,
+   "no_verificado": 4,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 102,
+   "conformes_pct": 0,
+   "cobertura_pct": 96.2,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "paginacion",
+   "nombre": "Paginación y pie de tabla",
+   "seccion": "§1 regla 5",
+   "conforme": 0,
+   "divergente": 20,
+   "no_aplica": 7,
+   "no_verificado": 79,
+   "total": 106,
+   "aplicables": 99,
+   "verificadas": 20,
+   "conformes_pct": 0,
+   "cobertura_pct": 20.2,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "navegacion",
+   "nombre": "Navegación: migas, volver, barra superior",
+   "seccion": "§9",
+   "conforme": 0,
+   "divergente": 95,
+   "no_aplica": 0,
+   "no_verificado": 11,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 95,
+   "conformes_pct": 0,
+   "cobertura_pct": 89.6,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "microcopy",
+   "nombre": "Microcopy",
+   "seccion": "T19, T28, T29",
+   "conforme": 0,
+   "divergente": 21,
+   "no_aplica": 0,
+   "no_verificado": 85,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 21,
+   "conformes_pct": 0,
+   "cobertura_pct": 19.8,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "medidas",
+   "nombre": "Medidas de componentes",
+   "seccion": "catalogo-componentes",
+   "conforme": 0,
+   "divergente": 32,
+   "no_aplica": 0,
+   "no_verificado": 74,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 32,
+   "conformes_pct": 0,
+   "cobertura_pct": 30.2,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "movil_oscuro",
+   "nombre": "Móvil y modo oscuro",
+   "seccion": "no relevado",
+   "conforme": 0,
+   "divergente": 0,
+   "no_aplica": 0,
+   "no_verificado": 106,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 0,
+   "conformes_pct": 0,
+   "cobertura_pct": 0,
+   "conformes_de_verificadas_pct": 0
+  },
+  {
+   "id": "formularios_defectos",
+   "nombre": "Formularios y defectos puntuales",
+   "seccion": "T12, T17, T20, T25, T33",
+   "conforme": 0,
+   "divergente": 12,
+   "no_aplica": 0,
+   "no_verificado": 94,
+   "total": 106,
+   "aplicables": 106,
+   "verificadas": 12,
+   "conformes_pct": 0,
+   "cobertura_pct": 11.3,
+   "conformes_de_verificadas_pct": 0
+  }
+ ],
+ "pantallas_resumen": {
+  "total": 106,
+  "sin_divergencias_conocidas": 0,
+  "totalmente_conformes": 0,
+  "con_alguna_divergencia": 106,
+  "celdas_sin_tarea": 5
+ },
+ "componentes": {
+  "nuevos_total": 11,
+  "nuevos_creados": 0,
+  "excluidos": 1,
+  "existentes_total": 45,
+  "existentes_con_desvios": 25,
+  "desvios_resueltos": 0,
+  "nuevos": [
+   {
+    "id": "lista-clave-valor",
+    "nombre": "Lista clave-valor (.kv)",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "caja-de-fecha",
+    "nombre": "Caja de fecha (.date-box)",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "avatar",
+    "nombre": "Avatar con iniciales",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "saludo-inicio",
+    "nombre": "Saludo de Inicio (.greet)",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": "verificar antes de crear"
+   },
+   {
+    "id": "opcion-en-tarjeta",
+    "nombre": "Opción en tarjeta (.opt)",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "pie-de-tabla",
+    "nombre": "Pie de tabla Mostrando X–Y de N",
+    "tarea": "UI-T05",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "empty-state-tile",
+    "nombre": "EmptyState con tile de ícono lucide",
+    "tarea": "UI-T03",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "notice-icono",
+    "nombre": "Notice con borde e ícono",
+    "tarea": "UI-T24",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "segmentado-contador",
+    "nombre": "Segmentado con contador en píldora",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": "depende de D-T30"
+   },
+   {
+    "id": "grilla-calendario",
+    "nombre": "Grilla de calendario del prototipo",
+    "tarea": "UI-T12",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "cabecera-perfil",
+    "nombre": "Cabecera de perfil (.profile)",
+    "tarea": "UI-T31",
+    "estado": "pendiente",
+    "nota": null
+   },
+   {
+    "id": "panel-estados-demo",
+    "nombre": "Panel Estados de demo (.demo)",
+    "tarea": null,
+    "estado": "excluido",
+    "nota": "solo prototipo; no se implementa"
+   }
+  ],
+  "existentes": [
+   {
+    "componente": "Button",
+    "desvios_documentados": 3,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "StatusPill",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Tabs (variant=\"line\")",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "TabCount",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "KpiSegmentedGroup + KpiFilterChip variant=\"segmented\"",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "ChoiceChip",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "DataTable (+ ui/table)",
+    "desvios_documentados": 4,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "ColumnFilter (filtro de encabezado)",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "TableToolbar (+ buscador con icono)",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Paginador",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Notice",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "EmptyState",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "LoadErrorState",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "StatCard",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Skeleton",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "InfoTip",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Dialog",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Input",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Label",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "TopNav (barra superior desktop)",
+    "desvios_documentados": 4,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "TopHeader + MobileMenu (encabezado movil)",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "RoleShell / main (contenedor de pantalla)",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "PageContainer + PageTitle (encabezado de pantalla)",
+    "desvios_documentados": 2,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "Toaster",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   },
+   {
+    "componente": "ThemeToggle",
+    "desvios_documentados": 1,
+    "estado": "pendiente",
+    "resuelto_por": null
+   }
+  ]
+ },
+ "decisiones": [
+  {
+   "id": "D-T03",
+   "issue": 2133,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "¿Qué ícono representa cada caso de EmptyState (hoy 34 emojis distintos)?",
+   "opciones": [
+    "1) set corto fijo por variante: Inbox, SearchX, Lock, TriangleAlert; icon solo como excepción",
+    "2) un ícono por pantalla como hoy (34 casos)"
+   ],
+   "recomendacion": "Opción 1.",
+   "desbloquea_directo": [
+    "UI-T03"
+   ],
+   "desbloquea_total": 3,
+   "desbloquea_lista": [
+    "UI-T03",
+    "UI-T04",
+    "UI-T11"
+   ],
+   "celdas_que_toca": 68
+  },
+  {
+   "id": "D-T08",
+   "issue": 2138,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Doble nivel de pestañas (Mis carreras, Recordatorios de pago, AdministrativoSubjects, StaffGraduationCertificates): ¿cómo se resuelve el segundo nivel?",
+   "opciones": [
+    "1) selector de ámbito",
+    "2) subpestañas pasan a chips/segmentado dentro del panel",
+    "3) pantallas separadas"
+   ],
+   "recomendacion": "Opción 2 para Mis carreras y opción 1 para Recordatorios.",
+   "desbloquea_directo": [
+    "UI-T08",
+    "UI-T26"
+   ],
+   "desbloquea_total": 2,
+   "desbloquea_lista": [
+    "UI-T08",
+    "UI-T26"
+   ],
+   "celdas_que_toca": 24
+  },
+  {
+   "id": "D-T04",
+   "issue": 2134,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Mis tareas abre con vencidas filtradas: ¿se saca el filtro por defecto o se mantiene nombrado en el resumen?",
+   "opciones": [
+    "1) sacar el filtro por defecto",
+    "2) mantenerlo y nombrarlo en el resumen"
+   ],
+   "recomendacion": "Opción 2 (es la vista útil del día); si preferís la regla estricta nada abre filtrado, opción 1.",
+   "desbloquea_directo": [
+    "UI-T04"
+   ],
+   "desbloquea_total": 2,
+   "desbloquea_lista": [
+    "UI-T04",
+    "UI-T11"
+   ],
+   "celdas_que_toca": 20
+  },
+  {
+   "id": "D-T17",
+   "issue": 2147,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Patrón de formulario (no existe en components.md): ¿Sheet, diálogo o página?",
+   "opciones": [
+    "1) Sheet lateral en escritorio y pantalla completa en móvil",
+    "2) diálogo",
+    "3) página"
+   ],
+   "recomendacion": "Opción 1 (ya se usa en ChangeSectionSheet).",
+   "desbloquea_directo": [
+    "UI-T17"
+   ],
+   "desbloquea_total": 2,
+   "desbloquea_lista": [
+    "UI-T17",
+    "UI-T25"
+   ],
+   "celdas_que_toca": 8
+  },
+  {
+   "id": "D-T33",
+   "issue": 2163,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Pagos del Alumno: ¿lista inscripciones (como hoy) o cuotas (como el diseño)?",
+   "opciones": [
+    "1) inscripciones",
+    "2) cuotas",
+    "3) inscripciones que se expanden a cuotas"
+   ],
+   "recomendacion": "Sin recomendación en las fuentes. Antes de decidir, investigación de solo lectura: ¿qué endpoint da las cuotas y cómo agrupa hoy la pantalla? (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T33"
+   ],
+   "desbloquea_total": 2,
+   "desbloquea_lista": [
+    "UI-T33",
+    "UI-T35"
+   ],
+   "celdas_que_toca": 1
+  },
+  {
+   "id": "D-T34",
+   "issue": 2164,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "¿visual-diff es criterio obligatorio de toda tarea de pantalla y dónde vive la herramienta (repo o carpeta de diseño)?",
+   "opciones": [
+    "1) obligatorio; vive en la carpeta de diseño y el repo la cita",
+    "2) obligatorio; se copia al repo",
+    "3) opcional"
+   ],
+   "recomendacion": "Opción 1 por ahora: depende de playwright-core y de levantar backend demo, lo hace el dueño; cuando se estabilice, pasarlo al repo. (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T34"
+   ],
+   "desbloquea_total": 2,
+   "desbloquea_lista": [
+    "UI-T34",
+    "UI-T35"
+   ],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T01",
+   "issue": 2131,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Banner de términos: (a) ¿hay requisito legal de bloqueo (aceptar para seguir)? (b) ¿la campana muestra el pendiente? (c) platform admin: ¿sin banner o banner en Primer director?",
+   "opciones": [
+    "(b1) no tocar la campana (Mi perfil ya lo muestra)",
+    "(b2) ítem sintetizado en el cliente, sin backend",
+    "(b3) notificación real desde el backend (otro PR)"
+   ],
+   "recomendacion": "Sin bloqueo; descarte en sessionStorage por usuario, limpiado en logout; campana opción 1; platform admin sin banner. Si hay requisito legal, la tarea cambia de naturaleza y hace falta una spec.",
+   "desbloquea_directo": [
+    "UI-T01"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T01"
+   ],
+   "celdas_que_toca": 101
+  },
+  {
+   "id": "D-T02",
+   "issue": 2132,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Título = texto del menú deja 11 desacuerdos. (a) ¿gana el menú, gana el título o caso por caso? (b) ¿Pagos o Mis pagos? (c) ¿miga única en PageContainer (T02c, L)?",
+   "opciones": [
+    "(a1) gana el menú; el matiz pasa a description",
+    "(a2) gana el título (se renombran 11 ítems de menú)",
+    "(a3) caso por caso"
+   ],
+   "recomendacion": "Gana el menú; Pagos; T02c no por ahora.",
+   "desbloquea_directo": [
+    "UI-T02"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T02"
+   ],
+   "celdas_que_toca": 84
+  },
+  {
+   "id": "D-T09",
+   "issue": 2139,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "StatCard: ¿posición del ícono y si el KPI es clickeable?",
+   "opciones": [
+    "1) ícono a la izquierda del rótulo; KPI sin clic y filtro aparte con KpiFilterChip",
+    "2) ícono a la derecha"
+   ],
+   "recomendacion": "Opción 1.",
+   "desbloquea_directo": [
+    "UI-T09"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T09"
+   ],
+   "celdas_que_toca": 22
+  },
+  {
+   "id": "D-T27",
+   "issue": 2157,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Mesas de examen: ¿listado (DataTable) o combobox de búsqueda? Hay que ver el detalle con datos.",
+   "opciones": [
+    "1) listado DataTable con detalle al abrir",
+    "2) mantener el combobox",
+    "3) listado y combobox como buscador del listado"
+   ],
+   "recomendacion": "Opción 1: es un conjunto no acotado de staff (criterio §1) y hoy no se ven fechas, estados ni cuántas hay. Verificar antes con datos reales. (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T27"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T27"
+   ],
+   "celdas_que_toca": 16
+  },
+  {
+   "id": "D-T28",
+   "issue": 2158,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Redacción de los textos nuevos de Constancias, Emitir por excepción, Simulador, Emisión mensual, WhatsApp y Términos del pago anual.",
+   "opciones": [
+    "Gabriel redacta",
+    "un agente propone borrador y Gabriel aprueba"
+   ],
+   "recomendacion": "Un agente de solo lectura prepara un borrador por pantalla (X31–X34, X37, X39) para que solo apruebes o corrijas. (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T28"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T28"
+   ],
+   "celdas_que_toca": 14
+  },
+  {
+   "id": "D-T13",
+   "issue": 2143,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Quitar de Recordatorios de pago: ¿pide confirmación o ofrece Deshacer?",
+   "opciones": [
+    "1) ConfirmActionDialog nombrando el aviso",
+    "2) sin confirmación, con Deshacer en el toast (es un borrador)"
+   ],
+   "recomendacion": "Opción 2. La regla principal=fila, hasta 2 secundarias, 3 o más en menú queda como está propuesta.",
+   "desbloquea_directo": [
+    "UI-T13"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T13"
+   ],
+   "celdas_que_toca": 9
+  },
+  {
+   "id": "D-T24",
+   "issue": 2154,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "¿Notice lleva ícono y título en bloque (props icon y bordered) o se acepta el componente real?",
+   "opciones": [
+    "1) extender Notice con icon y bordered",
+    "2) aceptar el Notice real (sin borde ni ícono) y cambiar el prototipo"
+   ],
+   "recomendacion": "Opción 1: la decisión 1 del 14-dic ya define ⓘ/▲/🔒 por tipo de aviso y el criterio §7 los exige; sin ícono en Notice no hay forma de diferenciarlos. (Inferida; la fuente no trae recomendación.)",
+   "desbloquea_directo": [
+    "UI-T24"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T24"
+   ],
+   "celdas_que_toca": 9
+  },
+  {
+   "id": "D-T25",
+   "issue": 2155,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Patrón único para cambiar una configuración (Ajustes, Bloqueo por deuda, Medios de pago, WhatsApp) y vocabulario de encendido.",
+   "opciones": [
+    "1) campos inline + barra fija + revisión (Ajustes)",
+    "2) switch que abre diálogo con motivo (Medios de pago, WhatsApp)",
+    "3) uno por tipo: formulario de varios campos = 1, interruptor individual = 2"
+   ],
+   "recomendacion": "Opción 3 con vocabulario Activado/Desactivado y el texto de Ajustes (Cambiá un valor para habilitar Guardar) como modelo para botones deshabilitados. (Inferida; depende de D-T17.)",
+   "desbloquea_directo": [
+    "UI-T25"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T25"
+   ],
+   "celdas_que_toca": 6
+  },
+  {
+   "id": "D-T11",
+   "issue": 2141,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Facturación sin búsqueda: ¿texto de ayuda, últimos alumnos consultados o ambos?",
+   "opciones": [
+    "1) texto de ayuda",
+    "2) últimos alumnos consultados",
+    "3) ambos"
+   ],
+   "recomendacion": "Opción 1 (no hay dato de recientes hoy; no se verificó si el backend lo ofrece).",
+   "desbloquea_directo": [
+    "UI-T11"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T11"
+   ],
+   "celdas_que_toca": 5
+  },
+  {
+   "id": "D-T20",
+   "issue": 2150,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "CSP: ¿agregar blob: a frame-src o no incrustar el PDF? Es política de seguridad, la aprueba Gabriel.",
+   "opciones": [
+    "1) frame-src https://accounts.google.com/gsi/ blob:",
+    "2) no incrustar: abrir el PDF en pestaña nueva o descargarlo (cambia la UX en 3 pantallas)"
+   ],
+   "recomendacion": "Opción 1 (los blobs los genera la propia app desde respuestas autenticadas). Antes confirmar en consola: Refused to frame blob (el inventario ya registra ese error en Plantilla de certificados).",
+   "desbloquea_directo": [
+    "UI-T20"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T20"
+   ],
+   "celdas_que_toca": 3
+  },
+  {
+   "id": "D-T12",
+   "issue": 2142,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Calendario: ¿solo tooltip, unificar 2 de 3 o unificar los 3 (hay 3 grillas de mes)?",
+   "opciones": [
+    "1) solo tooltip (A11)",
+    "2) unificar Feriados con el del alumno",
+    "3) unificar los 3"
+   ],
+   "recomendacion": "Opción 1 ahora y opción 2 como PR aparte; el tercero es un selector de fechas de configuración.",
+   "desbloquea_directo": [
+    "UI-T12"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T12"
+   ],
+   "celdas_que_toca": 2
+  },
+  {
+   "id": "D-T29",
+   "issue": 2159,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Nombres definitivos de menú duplicados o ambiguos: Aprobaciones (Administrativo vs Director), Egresos / Egresos por verificar / Aprobaciones > Egresos, Corridas de facturación / Emisión mensual.",
+   "opciones": [
+    "a definir por Gabriel (relacionado con #1589)"
+   ],
+   "recomendacion": "Distinguir por el verbo: lo que pedís a la dirección (Administrativo) y lo que decidís (Director) con nombres distintos. (Inferida; sin recomendación en la fuente.)",
+   "desbloquea_directo": [
+    "UI-T29"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T29"
+   ],
+   "celdas_que_toca": 2
+  },
+  {
+   "id": "D-T30",
+   "issue": 2160,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "¿Qué manda: el diseño o el componente real? Medidas: Button 36/13/600 vs 32/14/500; fila de tabla 48 px y padding 16 vs contenido+16 y 8 px; Dialog 460/24/18 vs 384/16/16; chip del segmentado.",
+   "opciones": [
+    "manda el componente real (se actualizan prototipos y catálogo)",
+    "manda el diseño (se cambian componentes compartidos; afecta toda la app)",
+    "por componente"
+   ],
+   "recomendacion": "Por componente, con el real como base: la plantilla de encargo prohíbe forzar medidas con className y cambiar un componente compartido mueve toda la app. Diseño manda solo donde el criterio lo exige (pie de tabla, vacío con ícono, Notice con ícono: ya están en otras tareas). (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T30"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T30"
+   ],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T31",
+   "issue": 2161,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Segmentado con contador en píldora, Notice con ícono, calendario del prototipo, saludo de Inicio: ¿qué se crea y qué se descarta?",
+   "opciones": [
+    "ver issue #2161 (11 componentes a crear; el panel Estados de demo no se implementa)"
+   ],
+   "recomendacion": "Crear Avatar, DateBox, DescriptionList, ChoiceCard y cabecera de perfil; resolver pie de tabla, vacío con tile y Notice en sus tareas (T05, T03, T24); contador del segmentado y calendario siguen a D-T30 y D-T12; Saludo: verificar antes de crear. (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T31"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T31"
+   ],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T32",
+   "issue": 2162,
+   "estado": "pendiente",
+   "origen": "inferida",
+   "pregunta": "Breakpoint móvil: ¿768 px (prototipo) o 1024 px (app)?",
+   "opciones": [
+    "1) el prototipo pasa a 1024",
+    "2) la app baja a 768"
+   ],
+   "recomendacion": "Opción 1: con 44 entradas en Director la barra superior no cabe en 768 a 1023 px; bajar la app obligaría a rediseñar TopNav. (Inferida.)",
+   "desbloquea_directo": [
+    "UI-T32"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T32"
+   ],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T35",
+   "issue": 2165,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Confirmar las reglas a confirmar del prototipo ampliado del Alumno (recargo por mora 0,2 % y 5 días de gracia, comprobante parcial, rechazo por fecha, sin medios de pago, orden de evaluación de la inscripción, umbral de deuda, asistencia 25 %, botón de habilitación, etc.).",
+   "opciones": [
+    "confirmar una por una (lista en #2165)"
+   ],
+   "recomendacion": "Sin recomendación escrita; hasta confirmar, cada regla queda fuera del PR.",
+   "desbloquea_directo": [
+    "UI-T35"
+   ],
+   "desbloquea_total": 1,
+   "desbloquea_lista": [
+    "UI-T35"
+   ],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T16",
+   "issue": 2146,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Barra superior a 1280 px: si topNav wide no alcanza, ¿cómo escala?",
+   "opciones": [
+    "1) wide para todos y buscador en ícono hasta 2xl",
+    "2) colapsar los últimos grupos en un menú Más",
+    "3) mover Buscar persona al menú de usuario"
+   ],
+   "recomendacion": "Probar la opción 1 primero (2 líneas); la decisión de diseño solo hace falta si falla. Bloquea solo si wide no alcanza.",
+   "desbloquea_directo": [],
+   "desbloquea_total": 0,
+   "desbloquea_lista": [],
+   "celdas_que_toca": 0
+  },
+  {
+   "id": "D-T19",
+   "issue": 2149,
+   "estado": "pendiente",
+   "origen": "fuente",
+   "pregunta": "Aprobar el copy propuesto: Sin pendientes: Mesas de examen · Cambios de asistencia, y Elegí una comisión para pasar lista.",
+   "opciones": [
+    "aprobar",
+    "cambiar el texto"
+   ],
+   "recomendacion": "Aprobar; ya está en implementación en el PR #2129 (no bloquea el arranque).",
+   "desbloquea_directo": [],
+   "desbloquea_total": 0,
+   "desbloquea_lista": [],
+   "celdas_que_toca": 0
+  }
+ ],
+ "decisiones_pendientes": 24,
+ "agentes": [],
+ "historial": [
+  {
+   "fecha": "2026-12-15",
+   "tareas_global_pct": 0.9,
+   "tareas_desbloqueadas_pct": 3,
+   "celdas_conformes_pct": 1.6,
+   "cobertura_pct": 31.5,
+   "divergentes": 405,
+   "tareas_cerradas": 0,
+   "decisiones_pendientes": 24,
+   "componentes_creados": 0,
+   "desvios_resueltos": 0
+  }
+ ]
+}

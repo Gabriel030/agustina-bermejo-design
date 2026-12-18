@@ -1,0 +1,429 @@
+[
+ {
+  "route": "inicio",
+  "file": "inicio.spec.json",
+  "bytes": 90976,
+  "nodes1280": 92,
+  "off": 3
+ },
+ {
+  "route": "carreras",
+  "file": "carreras.spec.json",
+  "bytes": 38171,
+  "nodes1280": 38,
+  "off": 3
+ },
+ {
+  "route": "cursos",
+  "file": "cursos.spec.json",
+  "bytes": 43161,
+  "nodes1280": 42,
+  "off": 4
+ },
+ {
+  "route": "calendario",
+  "file": "calendario.spec.json",
+  "bytes": 140403,
+  "nodes1280": 148,
+  "off": 7
+ },
+ {
+  "route": "certificados",
+  "file": "certificados.spec.json",
+  "bytes": 37180,
+  "nodes1280": 38,
+  "off": 3
+ },
+ {
+  "route": "pagos",
+  "file": "pagos.spec.json",
+  "bytes": 184116,
+  "nodes1280": 178,
+  "off": 11
+ },
+ {
+  "route": "oferta",
+  "file": "oferta.spec.json",
+  "bytes": 60511,
+  "nodes1280": 56,
+  "off": 9
+ },
+ {
+  "route": "reuniones",
+  "file": "reuniones.spec.json",
+  "bytes": 39276,
+  "nodes1280": 39,
+  "off": 3
+ },
+ {
+  "route": "perfil",
+  "file": "perfil.spec.json",
+  "bytes": 48027,
+  "nodes1280": 47,
+  "off": 3
+ },
+ {
+  "route": "materia-dm01-asistencia",
+  "file": "materia-dm01-asistencia.spec.json",
+  "bytes": 132726,
+  "nodes1280": 128,
+  "off": 4
+ },
+ {
+  "route": "carrera-1",
+  "file": "carrera-1.spec.json",
+  "bytes": 90019,
+  "nodes1280": 89,
+  "off": 8
+ },
+ {
+  "route": "cuota-1",
+  "file": "cuota-1.spec.json",
+  "bytes": 63029,
+  "nodes1280": 62,
+  "off": 3
+ },
+ {
+  "route": "pagos-deuda",
+  "file": "pagos-deuda.spec.json",
+  "bytes": 190447,
+  "nodes1280": 183,
+  "off": 11
+ },
+ {
+  "route": "pagos-sin-deuda",
+  "file": "pagos-sin-deuda.spec.json",
+  "bytes": 184136,
+  "nodes1280": 178,
+  "off": 11
+ },
+ {
+  "route": "pagos-anio",
+  "file": "pagos-anio.spec.json",
+  "bytes": 190420,
+  "nodes1280": 183,
+  "off": 11
+ },
+ {
+  "route": "pago-medio-1-con-tarjeta",
+  "file": "pago-medio-1-con-tarjeta.spec.json",
+  "bytes": 81625,
+  "nodes1280": 78,
+  "off": 6
+ },
+ {
+  "route": "pago-medio-1-proximamente",
+  "file": "pago-medio-1-proximamente.spec.json",
+  "bytes": 83916,
+  "nodes1280": 79,
+  "off": 7
+ },
+ {
+  "route": "pago-medio-1-sin-medios",
+  "file": "pago-medio-1-sin-medios.spec.json",
+  "bytes": 88126,
+  "nodes1280": 83,
+  "off": 6
+ },
+ {
+  "route": "pago-tarjeta-1",
+  "file": "pago-tarjeta-1.spec.json",
+  "bytes": 49436,
+  "nodes1280": 51,
+  "off": 3
+ },
+ {
+  "route": "pago-exitoso-1",
+  "file": "pago-exitoso-1.spec.json",
+  "bytes": 45547,
+  "nodes1280": 47,
+  "off": 3
+ },
+ {
+  "route": "pago-fallido-1",
+  "file": "pago-fallido-1.spec.json",
+  "bytes": 45694,
+  "nodes1280": 47,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-revision",
+  "file": "cuota-1-revision.spec.json",
+  "bytes": 77698,
+  "nodes1280": 75,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-aprobado",
+  "file": "cuota-1-aprobado.spec.json",
+  "bytes": 79233,
+  "nodes1280": 77,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-parcial",
+  "file": "cuota-1-parcial.spec.json",
+  "bytes": 79592,
+  "nodes1280": 77,
+  "off": 3
+ },
+ {
+  "route": "cuota-2-aplicado",
+  "file": "cuota-2-aplicado.spec.json",
+  "bytes": 82423,
+  "nodes1280": 78,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-rechazado",
+  "file": "cuota-1-rechazado.spec.json",
+  "bytes": 84219,
+  "nodes1280": 81,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-rechazado-fecha",
+  "file": "cuota-1-rechazado-fecha.spec.json",
+  "bytes": 84102,
+  "nodes1280": 81,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-vencida",
+  "file": "cuota-1-vencida.spec.json",
+  "bytes": 89744,
+  "nodes1280": 85,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-mora-antes",
+  "file": "cuota-1-mora-antes.spec.json",
+  "bytes": 99942,
+  "nodes1280": 94,
+  "off": 3
+ },
+ {
+  "route": "cuota-1-mora-despues",
+  "file": "cuota-1-mora-despues.spec.json",
+  "bytes": 100034,
+  "nodes1280": 94,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-sin-bloqueos",
+  "file": "inscripcion-sin-bloqueos.spec.json",
+  "bytes": 120583,
+  "nodes1280": 112,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-matricula-impaga",
+  "file": "inscripcion-matricula-impaga.spec.json",
+  "bytes": 125364,
+  "nodes1280": 117,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-matricula-revision",
+  "file": "inscripcion-matricula-revision.spec.json",
+  "bytes": 125317,
+  "nodes1280": 117,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-matricula-anulada",
+  "file": "inscripcion-matricula-anulada.spec.json",
+  "bytes": 123037,
+  "nodes1280": 116,
+  "off": 3
+ },
+ {
+  "route": "bloqueado-deuda",
+  "file": "bloqueado-deuda.spec.json",
+  "bytes": 127540,
+  "nodes1280": 119,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-lista-espera",
+  "file": "inscripcion-lista-espera.spec.json",
+  "bytes": 118375,
+  "nodes1280": 110,
+  "off": 3
+ },
+ {
+  "route": "inscripcion-exito",
+  "file": "inscripcion-exito.spec.json",
+  "bytes": 124643,
+  "nodes1280": 116,
+  "off": 3
+ },
+ {
+  "route": "carrera-1-matricula",
+  "file": "carrera-1-matricula.spec.json",
+  "bytes": 96243,
+  "nodes1280": 94,
+  "off": 8
+ },
+ {
+  "route": "carrera-1-mesas",
+  "file": "carrera-1-mesas.spec.json",
+  "bytes": 84574,
+  "nodes1280": 83,
+  "off": 4
+ },
+ {
+  "route": "carrera-1-lista-espera",
+  "file": "carrera-1-lista-espera.spec.json",
+  "bytes": 98379,
+  "nodes1280": 97,
+  "off": 8
+ },
+ {
+  "route": "materia-dm02-asistencia",
+  "file": "materia-dm02-asistencia.spec.json",
+  "bytes": 99156,
+  "nodes1280": 99,
+  "off": 4
+ },
+ {
+  "route": "materia-dm02-asistencia-riesgo",
+  "file": "materia-dm02-asistencia-riesgo.spec.json",
+  "bytes": 111635,
+  "nodes1280": 110,
+  "off": 4
+ },
+ {
+  "route": "materia-dm02-asistencia-pendiente",
+  "file": "materia-dm02-asistencia-pendiente.spec.json",
+  "bytes": 96677,
+  "nodes1280": 96,
+  "off": 4
+ },
+ {
+  "route": "materia-dm02-asistencia-rechazada",
+  "file": "materia-dm02-asistencia-rechazada.spec.json",
+  "bytes": 100566,
+  "nodes1280": 101,
+  "off": 4
+ },
+ {
+  "route": "materia-dm02-asistencia-justificada",
+  "file": "materia-dm02-asistencia-justificada.spec.json",
+  "bytes": 96459,
+  "nodes1280": 96,
+  "off": 4
+ },
+ {
+  "route": "carreras-vacio",
+  "file": "carreras-vacio.spec.json",
+  "bytes": 38972,
+  "nodes1280": 39,
+  "off": 3
+ },
+ {
+  "route": "carreras-carga",
+  "file": "carreras-carga.spec.json",
+  "bytes": 34663,
+  "nodes1280": 36,
+  "off": 3
+ },
+ {
+  "route": "carreras-error",
+  "file": "carreras-error.spec.json",
+  "bytes": 39124,
+  "nodes1280": 39,
+  "off": 3
+ },
+ {
+  "route": "notas-credito",
+  "file": "notas-credito.spec.json",
+  "bytes": 42053,
+  "nodes1280": 43,
+  "off": 3
+ },
+ {
+  "route": "cuota-matricula",
+  "file": "cuota-matricula.spec.json",
+  "bytes": 62147,
+  "nodes1280": 62,
+  "off": 3
+ },
+ {
+  "route": "oferta-tec-produccion-eventos",
+  "file": "oferta-tec-produccion-eventos.spec.json",
+  "bytes": 48856,
+  "nodes1280": 48,
+  "off": 3
+ },
+ {
+  "route": "oferta-curso-gestion-museos",
+  "file": "oferta-curso-gestion-museos.spec.json",
+  "bytes": 48729,
+  "nodes1280": 48,
+  "off": 3
+ },
+ {
+  "route": "oferta-curso-comunicacion-cultural",
+  "file": "oferta-curso-comunicacion-cultural.spec.json",
+  "bytes": 48734,
+  "nodes1280": 48,
+  "off": 3
+ },
+ {
+  "route": "materia-dm01",
+  "file": "materia-dm01.spec.json",
+  "bytes": 63477,
+  "nodes1280": 60,
+  "off": 4
+ },
+ {
+  "route": "materia-dm02",
+  "file": "materia-dm02.spec.json",
+  "bytes": 58868,
+  "nodes1280": 56,
+  "off": 4
+ },
+ {
+  "route": "pago-medio-1",
+  "file": "pago-medio-1.spec.json",
+  "bytes": 81601,
+  "nodes1280": 78,
+  "off": 6
+ },
+ {
+  "route": "materia-dm03",
+  "file": "materia-dm03.spec.json",
+  "bytes": 63477,
+  "nodes1280": 60,
+  "off": 4
+ },
+ {
+  "route": "pago-transferencia-1",
+  "file": "pago-transferencia-1.spec.json",
+  "bytes": 74402,
+  "nodes1280": 72,
+  "off": 5
+ },
+ {
+  "route": "inscripcion-materias",
+  "file": "inscripcion-materias.spec.json",
+  "bytes": 120575,
+  "nodes1280": 112,
+  "off": 3
+ },
+ {
+  "route": "carrera-1-matricula-revision",
+  "file": "carrera-1-matricula-revision.spec.json",
+  "bytes": 96330,
+  "nodes1280": 94,
+  "off": 8
+ },
+ {
+  "route": "carrera-1-matricula-anulada",
+  "file": "carrera-1-matricula-anulada.spec.json",
+  "bytes": 94306,
+  "nodes1280": 93,
+  "off": 8
+ }
+]

@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agustina Bermejo — Prototipo Alumno (Dirección B)</title>
+<meta name="claude:search" content="Prototipo clickeable del rol Alumno de la app Agustina Bermejo: inicio, carreras y materias, pagos con cuotas, calendario, certificados, oferta académica y reuniones. Se navega con el menú superior y las filas con chevron, se puede pagar una cuota por tarjeta o transferencia y alternar claro/oscuro. Diseño plano con acento cian y resaltado naranja, adaptado a celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+<style>
+:root {
+  --bg1: oklch(94.8% 0.007 265);
+  --bg2: oklch(94.8% 0.007 265);
+  --bg3: oklch(94.8% 0.007 265);
+  --surface: oklch(100% 0 0);
+  --table-head: oklch(95.8% 0.006 258);
+  --border: oklch(83.5% 0.016 265);
+  --ink: oklch(20.6% 0.024 274);
+  --ink-soft: oklch(42.8% 0.034 270);
+  --ink-faint: oklch(49.2% 0.033 270);
+  --accent: oklch(41.8% 0.071 211);
+  --accent-soft: oklch(92.4% 0.028 205);
+  --on-accent: oklch(100% 0 0);
+  --highlight: oklch(58.2% 0.150 40);
+  --highlight-bg: oklch(95.0% 0.018 40);
+  --highlight-ink: oklch(47.4% 0.124 40);
+  --on-highlight: oklch(100% 0 0);
+  --accent-ink: oklch(37.2% 0.062 210);
+  --success: oklch(49.6% 0.108 158);
+  --success-bg: oklch(95.2% 0.022 160);
+  --success-ink: oklch(38.8% 0.08 160);
+  --warning: oklch(50.8% 0.108 65);
+  --warning-bg: oklch(95.8% 0.038 85);
+  --warning-ink: oklch(43.4% 0.096 68);
+  --danger: oklch(52.2% 0.174 30);
+  --danger-bg: oklch(93.9% 0.025 27);
+  --danger-ink: oklch(47.0% 0.158 30);
+  --neutral-bg: oklch(91.8% 0.01 261);
+  --neutral-ink: oklch(41.3% 0.032 271);
+  --dialog-bg: var(--surface);
+  --shimmer-hi: oklch(100% 0 0 / 0.7);
+  --sh-overlay: 0 8px 24px -8px oklch(23% 0.024 274 / 0.18);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 88%, black);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, black);
+  --row-hover: oklch(96.5% 0.006 258);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(23.3% 0.024 274 / 0.45);
+  --table-head-border: var(--border);
+  --overlay-bg-sheet: var(--overlay-bg);
+  --overlay-bg-menu: var(--overlay-bg);
+  --on-overlay: oklch(99% 0 0);
+  --sh-popover: var(--sh-overlay);
+  --sh-sticky-left: 6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-sticky-right: -6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-highlight-row: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--accent);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 40ms;
+  --stagger-max: 6;
+  --enter-distance: 8px;
+  --r-small: 0.375rem;
+  --r-medium: 0.5rem;
+  --r-large: 0.75rem;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-page-title: 24px;
+  --fs-greeting: 36px;
+  --r-sm: var(--r-small);
+  --r-control: var(--r-medium);
+  --r-card: var(--r-large);
+  --r-dialog: 1rem;
+  --r-btn-primary: var(--r-medium);
+  --r-seg: var(--r-medium);
+  --r-seg-indicator: var(--r-small);
+  --sh-card: none;
+  --ring-surface: var(--border);
+  --page-bg: var(--bg1);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-shadow: 0 0 0 0 transparent;
+  --btn-primary-shadow-hover: 0 0 0 0 transparent;
+  --btn-lift-y: 0px;
+  --card-lift-y: 0px;
+  --seg-indicator-bg: var(--accent);
+  --seg-indicator-shadow: 0 0 0 0 transparent;
+  --nav-indicator-bg: var(--accent-soft);
+  --nav-active-fg: var(--accent);
+  --seg-active-fg: var(--on-accent);
+  --control-bg: var(--surface);
+  --table-head-bg: var(--table-head);
+  --table-head-size: var(--fs-12);
+  --pill-success-fg: var(--success-ink);
+  --pill-warning-fg: var(--warning-ink);
+  --pill-danger-fg: var(--danger-ink);
+  --pill-neutral-fg: var(--neutral-ink);
+  --tone-neutral-bg: var(--neutral-bg);
+  --tone-neutral-fg: var(--neutral-ink);
+  --tone-neutral-mark: var(--ink-faint);
+  --tone-accent-bg: var(--accent-soft);
+  --tone-accent-fg: var(--accent-ink);
+  --tone-accent-mark: var(--accent);
+  --tone-success-bg: var(--success-bg);
+  --tone-success-fg: var(--success-ink);
+  --tone-success-mark: var(--success);
+  --tone-warning-bg: var(--warning-bg);
+  --tone-warning-fg: var(--warning-ink);
+  --tone-warning-mark: var(--warning);
+  --tone-danger-bg: var(--danger-bg);
+  --tone-danger-fg: var(--danger-ink);
+  --tone-danger-mark: var(--danger);
+  --row-h: 48px;
+  --shell-pad: 0px;
+  --shell-gap: 0px;
+  --focus-ring: var(--accent);
+  --disabled-fg: oklch(57.5% 0.02 270);
+  --disabled-bg: oklch(91.8% 0.01 261);
+  --popover-edge: oklch(62.5% 0.015 265);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(36.8% 0 0);
+  --toast-cancel-bg: oklch(0% 0 0 / 0.08);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-page-title: 28px;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg1: oklch(19.2% 0.015 272);
+  --bg2: oklch(19.2% 0.015 272);
+  --bg3: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(75.8% 0.094 204);
+  --accent-soft: oklch(28.5% 0.038 204);
+  --on-accent: oklch(19.2% 0.015 272);
+  --highlight: oklch(75.5% 0.122 44);
+  --highlight-bg: oklch(30.0% 0.040 44);
+  --highlight-ink: var(--highlight);
+  --on-highlight: oklch(19.2% 0.015 272);
+  --accent-ink: oklch(82.9% 0.076 203);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 90%, white);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --table-head-border: var(--border);
+  --disabled-fg: oklch(66% 0.025 272);
+  --disabled-bg: oklch(28.6% 0.023 271);
+  --popover-edge: oklch(56% 0.025 270);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(93.2% 0 0);
+  --toast-cancel-bg: oklch(100% 0 0 / 0.3);
+}
+
+*{box-sizing:border-box}
+input{accent-color:var(--accent)}
+html,body{margin:0}
+body{background:var(--page-bg);color:var(--ink);font-family:'Manrope','Manrope Variable',system-ui,sans-serif;font-size:var(--fs-14);line-height:1.45;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3,.heading{font-family:'Sora','Sora Variable',system-ui,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.wrap{max-width:1248px;margin:0 auto;padding:16px}
+
+/* TopNav */
+.topnav{display:flex;align-items:stretch;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);height:56px;padding:0 12px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;padding-right:12px;font-family:'Sora',system-ui,sans-serif;font-weight:700;font-size:16px;color:var(--ink)}
+.logo{width:36px;height:36px;border-radius:var(--r-control);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:14px}
+.tabs-nav{display:flex;align-items:stretch;gap:4px;flex:1}
+.nav-item{position:relative;display:flex;align-items:center;gap:4px;padding:0 12px;background:none;border:0;color:var(--ink-soft);font-weight:600;font-size:13px;height:100%}
+.nav-item:hover{color:var(--ink)}
+.nav-item.active{color:var(--accent)}
+.nav-item.active::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;background:var(--accent);border-radius:3px 3px 0 0}
+.nav-wrap{position:relative;display:flex}
+.menu{position:absolute;top:calc(100% + 6px);left:0;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-control);box-shadow:var(--sh-popover);padding:4px;z-index:30;display:none}
+.menu.open{display:block}
+.menu.right{left:auto;right:0}
+.menu a,.menu button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:8px 10px;border-radius:var(--r-small);background:none;border:0;color:var(--ink);font-weight:500;font-size:13px}
+.menu a:hover,.menu button:hover{background:var(--row-hover)}
+.menu .sep{height:1px;background:var(--border);margin:4px 0}
+.nav-right{display:flex;align-items:center;gap:8px}
+.theme-toggle{width:56px;height:28px;border-radius:999px;border:1px solid var(--border);background:var(--neutral-bg);position:relative;padding:0}
+.theme-toggle span{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--surface);display:grid;place-items:center;transition:transform var(--dur-base) var(--ease-out);color:var(--ink-soft)}
+:root[data-theme='dark'] .theme-toggle span{transform:translateX(28px)}
+.icon-btn{width:40px;height:40px;border-radius:var(--r-control);border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;color:var(--ink-soft);position:relative}
+.icon-btn:hover{background:var(--row-hover)}
+.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--highlight);border:2px solid var(--surface)}
+.user-btn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 8px;border-radius:var(--r-control);font-weight:600;font-size:13px;color:var(--ink-soft)}
+.user-btn:hover{background:var(--row-hover)}
+.avatar{width:32px;height:32px;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:13px}
+
+/* Banner */
+.banner{margin-top:12px;display:flex;align-items:center;gap:16px;background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--r-card);padding:12px 16px}
+.banner .t{font-weight:700}
+.banner .d{color:var(--ink-soft);font-size:13px}
+.banner .acts{margin-left:auto;display:flex;gap:8px;flex:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r-btn-primary);border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--row-hover)}
+.btn.primary{background:var(--btn-primary-bg);border-color:var(--btn-primary-border);color:var(--on-accent)}
+.btn.primary:hover{background:var(--btn-primary-bg-hover)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{height:32px;padding:0 10px}
+.btn[disabled]{background:var(--disabled-bg);color:var(--disabled-fg);cursor:not-allowed;border-color:transparent}
+
+/* Page header */
+.page{padding-top:20px;padding-bottom:48px}
+.crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);margin-bottom:8px;flex-wrap:wrap}
+.crumbs a{color:var(--ink-soft);font-weight:500}.crumbs a:hover{color:var(--accent);text-decoration:underline}
+.crumbs .cur{color:var(--ink);font-weight:600}
+.crumbs svg{width:14px;height:14px;color:var(--ink-faint)}
+.ph{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.ph .main{flex:1;min-width:0}
+.ph h1{font-size:var(--fs-page-title);font-weight:700;line-height:1.2;display:flex;align-items:center;gap:8px}
+.ph .desc{color:var(--ink-soft);margin-top:4px;font-size:14px}
+.ph .act{flex:none;padding-top:2px}
+
+/* Cards, rows, pills */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);box-shadow:var(--sh-card)}
+.card-pad{padding:20px}
+.card h2{font-size:var(--fs-16);font-weight:600}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.pill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.neutral{background:var(--tone-neutral-bg);color:var(--tone-neutral-fg)}
+.pill.accent{background:var(--tone-accent-bg);color:var(--tone-accent-fg)}
+.pill.success{background:var(--tone-success-bg);color:var(--tone-success-fg)}
+.pill.warning{background:var(--tone-warning-bg);color:var(--tone-warning-fg)}
+.pill.danger{background:var(--tone-danger-bg);color:var(--tone-danger-fg)}
+.pill svg.i{width:13px;height:13px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);color:var(--ink);min-height:56px;width:100%;text-align:left}
+a.row:hover,button.row:hover{background:var(--row-hover);border-color:var(--popover-edge)}
+.row .code{font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:12px;color:var(--ink-soft);min-width:48px}
+.row .name{font-weight:600}
+.row .sub{color:var(--ink-soft);font-size:13px}
+.row .grow{flex:1;min-width:0}
+.row .meta{display:flex;align-items:center;gap:16px;color:var(--ink-soft);font-size:13px}
+.row .chev{color:var(--ink-faint)}
+.row.locked{background:var(--disabled-bg);color:var(--ink-soft);cursor:not-allowed}
+.muted{color:var(--ink-soft)}
+.faint{color:var(--ink-faint)}
+
+/* Notice */
+.notice{display:flex;gap:12px;padding:14px 16px;border-radius:var(--r-card);border:1px solid;margin-bottom:16px}
+.notice .nt{font-weight:700}
+.notice .nb{font-size:13px;margin-top:2px}
+.notice.info{background:var(--tone-accent-bg);border-color:var(--accent);color:var(--accent-ink)}
+.notice.info .nb{color:var(--ink-soft)}
+.notice.warning{background:var(--tone-warning-bg);border-color:var(--warning);color:var(--warning-ink)}
+.notice.warning .nb{color:var(--ink)}
+.notice svg.i{width:18px;height:18px;margin-top:1px}
+.notice a{font-weight:700;text-decoration:underline}
+.notice a.btn{text-decoration:none}
+
+/* Tabs (line) */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:20px;overflow-x:auto}
+.tab{position:relative;background:none;border:0;padding:12px 14px;font-weight:600;font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--accent)}
+.tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);border-radius:3px 3px 0 0}
+/* Segmented */
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--neutral-bg);border-radius:var(--r-seg)}
+.seg button{border:0;background:none;height:30px;padding:0 12px;border-radius:var(--r-seg-indicator);font-weight:600;font-size:13px;color:var(--ink-soft)}
+.seg button.active{background:var(--seg-indicator-bg);color:var(--seg-active-fg)}
+.seg button:not(.active):hover{color:var(--ink)}
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-soft)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+
+/* Stat */
+.stat{padding:16px 20px}
+.stat .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+.stat .val{font-family:'Sora',system-ui,sans-serif;font-size:28px;font-weight:700;margin-top:6px;line-height:1.1}
+.stat .val small{font-size:16px;color:var(--ink-soft);font-weight:600}
+.stat .cap{color:var(--ink-soft);font-size:13px;margin-top:4px}
+.bar{height:8px;border-radius:999px;background:var(--neutral-bg);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px}
+
+/* Empty */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 24px;gap:6px}
+.empty .ic{width:48px;height:48px;border-radius:var(--r-card);background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:8px}
+.empty .ic svg.i{width:24px;height:24px}
+.empty .et{font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:16px}
+.empty .eb{color:var(--ink-soft);max-width:380px}
+.empty .btn{margin-top:12px}
+
+/* Table */
+.tcard{overflow:hidden}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.search{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--control-bg);border:1px solid var(--border);border-radius:var(--r-control);flex:1;max-width:420px;color:var(--ink-faint)}
+.search input{border:0;outline:0;background:none;font:inherit;color:var(--ink);width:100%}
+.search:focus-within{border-color:var(--accent);outline:2px solid var(--focus-ring);outline-offset:1px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--table-head-bg);color:var(--ink-soft);font-size:var(--table-head-size);text-transform:uppercase;letter-spacing:.04em;text-align:left;font-weight:700;padding:0 16px;height:40px;border-bottom:1px solid var(--table-head-border);white-space:nowrap}
+td{padding:0 16px;height:var(--row-h);border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[data-href]{cursor:pointer}
+tbody tr[data-href]:hover{background:var(--row-hover)}
+td.num,th.num{text-align:right}
+.thf{display:inline-flex;align-items:center;gap:6px}
+.thf button{border:0;background:none;padding:2px;border-radius:var(--r-small);color:var(--ink-faint);display:grid;place-items:center;position:relative}
+.thf button:hover{color:var(--ink);background:var(--neutral-bg)}
+.thf button.on{color:var(--accent);background:var(--accent-soft)}
+.pager{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--border);color:var(--ink-soft);font-size:13px;background:var(--surface)}
+.pager .sp{flex:1}
+.th-pop{position:relative}
+.popover{position:absolute;z-index:40;background:var(--surface);border:1px solid var(--popover-edge);border-radius:var(--r-control);box-shadow:var(--sh-popover);padding:12px;width:280px;font-size:13px;font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink);text-align:left;line-height:1.45}
+.popover.menu-list{width:200px;padding:4px}
+.popover.menu-list button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 10px;border-radius:var(--r-small);text-align:left;font-size:13px;color:var(--ink);font-weight:500}
+.popover.menu-list button:hover{background:var(--row-hover)}
+.popover.menu-list button.sel{color:var(--accent);font-weight:700}
+.infotip{border:0;background:none;padding:2px;color:var(--ink-faint);display:inline-grid;place-items:center;border-radius:50%;vertical-align:middle}
+.infotip:hover{color:var(--accent)}
+
+/* KV */
+.kv{display:grid;grid-template-columns:220px 1fr;gap:0}
+.kv>div{padding:12px 0;border-bottom:1px solid var(--border)}
+.kv>div:nth-last-child(-n+2){border-bottom:0}
+.kv .k{color:var(--ink-soft);font-weight:600;font-size:13px}
+
+/* Profile */
+.profile{display:flex;align-items:center;gap:16px;padding:20px}
+.profile .avatar{width:56px;height:56px;border-radius:var(--r-card);background:var(--accent);color:var(--on-accent);font-size:20px;font-family:'Sora',system-ui,sans-serif}
+.profile .nm{font-family:'Sora',system-ui,sans-serif;font-size:20px;font-weight:700}
+
+/* Event row */
+.date-box{width:60px;height:52px;white-space:nowrap;border-radius:var(--r-control);background:var(--neutral-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;flex:none}
+.date-box b{font-family:'Sora',system-ui,sans-serif;font-size:18px}
+.date-box span{font-size:10px;font-weight:700;color:var(--ink-soft);text-transform:uppercase}
+
+/* Calendar */
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-head h2{font-size:18px;margin-left:8px}
+.cal-head .sp{flex:1}
+.cal-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.cal-dow{padding:8px;text-align:center;font-size:12px;font-weight:700;color:var(--ink-soft);border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--table-head-bg)}
+.cal-cell{min-height:92px;padding:6px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);text-align:left;display:flex;flex-direction:column;gap:4px;border-top:0;border-left:0;border-radius:0;position:relative}
+.cal-cell:hover{background:var(--row-hover)}
+.cal-cell.out{background:var(--page-bg);color:var(--ink-faint)}
+.cal-cell.hol{background:var(--warning-bg)}
+.cal-cell.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.cal-cell .dn{font-size:13px;font-weight:600;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cal-cell.today .dn{background:var(--accent);color:var(--on-accent);font-weight:700}
+.ev{font-size:12px;line-height:1.25;padding:4px 6px;border-radius:var(--r-small);border-left:3px solid;background:var(--neutral-bg);color:var(--ink);font-weight:600}
+.ev.hol{border-color:var(--warning);background:var(--surface);color:var(--warning-ink)}
+.ev.due{border-color:var(--highlight);background:var(--highlight-bg);color:var(--highlight-ink)}
+.side{display:flex;flex-direction:column;gap:16px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin:14px 0 6px}
+select.sel{width:100%;height:36px;border-radius:var(--r-control);border:1px solid var(--border);background:var(--control-bg);color:var(--ink);padding:0 10px;font:inherit}
+
+/* Dialog */
+.overlay{position:fixed;inset:0;background:var(--overlay-bg);display:grid;place-items:center;z-index:100;padding:16px}
+.dialog{background:var(--dialog-bg);border-radius:var(--r-dialog);box-shadow:var(--sh-dialog);border:1px solid var(--border);width:100%;max-width:460px;padding:24px}
+.dialog h2{font-size:18px;font-weight:700;margin-bottom:6px}
+.dialog .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--r-control);margin-top:8px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg1);padding:10px 16px;border-radius:var(--r-control);box-shadow:var(--sh-toast);z-index:200;font-weight:600;font-size:13px}
+.section-title{font-size:var(--fs-16);font-weight:600;margin:24px 0 12px;font-family:'Sora',system-ui,sans-serif}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.between h2{font-size:var(--fs-16);font-weight:600}
+@media (max-width:900px){.g2,.g3,.cal-layout{grid-template-columns:1fr}.banner{flex-wrap:wrap}.kv{grid-template-columns:1fr}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.infotip{width:24px;height:24px}
+.thf button{width:24px;height:24px}
+.seg button{display:inline-flex;align-items:center;gap:6px}
+.seg .cnt{font-size:12px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--surface);color:var(--ink-soft);min-width:20px;text-align:center}
+.seg button.active .cnt{background:color-mix(in oklch,var(--on-accent) 22%,transparent);color:var(--on-accent)}
+.seg-wrap{overflow-x:auto;max-width:100%}
+.hamb{display:none}
+.notice.compact{padding:10px 14px;align-items:center}
+.notice.compact .nb{margin:0}
+.notice .cta{margin-top:10px}
+.notice.danger{background:var(--tone-danger-bg);border-color:var(--danger);color:var(--danger-ink)}
+.notice.danger .nb{color:var(--ink)}
+.greet{font-family:'Sora',system-ui,sans-serif;font-weight:700;font-size:var(--fs-greeting);line-height:1.15;margin:0 0 4px}
+.greet-sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--ink-soft);margin-bottom:20px}
+.more{font-size:11px;font-weight:700;color:var(--ink-soft);padding:0 4px}
+.sk{background:linear-gradient(90deg,var(--neutral-bg) 25%,var(--shimmer-hi) 50%,var(--neutral-bg) 75%);background-size:200% 100%;animation:shm 1.2s linear infinite;border-radius:var(--r-card)}
+@keyframes shm{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.demo{margin-top:32px;border:1px dashed var(--border);border-radius:var(--r-card);padding:10px 14px;color:var(--ink-soft);font-size:13px}
+.demo summary{cursor:pointer;font-weight:700}
+.demo div{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.field{margin-top:14px}
+.field label{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.field input[type=text],.field input[type=number]{width:100%;height:40px;border:1px solid var(--border);border-radius:var(--r-control);background:var(--control-bg);color:var(--ink);padding:0 12px;font:inherit}
+.field .err{color:var(--danger-ink);font-size:12px;margin-top:4px}
+.field .hint{color:var(--ink-soft);font-size:12px;margin-top:4px}
+.steps{margin:8px 0 0;padding-left:20px;color:var(--ink-soft)}
+.steps li{margin:4px 0}
+.spin{width:56px;height:56px;border-radius:50%;border:4px solid var(--neutral-bg);border-top-color:var(--accent);animation:rot 1s linear infinite;margin-bottom:8px}
+@keyframes rot{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.opt.off{background:var(--disabled-bg);color:var(--ink-soft);cursor:not-allowed}
+.opt input[disabled]{cursor:not-allowed}
+.row .why{color:var(--ink-soft);font-size:13px;margin-top:2px}
+.row .why b{color:var(--ink)}
+.row .racts{display:flex;align-items:center;gap:8px;flex:none}
+.demo .dcol{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.demo .dgrp{margin-top:0;align-items:center}
+.demo .dlbl{font-weight:700;color:var(--ink);min-width:150px}
+.demo ul.rtc{margin:6px 0 0;padding-left:20px}
+.demo ul.rtc li{margin:4px 0}
+.demo .rtc-t{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);margin-top:0}
+.sim{margin-top:20px}
+@media (min-width:901px){.kv.kv-s{grid-template-columns:150px 1fr}.kv.kv-m{grid-template-columns:170px 1fr}}
+.demo .drtc{display:block;margin-top:0}
+@media (max-width:768px){
+  .wrap{padding:12px}
+  .row .racts{width:100%;flex-wrap:wrap}
+  .demo .dlbl{min-width:100%}
+  .hamb,.nav-right{align-self:center}
+  .search{flex:1 1 100%}
+  .seg{flex-wrap:wrap}
+  .kv>div.k{border-bottom:0;padding-bottom:0}
+  .kv>div:not(.k){padding-top:2px}
+  .hamb{display:grid}
+  .topnav{height:56px;gap:6px;padding:0 8px}
+  .tabs-nav{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:8px;z-index:30;gap:0;box-shadow:var(--sh-popover)}
+  .tabs-nav.open{display:flex}
+  .tabs-nav .nav-item{height:44px;width:100%;padding:0 12px}
+  .tabs-nav .nav-item.active::after{left:0;right:auto;top:8px;bottom:8px;width:3px;height:auto}
+  .tabs-nav .nav-wrap{flex-direction:column;width:100%}
+  .tabs-nav .menu{position:static;box-shadow:none;border:0;padding:0 0 0 12px;min-width:0}
+  .brand{flex:1}
+  .user-btn .un,.user-btn>svg{display:none}
+  .ph{flex-wrap:wrap}
+  .greet{font-size:28px}
+  .search{max-width:none}
+  .toolbar{flex-wrap:wrap}
+  .rt thead{display:none}
+  .rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+  .rt tr{padding:12px 16px;border-bottom:1px solid var(--border);position:relative}
+  .rt tbody tr:last-child{border-bottom:0}
+  .rt td{height:auto;border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+  .rt td::before{content:attr(data-label);color:var(--ink-soft);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:left}
+  .rt td.first{display:block;text-align:left}
+  .rt td.first::before,.rt td.chev-td{display:none}
+  .cal-cell{min-height:52px;padding:4px}
+  .cal-cell .ev{width:6px;height:6px;padding:0;border-radius:50%;font-size:0;border-left:0;background:var(--warning)}
+  .cal-cell .ev.due{background:var(--highlight)}
+  .cal-cell .more{display:none}
+  .row{flex-wrap:wrap;gap:8px 12px}
+  .row .meta{width:100%;order:5}
+  .stat .val{font-size:24px}
+}
+@media (max-width:480px){
+  .brand span.bt{display:none}
+  .ph .act,.ph .act .btn{width:100%}
+  .banner .acts{width:100%}
+  .banner .acts .btn{flex:1}
+  .dialog{padding:18px}
+  .cal-head{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+'use strict';
+const ICONS = {
+  'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+  'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  'calendar-plus': '<path d="M8 2v4"/><path d="M16 2v4"/><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"/><path d="M3 10h18"/><path d="M19 16v6"/><path d="M16 19h6"/>',
+  book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  cap: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  check: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  filter: '<path d="M22 3H2l8 9.46V19l4 2v-8.54z"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  trend: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  receipt: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  card: '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  video: '<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>'
+};
+ICONS.copy = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>';
+ICONS.menu = '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>';
+ICONS.upload = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>';
+const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const money = (n) => '$ ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DOWS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const fmtDate = (iso) => { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+const TODAY = '2026-12-14';
+const DEADLINE = '18/12/2026';
+
+const CAREER = { id: '1', name: 'Tecnicatura en Gestión Cultural (Demo)', cohort: '2026-1C' };
+const COURSES = [
+  { code: 'DM01', name: 'Introducción a la Gestión Cultural', year: '1º año', comm: 'Comisión A', status: 'Inscripto', teacher: 'Prof. Laura Giménez', schedule: 'Lunes y miércoles, 18:30 a 20:30', credits: 5, classes: 12, absent: 5 },
+  { code: 'DM02', name: 'Políticas Culturales', year: '1º año', comm: 'Comisión A', status: 'Inscripto', teacher: 'Prof. Martín Salas', schedule: 'Martes y jueves, 18:30 a 20:30', credits: 5, classes: 10, absent: 1 }
+];
+const DM03 = { code: 'DM03', name: 'Gestión de Proyectos Culturales', year: '2º año', comm: 'Comisión A', status: 'Inscripto', teacher: 'Prof. Silvia Ortega', schedule: 'Viernes, 18:30 a 21:30', credits: 5, classes: 0, absent: 0 };
+const FEES = [
+  { id: 'matricula', concept: 'Matrícula 2027', due: '2026-12-14', amount: 45000, status: 'Pagada', paidOn: '2026-12-14' },
+  ...Array.from({ length: 10 }, (_, i) => ({ id: String(i + 1), concept: 'Cuota ' + (i + 1), due: `2027-${String(i + 1).padStart(2, '0')}-10`, amount: 82000, status: 'Pendiente', paidOn: null }))
+];
+const YEAR_PRICE = 738000;
+const GRACE = 5;
+const RATE = 0.002;
+const DEBT_ALLOWED = 0;
+const MAX_ABS = 25;
+const ABS = { DM01: ['2026-11-02', '2026-11-04', '2026-11-09', '2026-11-18', '2026-11-30'], DM02: ['2026-12-03', '2026-12-10'] };
+const ENR = [
+  { code: 'DM01', name: 'Introducción a la Gestión Cultural', year: '1º año', comm: 'Comisión A', sched: 'Lunes y miércoles, 18:30 a 20:30', enrolled: true },
+  { code: 'DM02', name: 'Políticas Culturales', year: '1º año', comm: 'Comisión A', sched: 'Martes y jueves, 18:30 a 20:30', enrolled: true },
+  { code: 'DM03', name: 'Gestión de Proyectos Culturales', year: '2º año', comm: 'Comisión A', sched: 'Viernes, 18:30 a 21:30', seats: [12, 30] },
+  { code: 'DM04', name: 'Legislación Cultural', year: '2º año', comm: 'Comisión A', sched: 'Sábados, 09:00 a 12:00', prereq: { code: 'DM01', name: 'Introducción a la Gestión Cultural', need: 'regular', has: 'libre por inasistencias' } },
+  { code: 'DM05', name: 'Producción de Eventos Culturales', year: '2º año', comm: 'Comisión A', sched: 'Sábados, 13:00 a 16:00', pendingFinal: { code: 'DM02', name: 'Políticas Culturales' } },
+  { code: 'DM06', name: 'Comunicación y Medios Culturales', year: '2º año', comm: 'Comisión A', sched: 'Jueves, 20:30 a 22:30', seats: [30, 30] },
+  { code: 'DM07', name: 'Taller de Curaduría', year: '2º año', comm: 'Comisión B', sched: 'Miércoles, 20:30 a 22:30', closed: { term: '2026-2C', on: '30/11/2026' } },
+  { code: 'DM08', name: 'Taller de Escritura Académica', year: '1º año', comm: 'Comisión A', sched: 'Viernes, 14:00 a 16:00', approved: 'equivalencia' }
+];
+const OFFER = [
+  { id: 'tec-produccion-eventos', type: 'Carrera', name: 'Tecnicatura en Producción de Eventos', length: '3 años', start: 'Marzo de 2027', desc: 'Formación en planificación, producción técnica y gestión de eventos culturales y corporativos.' },
+  { id: 'curso-gestion-museos', type: 'Curso', name: 'Gestión de Museos y Colecciones', length: '4 meses', start: '15 de marzo de 2027', desc: 'Curso cuatrimestral sobre conservación, curaduría y mediación en instituciones patrimoniales.' },
+  { id: 'curso-comunicacion-cultural', type: 'Curso', name: 'Comunicación Cultural en Redes', length: '2 meses', start: '22 de febrero de 2027', desc: 'Estrategias de comunicación y producción de contenidos para proyectos culturales.' }
+];
+const EVENTS = [
+  { date: '2026-11-23', kind: 'hol', title: 'Día de la Soberanía Nacional (trasladado)' },
+  { date: '2026-12-08', kind: 'hol', title: 'Inmaculada Concepción de María' },
+  { date: '2026-12-25', kind: 'hol', title: 'Navidad' },
+  { date: '2027-01-01', kind: 'hol', title: 'Año Nuevo' },
+  { date: '2027-01-10', kind: 'due', title: 'Vence Cuota 1', href: '#cuota-1' }
+];
+const KIND = { hol: ['Feriados', 'Feriado'], due: ['Vencimientos', 'Vencimiento'] };
+
+const S = {
+  theme: localStorage.getItem('ab-theme') || 'light',
+  termsHidden: sessionStorage.getItem('ab-terms-hidden') === '1',
+  termsAccepted: false,
+  openMenu: null, pop: null, dialog: null, toast: null, mnav: false,
+  focusSel: null, returnSel: null, dialogFresh: false,
+  careerTab: 'materias', careerState: 'curso', courseTab: 'resumen', coursesTab: 'curso', payTab: 'cuotas',
+  pay: { q: '', st: 'all', month: '' },
+  calMonth: { y: 2026, m: 11 }, calView: window.innerWidth < 768 ? 'agenda' : 'mes', calSel: TODAY,
+  calFilter: { hol: true, due: true }, calSub: 'Todas',
+  ofertaFilter: 'Todo', enrolledDM03: false, debt: false, yearOpen: false,
+  mp: true, cbu: true, rc: {}, just: 'ausente', risk: false, waitlisted: false, justEnrolled: false,
+  form: { op: '', amount: '', cbu: '', holder: '', file: '', err: false }
+};
+document.documentElement.setAttribute('data-theme', S.theme);
+
+const eff = (f) => {
+  const k = S.rc[f.id] ? S.rc[f.id].kind : null;
+  let st = f.status;
+  if (k) st = { review: 'En revisión', approved: 'Pagada', partial: 'Pagada' }[k] || (st === 'En revisión' ? 'Pendiente' : st);
+  let g = { ...f, status: st };
+  if (S.debt && f.id === '1' && g.status !== 'Pagada') g.due = '2026-11-10';
+  if (S.debt && f.id === '1' && g.status === 'Pendiente') g.status = 'Vencida';
+  if (g.status === 'Pagada' && !g.paidOn) g.paidOn = (S.rc[f.id] && S.rc[f.id].reviewed) || TODAY;
+  return g;
+};
+const fees = () => FEES.map(eff);
+const hasDebt = () => fees().some((f) => f.status === 'Vencida');
+const FEE_TONE = { Pagada: 'success', Vencida: 'danger', 'En revisión': 'accent', Pendiente: 'neutral', Anulada: 'neutral' };
+const feePill = (f) => FEE_TONE[f.status] ? `<span class="pill ${FEE_TONE[f.status]}">${f.status}</span>` : '';
+const courses = () => (S.enrolledDM03 ? [...COURSES, DM03] : COURSES).map((c) => c.code === 'DM02' && S.risk ? { ...c, absent: 2 } : c);
+const standing = (c) => {
+  const ap = c.classes ? (c.absent / c.classes) * 100 : 0;
+  const key = ap > MAX_ABS ? 'libre' : c.absent > 0 && ap * 5 >= MAX_ABS * 4 ? 'riesgo' : 'regular';
+  return { key, ap, label: { regular: 'Regular', riesgo: 'En riesgo', libre: 'Libre' }[key], tone: { regular: 'success', riesgo: 'warning', libre: 'danger' }[key] };
+};
+const standPill = (s) => `<span class="pill ${s.tone}">${s.key === 'regular' ? ic('check') : ic('alert')}${s.label}</span>`;
+const pc = (n) => (Math.round(n * 10) / 10).toString().replace('.', ',') + ' %';
+const addDays = (isoDate, n) => { const d = new Date(isoDate + 'T12:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000);
+function justifyDeadline(isoDate) {
+  const hol = EVENTS.filter((e) => e.kind === 'hol').map((e) => e.date);
+  let d = isoDate; let n = 0;
+  while (n < 5) { d = addDays(d, 1); const w = new Date(d + 'T12:00:00').getDay(); if (w !== 0 && w !== 6 && !hol.includes(d)) n++; }
+  return d;
+}
+function moraOf(f, until) {
+  const days = Math.max(0, daysBetween(f.due, until));
+  const applies = days > GRACE;
+  const amt = applies ? Math.round(f.amount * RATE * days) : 0;
+  return { days, applies, amt, total: f.amount + amt };
+}
+const rateTxt = (RATE * 100).toFixed(1).replace('.', ',') + ' %';
+const unpaid = () => fees().filter((f) => f.status === 'Pendiente' || f.status === 'Vencida');
+const nextDue = () => unpaid().sort((a, b) => a.due.localeCompare(b.due))[0];
+const totalPending = () => unpaid().reduce((s, f) => s + f.amount, 0);
+
+function infotip(id, text) {
+  return `<button class="infotip" data-pop="${id}" data-text="${esc(text)}" aria-label="Más información" aria-expanded="${S.pop === id}">${ic('info')}</button>`;
+}
+function tabs(g, items, active, act) {
+  return `<div class="tabs" role="tablist" aria-label="${g}">${items.map((x) => `<button class="tab ${active === x[0] ? 'active' : ''}" role="tab" id="tab-${g}-${x[0]}" aria-selected="${active === x[0]}" aria-controls="panel-${g}" tabindex="${active === x[0] ? 0 : -1}" data-act="${act}" data-v="${x[0]}" data-tabgroup="${g}">${x[1]}</button>`).join('')}</div>`;
+}
+const panel = (g, active, html) => `<div role="tabpanel" id="panel-${g}" aria-labelledby="tab-${g}-${active}" tabindex="0">${html}</div>`;
+function segmented(label, items, active, act) {
+  return `<div class="seg-wrap"><div class="seg" role="group" aria-label="${label}">${items.map((x) => `<button class="${active === x[0] ? 'active' : ''}" aria-pressed="${active === x[0]}" data-act="${act}" data-v="${x[0]}">${x[1]}${x[2] !== undefined ? `<span class="cnt">${x[2]}</span>` : ''}</button>`).join('')}</div></div>`;
+}
+function pageHeader({ crumbs, title, desc, action, help }) {
+  let c = '';
+  if (crumbs && crumbs.length >= 2) c = '<nav class="crumbs" aria-label="Migas de pan">' + crumbs.map((x, i) => i === crumbs.length - 1 ? `<span class="cur" aria-current="page">${esc(x[0])}</span>` : `<a href="${x[1]}">${esc(x[0])}</a>${ic('chevron-right')}`).join('') + '</nav>';
+  return `${c}<header class="ph"><div class="main"><h1>${esc(title)}${help || ''}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div>${action ? `<div class="act">${action}</div>` : ''}</header>`;
+}
+function notice(kind, title, body, opts = {}) {
+  const icon = kind === 'info' ? 'info' : 'alert';
+  const compact = opts.compact ? ' compact' : '';
+  return `<div class="notice ${kind}${compact}" ${opts.status ? 'role="status"' : ''}>${ic(icon)}<div>${title ? `<div class="nt">${title}</div>` : ''}<div class="nb">${body}</div>${opts.cta ? `<div class="cta">${opts.cta}</div>` : ''}</div></div>`;
+}
+function empty(icon, title, body, cta) {
+  return `<div class="card"><div class="empty"><div class="ic">${ic(icon)}</div><div class="et">${title}</div><div class="eb">${body}</div>${cta || ''}</div></div>`;
+}
+function stat(icon, label, valueHtml, caption, extra = '') {
+  return `<div class="card stat"><div class="lbl">${ic(icon)}${label}</div><div class="val">${valueHtml}</div>${caption ? `<div class="cap">${caption}</div>` : ''}${extra}</div>`;
+}
+const rowLink = (href, inner) => `<a class="row" href="${href}">${inner}<span class="chev">${ic('chevron-right')}</span></a>`;
+
+const PENDING_FINAL = { code: 'DM02', name: 'Políticas Culturales' };
+const waitRow = () => `<div class="row"><span class="code">DM06</span><div class="grow"><div class="name">Comunicación y Medios Culturales</div><div class="why">Tu inscripción no está confirmada: quedaste en la lista de espera.</div></div><span class="meta"><span>2º año</span><span>Comisión A</span></span><span class="pill warning">En lista de espera</span></div>`;
+function feeNotice(primary) {
+  const st = fees()[0].status;
+  if (st === 'Pagada') return '';
+  const btn = (href, label) => `<a class="btn ${primary ? 'primary ' : ''}sm" href="${href}">${label}</a>`;
+  if (st === 'En revisión') return notice('info', 'Tu comprobante de matrícula está en revisión', 'Apenas Administración lo acredite, vas a poder inscribirte a materias.', { cta: btn('#cuota-matricula', 'Ver estado del pago'), status: true });
+  if (st === 'Anulada') return notice('warning', 'Tu matrícula fue anulada', 'Consultá con la administración para poder inscribirte a materias.');
+  return notice('warning', 'Para inscribirte tenés que pagar la matrícula del período', `La matrícula 2027 (${money(FEES[0].amount)}) es un requisito para inscribirte a cualquier materia.`, { cta: btn('#cuota-matricula', 'Pagar matrícula') });
+}
+const REF_REGULAR = (where) => notice('warning', '', `No sos alumno regular en Introducción a la Gestión Cultural. <a href="#materia-dm01-asistencia">${where}</a>`, { compact: true });
+
+const DEMO = [
+  ['Pagos', [['#pagos-deuda', 'Pagos con deuda vencida'], ['#pagos-sin-deuda', 'Pagos sin deuda'], ['#pagos-anio', 'Año completo vigente']]],
+  ['Elegir medio de pago', [['#pago-medio-1-con-tarjeta', 'Tarjeta habilitada'], ['#pago-medio-1-proximamente', 'Tarjeta "Próximamente"'], ['#pago-medio-1-sin-medios', 'Sin medios disponibles']]],
+  ['Pago con tarjeta', [['#pago-tarjeta-1', 'Esperando confirmación'], ['#pago-exitoso-1', 'Pago realizado'], ['#pago-fallido-1', 'Pago fallido']]],
+  ['Comprobante de transferencia', [['#cuota-1-revision', 'En revisión'], ['#cuota-1-aprobado', 'Aprobado'], ['#cuota-1-parcial', 'Aprobado parcial'], ['#cuota-2-aplicado', 'Aplicado a deuda anterior'], ['#cuota-1-rechazado', 'Rechazado (importe)'], ['#cuota-1-rechazado-fecha', 'Rechazado (fecha no coincide)']]],
+  ['Recargo por mora', [['#cuota-1-vencida', 'Vencida sin comprobante'], ['#cuota-1-mora-antes', 'Comprobante antes del vencimiento'], ['#cuota-1-mora-despues', 'Comprobante después del vencimiento']]],
+  ['Inscripción a materias', [['#inscripcion-sin-bloqueos', 'Sin bloqueos'], ['#inscripcion-matricula-impaga', 'Matrícula impaga'], ['#inscripcion-matricula-revision', 'Matrícula en revisión'], ['#inscripcion-matricula-anulada', 'Matrícula anulada'], ['#bloqueado-deuda', 'Bloqueada por deuda'], ['#inscripcion-lista-espera', 'En lista de espera'], ['#inscripcion-exito', 'Inscripción confirmada']]],
+  ['Carrera', [['#carrera-1-matricula', 'Aviso de matrícula impaga'], ['#carrera-1-mesas', 'Mesas con final pendiente'], ['#carrera-1-lista-espera', 'Materia en lista de espera']]],
+  ['Asistencia', [['#materia-dm01-asistencia', 'Libre'], ['#materia-dm02-asistencia', 'Regular con falta por justificar'], ['#materia-dm02-asistencia-riesgo', 'En riesgo'], ['#materia-dm02-asistencia-pendiente', 'Justificación en revisión'], ['#materia-dm02-asistencia-rechazada', 'Justificación rechazada'], ['#materia-dm02-asistencia-justificada', 'Justificada']]],
+  ['Carreras', [['#carreras-vacio', 'Sin carreras'], ['#carreras-carga', 'Cargando carreras'], ['#carreras-error', 'Error al cargar']]]
+];
+const RTC = [
+  [/^(cuota|pago-medio|pago-)/, [
+    'Recargo por mora: la tasa diaria (0,2 %) y los 5 días de gracia son valores de ejemplo. LatePaymentTerms los define configurables (tasa diaria, gracia, sin tope) pero no se leyó su valor por defecto.',
+    'Comprobante parcial: qué significa exactamente no está verificado. Acá se muestra una transferencia que cubre la cuota más vieja y deja el excedente a favor (ReceiptCoversOldestInvoicesFirstPolicy); Mis notas de crédito sigue vacío.',
+    'Rechazo por fecha: el texto de ayuda ("subí el comprobante con la fecha en que hiciste la transferencia") está inferido del nombre de ReceiptTransferDateMatchesUploadDatePolicy.',
+    'Comprobante aplicado a deuda: el estado APPLIED_TO_DEBT existe; el texto del aviso es propuesta.',
+    'Tarjeta: el motivo concreto del rechazo de la pasarela no está verificado; el aviso muestra el mensaje genérico "Pago fallido".',
+    'Sin medios (sin tarjeta y sin CBU): la regla A4 existe en el código; no se verificó el texto exacto.'
+  ]],
+  [/^(inscripcion|bloqueado)/, [
+    'Orden de evaluación: se sigue el orden pedido (matrícula, deuda, correlativa, final pendiente, ya aprobada, ya inscripto, ventana, cupo). El código evalúa ventana, matrícula, ya inscripto y correlativas, y la deuda en otro guard (SubjectSectionEnrollmentService.enroll, DebtBlockGuardPortAdapter).',
+    'Las filas ya inscripto y ya aprobada informan su estado aunque haya un bloqueo de matrícula o deuda; el bloqueo se aplica a las materias en las que se puede inscribir.',
+    'Umbral de deuda: 0 documentos vencidos permitidos es el valor por defecto (V541__debt_block_rules.sql). La decisión del 14/12 lo expresa como cantidad de cuotas impagas; falta la pantalla de configuración.',
+    'Pedir habilitación a Administración: hoy no hay botón en la pantalla de inscripción (solo el mensaje); el botón es propuesta.',
+    'Correlativa no cumplida: el mensaje del backend solo nombra la materia. Mostrar "nota mínima / tu nota" y el estado actual de la correlativa es propuesta.',
+    'Final pendiente de la correlativa: sin regla verificada en el código.',
+    'Fuera de ventana: no hay una salida verificada; la habilitación excepcional (LATE_EXAM) existe solo para mesas de examen.',
+    'Lista de espera: existe la promoción automática (promoteNextFromWaitlist); el lugar en la lista y el aviso al alumno no están verificados.',
+    'Materias DM04 a DM08, comisiones, horarios y cupos son datos de ejemplo, no están en el seed; DM08 (equivalencia) no suma al 0 / 3 de aprobadas.'
+  ]],
+  [/^carrera-/, [
+    'Mesas de examen: el aviso de final pendiente es propuesta; las reglas de inscripción a mesas (A26 a A29) no están dibujadas.',
+    'Lista de espera: el lugar en la lista y el aviso al alumno no están verificados.'
+  ]],
+  [/^materia-dm\d+-asistencia/, [
+    'Máximo de inasistencias (25 %): valor de ejemplo; lo define el Director por comisión y no hay valor fijo global. El umbral de riesgo (80 % del máximo, con inasistencias > 0) sí está verificado (StudentAttendanceRiskPolicy).',
+    'Faltas justificadas: no está verificado si dejan de contar para el máximo; acá se siguen mostrando en el conteo.',
+    'Plazo para justificar: 5 días hábiles es el valor por defecto (JustificationDeadlinePolicy); el cálculo con feriados es propuesta.',
+    'Justificación rechazada: vuelve a Ausente con motivo (AttendanceJustificationRejector); el texto del motivo es de ejemplo.'
+  ]]
+];
+function demoPanel() {
+  const h = (location.hash || '#inicio').replace(/^#/, '');
+  const rtc = RTC.filter((x) => x[0].test(h)).flatMap((x) => x[1]);
+  return `<details class="demo"><summary>Estados de demo (solo prototipo)</summary><div class="dcol">
+    ${DEMO.map((g) => `<div class="dgrp"><span class="dlbl">${g[0]}</span>${g[1].map((l) => `<a href="${l[0]}">${l[1]}</a>`).join('')}</div>`).join('')}
+    ${rtc.length ? `<div class="drtc"><div class="rtc-t"><span class="pill neutral">Regla a confirmar</span>En esta pantalla</div><ul class="rtc">${rtc.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}</div></details>`;
+}
+
+function shell(route, page) {
+  const g = (r) => ({
+    estudios: /^(carreras|carrera-|materia-|inscripcion|cursos|calendario|certificados)/.test(r),
+    pagos: /^(pagos|cuota-|pago-|notas-credito)/.test(r),
+    oferta: /^oferta/.test(r)
+  });
+  const G = g(route);
+  const cur = (a) => a ? ' aria-current="page"' : '';
+  const item = (label, href, active) => `<a class="nav-item ${active ? 'active' : ''}" href="${href}"${cur(active)}>${label}</a>`;
+  const pending = !S.termsAccepted;
+  const sub = [['Mis carreras', '#carreras'], ['Mis cursos', '#cursos'], ['Calendario', '#calendario'], ['Mis certificados', '#certificados']];
+  const subActive = (h) => { const r = route; return (h === '#carreras' && /^(carreras|carrera-|materia-|inscripcion)/.test(r)) || h === '#' + r; };
+  return `
+  <nav class="topnav" aria-label="Principal">
+    <button class="icon-btn hamb" data-act="mnav" aria-label="Abrir menú" aria-expanded="${S.mnav}" aria-controls="tabs-nav">${ic(S.mnav ? 'x' : 'menu')}</button>
+    <a class="brand" href="#inicio"><span class="logo">AB</span><span class="bt">Agustina Bermejo</span></a>
+    <div class="tabs-nav ${S.mnav ? 'open' : ''}" id="tabs-nav">
+      ${item('Inicio', '#inicio', route === 'inicio')}
+      <div class="nav-wrap"><button class="nav-item ${G.estudios ? 'active' : ''}" data-menu="estudios" aria-haspopup="menu" aria-expanded="${S.openMenu === 'estudios'}" ${G.estudios ? 'aria-current="true"' : ''}>Estudios${ic('chevron-down')}</button>
+        <div class="menu ${S.openMenu === 'estudios' ? 'open' : ''}" role="menu">${sub.map((m) => `<a role="menuitem" href="${m[1]}"${cur(subActive(m[1]))}>${m[0]}</a>`).join('')}</div></div>
+      ${item('Pagos', '#pagos', G.pagos)}
+      ${item('Oferta académica', '#oferta', G.oferta)}
+      ${item('Reuniones informativas', '#reuniones', route === 'reuniones')}
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" data-act="theme" role="switch" aria-checked="${S.theme === 'dark'}" aria-label="Tema oscuro"><span>${ic(S.theme === 'dark' ? 'moon' : 'sun')}</span></button>
+      <div class="nav-wrap"><button class="icon-btn" data-menu="bell" aria-label="Notificaciones" aria-expanded="${S.openMenu === 'bell'}" style="${pending ? 'color:var(--accent)' : ''}">${ic('bell')}${pending ? '<i class="dot"></i>' : ''}</button>
+        <div class="menu right ${S.openMenu === 'bell' ? 'open' : ''}" style="width:min(320px,86vw);padding:8px">
+          <div style="padding:6px 10px;font-weight:700">Notificaciones</div>
+          ${pending ? `<a href="#perfil" style="align-items:flex-start">${ic('info')}<span><b>Términos y condiciones pendientes</b><br><span class="muted">Aceptalos hasta el 13 de enero de 2027.</span></span></a>` : `<div style="padding:10px;color:var(--ink-soft)">No tenés notificaciones pendientes.</div>`}
+        </div></div>
+      <div class="nav-wrap"><button class="user-btn" data-menu="user" aria-label="Menú de usuario" aria-expanded="${S.openMenu === 'user'}"><span class="avatar">AD</span><span class="un">Alumno Demo</span>${ic('chevron-down')}</button>
+        <div class="menu right ${S.openMenu === 'user' ? 'open' : ''}"><a href="#perfil">${ic('user')}Mi perfil</a><div class="sep"></div><a href="#inicio">${ic('logout')}Cerrar sesión</a></div></div>
+    </div>
+  </nav>
+  ${route === 'inicio' && !S.termsHidden && !S.termsAccepted ? `
+  <div class="banner" role="region" aria-label="Términos actualizados"><div><div class="t">Aceptá los términos actualizados</div>
+    <div class="d">Actualizamos <a href="#perfil"><b>Términos y condiciones</b></a> y <a href="#perfil"><b>Política de privacidad</b></a>. Tenés tiempo hasta el 13 de enero de 2027. Los tenés siempre en <a href="#perfil"><b>Mi perfil</b></a>.</div></div>
+    <div class="acts"><button class="btn primary" data-act="accept-terms">Aceptar</button><button class="btn" data-act="later">Más tarde</button></div></div>` : ''}
+  <main class="page" id="main">${page}
+    ${demoPanel(route)}</main>
+  ${S.dialog ? S.dialog : ''}
+  ${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
+}
+
+/* ---------- Pantallas ---------- */
+function vInicio() {
+  const nd = nextDue();
+  return pageHeader({ title: 'Inicio' }) + `
+  <div class="greet">Hola, Alumno</div>
+  <div class="greet-sub"><span>Legajo N° 1 · ${CAREER.name}</span>${hasDebt() ? `<span class="pill danger">${ic('alert')}Deuda vencida</span>` : '<span class="pill success">' + ic('check') + 'Pagos al día</span>'}</div>
+  ${REF_REGULAR('Ver asistencia')}
+  ${hasDebt() ? notice('warning', '', 'Tenés 1 cuota vencida. <a href="#pagos">Ver pagos</a>', { compact: true }) : ''}
+  <div class="grid g2" style="margin-top:4px">
+    <a href="#carrera-1" style="color:inherit">${stat('clock', 'Materias en curso', String(courses().length), 'Ver mis materias')}</a>
+    ${stat('star', 'Créditos', '0 <small>/ 15</small>', 'Créditos acumulados', '<div class="bar"><i style="width:0%"></i></div>')}
+  </div>
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+    <section class="card card-pad"><div class="between"><h2>Próximos eventos ${infotip('p-ev', 'Acá ves feriados, clases, mesas de examen y vencimientos de los próximos días. En el Calendario los filtrás por tipo y por materia.')}</h2><a href="#calendario" class="btn ghost sm">Ver calendario</a></div>
+      <div class="list">
+        ${rowLink('#calendario', `<div class="date-box"><b>25</b><span>vie dic</span></div><div class="grow name">Navidad</div><span class="pill neutral">Feriado</span>`)}
+        ${nd ? rowLink('#cuota-' + nd.id, `<div class="date-box"><b>${nd.due.slice(8)}</b><span>${DOWS[new Date(nd.due + 'T12:00:00').getDay()].slice(0, 3)} ${MONTHS[+nd.due.slice(5, 7) - 1].slice(0, 3)}</span></div><div class="grow"><div class="name">Vence ${nd.concept}</div><div class="sub">${money(nd.amount)}</div></div><span class="pill ${nd.status === 'Vencida' ? 'danger' : 'neutral'}">${nd.status === 'Vencida' ? 'Vencida' : 'Vencimiento'}</span>`) : ''}
+      </div></section>
+    <section class="card card-pad"><h2 style="margin-bottom:4px">Novedades</h2>
+      <div class="empty" style="padding:20px 8px 8px"><div class="ic">${ic('bell')}</div><div class="et">Todavía no hay novedades</div><div class="eb">Acá vas a ver avisos de tus docentes y recordatorios de tu institución.</div></div></section>
+  </div>`;
+}
+
+function vCarreras(state) {
+  const h = pageHeader({ title: 'Mis carreras', desc: 'Las carreras en las que estás inscripto.' });
+  if (state === 'vacio') return h + empty('cap', 'Todavía no tenés carreras', 'Cuando te inscribas a una carrera, la vas a ver acá con tus materias y tu avance.', '<a class="btn primary" href="#oferta">Ver oferta académica</a>');
+  if (state === 'carga') return h + `<div class="list" aria-busy="true" aria-label="Cargando carreras"><div class="sk" style="height:72px"></div><div class="sk" style="height:72px;opacity:.7"></div><div class="sk" style="height:72px;opacity:.4"></div></div>`;
+  if (state === 'error') return h + `<div class="card"><div class="empty" role="alert"><div class="ic" style="background:var(--danger-bg);color:var(--danger-ink)">${ic('alert')}</div><div class="et">No pudimos cargar tus carreras</div><div class="eb">Hubo un problema de conexión. Revisá tu internet y volvé a intentar.</div><a class="btn" href="#carreras-carga">Reintentar</a></div></div>`;
+  return h + `<div class="list">${rowLink('#carrera-1', `<div class="grow"><div class="name">${CAREER.name}</div><div class="sub">Cohorte ${CAREER.cohort} · Legajo N° 1</div></div><span class="pill accent">Con cursada activa</span>`)}</div>`;
+}
+
+function vCarrera() {
+  const cs = courses(); const t = S.careerTab;
+  const items = [['materias', 'Materias'], ['notas', 'Notas'], ['mesas', 'Mesas de examen'], ['asistencia', 'Asistencia'], ['plan', 'Plan de estudio'], ['tramites', 'Trámites']];
+  const mrow = (c, link) => { const inner = `<span class="code">${c.code}</span><span class="grow name">${c.name}</span><span class="meta"><span>${c.year}</span><span>${c.comm}</span></span>`; return link ? rowLink('#materia-' + c.code.toLowerCase(), inner + `<span class="pill accent">${c.status}</span>`) : `<div class="row">${inner}<span class="pill neutral">No cursada</span></div>`; };
+  let body = '';
+  if (t === 'materias') {
+    body = `<div class="between">${segmented('Estado de la cursada', [['curso', 'En curso'], ['cursadas', 'Cursadas']], S.careerState, 'cstate')}</div>` +
+      (S.careerState === 'curso' ? `<div class="list">${cs.map((c) => mrow(c, true)).join('')}${S.waitlisted ? waitRow() : ''}</div>` : empty('book', 'Todavía no tenés materias cursadas', 'Cuando termines de cursar una materia, queda registrada acá con su resultado.'));
+  } else if (t === 'plan') {
+    body = `<div class="list">${[...COURSES, DM03].map((c) => mrow(c, cs.includes(c))).join('')}</div>`;
+  } else if (t === 'asistencia') {
+    body = `<div class="list">${courses().filter((c) => c.classes).map((c) => { const st = standing(c); return rowLink('#materia-' + c.code.toLowerCase() + '-asistencia', `<span class="code">${c.code}</span><div class="grow"><div class="name">${c.name}</div><div class="sub">${c.classes - c.absent} presentes de ${c.classes} clases · inasistencias ${pc(st.ap)} (máximo ${MAX_ABS} %)</div></div>${standPill(st)}`); }).join('')}</div>`;
+  } else if (t === 'tramites') {
+    body = `<div class="list"><div class="row locked" aria-disabled="true">${ic('lock')}<div class="grow"><div class="name">Constancia de alumno regular</div><div class="sub">Disponible solo para alumnos regulares.</div></div></div>
+      ${rowLink('#certificados', '<div class="grow"><div class="name">Mis certificados de egreso</div><div class="sub">Consultá tus certificados y su estado.</div></div>')}</div>`;
+  } else {
+    if (t === 'mesas') {
+      body = notice('info', 'Tenés 1 final pendiente', `${PENDING_FINAL.name} (${PENDING_FINAL.code}) está regular y te falta rendir el final. Es correlativa de Producción de Eventos Culturales (DM05): hasta que la apruebes no podés inscribirte a esa materia.`) +
+        `<div class="list" style="margin-bottom:16px"><div class="row"><span class="code">${PENDING_FINAL.code}</span><div class="grow"><div class="name">${PENDING_FINAL.name}</div><div class="sub">Final pendiente · habilita DM05</div></div><span class="pill warning">Final pendiente</span></div></div>` +
+        empty('calendar', 'No hay mesas de examen disponibles', 'Cuando abra una mesa para tus materias, vas a poder inscribirte desde acá.');
+    } else {
+      const m = ['file', 'Todavía no tenés notas cargadas', 'Cuando tus docentes carguen calificaciones, las vas a ver acá.'];
+      body = empty(m[0], m[1], m[2]);
+    }
+  }
+  return pageHeader({ crumbs: [['Mis carreras', '#carreras'], [CAREER.name]], title: CAREER.name, desc: `Cohorte ${CAREER.cohort} · Legajo N° 1`, action: `<button class="btn primary" data-act="enroll">${ic('plus')}Inscribirme a materias</button>` }) +
+    REF_REGULAR('Ver asistencia') + feeNotice(false) + `
+  <div class="grid g3" style="margin:16px 0 24px">
+    ${stat('check', 'Materias aprobadas', '0 <small>/ 3</small>')}${stat('star', 'Créditos acumulados', '0 <small>/ 15</small>')}${stat('trend', 'Avance del plan', '0 <small>%</small>', '', '<div class="bar"><i style="width:0%"></i></div>')}
+  </div>` + tabs('carrera', items, t, 'ctab') + panel('carrera', t, body);
+}
+
+function absenceRows(c) {
+  const dates = (ABS[c.code] || []).slice(-c.absent);
+  return dates.map((d) => {
+    const dt = new Date(d + 'T12:00:00'); const until = justifyDeadline(d); const late = until < TODAY;
+    const box = `<div class="date-box"><b>${dt.getDate()}</b><span>${DOWS[dt.getDay()].slice(0, 3)} ${MONTHS[dt.getMonth()].slice(0, 3)}</span></div>`;
+    const name = `<div class="name">Clase del ${DOWS[dt.getDay()]} ${fmtDate(d).slice(0, 5)}</div>`;
+    const live = c.code === 'DM02' && d === '2026-12-10';
+    const st = live ? S.just : 'ausente';
+    if (!late && st === 'ausente') return `<div class="row">${box}<div class="grow">${name}<div class="why">Faltaste. Podés justificarla hasta el ${fmtDate(until)} (5 días hábiles).</div></div><span class="pill warning">Ausente</span><div class="racts"><button class="btn sm" data-act="justify">${ic('upload')}Justificar</button></div></div>`;
+    if (st === 'pendiente') return `<div class="row">${box}<div class="grow">${name}<div class="why">Enviaste el comprobante. Un preceptor lo revisa.</div></div><span class="pill accent">Justificación en revisión</span></div>`;
+    if (st === 'justificada') return `<div class="row">${box}<div class="grow">${name}<div class="why">Un preceptor aprobó tu justificación.</div></div><span class="pill success">Justificada</span></div>`;
+    if (st === 'rechazada') return `<div class="row">${box}<div class="grow">${name}<div class="why"><b>Justificación rechazada:</b> el certificado no cubre la fecha de la clase. Podés volver a enviarla hasta el ${fmtDate(until)}.</div></div><span class="pill danger">${ic('alert')}Rechazada</span><div class="racts"><button class="btn sm" data-act="justify">${ic('upload')}Volver a enviar</button></div></div>`;
+    return `<div class="row">${box}<div class="grow">${name}<div class="why">Pasó el plazo para justificarla (venció el ${fmtDate(until)}).</div></div><span class="pill neutral">Fuera de plazo</span></div>`;
+  }).join('');
+}
+function vMateria(code, startTab) {
+  const c = courses().find((x) => x.code.toLowerCase() === code) || courses()[0];
+  const pct = c.classes ? Math.round(((c.classes - c.absent) / c.classes) * 100) : 100;
+  const sd = standing(c); const low = c.classes && sd.key === 'libre'; const risk = c.classes && sd.key === 'riesgo'; const t = S.courseTab;
+  const items = [['resumen', 'Resumen'], ['asistencia', 'Asistencia'], ['notas', 'Notas']];
+  let body = '';
+  if (t === 'resumen') body = `<div class="card card-pad"><div class="kv"><div class="k">Docente</div><div>${c.teacher}</div><div class="k">Horario</div><div>${c.schedule}</div><div class="k">Comisión</div><div>${c.comm}</div><div class="k">Año del plan</div><div>${c.year}</div><div class="k">Créditos</div><div>${c.credits}</div><div class="k">Estado</div><div><span class="pill accent">${c.status}</span></div></div></div>`;
+  else if (t === 'asistencia') body = c.classes ? `<div class="grid g3">${stat('check', 'Clases dictadas', String(c.classes))}${stat('users', 'Ausentes', String(c.absent))}${stat('trend', 'Asistencia', pct + ' <small>%</small>', `Mínimo requerido: ${100 - MAX_ABS}%`)}</div>
+    <div class="grid g2" style="margin-top:16px;align-items:start">
+      <div class="card card-pad"><h2>Tu condición</h2><div class="kv" style="margin-top:8px">
+        <div class="k">Condición</div><div>${standPill(sd)}</div>
+        <div class="k">Inasistencias</div><div>${c.absent} de ${c.classes} clases · ${pc(sd.ap)}</div>
+        <div class="k">Máximo permitido ${infotip('p-max', 'Lo define la Dirección para cada comisión. En este ejemplo es ' + MAX_ABS + ' % de las clases.')}</div><div>${MAX_ABS} % de inasistencias</div>
+        <div class="k">Umbral de riesgo</div><div>${pc(MAX_ABS * 0.8)} (el 80 % del máximo)</div></div></div>
+      <div class="card card-pad"><h2>Qué significa cada condición</h2><div class="kv kv-s" style="margin-top:8px">
+        <div class="k"><span class="pill success">${ic('check')}Regular</span></div><div>Tus inasistencias están por debajo del 80 % del máximo permitido.</div>
+        <div class="k"><span class="pill warning">${ic('alert')}En riesgo</span></div><div>Tenés inasistencias y llegaste al 80 % del máximo sin superarlo. Si lo superás, quedás libre.</div>
+        <div class="k"><span class="pill danger">${ic('alert')}Libre</span></div><div>Superaste el máximo. Perdés la condición de alumno regular en la materia: no podés pedir constancia ni rendir final.</div></div></div></div>
+    <h2 class="section-title">Mis inasistencias</h2>
+    ${c.absent ? `<div class="list">${absenceRows(c)}</div>` : empty('check', 'No tenés inasistencias', 'Cuando faltes a una clase, la vas a ver acá con el plazo para justificarla.')}` : empty('calendar', 'Todavía no hay clases dictadas', 'Cuando empiece la cursada, vas a ver tu asistencia acá.');
+  else body = empty('file', 'Todavía no tenés notas en esta materia', 'Las calificaciones aparecen acá apenas tu docente las carga.');
+  return pageHeader({ crumbs: [['Mis carreras', '#carreras'], [CAREER.name, '#carrera-1'], [c.name]], title: c.name, desc: `${c.code} · ${c.year} · ${c.comm}` }) +
+    (low ? notice('warning', 'Estás libre por inasistencias en esta materia', `Faltaste a ${c.absent} de ${c.classes} clases (asistencia ${pct}%, mínimo ${100 - MAX_ABS}%). Perdés la condición de alumno regular en esta materia: no podés pedir constancia ni rendir final. Hablá con tu preceptor antes del ${DEADLINE}.`) : '') +
+    (risk ? notice('warning', 'Estás en riesgo de quedar libre en esta materia', `Faltaste a ${c.absent} de ${c.classes} clases (${pc(sd.ap)}). El máximo permitido es ${MAX_ABS} %: llegaste al 80 % sin superarlo. Si lo superás, perdés la condición de alumno regular.`) : '') +
+    tabs('materia', items, t, 'mtab') + panel('materia', t, body);
+}
+
+function vCursos() {
+  const items = [['curso', 'En curso'], ['terminados', 'Terminados']];
+  const body = S.coursesTab === 'curso' ? empty('book', 'No estás cursando ningún curso', 'Explorá la oferta de cursos para inscribirte.', '<a class="btn primary" href="#oferta" data-act="gocursos">Ver oferta de cursos</a>') : empty('check', 'Todavía no terminaste ningún curso', 'Los cursos que completes quedan registrados acá.');
+  return pageHeader({ title: 'Mis cursos', desc: 'Cursos libres en los que estás inscripto.' }) + tabs('cursos', items, S.coursesTab, 'cotab') + panel('cursos', S.coursesTab, body);
+}
+
+function filteredFees() {
+  const p = S.pay; const q = p.q.toLowerCase();
+  return fees().filter((f) => (!q || f.concept.toLowerCase().includes(q) || CAREER.name.toLowerCase().includes(q)) && (!p.month || f.due.slice(0, 7) === p.month) &&
+    (p.st === 'all' || (p.st === 'pend' && (f.status === 'Pendiente' || f.status === 'En revisión')) || (p.st === 'venc' && f.status === 'Vencida') || (p.st === 'pag' && f.status === 'Pagada')));
+}
+function payTable() {
+  const p = S.pay; const all = filteredFees(); const size = 25; const rows = all.slice(0, size);
+  const months = [...new Set(fees().map((f) => f.due.slice(0, 7)))].sort();
+  const mlabel = (k) => { const [y, m] = k.split('-'); return `${cap(MONTHS[+m - 1])} ${y}`; };
+  const opts = [['', 'Todos', !p.month], ...months.map((m) => [m, mlabel(m), p.month === m])];
+  const filt = `<span class="th-pop"><button class="${p.month ? 'on' : ''}" data-pop="f-month" aria-label="Filtrar por vencimiento" aria-expanded="${S.pop === 'f-month'}">${ic('filter')}</button>${S.pop === 'f-month' ? `<div class="popover menu-list" style="top:30px;left:-8px">${opts.map((o) => `<button class="${o[2] ? 'sel' : ''}" data-act="payfilter" data-v="${o[0]}" aria-pressed="${o[2]}">${o[1]}</button>`).join('')}</div>` : ''}</span>`;
+  return `<div class="card tcard"><table class="rt"><thead><tr><th>Concepto</th><th><span class="thf">Vencimiento${filt}</span></th><th class="num">Importe</th><th>Estado</th><th style="width:40px"><span class="sr-only">Ver detalle</span></th></tr></thead><tbody>
+    ${rows.length ? rows.map((f) => `<tr data-href="#cuota-${f.id}" tabindex="0"><td class="first"><div style="font-weight:600">${f.concept}</div><div class="muted" style="font-size:12px">${CAREER.name}</div></td><td data-label="Vencimiento">${fmtDate(f.due)}</td><td class="num" data-label="Importe">${money(f.amount)}</td><td data-label="Estado">${feePill(f)}</td><td class="faint chev-td">${ic('chevron-right')}</td></tr>`).join('') : `<tr><td colspan="5" style="height:auto;padding:0"><div class="empty"><div class="ic">${ic('search')}</div><div class="et">No hay cuotas con esos filtros</div><div class="eb">Probá con otra búsqueda o limpiá los filtros.</div><button class="btn" data-act="payclear">Limpiar filtros</button></div></td></tr>`}
+    </tbody></table>
+    <div class="pager"><span>${all.length ? `Mostrando 1–${rows.length} de ${all.length}` : 'Mostrando 0 de 0'}</span>${all.length >= size ? `<span class="sp"></span><span>25 por página</span><button class="btn sm" disabled aria-label="Página anterior">${ic('chevron-left')}</button><button class="btn sm" disabled aria-label="Página siguiente">${ic('chevron-right')}</button>` : ''}</div></div>`;
+}
+function vPagos() {
+  const all = fees(); const nd = nextDue(); const venc = all.filter((f) => f.status === 'Vencida').length;
+  const cnt = { all: all.length, pend: all.filter((f) => f.status === 'Pendiente' || f.status === 'En revisión').length, venc, pag: all.filter((f) => f.status === 'Pagada').length };
+  const desc = nd ? `Próximo vencimiento: <b>${fmtDate(nd.due)}</b> (${nd.concept}) · Total pendiente: <b>${money(totalPending())}</b>` : 'No tenés cuotas pendientes.';
+  let body;
+  if (S.payTab === 'cuotas') {
+    const debtN = venc ? all.find((f) => f.status === 'Vencida') : null;
+    body = (debtN ? notice('warning', `Tenés ${venc} cuota vencida (${debtN.concept}, ${money(debtN.amount)})`, `Si no la regularizás antes del ${DEADLINE}, no vas a poder inscribirte a materias nuevas ni pedir constancias.`, { cta: '<a class="btn primary sm" href="#cuota-1">Pagar cuota vencida</a>' }) : '') +
+      (S.yearOpen ? notice('info', 'Pagá el año completo · ' + CAREER.name, `Hasta el 31/12/2026 podés pagar todo el año con 10% de descuento: ${money(YEAR_PRICE)}.`, { cta: '<button class="btn primary sm" data-act="payyear">Pagar el año completo</button>' }) : '') +
+      segmented('Filtrar por estado', [['all', 'Todas', cnt.all], ['pend', 'Pendientes', cnt.pend], ['venc', 'Vencidas', cnt.venc], ['pag', 'Pagadas', cnt.pag]], S.pay.st, 'paystate') + '<div style="height:12px"></div>' +
+      `<div class="toolbar"><label class="search">${ic('search')}<input id="pay-q" type="search" placeholder="Buscar concepto o carrera" value="${esc(S.pay.q)}" aria-label="Buscar concepto o carrera"></label><span style="flex:1"></span><a class="btn" href="#notas-credito">${ic('receipt')}Mis notas de crédito</a></div><div id="pay-table">${payTable()}</div>`;
+  } else body = empty('card', 'No tenés descuentos activos', 'Si te corresponde un descuento o beca, lo vas a ver acá con su vigencia.');
+  return pageHeader({ title: 'Pagos', desc }) + tabs('pagos', [['cuotas', 'Cuotas'], ['descuentos', 'Mis descuentos']], S.payTab, 'ptab') + panel('pagos', S.payTab, body);
+}
+const RC_PILL = { review: ['accent', 'En revisión'], approved: ['success', 'Aprobado'], partial: ['warning', 'Aprobado parcialmente'], applied: ['success', 'Aplicado a deuda anterior'], rejected: ['danger', 'Rechazado'], 'rejected-date': ['danger', 'Rechazado'] };
+const RC_REASON = {
+  rejected: 'El importe transferido no coincide con el de la cuota (transferiste $ 80.000 y la cuota es de $ 82.000).',
+  'rejected-date': 'La fecha de la transferencia no coincide.'
+};
+function rcNotice(f, rc) {
+  if (!rc) return '';
+  if (rc.kind === 'approved') return notice('info', 'Administración aprobó tu comprobante', rc.via ? `El comprobante que cargaste para la Cuota ${rc.via} se aplicó primero a esta cuota, por ser la deuda más antigua. Quedó Pagada el ${fmtDate(TODAY)}.` : `La cuota quedó Pagada el ${fmtDate(TODAY)}.`, { status: true });
+  if (rc.kind === 'partial') return notice('warning', 'Revisamos parte de tu transferencia', `Transferiste ${money(rc.amount)}. Se acreditaron ${money(f.amount)} a esta cuota y los ${money(rc.amount - f.amount)} restantes no alcanzan para pagar la Cuota 2 entera: una cuota se paga completa o no se paga, así que ese excedente queda a tu favor.`);
+  if (rc.kind === 'applied') return notice('info', 'Tu transferencia se aplicó a una deuda anterior', `Transferiste ${money(rc.amount)} para esta cuota, pero tenés la Cuota ${rc.to} vencida: los comprobantes cubren primero las cuotas más viejas. Esta cuota sigue pendiente.`, { cta: `<a class="btn sm" href="#cuota-${rc.to}">Ver la Cuota ${rc.to}</a>` });
+  if (rc.kind === 'rejected' || rc.kind === 'rejected-date') return notice('danger', `Comprobante rechazado: ${RC_REASON[rc.kind]}`, rc.kind === 'rejected-date' ? 'Subí el comprobante con la fecha en que hiciste la transferencia. La cuota sigue pendiente: volvé a pagar y cargá otro comprobante.' : 'La cuota sigue pendiente: volvé a pagar y cargá otro comprobante.');
+  return '';
+}
+function rcCard(f, rc) {
+  if (!rc || !RC_PILL[rc.kind]) return '';
+  const pl = RC_PILL[rc.kind];
+  return `<div class="card card-pad"><h2>Tu comprobante</h2><div class="kv kv-s" style="margin-top:8px">
+    <div class="k">N° de operación</div><div>${rc.op}</div><div class="k">Monto transferido</div><div>${money(rc.amount)}</div>
+    <div class="k">Subido el</div><div>${fmtDate(rc.uploaded)}</div>
+    <div class="k">Revisión</div><div><span class="pill ${pl[0]}">${pl[1]}</span></div>
+    ${RC_REASON[rc.kind] ? `<div class="k">Motivo</div><div>${RC_REASON[rc.kind]}</div>` : ''}</div></div>`;
+}
+function moraCard(f, rc) {
+  const uploaded = rc && rc.kind === 'review' ? rc.uploaded : null;
+  const until = uploaded || TODAY;
+  const m = moraOf(f, until);
+  const lead = uploaded
+    ? (uploaded <= f.due
+      ? `Subiste el comprobante el ${fmtDate(uploaded)}, antes del vencimiento (${fmtDate(f.due)}): quedás protegido del recargo aunque Administración tarde en revisarlo.`
+      : `Subiste el comprobante el ${fmtDate(uploaded)}, después del vencimiento (${fmtDate(f.due)}): el recargo corre hasta la fecha en que lo subiste y no sigue creciendo mientras lo revisan.`)
+    : `Sin comprobante, el recargo corre día a día hasta que pagues. Calculado a hoy, ${fmtDate(TODAY)}.`;
+  return `<div class="card card-pad"><h2>Recargo por mora</h2><p class="muted" style="margin:4px 0 0">${lead}</p><div class="kv kv-m" style="margin-top:8px">
+    <div class="k">Importe de la cuota</div><div>${money(f.amount)}</div>
+    <div class="k">Vencimiento original</div><div>${fmtDate(f.due)}</div>
+    <div class="k">Días de gracia</div><div>${GRACE} (sin recargo hasta el ${fmtDate(addDays(f.due, GRACE))})</div>
+    <div class="k">Recargo diario</div><div>${rateTxt} del importe, desde el vencimiento original</div>
+    <div class="k">${uploaded ? 'Recargo hasta' : 'Días de atraso'}</div><div>${uploaded ? fmtDate(until) + ' · ' : ''}${m.days} ${m.days === 1 ? 'día' : 'días'}</div>
+    <div class="k">Cálculo</div><div>${m.applies ? `${m.days} × ${rateTxt} × ${money(f.amount)} = <b>${money(m.amt)}</b>` : `<b>${money(0)}</b> (${m.days === 0 ? 'sin atraso' : 'dentro de los días de gracia'})`}</div>
+    <div class="k">Total a pagar</div><div><b>${money(m.total)}</b></div></div></div>`;
+}
+function vCuota(id) {
+  const f = fees().find((x) => x.id === id) || fees()[1];
+  const rc = S.rc[f.id] || null;
+  const paid = f.status === 'Pagada'; const review = f.status === 'En revisión'; const voided = f.status === 'Anulada';
+  const rej = rc && (rc.kind === 'rejected' || rc.kind === 'rejected-date');
+  const overdue = !paid && !voided && f.due < TODAY;
+  const payLabel = rej ? 'Volver a pagar' : f.id === 'matricula' ? 'Pagar matrícula' : 'Pagar cuota';
+  const action = paid ? `<button class="btn" data-act="receipt">${ic('download')}Descargar comprobante</button>` : (review || voided) ? '' : `<button class="btn primary" data-act="pay">${payLabel}</button>`;
+  const mora = overdue ? moraCard(f, rc) : '';
+  const recargoRow = paid ? `<div class="k">Fecha de pago</div><div>${fmtDate(f.paidOn)}</div>` : voided ? '' : `<div class="k">Recargo por mora ${infotip('p-mora', `Si pagás después del vencimiento y de ${GRACE} días de gracia, se suma un recargo diario del ${rateTxt} del importe, contado desde el vencimiento original. Si subís el comprobante hasta el vencimiento, te protege del recargo.`)}</div><div>${overdue ? 'Corre desde el vencimiento: el cálculo está en esta pantalla' : `Sin recargo hasta el ${fmtDate(f.due)}`}</div>`;
+  return pageHeader({ crumbs: [['Pagos', '#pagos'], [f.concept]], title: f.concept, desc: CAREER.name, action }) +
+    (review ? notice('info', 'Estamos revisando tu pago', 'Apenas Administración confirme la acreditación, la cuota pasa a Pagada y te avisamos por mail. Suele demorar hasta 48 horas hábiles.', { status: true }) : '') +
+    (voided ? notice('warning', 'Esta matrícula fue anulada', 'Consultá con la administración para poder inscribirte a materias.') : '') +
+    rcNotice(f, rc) +
+    (f.status === 'Vencida' ? notice('warning', 'Esta cuota está vencida', `Pagala antes del ${DEADLINE} para no perder la posibilidad de inscribirte a materias nuevas.`) : '') + `
+  <div class="grid g2" style="align-items:start">
+    <div class="card card-pad"><div class="kv">
+      <div class="k">Concepto</div><div>${f.concept}</div><div class="k">Carrera</div><div>${CAREER.name}</div>
+      <div class="k">Importe</div><div><b>${money(f.amount)}</b></div><div class="k">Vencimiento</div><div>${fmtDate(f.due)}</div>
+      <div class="k">Estado</div><div>${feePill(f)}</div>
+      ${recargoRow}</div></div>
+    <div class="side"><div class="card card-pad"><h2 style="margin-bottom:8px">Medios de pago</h2><p class="muted" style="margin:0 0 12px">Podés pagar con tarjeta de crédito o débito, o con transferencia bancaria. Con tarjeta, el pago queda en revisión hasta que el medio de pago lo confirme; con transferencia, Administración lo acredita al revisar el comprobante.</p>
+      ${paid ? '<span class="pill success">' + ic('check') + 'Esta cuota está al día</span>' : review ? '<span class="pill accent">En revisión</span>' : rej ? '<span class="pill danger">' + ic('alert') + 'Comprobante rechazado</span>' : voided ? '<span class="pill neutral">Anulada</span>' : '<span class="pill neutral">Sin pagos registrados</span>'}</div>
+      ${rcCard(f, rc)}${mora}</div></div>`;
+}
+function payable(id) { return id === 'anio' ? { label: 'Pago del año completo', amount: YEAR_PRICE, back: '#pagos' } : (() => { const f = fees().find((x) => x.id === id); return { label: f.concept, amount: f.amount, back: '#cuota-' + id }; })(); }
+function vPagoTarjeta(id) {
+  const p = payable(id);
+  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], ['Esperando confirmación']], title: 'Esperando confirmación', desc: `${p.label} · ${money(p.amount)}` }) +
+    `<div class="card"><div class="empty" role="status"><div class="spin" aria-hidden="true"></div><div class="et">Estamos esperando la confirmación de tu tarjeta</div><div class="eb">Completaste el pago en el sitio del medio de pago. Cuando nos confirmen la operación, la cuota pasa a Pagada. Mientras tanto queda En revisión y no hace falta que hagas nada más.</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px"><a class="btn primary" href="${p.back}">Ver la cuota</a><a class="btn" href="#pagos">Volver a Pagos</a></div></div></div>
+    <div class="demo sim"><div><span class="muted">Simular la respuesta del medio de pago (solo prototipo):</span><a href="#pago-exitoso-${id}">Pago aprobado</a><a href="#pago-fallido-${id}">Pago rechazado</a></div></div>`;
+}
+function vPagoResultado(id, ok) {
+  const p = payable(id);
+  const ico = ok ? `<div class="ic" style="background:var(--success-bg);color:var(--success-ink)">${ic('check')}</div>` : `<div class="ic" style="background:var(--danger-bg);color:var(--danger-ink)">${ic('alert')}</div>`;
+  const title = ok ? 'Pago realizado' : 'Pago fallido';
+  const body = ok ? 'Recibimos la confirmación de tu tarjeta. La cuota ya figura como Pagada y te mandamos el comprobante por mail.' : 'No pudimos procesar el pago con tu tarjeta y no se te cobró nada. La cuota sigue pendiente: probá con otro método de pago.';
+  const acts = ok ? `<a class="btn primary" href="${p.back}">Ver la cuota</a><a class="btn" href="#pagos">Volver a Pagos</a>` : `<a class="btn primary" href="#pago-medio-${id}">Intentar con otro método de pago</a><a class="btn" href="${p.back}">Volver a la cuota</a>`;
+  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], [title]], title, desc: `${p.label} · ${money(p.amount)}` }) +
+    `<div class="card"><div class="empty" role="${ok ? 'status' : 'alert'}">${ico}<div class="et">${title}</div><div class="eb">${body}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">${acts}</div></div></div>`;
+}
+function vPagoTransf(id) {
+  const p = payable(id); const F = S.form;
+  const fld = (k, lbl, type, hint, req) => `<div class="field"><label for="f-${k}">${lbl}</label><input id="f-${k}" data-form="${k}" type="${type}" value="${esc(F[k])}" ${F.err && req && !F[k] ? 'aria-invalid="true" aria-describedby="e-' + k + '"' : ''}>${F.err && req && !F[k] ? `<div class="err" id="e-${k}">Completá este dato.</div>` : hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
+  const prev = S.rc[id] && (S.rc[id].kind === 'rejected' || S.rc[id].kind === 'rejected-date') ? S.rc[id] : null;
+  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], ['Pagar por transferencia']], title: 'Pagar por transferencia', desc: `${p.label} · ${money(p.amount)}` }) +
+    (prev ? notice('danger', `Tu comprobante anterior fue rechazado: ${RC_REASON[prev.kind]}`, 'Cargá uno nuevo con los datos correctos.') : '') + `
+  <div class="grid g2" style="align-items:start">
+    <form class="card card-pad" data-form-submit="${id}" novalidate><h2>Cargá tu comprobante</h2><p class="muted" style="margin:4px 0 0">Transferí ${money(p.amount)} a la cuenta del instituto y completá estos datos.</p>
+      ${fld('op', 'Número de operación', 'text', '', true)}${fld('amount', 'Monto transferido', 'text', 'Debe coincidir con el importe de la cuota.', true)}${fld('cbu', 'CBU o alias de origen', 'text', '', true)}${fld('holder', 'Titular de la cuenta', 'text', '', true)}
+      <div class="field"><label for="f-file">Comprobante (PDF o imagen)</label><input id="f-file" data-form="file" type="file" accept=".pdf,image/*">${F.err && !F.file ? '<div class="err">Adjuntá el comprobante.</div>' : ''}</div>
+      <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button type="submit" class="btn primary">${ic('upload')}Enviar comprobante</button><a class="btn" href="${p.back}">Cancelar</a></div></form>
+    <div class="side"><div class="card card-pad"><h2>Datos para transferir</h2><div class="kv" style="grid-template-columns:110px 1fr"><div class="k">Titular</div><div>Instituto Agustina Bermejo</div><div class="k">CBU</div><div>0170099220000012345678</div><div class="k">Alias</div><div>BERMEJO.ALUMNOS</div></div></div>
+      <div class="card card-pad"><h2>Qué va a pasar</h2><ol class="steps"><li>Nos enviás el comprobante con estos datos.</li><li>Administración lo revisa en hasta 48 horas hábiles.</li><li>Te avisamos por mail y la cuota pasa a Pagada. Hasta entonces queda En revisión.</li></ol></div></div></div>`;
+}
+const vNotasCredito = () => pageHeader({ crumbs: [['Pagos', '#pagos'], ['Mis notas de crédito']], title: 'Mis notas de crédito', desc: 'Saldos a favor generados por pagos o ajustes.' }) + empty('receipt', 'No tenés notas de crédito', 'Si se genera un saldo a favor, lo vas a ver acá.', '<a class="btn" href="#pagos">Volver a Pagos</a>');
+function enrollEval(c) {
+  const fee = fees()[0].status;
+  const overdue = fees().filter((f) => f.status === 'Vencida');
+  if (c.enrolled || (c.code === 'DM03' && S.enrolledDM03)) return { kind: 'enrolled', tone: 'accent', pill: 'Inscripto', why: 'Ya estás inscripto en esta materia.', act: `<a class="btn ghost sm" href="#materia-${c.code.toLowerCase()}">Ver materia</a>` };
+  if (c.approved) return { kind: 'approved', tone: 'success', pill: 'Aprobada', why: 'Ya aprobaste esta materia por equivalencia: no se puede volver a cursar.', act: '' };
+  if (fee !== 'Pagada') return { kind: 'fee', tone: 'warning', pill: 'Bloqueada', why: fee === 'En revisión' ? 'Tu comprobante de matrícula está en revisión.' : fee === 'Anulada' ? 'Tu matrícula fue anulada.' : 'Pagá la matrícula del período para inscribirte.', act: '<button class="btn sm" disabled>Inscribirme</button>' };
+  if (overdue.length > DEBT_ALLOWED) return { kind: 'debt', tone: 'warning', pill: 'Bloqueada', why: `Tenés ${overdue.length} ${overdue.length === 1 ? 'documento vencido' : 'documentos vencidos'} y se permiten hasta ${DEBT_ALLOWED}.`, act: '<button class="btn sm" disabled>Inscribirme</button>' };
+  if (c.prereq) return { kind: 'prereq', tone: 'warning', pill: 'Correlativa no cumplida', why: `<b>Te falta ${c.prereq.name} (${c.prereq.code}).</b> Se pide que esté ${c.prereq.need} y hoy figura ${c.prereq.has}.`, act: `<a class="btn sm" href="#materia-${c.prereq.code.toLowerCase()}-asistencia">Ver ${c.prereq.code}</a>` };
+  if (c.pendingFinal) return { kind: 'final', tone: 'warning', pill: 'Final pendiente', why: `<b>Tenés pendiente el final de ${c.pendingFinal.name} (${c.pendingFinal.code}),</b> que es correlativa de esta materia. Rendilo para poder inscribirte.`, act: '<a class="btn sm" href="#carrera-1-mesas">Ir a Mesas de examen</a>' };
+  if (c.closed) return { kind: 'window', tone: 'neutral', pill: 'Fuera de ventana', why: `La ventana de inscripción del período ${c.closed.term} cerró el ${c.closed.on}. Esperá la próxima apertura.`, act: '' };
+  if (c.seats && c.seats[0] >= c.seats[1]) {
+    if (S.waitlisted) return { kind: 'waitlisted', tone: 'warning', pill: 'En lista de espera', why: `Tu inscripción no está confirmada: quedaste en la lista de espera de la ${c.comm}. Si se libera un lugar, entrás.`, act: '' };
+    return { kind: 'full', tone: 'warning', pill: 'Sin cupo', why: `La ${c.comm} está completa (${c.seats[0]} de ${c.seats[1]} lugares). Si te anotás, entrás en lista de espera: no es un rechazo.`, act: `<button class="btn sm" data-act="waitlist">Anotarme en lista de espera</button>` };
+  }
+  return { kind: 'ok', tone: 'success', pill: 'Disponible', why: `${c.comm} · ${c.seats[0]} de ${c.seats[1]} lugares ocupados.`, act: `<button class="btn sm" data-act="enrollrow" data-v="${c.code}">Inscribirme</button>` };
+}
+function enrollTop() {
+  const fee = fees()[0].status; const overdue = fees().filter((f) => f.status === 'Vencida');
+  if (fee === 'Pendiente') return notice('warning', 'Para inscribirte tenés que pagar la matrícula del período', `La matrícula 2027 (${money(FEES[0].amount)}) es un requisito para inscribirte a cualquier materia.`, { cta: '<a class="btn sm" href="#cuota-matricula">Pagar matrícula</a>' });
+  if (fee === 'En revisión') return notice('info', 'Tu comprobante de matrícula está en revisión', 'Apenas Administración lo acredite, vas a poder inscribirte a materias.', { cta: '<a class="btn sm" href="#cuota-matricula">Ver estado del pago</a>', status: true });
+  if (fee === 'Anulada') return notice('warning', 'Tu matrícula fue anulada', 'Consultá con la administración para poder inscribirte a materias.');
+  if (overdue.length > DEBT_ALLOWED) {
+    const d = overdue[0];
+    return notice('warning', 'Inscripción bloqueada por deuda', `Tenés ${overdue.length} ${overdue.length === 1 ? 'documento vencido' : 'documentos vencidos'} (${d.concept}, ${money(d.amount)}) y la institución permite hasta ${DEBT_ALLOWED} para inscribirte. Se regulariza pagando en Pagos o con una habilitación de Administración.`, { cta: `<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="#cuota-${d.id}">Pagar cuota vencida</a><button class="btn sm" data-act="askenable">Pedir habilitación a Administración</button></div>` });
+  }
+  return '';
+}
+function vInscripcion() {
+  const rows = ENR.map((c) => { const r = enrollEval(c); return `<div class="row"><span class="code">${c.code}</span><div class="grow"><div class="name">${c.name}</div><div class="sub">${c.year} · ${c.comm} · ${c.sched}</div><div class="why">${r.why}</div></div><span class="pill ${r.tone}">${r.pill}</span>${r.act ? `<div class="racts">${r.act}</div>` : ''}</div>`; }).join('');
+  const steps = ['Matrícula del período pagada.', `Documentos vencidos dentro del máximo permitido (hoy ${DEBT_ALLOWED}).`, 'Correlativas cumplidas.', 'Sin finales pendientes de las correlativas.', 'Materia todavía no aprobada.', 'Sin inscripción activa en la materia.', 'Período dentro de la ventana de inscripción.', 'Cupo en la comisión: si no hay, entrás en lista de espera.'];
+  return pageHeader({ crumbs: [['Mis carreras', '#carreras'], [CAREER.name, '#carrera-1'], ['Inscripción a materias']], title: 'Inscripción a materias', desc: `Período 2027-1C · ventana abierta hasta el ${DEADLINE}` }) +
+    enrollTop() +
+    (S.justEnrolled ? notice('info', 'Te inscribiste a Gestión de Proyectos Culturales', `${DM03.comm} · ${DM03.schedule}. La vas a ver en Mis materias.`, { status: true }) : '') +
+    `<div class="list">${rows}</div>
+    <div class="card card-pad" style="margin-top:24px"><h2>Cómo evaluamos tu inscripción</h2><p class="muted" style="margin:4px 0 0">Revisamos estas condiciones en este orden y te mostramos la primera que no se cumple.</p><ol class="steps">${steps.map((t) => `<li>${t}</li>`).join('')}</ol></div>`;
+}
+
+function calCells() {
+  const { y, m } = S.calMonth; const off = (new Date(y, m, 1).getDay() + 6) % 7; const start = new Date(y, m, 1 - off); const cells = [];
+  for (let i = 0; i < 42; i++) { const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i); if (i >= 35 && d.getMonth() !== m) break; cells.push(d); }
+  return cells;
+}
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const evOn = (k) => EVENTS.filter((e) => e.date === k && S.calFilter[e.kind]);
+function vCalendario() {
+  const { y, m } = S.calMonth; const pre = `${y}-${String(m + 1).padStart(2, '0')}`;
+  const inMonth = EVENTS.filter((e) => e.date.startsWith(pre));
+  const counts = {}; inMonth.forEach((e) => { counts[e.kind] = (counts[e.kind] || 0) + 1; });
+  const kinds = Object.keys(counts);
+  const chips = kinds.length ? kinds.map((k) => `<button class="chip ${S.calFilter[k] ? 'on' : ''}" data-act="calfilter" data-v="${k}" aria-pressed="${S.calFilter[k]}">${KIND[k][0]} ${counts[k]}</button>`).join('') : '<span class="muted">No hay categorías para filtrar este mes.</span>';
+  let main;
+  if (S.calView === 'mes') {
+    main = `<div class="card card-pad" style="padding:12px"><div class="cal-grid" role="grid">${['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d) => `<div class="cal-dow">${d}</div>`).join('')}
+      ${calCells().map((d) => { const k = iso(d); const es = evOn(k); const out = d.getMonth() !== m; const shown = es.length >= 3 ? es.slice(0, 2) : es;
+        return `<button class="cal-cell ${out ? 'out' : ''} ${es.some((e) => e.kind === 'hol') ? 'hol' : ''} ${k === TODAY ? 'today' : ''} ${k === S.calSel ? 'sel' : ''}" data-act="calsel" data-v="${k}" aria-label="${d.getDate()} de ${MONTHS[d.getMonth()]}${es.length ? ': ' + es.map((e) => e.title).join(', ') : ''}"><span class="dn">${d.getDate()}</span>${shown.map((e) => `<span class="ev ${e.kind}">${e.title}</span>`).join('')}${es.length >= 3 ? `<span class="more">+${es.length - 2} más</span>` : ''}</button>`; }).join('')}</div></div>`;
+  } else {
+    const list = inMonth.filter((e) => S.calFilter[e.kind]);
+    main = list.length ? `<div class="list">${list.map((e) => { const d = new Date(e.date + 'T12:00:00'); const inner = `<div class="date-box"><b>${d.getDate()}</b><span>${DOWS[d.getDay()].slice(0, 3)} ${MONTHS[d.getMonth()].slice(0, 3)}</span></div><div class="grow name">${e.title}</div><span class="pill neutral">${KIND[e.kind][1]}</span>`; return e.href ? rowLink(e.href, inner) : `<div class="row">${inner}</div>`; }).join('')}</div>` : empty('calendar', 'No hay eventos este mes', 'Revisá los filtros o cambiá de mes.');
+  }
+  const sd = new Date(S.calSel + 'T12:00:00'); const sev = evOn(S.calSel);
+  const dayTitle = `${cap(DOWS[sd.getDay()])} ${sd.getDate()} de ${MONTHS[sd.getMonth()]}${S.calSel === TODAY ? ', hoy' : ''}`;
+  const nb = (a, l, i) => `<button class="btn sm" style="width:36px;height:36px;padding:0" data-act="${a}" aria-label="${l}">${ic(i)}</button>`;
+  return pageHeader({ title: 'Calendario', desc: 'Actualizado hoy 15:21', action: `<button class="btn" data-act="addcal">${ic('copy')}Copiar enlace de suscripción</button>` }) + `
+  <div class="cal-head"><button class="btn" data-act="caltoday">Hoy</button>${nb('calprev', 'Mes anterior', 'chevron-left')}${nb('calnext', 'Mes siguiente', 'chevron-right')}
+    <h2>${cap(MONTHS[m])} de ${y}</h2><span class="sp"></span>${segmented('Vista', [['mes', 'Mes'], ['agenda', 'Agenda']], S.calView, 'calview')}</div>
+  <div class="cal-layout"><div>${main}</div>
+    <aside class="side"><div class="card card-pad"><h2>Filtros</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">${chips}</div>
+      <div class="muted" style="font-size:12px;font-weight:700;margin:16px 0 8px">Materia</div>${segmented('Materia', [['Todas', 'Todas'], ['DM01', 'DM01'], ['DM02', 'DM02']], S.calSub, 'calsub')}
+      <div class="muted" style="font-size:12px;margin-top:8px">Los feriados se muestran siempre, aunque filtres por materia.</div></div>
+      <div class="card card-pad"><h2>${dayTitle}</h2>
+        ${sev.length ? `<div class="list" style="margin-top:12px">${sev.map((e) => { const inner = `<div class="grow"><div class="name">${e.title}</div><div class="sub">${e.kind === 'hol' ? 'Feriado nacional' : 'Vencimiento de cuota'}</div></div>`; return e.href ? rowLink(e.href, inner) : `<div class="row">${inner}</div>`; }).join('')}</div>` : `<div class="empty" style="padding:16px 0 4px"><div class="ic">${ic('calendar')}</div><div class="et">Sin eventos este día</div><div class="eb">Elegí otro día o revisá los filtros.</div></div>`}</div></aside></div>`;
+}
+
+const vCertificados = () => pageHeader({ title: 'Mis certificados', desc: 'Tus certificados de egreso, con su estado.' }) + empty('cap', 'Todavía no tenés certificados', 'Cuando egreses de una carrera o un curso, tu certificado aparece acá.');
+const vReuniones = () => pageHeader({ title: 'Reuniones informativas', desc: 'Conocé la oferta con quienes la dictan y reservá tu lugar.' }) + empty('video', 'Todavía no hay reuniones programadas', 'Cuando se programe una, la vas a ver acá.', '<a class="btn" href="#oferta">Ver oferta académica</a>');
+function vOferta() {
+  const f = S.ofertaFilter; const list = OFFER.filter((o) => f === 'Todo' || o.type === f.replace(/s$/, ''));
+  return pageHeader({ title: 'Oferta académica', desc: 'Carreras y cursos abiertos a inscripción.' }) +
+    `<div style="margin-bottom:16px">${segmented('Tipo de oferta', [['Todo', 'Todo', OFFER.length], ['Carreras', 'Carreras', OFFER.filter((o) => o.type === 'Carrera').length], ['Cursos', 'Cursos', OFFER.filter((o) => o.type === 'Curso').length]], f, 'ofilter')}</div>
+    <div class="list">${list.map((o) => rowLink('#oferta-' + o.id, `<div class="grow"><div class="name">${o.name}</div><div class="sub">Duración ${o.length} · Inicio ${o.start}</div></div><span class="pill neutral">${o.type}</span>`)).join('')}</div>`;
+}
+function vOfertaDetalle(id) {
+  const o = OFFER.find((x) => x.id === id) || OFFER[0];
+  return pageHeader({ crumbs: [['Oferta académica', '#oferta'], [o.name]], title: o.name, desc: `<span class="pill neutral">${o.type}</span>`, action: '<button class="btn primary" data-act="apply">Inscribirme</button>' }) +
+    `<div class="card card-pad"><p style="margin:0 0 16px">${o.desc}</p><div class="kv"><div class="k">Duración</div><div>${o.length}</div><div class="k">Inicio</div><div>${o.start}</div><div class="k">Modalidad</div><div>Presencial</div></div></div>`;
+}
+const vPerfil = () => pageHeader({ title: 'Mi perfil', desc: 'Tus datos y los documentos legales vigentes.' }) + `
+  <div class="card card-pad" style="margin-bottom:16px"><div class="kv"><div class="k">Nombre</div><div>Alumno Demo</div><div class="k">Legajo</div><div>N° 1</div><div class="k">Carrera</div><div>${CAREER.name}</div></div></div>
+  <div class="card card-pad"><div class="between"><h2>Términos y condiciones</h2>${S.termsAccepted ? '<span class="pill success">' + ic('check') + 'Aceptados</span>' : '<span class="pill accent">' + ic('info') + 'Pendiente</span>'}</div>
+    <p class="muted" style="margin:0 0 12px">${S.termsAccepted ? 'Aceptaste los términos y la política de privacidad actualizados.' : 'Actualizamos los Términos y condiciones y la Política de privacidad. Tenés tiempo hasta el 13 de enero de 2027.'}</p>
+    ${S.termsAccepted ? '' : '<button class="btn primary" data-act="accept-terms">Aceptar términos</button>'}</div>`;
+
+/* ---------- Router ---------- */
+let skTimer;
+function resetScenario() {
+  FEES.forEach((f) => { if (f.id === 'matricula') { f.status = 'Pagada'; f.paidOn = '2026-12-14'; } else { f.status = 'Pendiente'; f.paidOn = null; } });
+  S.debt = false; S.rc = {}; S.enrolledDM03 = false; S.waitlisted = false; S.justEnrolled = false; S.just = 'ausente'; S.risk = false; S.careerTab = 'materias'; S.careerState = 'curso';
+}
+const feeState = (st) => { FEES[0].status = st; FEES[0].paidOn = st === 'Pagada' ? '2026-12-14' : null; };
+const RCX = (kind, extra) => ({ kind, op: '0048213', amount: 82000, uploaded: TODAY, ...extra });
+function markPaid(id) { FEES.forEach((f) => { if ((id === 'anio' ? f.id !== 'matricula' : f.id === id) && f.status !== 'Pagada') { f.status = 'Pagada'; f.paidOn = TODAY; } }); delete S.rc[id]; }
+function unmarkReview(id) { FEES.forEach((f) => { if (f.status === 'En revisión' && (id === 'anio' || f.id === id)) f.status = 'Pendiente'; }); delete S.rc[id]; }
+function applyState(r) {
+  let m;
+  S.justEnrolled = false;
+  if ((m = /^cuota-([a-z0-9]+)-([a-z-]+)$/.exec(r))) {
+    const id = m[1]; const v = m[2]; resetScenario();
+    if (v === 'revision') S.rc[id] = RCX('review');
+    else if (v === 'aprobado') S.rc[id] = RCX('approved', { reviewed: TODAY });
+    else if (v === 'parcial') S.rc[id] = RCX('partial', { amount: 120000, reviewed: TODAY });
+    else if (v === 'aplicado') { S.debt = true; S.rc['1'] = RCX('approved', { via: '2', reviewed: TODAY }); S.rc['2'] = RCX('applied', { to: '1' }); }
+    else if (v === 'rechazado') S.rc[id] = RCX('rejected', { amount: 80000, uploaded: '2026-12-12' });
+    else if (v === 'rechazado-fecha') S.rc[id] = RCX('rejected-date', { uploaded: '2026-12-12' });
+    else if (v === 'vencida') S.debt = true;
+    else if (v === 'mora-antes') { S.debt = true; S.rc[id] = RCX('review', { uploaded: '2026-11-08' }); }
+    else if (v === 'mora-despues') { S.debt = true; S.rc[id] = RCX('review', { uploaded: '2026-11-24' }); }
+  } else if ((m = /^pago-medio-(\d+|anio|matricula)(?:-(con-tarjeta|proximamente|sin-medios))?$/.exec(r))) {
+    if (m[2]) { S.mp = m[2] === 'con-tarjeta'; S.cbu = m[2] !== 'sin-medios'; }
+    S.dialog = dialogHtml(payDialog(m[1])); S.returnSel = '[data-act=pay]'; S.dialogFresh = true;
+  } else if ((m = /^pago-(fallido|exitoso)-([a-z0-9]+)$/.exec(r))) {
+    if (m[1] === 'fallido') unmarkReview(m[2]); else markPaid(m[2]);
+  } else if (r === 'inscripcion-sin-bloqueos') resetScenario();
+  else if (r === 'inscripcion-matricula-impaga' || r === 'carrera-1-matricula') { resetScenario(); feeState('Pendiente'); }
+  else if (r === 'inscripcion-matricula-revision' || r === 'carrera-1-matricula-revision') { resetScenario(); feeState('En revisión'); }
+  else if (r === 'inscripcion-matricula-anulada' || r === 'carrera-1-matricula-anulada') { resetScenario(); feeState('Anulada'); }
+  else if (r === 'bloqueado-deuda') { resetScenario(); S.debt = true; }
+  else if (r === 'inscripcion-lista-espera' || r === 'carrera-1-lista-espera') { resetScenario(); S.waitlisted = true; }
+  else if (r === 'inscripcion-exito') { resetScenario(); S.enrolledDM03 = true; S.justEnrolled = true; }
+  else if (r === 'carrera-1-mesas') S.careerTab = 'mesas';
+  else if ((m = /^materia-dm\d+-asistencia-(riesgo|pendiente|rechazada|justificada)$/.exec(r))) { S.risk = m[1] === 'riesgo'; S.just = m[1] === 'riesgo' ? 'ausente' : m[1]; }
+}
+function payDialog(id) {
+  const p = payable(id); const first = S.mp ? 'tarjeta' : S.cbu ? 'transferencia' : '';
+  const opt = (v, on, title, body, extra) => `<label class="opt ${on ? '' : 'off'}"><input type="radio" name="m" value="${v}" ${on ? '' : 'disabled'} ${first === v ? 'checked' : ''}><span><b>${title}</b>${extra || ''}<br><span class="muted">${body}</span></span></label>`;
+  return `<h2 id="dlg-title">Elegí cómo pagar</h2><p class="muted" style="margin:0">${p.label} · <b>${money(p.amount)}</b></p>
+    ${opt('tarjeta', S.mp, 'Tarjeta de crédito o débito', S.mp ? 'Te llevamos al sitio del medio de pago y esperamos su confirmación.' : 'Por ahora podés pagar por transferencia.', S.mp ? '' : ' <span class="pill neutral">Próximamente</span>')}
+    ${opt('transferencia', S.cbu, 'Transferencia bancaria', S.cbu ? 'Después cargás el comprobante y Administración lo revisa.' : 'Todavía no hay datos de cuenta para transferir.')}
+    ${first ? '' : '<div class="notice warning" role="alert" style="margin:12px 0 0">' + ic('alert') + '<div><div class="nt">No hay medios de pago disponibles</div><div class="nb">Contactate con administración para pagar.</div></div></div>'}
+    <div class="foot"><button class="btn" data-act="closedlg">Cancelar</button><button class="btn primary" data-act="paycontinue" data-id="${id}" ${first ? '' : 'disabled'}>Continuar</button></div>`;
+}
+
+function render() {
+  document.getElementById('live-pop')?.remove();
+  const r = (location.hash || '#inicio').replace(/^#/, '') || 'inicio'; let m, page, route = r;
+  if (r === 'pagos-deuda') { S.debt = true; route = 'pagos'; }
+  else if (r === 'pagos-sin-deuda') { S.debt = false; S.yearOpen = false; route = 'pagos'; }
+  else if (r === 'pagos-anio') { S.yearOpen = true; route = 'pagos'; }
+  if (!render.same) applyState(r);
+  if ((m = /^materia-(dm\d+)(-asistencia)?(?:-(?:riesgo|pendiente|rechazada|justificada))?$/.exec(r)) && !render.same) S.courseTab = m[2] ? 'asistencia' : 'resumen';
+  if (r === 'inicio') page = vInicio();
+  else if (r === 'carreras') page = vCarreras();
+  else if (r === 'carreras-vacio') page = vCarreras('vacio');
+  else if (r === 'carreras-error') page = vCarreras('error');
+  else if (r === 'carreras-carga') { page = vCarreras('carga'); clearTimeout(skTimer); skTimer = setTimeout(() => { if (location.hash === '#carreras-carga') location.hash = 'carreras'; }, 1800); }
+  else if (r.startsWith('carrera-')) page = vCarrera();
+  else if ((m = /^materia-(dm\d+)/.exec(r))) page = vMateria(m[1]);
+  else if (r === 'cursos') page = vCursos();
+  else if (route === 'pagos') page = vPagos();
+  else if (r === 'notas-credito') page = vNotasCredito();
+  else if (r === 'bloqueado-deuda' || r.startsWith('inscripcion-')) { route = 'inscripcion-materias'; page = vInscripcion(); }
+  else if ((m = /^pago-(fallido|exitoso)-([a-z0-9]+)$/.exec(r))) page = vPagoResultado(m[2], m[1] === 'exitoso');
+  else if ((m = /^pago-medio-(\d+|anio|matricula)/.exec(r))) { route = m[1] === 'anio' ? 'pagos' : 'cuota-' + m[1]; page = m[1] === 'anio' ? vPagos() : vCuota(m[1]); }
+  else if ((m = /^pago-tarjeta-(.+)$/.exec(r))) page = vPagoTarjeta(m[1]);
+  else if ((m = /^pago-transferencia-(.+)$/.exec(r))) page = vPagoTransf(m[1]);
+  else if ((m = /^cuota-([a-z0-9]+)(?:-[a-z-]+)?$/.exec(r))) page = vCuota(m[1]);
+  else if (r === 'calendario') page = vCalendario();
+  else if (r === 'certificados') page = vCertificados();
+  else if (r === 'reuniones') page = vReuniones();
+  else if (r === 'oferta') page = vOferta();
+  else if ((m = /^oferta-(.+)$/.exec(r))) page = vOfertaDetalle(m[1]);
+  else if (r === 'perfil') page = vPerfil();
+  else { route = 'inicio'; page = vInicio(); }
+  const sy = window.scrollY;
+  document.getElementById('app').innerHTML = shell(route, page);
+  if (S.pop && S.pop.startsWith('p-')) showPop(S.pop);
+  window.scrollTo(0, render.same ? sy : 0);
+  render.same = false;
+  if (S.dialogFresh) { S.dialogFresh = false; const d = document.querySelector('.dialog'); (d?.querySelector('input,button'))?.focus(); }
+  else if (S.focusSel) { render.focusing = true; document.querySelector(S.focusSel)?.focus(); render.focusing = false; }
+  S.focusSel = null;
+}
+function showPop(id, transient) {
+  document.getElementById('live-pop')?.remove();
+  const b = document.querySelector(`[data-pop="${id}"]`); if (!b || !b.dataset.text) return;
+  const d = document.createElement('div'); d.className = 'popover'; d.setAttribute('role', 'tooltip'); d.id = 'live-pop'; d.textContent = b.dataset.text;
+  document.body.appendChild(d); const r = b.getBoundingClientRect();
+  d.style.top = (r.bottom + window.scrollY + 8) + 'px'; d.style.left = Math.max(8, Math.min(window.innerWidth - 296, r.left + window.scrollX - 130)) + 'px';
+}
+const rerender = () => { render.same = true; render(); };
+function toast(msg) { S.toast = msg; rerender(); clearTimeout(toast.t); toast.t = setTimeout(() => { S.toast = null; rerender(); }, 2600); }
+const dialogHtml = (html) => `<div class="overlay" data-act="closedlg"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">${html}</div></div>`;
+function openDialog(html, returnSel) { S.dialog = dialogHtml(html); S.returnSel = returnSel; S.dialogFresh = true; rerender(); }
+function closeDialog() { S.dialog = null; S.focusSel = S.returnSel; rerender(); }
+
+document.addEventListener('click', (e) => {
+  const pop = e.target.closest('[data-pop]'); const inPop = e.target.closest('.popover');
+  const menu = e.target.closest('[data-menu]'); const act = e.target.closest('[data-act]'); const row = e.target.closest('tr[data-href]');
+  if (pop) { const id = pop.dataset.pop; S.pop = S.pop === id ? null : id; S.openMenu = null; S.focusSel = `[data-pop="${id}"]`; rerender(); return; }
+  if (inPop && !act) return;
+  if (menu) { const id = menu.dataset.menu; S.openMenu = S.openMenu === id ? null : id; S.pop = null; S.focusSel = `[data-menu="${id}"]`; rerender(); return; }
+  let changed = false;
+  if (S.openMenu && !e.target.closest('.menu')) { S.openMenu = null; changed = true; }
+  if (S.pop && !pop) { S.pop = null; changed = true; }
+  if (e.target.closest('.menu a')) { S.openMenu = null; changed = true; }
+  if (row && !act) { location.hash = row.dataset.href; return; }
+  if (act) {
+    if (act.classList.contains('overlay') && e.target !== act) { if (changed) rerender(); return; }
+    handle(act); return;
+  }
+  if (changed) rerender();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && (S.dialog || S.openMenu || S.pop || document.getElementById('live-pop'))) {
+    const wasDialog = !!S.dialog; const sel = S.pop ? `[data-pop="${S.pop}"]` : S.openMenu ? `[data-menu="${S.openMenu}"]` : null;
+    S.openMenu = null; S.pop = null; document.getElementById('live-pop')?.remove();
+    if (wasDialog) { closeDialog(); return; }
+    S.focusSel = sel; rerender(); return;
+  }
+  if (e.key === 'Tab' && S.dialog) {
+    const f = [...document.querySelectorAll('.dialog input,.dialog button,.dialog a[href]')].filter((x) => !x.disabled);
+    if (!f.length) return; const first = f[0], last = f[f.length - 1];
+    if (!document.querySelector('.dialog').contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  if (e.key === 'Enter' && e.target.matches('tr[data-href]')) location.hash = e.target.dataset.href;
+  if (e.target.matches('[role=tab]') && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+    const tabsEl = [...e.target.closest('[role=tablist]').querySelectorAll('[role=tab]')]; let i = tabsEl.indexOf(e.target);
+    i = e.key === 'Home' ? 0 : e.key === 'End' ? tabsEl.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabsEl.length) % tabsEl.length;
+    e.preventDefault(); const t = tabsEl[i]; S.focusSel = `[data-tabgroup="${t.dataset.tabgroup}"][data-v="${t.dataset.v}"]`; t.click();
+  }
+});
+document.addEventListener('mouseover', (e) => { const b = e.target.closest('[data-pop^="p-"]'); if (b && !S.pop) showPop(b.dataset.pop); });
+document.addEventListener('mouseout', (e) => { const b = e.target.closest('[data-pop^="p-"]'); if (b && !S.pop) document.getElementById('live-pop')?.remove(); });
+document.addEventListener('focusin', (e) => { const b = e.target.closest?.('[data-pop^="p-"]'); if (b && !S.pop && !render.focusing) showPop(b.dataset.pop); });
+document.addEventListener('focusout', (e) => { const b = e.target.closest?.('[data-pop^="p-"]'); if (b && !S.pop) document.getElementById('live-pop')?.remove(); });
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'pay-q') { S.pay.q = e.target.value; document.getElementById('pay-table').innerHTML = payTable(); }
+  if (e.target.dataset.form) S.form[e.target.dataset.form] = e.target.type === 'file' ? (e.target.files[0]?.name || '') : e.target.value;
+});
+document.addEventListener('submit', (e) => {
+  const id = e.target.dataset.formSubmit; if (id === undefined) return; e.preventDefault();
+  const F = S.form; const ok = F.op && F.amount && F.cbu && F.holder && F.file;
+  if (!ok) { F.err = true; S.focusSel = null; rerender(); const bad = document.querySelector('[aria-invalid="true"]'); bad?.focus(); return; }
+  markReview(id); if (id !== 'anio') S.rc[id] = RCX('review', { op: F.op, amount: Number(F.amount.replace(/\D/g, '')) || payable(id).amount });
+  S.form = { op: '', amount: '', cbu: '', holder: '', file: '', err: false };
+  location.hash = id === 'anio' ? 'pagos' : 'cuota-' + id; setTimeout(() => toast('Recibimos tu comprobante. La cuota quedó en revisión.'), 50);
+});
+function markReview(id) { FEES.forEach((f) => { if (f.status === 'Pendiente' && (id === 'anio' || f.id === id)) f.status = 'En revisión'; }); }
+
+function handle(el) {
+  const a = el.dataset.act; const v = el.dataset.v;
+  S.pop = null; S.openMenu = null;
+  const idNow = () => { const mm = /^(?:cuota|pago-medio)-([a-z0-9]+)/.exec(location.hash.replace('#', '')); return mm && mm[1] !== 'anio' ? mm[1] : 'anio'; };
+  switch (a) {
+    case 'theme': S.theme = S.theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('ab-theme', S.theme); document.documentElement.setAttribute('data-theme', S.theme); S.focusSel = '[data-act=theme]'; return rerender();
+    case 'mnav': S.mnav = !S.mnav; S.focusSel = '[data-act=mnav]'; return rerender();
+    case 'later': S.termsHidden = true; sessionStorage.setItem('ab-terms-hidden', '1'); return rerender();
+    case 'accept-terms': S.termsAccepted = true; rerender(); return toast('Aceptaste los términos actualizados.');
+    case 'cstate': S.careerState = v; S.focusSel = `[data-act=cstate][data-v=${v}]`; return rerender();
+    case 'ctab': S.careerTab = v; return rerender();
+    case 'mtab': S.courseTab = v; return rerender();
+    case 'cotab': S.coursesTab = v; return rerender();
+    case 'ptab': S.payTab = v; return rerender();
+    case 'paystate': S.pay.st = v; S.focusSel = `[data-act=paystate][data-v=${v}]`; return rerender();
+    case 'payfilter': S.pay.month = v; S.focusSel = '[data-pop="f-month"]'; return rerender();
+    case 'payclear': S.pay = { q: '', st: 'all', month: '' }; return rerender();
+    case 'calfilter': S.calFilter[v] = !S.calFilter[v]; S.focusSel = `[data-act=calfilter][data-v=${v}]`; return rerender();
+    case 'calsub': S.calSub = v; S.focusSel = `[data-act=calsub][data-v=${v}]`; return rerender();
+    case 'calsel': S.calSel = v; S.focusSel = `[data-act=calsel][data-v="${v}"]`; return rerender();
+    case 'calview': S.calView = v; S.focusSel = `[data-act=calview][data-v=${v}]`; return rerender();
+    case 'calprev': S.calMonth = S.calMonth.m === 0 ? { y: S.calMonth.y - 1, m: 11 } : { y: S.calMonth.y, m: S.calMonth.m - 1 }; S.focusSel = '[data-act=calprev]'; return rerender();
+    case 'calnext': S.calMonth = S.calMonth.m === 11 ? { y: S.calMonth.y + 1, m: 0 } : { y: S.calMonth.y, m: S.calMonth.m + 1 }; S.focusSel = '[data-act=calnext]'; return rerender();
+    case 'caltoday': S.calMonth = { y: 2026, m: 11 }; S.calSel = TODAY; return rerender();
+    case 'ofilter': S.ofertaFilter = v; S.focusSel = `[data-act=ofilter][data-v=${v}]`; return rerender();
+    case 'gocursos': S.ofertaFilter = 'Cursos'; return;
+    case 'addcal': rerender(); return toast('Copiaste el enlace de suscripción.');
+    case 'receipt': rerender(); return toast('Se descargó el comprobante.');
+    case 'apply': rerender(); return toast('Te anotaste en la lista de interesados. Te escribimos por mail.');
+    case 'closedlg': return closeDialog();
+    case 'enroll': location.hash = 'inscripcion-materias'; return;
+    case 'enrollrow': S.enrolledDM03 = true; S.justEnrolled = true; S.focusSel = null; rerender(); window.scrollTo(0, 0); return toast('Te inscribiste a Gestión de Proyectos Culturales.');
+    case 'waitlist': S.waitlisted = true; rerender(); return toast('Quedaste en la lista de espera de Comunicación y Medios Culturales. No es un rechazo: te avisamos si se libera un lugar.');
+    case 'askenable': rerender(); return toast('Enviamos tu pedido de habilitación a Administración.');
+    case 'justify': S.just = 'pendiente'; rerender(); return toast('Enviamos tu justificación. Queda en revisión.');
+    case 'payyear': return openPay('anio', '[data-act=payyear]');
+    case 'pay': return openPay(idNow(), '[data-act=pay]');
+    case 'paycontinue': {
+      const id = el.dataset.id; const method = document.querySelector('input[name=m]:checked')?.value; S.dialog = null;
+      if (method === 'tarjeta') { markReview(id); delete S.rc[id]; location.hash = 'pago-tarjeta-' + id; } else { S.form = { op: '', amount: '', cbu: '', holder: '', file: '', err: false }; location.hash = 'pago-transferencia-' + id; }
+      return;
+    }
+  }
+}
+function openPay(id, ret) {
+  openDialog(payDialog(id), ret);
+}
+window.addEventListener('hashchange', () => { S.openMenu = null; S.pop = null; S.dialog = null; S.mnav = false; render(); });
+render();
+
+</script>
+</body>
+</html>

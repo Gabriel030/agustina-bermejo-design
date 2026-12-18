@@ -1,0 +1,366 @@
+{
+ "perRole": {
+  "alumno": {
+   "routes": 28,
+   "nodes": 2076,
+   "offNodes": 165
+  },
+  "docente": {
+   "routes": 30,
+   "nodes": 3401,
+   "offNodes": 246
+  },
+  "preceptor": {
+   "routes": 30,
+   "nodes": 4225,
+   "offNodes": 202
+  },
+  "administrativo": {
+   "routes": 30,
+   "nodes": 6574,
+   "offNodes": 280
+  },
+  "director": {
+   "routes": 30,
+   "nodes": 5180,
+   "offNodes": 256
+  }
+ },
+ "rows": [
+  {
+   "prop": "radius",
+   "value": "50px",
+   "mode": "light",
+   "count": 466,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#inicio button.theme-toggle > span"
+  },
+  {
+   "prop": "padding",
+   "value": "1px",
+   "mode": "light",
+   "count": 465,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#inicio div.nav-wrap > button.icon-btn"
+  },
+  {
+   "prop": "padding",
+   "value": "3px",
+   "mode": "light",
+   "count": 276,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#calendario div.seg-wrap > div.seg"
+  },
+  {
+   "prop": "height",
+   "value": "21.4px",
+   "mode": "light",
+   "count": 199,
+   "roles": [
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "preceptor#alumnos span.thf > button.thsort.on"
+  },
+  {
+   "prop": "radius",
+   "value": "50px",
+   "mode": "dark",
+   "count": 196,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#inicio button.theme-toggle > span"
+  },
+  {
+   "prop": "padding",
+   "value": "3px",
+   "mode": "dark",
+   "count": 184,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#calendario div.seg-wrap > div.seg"
+  },
+  {
+   "prop": "padding",
+   "value": "1px",
+   "mode": "dark",
+   "count": 170,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#inicio div.nav-wrap > button.icon-btn"
+  },
+  {
+   "prop": "height",
+   "value": "21.4px",
+   "mode": "dark",
+   "count": 63,
+   "roles": [
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "preceptor#alumnos span.thf > button.thsort.on"
+  },
+  {
+   "prop": "padding",
+   "value": "5px",
+   "mode": "light",
+   "count": 60,
+   "roles": [
+    "director"
+   ],
+   "example": "director#inicio a.icon-btn.appr-btn > span.n"
+  },
+  {
+   "prop": "height",
+   "value": "42.8px",
+   "mode": "light",
+   "count": 59,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "director"
+   ],
+   "example": "alumno#cursos div.tabs > button#tab-cursos-curso.tab.active"
+  },
+  {
+   "prop": "bg",
+   "value": "rgba(255, 255, 255, 0.22)",
+   "mode": "light",
+   "count": 40,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#pagos button.active > span.cnt"
+  },
+  {
+   "prop": "radius",
+   "value": "11px",
+   "mode": "light",
+   "count": 27,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#comisiones tr > th"
+  },
+  {
+   "prop": "padding",
+   "value": "5px",
+   "mode": "dark",
+   "count": 20,
+   "roles": [
+    "director"
+   ],
+   "example": "director#inicio a.icon-btn.appr-btn > span.n"
+  },
+  {
+   "prop": "bg",
+   "value": "rgba(18, 18, 27, 0.22)",
+   "mode": "dark",
+   "count": 19,
+   "roles": [
+    "alumno",
+    "docente",
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "alumno#pagos button.active > span.cnt"
+  },
+  {
+   "prop": "radius",
+   "value": "11px",
+   "mode": "dark",
+   "count": 15,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#comisiones tr > th"
+  },
+  {
+   "prop": "height",
+   "value": "22.3px",
+   "mode": "light",
+   "count": 13,
+   "roles": [
+    "alumno",
+    "docente"
+   ],
+   "example": "alumno#pagos label.search > input#pay-q"
+  },
+  {
+   "prop": "height",
+   "value": "42.8px",
+   "mode": "dark",
+   "count": 11,
+   "roles": [
+    "alumno",
+    "docente"
+   ],
+   "example": "alumno#cursos div.tabs > button#tab-cursos-curso.tab.active"
+  },
+  {
+   "prop": "height",
+   "value": "24.3px",
+   "mode": "light",
+   "count": 11,
+   "roles": [
+    "preceptor",
+    "administrativo",
+    "director"
+   ],
+   "example": "preceptor#alumnos-docs div.toolbar > button.linkbtn"
+  },
+  {
+   "prop": "height",
+   "value": "121px",
+   "mode": "light",
+   "count": 7,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#calendario div.cal-grid > button.cal-cell.out"
+  },
+  {
+   "prop": "height",
+   "value": "110.9px",
+   "mode": "light",
+   "count": 7,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#calendario div.cal-grid > button.cal-cell.today"
+  },
+  {
+   "prop": "height",
+   "value": "121px",
+   "mode": "dark",
+   "count": 7,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#calendario div.cal-grid > button.cal-cell.out"
+  },
+  {
+   "prop": "height",
+   "value": "110.9px",
+   "mode": "dark",
+   "count": 7,
+   "roles": [
+    "docente"
+   ],
+   "example": "docente#calendario div.cal-grid > button.cal-cell.today"
+  },
+  {
+   "prop": "height",
+   "value": "22.3px",
+   "mode": "dark",
+   "count": 6,
+   "roles": [
+    "alumno",
+    "docente"
+   ],
+   "example": "alumno#pagos label.search > input#pay-q"
+  },
+  {
+   "prop": "fontSize",
+   "value": "13.3333px",
+   "mode": "light",
+   "count": 4,
+   "roles": [
+    "alumno",
+    "director"
+   ],
+   "example": "alumno#pago-transferencia-1 div.field > input#f-file"
+  },
+  {
+   "prop": "color",
+   "value": "rgba(0, 0, 0, 1)",
+   "mode": "light",
+   "count": 3,
+   "roles": [
+    "director"
+   ],
+   "example": "director#bloqueo-por-deuda label > input"
+  },
+  {
+   "prop": "radius",
+   "value": "3px",
+   "mode": "light",
+   "count": 2,
+   "roles": [
+    "administrativo"
+   ],
+   "example": "administrativo#feriados button.cal-cell.hol > span.ev.hol"
+  },
+  {
+   "prop": "height",
+   "value": "21px",
+   "mode": "light",
+   "count": 1,
+   "roles": [
+    "alumno"
+   ],
+   "example": "alumno#pago-transferencia-1 div.field > input#f-file"
+  },
+  {
+   "prop": "border",
+   "value": "rgba(118, 118, 118, 1)",
+   "mode": "light",
+   "count": 1,
+   "roles": [
+    "director"
+   ],
+   "example": "director#simulador-de-cuota div.field > input#sim-m"
+  },
+  {
+   "prop": "height",
+   "value": "21.3px",
+   "mode": "light",
+   "count": 1,
+   "roles": [
+    "director"
+   ],
+   "example": "director#simulador-de-cuota div.field > input#sim-m"
+  }
+ ]
+}

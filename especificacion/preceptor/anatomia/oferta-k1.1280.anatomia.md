@@ -1,0 +1,75 @@
+# Anatomía preceptor/oferta-k1 · escritorio 1280 · claro
+
+Pantalla: ![](oferta-k1.1280.claro.png)  Anatomía: ![](oferta-k1.1280.anatomia.png)
+
+Documento 1280×800px · 67 grupos de elementos (78 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+
+| nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
+|---|---|---|---|---|---|---|
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×463.9 · pad 16 |  |  | 1 |  |
+| 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
+| 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 1216×56 · pad 0 12 0 12 · gap 8 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
+| 4 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="brand">` | 207.8×54 · pad 0 12 0 0 · gap 12 |  |  | 1 |  |
+| 5 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<span class="logo">` | 36×36 · radio 8 | Sora 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | AB |
+| 6 | Texto `<span class="bt">` | 147.8×23.2 | Sora 16px/23.2px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-16 (text-size-16) \| tailwind-default | 1 | Agustina Bermejo |
+| 7 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="tabs-nav">` | 628.2×54 · gap 4 |  |  | 1 |  |
+| 8 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="nav-item">` | 57.4×54 · pad 0 12 0 12 · gap 4 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Inicio |
+| 9 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="nav-item">` | 78.1×54 · pad 0 12 0 12 · gap 4 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Alumnos |
+| 10 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 127.3×54 |  |  | 1 |  |
+| 11 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="nav-item">` {"variant":"outline","size":"lg (36px)"} | 127.3×54 · pad 0 12 0 12 · gap 4 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Inscripciones |
+| 12 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 3 |  |
+| 13 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 73×54 |  |  | 1 |  |
+| 14 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="nav-item">` {"variant":"outline","size":"lg (36px)"} | 73×54 · pad 0 12 0 12 · gap 4 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | CRM |
+| 15 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 112.8×54 |  |  | 1 |  |
+| 16 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="nav-item active">` {"variant":"outline","size":"lg (36px)","stateClasses":["active"],"current":"true"} | 112.8×54 · pad 0 12 0 12 · gap 4 | Manrope 13px/18.9px 600 | color: --accent (primary, ring) \| --focus-ring; fontSize: --fs-13 (text-size-13) | 1 | Académico |
+| 17 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-right">` | 338×54 · gap 8 |  |  | 1 |  |
+| 18 | Button (components/ui/button.jsx) `<button class="search-btn">` {"variant":"outline","size":"lg (36px)"} | 170×40 · pad 0 12 0 12 · gap 8 · radio 8 · borde 1 | Manrope 13px/18.9px 400 | bg: --surface (card, popover) \| --on-accent; color: --ink-soft (ink-soft); border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Buscar persona |
+| 19 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 1 |  |
+| 20 | Texto `<span class="lbl">` | 93.4×18.8 | Manrope 13px/18.9px 400 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Buscar persona |
+| 21 | ThemeToggle (frontend/src/components/ThemeToggle.jsx) `<button class="theme-toggle">` {"variant":"outline","size":"lg (36px)","role":"switch"} | 56×28 · radio full · borde 1 | Manrope 14px/20.3px 400 | bg: --neutral-bg (muted, neutral-bg) \| --disabled-bg; color: --ink (foreground, card-foreground); border: --border (border, input) \| --ring-surface; radius: rounded-full (full); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Tema oscuro |
+| 22 | Contenedor con caja (sin componente real identificado) `<span>` | 22×22 · radio 50 |  | bg: --surface (card, popover) \| --on-accent; ⚠ radius 50px sin token | 1 |  |
+| 23 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 2 |  |
+| 24 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 40×40 |  |  | 1 |  |
+| 25 | Button (frontend/src/components/ui/button.jsx) `<button class="icon-btn">` {"variant":"outline (size icon-lg)","size":"icon-lg"} | 40×40 · pad 1 6 1 6 · radio 8 · borde 1 | Manrope 14px/20.3px 400 | bg: --surface (card, popover) \| --on-accent; color: --accent (primary, ring) \| --focus-ring; border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default; ⚠ padding-top 1px sin token; ⚠ padding-bottom 1px sin token | 1 | Notificaciones (1 pendiente) |
+| 26 | Contenedor con caja (sin componente real identificado) `<i class="dot">` | 8×8 · radio 50 · borde 2 |  | bg: --highlight (highlight); border: --surface (card, popover) \| --on-accent; ⚠ radius 50px sin token | 1 |  |
+| 27 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
+| 28 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
+| 29 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | PD |
+| 30 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×375.9 · pad 20 0 48 0 |  |  | 1 |  |
+| 31 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 1216×18.8 · gap 6 |  |  | 1 | Migas de pan |
+| 32 | Texto `<a>` | 107.9×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Oferta académica |
+| 33 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
+| 34 | Texto `<span class="cur">` {"current":"page"} | 171.1×18.8 | Manrope 13px/18.9px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-13 (text-size-13) | 1 | Taller de Fotografía Cultural |
+| 35 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<header class="ph">` | 1216×57.9 · gap 16 |  |  | 1 |  |
+| 36 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<h1>` | 1216×33.6 · gap 8 | Sora 28px/33.6px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-page-title (text-size-page-title) | 1 | Taller de Fotografía Cultural |
+| 37 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<div class="desc">` | 1216×20.3 | Manrope 14px/20.3px 400 | color: --ink-soft (ink-soft); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Curso · 3 meses |
+| 38 | Card (frontend/src/components/Card.jsx) `<div class="card tcard">` | 1216×130.3 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 39 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<table class="rt">` | 1214×88.5 |  |  | 1 |  |
+| 40 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<thead>` | 1214×40 |  |  | 1 |  |
+| 41 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×40 |  |  | 1 |  |
+| 42 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 420×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
+| 43 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 88.6×24.4 · gap 6 |  |  | 1 |  |
+| 44 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 66.6×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Ciclo |
+| 45 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 3 |  |
+| 46 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button>` {"variant":"outline","size":"lg (36px)"} | 24×24 · pad 0 4 0 4 · gap 2 · radio 6 | Manrope 12px/17.4px 700 | color: --ink-faint (ink-faint) \| --tone-neutral-mark; radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default | 4 | Filtrar por Ciclo / Filtrar por Desde / Filtrar por Hasta / Filtrar por Estado |
+| 47 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 4 |  |
+| 48 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 272.1×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
+| 49 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.1×24.4 · gap 6 |  |  | 1 |  |
+| 50 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.1×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Desde |
+| 51 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 273.8×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
+| 52 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.9×24.4 · gap 6 |  |  | 1 |  |
+| 53 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.9×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Hasta |
+| 54 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 248.1×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
+| 55 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 80.2×24.4 · gap 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Estado |
+| 56 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tbody>` | 1214×48 |  |  | 1 |  |
+| 57 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×48 |  |  | 1 |  |
+| 58 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td class="first">` | 420×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 59 | Texto `<b>` | 83.5×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Verano 2027 |
+| 60 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 272.1×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 61 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 273.8×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 62 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 248.1×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 63 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill neutral">` {"tone":"neutral"} | 71×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --neutral-bg (muted, neutral-bg) \| --disabled-bg; color: --neutral-ink (neutral-ink) \| --pill-neutral-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Borrador |
+| 64 | Paginador (frontend/src/components/Paginador.jsx) `<div class="pager">` | 1214×39.8 · pad 10 16 10 16 · gap 12 · radio 12 · borde 1 0 0 0 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 65 | Texto `<span>` | 110.4×18.8 | Manrope 13px/18.9px 400 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Mostrando 1–1 de 1 |
+| 66 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 67 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |

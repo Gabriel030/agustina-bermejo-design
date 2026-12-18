@@ -1,0 +1,4554 @@
+[
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 29,
+  "path": "aprobaciones/oferta-academica",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorOfertaPorAprobar",
+  "file": "src/features/academic-structure/pages/DirectorOfertaPorAprobar.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "table/DataTable"
+  ],
+  "ui": [],
+  "loc": 102
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 30,
+  "path": "aprobaciones/oferta-academica/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorOfertaCicloDetalle",
+  "file": "src/features/academic-structure/pages/DirectorOfertaCicloDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "StickyActionBar",
+   "director/UnavailableRequestState",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 341
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 31,
+  "path": "gestion-academica",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoSubjects",
+  "file": "src/features/academic-structure/pages/AdministrativoSubjects.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 561
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 32,
+  "path": "gestion-academica/nueva",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoSubjectWizard",
+  "file": "src/features/academic-structure/pages/AdministrativoSubjectWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "select",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 711
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 33,
+  "path": "gestion-academica/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoSubjectWizard",
+  "file": "src/features/academic-structure/pages/AdministrativoSubjectWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "select",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 711
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 34,
+  "path": "gestion-academica/carreras/nueva",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CarreraWizard",
+  "file": "src/features/academic-structure/pages/CarreraWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 313
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 35,
+  "path": "gestion-academica/carreras/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CarreraDetalle",
+  "file": "src/features/academic-structure/pages/CarreraDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "native-select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 649
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 36,
+  "path": "gestion-academica/carreras/:id/editar",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CarreraEditarDatos",
+  "file": "src/features/academic-structure/pages/CarreraEditarDatos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 215
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 37,
+  "path": "gestion-academica/cursos/nueva",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CursoWizard",
+  "file": "src/features/academic-structure/pages/CursoWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "PreceptorMultiSelect",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 331
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 38,
+  "path": "gestion-academica/cursos/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CursoDetalle",
+  "file": "src/features/academic-structure/pages/CursoDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 303
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 39,
+  "path": "gestion-academica/cursos/:id/editar",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CursoEditarDatos",
+  "file": "src/features/academic-structure/pages/CursoEditarDatos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 239
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 40,
+  "path": "feriados",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoHolidays",
+  "file": "src/features/academic-structure/pages/AdministrativoHolidays.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "Notice",
+   "PageContainer"
+  ],
+  "ui": [
+   "button",
+   "sheet",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 237
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 41,
+  "path": "gestion-academica",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorSubjectReview",
+  "file": "src/features/academic-structure/pages/DirectorSubjectReview.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 170
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 42,
+  "path": "financiero/anios-lectivos",
+  "roles": [
+   "director"
+  ],
+  "module": "billing",
+  "element": "DirectorAniosLectivos",
+  "file": "src/features/academic-structure/pages/DirectorAniosLectivos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "native-select"
+  ],
+  "loc": 40
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 43,
+  "path": "preceptores",
+  "roles": [
+   "director",
+   "administrativo"
+  ],
+  "module": "",
+  "element": "PreceptorCoverage",
+  "file": "src/features/academic-structure/pages/PreceptorCoverage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 196
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 44,
+  "path": "oferta-academica",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorOfertaAcademica",
+  "file": "src/features/academic-structure/pages/PreceptorOfertaAcademica.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "tabs"
+  ],
+  "loc": 198
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 45,
+  "path": "oferta-academica/carreras/:programaId",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorDetalleCarrera",
+  "file": "src/features/academic-structure/pages/PreceptorDetalleCarrera.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 287
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 46,
+  "path": "oferta-academica/cursos/:cursoId",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorDetalleCurso",
+  "file": "src/features/academic-structure/pages/PreceptorDetalleCurso.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 253
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 47,
+  "path": "oferta-academica/calendario",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorCalendario",
+  "file": "src/features/academic-structure/pages/PreceptorCalendario.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "PageContainer"
+  ],
+  "ui": [
+   "input",
+   "native-select"
+  ],
+  "loc": 159
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 48,
+  "path": "oferta-academica/nuevo-ciclo",
+  "roles": [
+   "preceptor"
+  ],
+  "module": "",
+  "element": "PreceptorNuevoCiclo",
+  "file": "src/features/academic-structure/pages/PreceptorNuevoCiclo.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "native-select"
+  ],
+  "loc": 718
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 49,
+  "path": "periodos",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorPeriodos",
+  "file": "src/features/academic-structure/pages/PreceptorPeriodos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 151
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 50,
+  "path": "periodos/nuevo",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorPeriodoForm",
+  "file": "src/features/academic-structure/pages/PreceptorPeriodoForm.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "select",
+   "toast-store"
+  ],
+  "loc": 250
+ },
+ {
+  "feature": "academic-structure",
+  "routefile": "src/features/academic-structure/routes.jsx",
+  "line": 51,
+  "path": "periodos/:termId/editar",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorPeriodoForm",
+  "file": "src/features/academic-structure/pages/PreceptorPeriodoForm.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "select",
+   "toast-store"
+  ],
+  "loc": 250
+ },
+ {
+  "feature": "announcements",
+  "routefile": "src/features/announcements/routes.jsx",
+  "line": 13,
+  "path": "mis-comisiones/:sectionId",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "DocenteComisionDetalle",
+  "file": "src/features/announcements/pages/DocenteComisionDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 171
+ },
+ {
+  "feature": "announcements",
+  "routefile": "src/features/announcements/routes.jsx",
+  "line": 14,
+  "path": "mis-comisiones/:sectionId/avisos/nuevo",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "AvisoWizard",
+  "file": "src/features/announcements/pages/AvisoWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "StatusPill",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "dialog",
+   "toast-store"
+  ],
+  "loc": 231
+ },
+ {
+  "feature": "announcements",
+  "routefile": "src/features/announcements/routes.jsx",
+  "line": 15,
+  "path": "mis-comisiones/:sectionId/avisos/:avisoId/editar",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "AvisoEditar",
+  "file": "src/features/announcements/pages/AvisoEditar.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "checkbox",
+   "dialog",
+   "input",
+   "label",
+   "toast-store"
+  ],
+  "loc": 257
+ },
+ {
+  "feature": "announcements",
+  "routefile": "src/features/announcements/routes.jsx",
+  "line": 16,
+  "path": "oferta-academica/ciclos/:cycleId/comisiones/:sectionId/avisos",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "StaffSectionAnnouncements",
+  "file": "src/features/announcements/pages/StaffSectionAnnouncements.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "PageTitle",
+   "ProgressBar",
+   "Skeleton",
+   "StatusPill",
+   "charts",
+   "table/DataTable"
+  ],
+  "ui": [],
+  "loc": 141
+ },
+ {
+  "feature": "announcements",
+  "routefile": "src/features/announcements/routes.jsx",
+  "line": 17,
+  "path": "oferta-academica/ciclos/:cycleId/comisiones/:sectionId/avisos/:announcementId",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "StaffAnnouncementReaders",
+  "file": "src/features/announcements/pages/StaffAnnouncementReaders.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "PageTitle",
+   "Skeleton",
+   "TabCount",
+   "table/DataTable"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 154
+ },
+ {
+  "feature": "attendance",
+  "routefile": "src/features/attendance/routes.jsx",
+  "line": 10,
+  "path": "tomar-asistencia",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "DocenteTomarAsistencia",
+  "file": "src/features/attendance/pages/DocenteTomarAsistencia.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "dialog",
+   "dropdown-menu",
+   "input",
+   "label",
+   "select",
+   "tabs",
+   "textarea"
+  ],
+  "loc": 944
+ },
+ {
+  "feature": "attendance",
+  "routefile": "src/features/attendance/routes.jsx",
+  "line": 11,
+  "path": "solicitudes-de-asistencia",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "SolicitudesAsistencia",
+  "file": "src/features/attendance/pages/SolicitudesAsistencia.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 454
+ },
+ {
+  "feature": "attendance",
+  "routefile": "src/features/attendance/routes.jsx",
+  "line": 12,
+  "path": "asistencia/en-riesgo",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "AttendanceRiskListPage",
+  "file": "src/features/attendance/pages/AttendanceRiskListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "Notice",
+   "PageContainer",
+   "Paginador",
+   "charts/InfoTip",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "native-select"
+  ],
+  "loc": 255
+ },
+ {
+  "feature": "audit",
+  "routefile": "src/features/audit/routes.jsx",
+  "line": 8,
+  "path": "auditoria",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "AuditLogPage",
+  "file": "src/features/audit/pages/AuditLogPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 174
+ },
+ {
+  "feature": "audit",
+  "routefile": "src/features/audit/routes.jsx",
+  "line": 9,
+  "path": "auditoria",
+  "roles": [
+   "platform_admin"
+  ],
+  "module": "",
+  "element": "AuditLogPage",
+  "file": "src/features/audit/pages/AuditLogPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 174
+ },
+ {
+  "feature": "backups",
+  "routefile": "src/features/backups/routes.jsx",
+  "line": 8,
+  "path": "backups",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "BackupsPage",
+  "file": "src/features/backups/pages/BackupsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 80
+ },
+ {
+  "feature": "backups",
+  "routefile": "src/features/backups/routes.jsx",
+  "line": 9,
+  "path": "backups",
+  "roles": [
+   "platform_admin"
+  ],
+  "module": "",
+  "element": "BackupsPage",
+  "file": "src/features/backups/pages/BackupsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 80
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 42,
+  "path": "/terminos-pago-anual",
+  "roles": [],
+  "module": "",
+  "element": "AnnualTermsPage",
+  "file": "src/features/billing/annual-upfront/terms/AnnualTermsPage.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 66
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 43,
+  "path": "/terminos-pago-anual/:versionNumber",
+  "roles": [],
+  "module": "",
+  "element": "AnnualTermsPage",
+  "file": "src/features/billing/annual-upfront/terms/AnnualTermsPage.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 66
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 46,
+  "path": "pagos",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 47,
+  "path": "pagos/estado",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 48,
+  "path": "pagos/notas-de-credito",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 49,
+  "path": "pagos/curso/:enrollmentId",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 50,
+  "path": "pagos/carrera/:enrollmentId",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 51,
+  "path": "pagos/carrera/:enrollmentId/matricula-anticipada",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 52,
+  "path": "pagos/:invoiceId/seleccion",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 53,
+  "path": "pagos/:invoiceId/transferencia",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 54,
+  "path": "pagos/:invoiceId/online",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "RequiresConnection",
+  "file": "src/components/offline/RequiresConnection.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState"
+  ],
+  "ui": [],
+  "loc": 16
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 55,
+  "path": "facturacion",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "AdministrativoFacturacion",
+  "file": "src/features/billing/pages/AdministrativoFacturacion.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "table",
+   "tabs",
+   "toast-store",
+   "tooltip"
+  ],
+  "loc": 755
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 56,
+  "path": "simulador-de-cuota",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "FeeSimulatorPage",
+  "file": "src/features/billing/fee-simulator/FeeSimulatorPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "native-select"
+  ],
+  "loc": 120
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 57,
+  "path": "facturacion/alumnos/:studentId/cargar-comprobante",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "AdministrativoCargarComprobante",
+  "file": "src/features/billing/pages/AdministrativoCargarComprobante.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "tooltip"
+  ],
+  "loc": 365
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 58,
+  "path": "facturacion/cuotas/:invoiceId/nota-de-credito",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "CreateCreditNotePage",
+  "file": "src/features/billing/credit-notes/CreateCreditNotePage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper",
+   "StickyActionBar",
+   "charts/InfoTip"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 368
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 59,
+  "path": "alumnos/:id/reembolsos/nuevo",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "RequestRefundPage",
+  "file": "src/features/billing/refunds/RequestRefundPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "PageContainer",
+   "Skeleton",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "toast-store"
+  ],
+  "loc": 321
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 60,
+  "path": "alumnos/:id/descuentos/nuevo",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "GrantDiscountPage",
+  "file": "src/features/billing/discounts/GrantDiscountPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 268
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 61,
+  "path": "descuentos",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "DiscountsPage",
+  "file": "src/features/billing/discounts/DiscountsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "PageContainer"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 114
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 62,
+  "path": "descuentos/nuevo",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "DiscountDefinitionFormPage",
+  "file": "src/features/billing/discounts/DiscountDefinitionFormPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 316
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 63,
+  "path": "descuentos/promociones/nueva",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "DiscountDefinitionFormPage",
+  "file": "src/features/billing/discounts/DiscountDefinitionFormPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 316
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 64,
+  "path": "descuentos/:id",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "DiscountDefinitionDetailPage",
+  "file": "src/features/billing/discounts/DiscountDefinitionDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label"
+  ],
+  "loc": 149
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 65,
+  "path": "precios",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PricesPage",
+  "file": "src/features/billing/pricing/PricesPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 156
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 66,
+  "path": "precios/:priceId",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PriceDetailPage",
+  "file": "src/features/billing/pricing/PriceDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "table",
+   "toast-store"
+  ],
+  "loc": 219
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 67,
+  "path": "precios/:priceId/nueva-version",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "NewPriceVersionPage",
+  "file": "src/features/billing/pricing/NewPriceVersionPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "charts/InfoTip"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "select",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 305
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 68,
+  "path": "corridas-de-facturacion",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "BillingRunsPage",
+  "file": "src/features/billing/runs/BillingRunsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "PageContainer",
+   "TabCount"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 27
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 69,
+  "path": "emision-mensual",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "MonthlyRunPage",
+  "file": "src/features/billing/monthly-run/MonthlyRunPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 132
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 70,
+  "path": "emision-mensual/:runId/borradores",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "DraftInvoicesPage",
+  "file": "src/features/billing/monthly-run/DraftInvoicesPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "checkbox",
+   "table",
+   "toast-store"
+  ],
+  "loc": 295
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 71,
+  "path": "recordatorios-de-pago",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "ReminderSettingsPage",
+  "file": "src/features/billing/reminders/ReminderSettingsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 337
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 72,
+  "path": "recordatorios-de-pago/mails-simulados",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "SimulatedMailsPage",
+  "file": "src/features/billing/reminders/SimulatedMailsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "popover",
+   "sheet"
+  ],
+  "loc": 174
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 73,
+  "path": "medios-de-pago",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PaymentMethodsPage",
+  "file": "src/features/billing/payment-methods/PaymentMethodsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 68
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 74,
+  "path": "bloqueo-por-deuda",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DebtBlockRulesPage",
+  "file": "src/features/billing/debt-block/DebtBlockRulesPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChangesTable",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "checkbox",
+   "input",
+   "label",
+   "radio-group",
+   "switch",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 261
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 75,
+  "path": "terminos-del-pago-anual",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "AnnualTermsAdminPage",
+  "file": "src/features/billing/annual-upfront/terms/AnnualTermsAdminPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "table",
+   "tabs",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 162
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 76,
+  "path": "aprobaciones/facturacion",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "AuthorizationInboxPage",
+  "file": "src/features/billing/authorization/AuthorizationInboxPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatCard",
+   "charts/InfoTip",
+   "table/DataTable"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 186
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 77,
+  "path": "aprobaciones/facturacion/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "AuthorizationRequestDetailPage",
+  "file": "src/features/billing/authorization/AuthorizationRequestDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "label",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 316
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 78,
+  "path": "aprobaciones",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AuthorizationInboxPage",
+  "file": "src/features/billing/authorization/AuthorizationInboxPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatCard",
+   "charts/InfoTip",
+   "table/DataTable"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 186
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 79,
+  "path": "aprobaciones/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AuthorizationRequestDetailPage",
+  "file": "src/features/billing/authorization/AuthorizationRequestDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "label",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 316
+ },
+ {
+  "feature": "billing",
+  "routefile": "src/features/billing/routes.jsx",
+  "line": 80,
+  "path": "financiero",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "FinancialDashboardPage",
+  "file": "src/features/billing/dashboard/FinancialDashboardPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "label",
+   "native-select",
+   "popover",
+   "select",
+   "table",
+   "tabs",
+   "toast-store",
+   "toggle-group"
+  ],
+  "loc": 335
+ },
+ {
+  "feature": "broadcasts",
+  "routefile": "src/features/broadcasts/routes.jsx",
+  "line": 10,
+  "path": "comunicaciones",
+  "roles": [
+   "director",
+   "administrativo"
+  ],
+  "module": "",
+  "element": "BroadcastListPage",
+  "file": "src/features/broadcasts/pages/BroadcastListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 109
+ },
+ {
+  "feature": "broadcasts",
+  "routefile": "src/features/broadcasts/routes.jsx",
+  "line": 11,
+  "path": "comunicaciones/:broadcastId",
+  "roles": [
+   "director",
+   "administrativo"
+  ],
+  "module": "",
+  "element": "BroadcastDetailPage",
+  "file": "src/features/broadcasts/pages/BroadcastDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Paginador",
+   "ProgressBar",
+   "Skeleton",
+   "StatCard",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 153
+ },
+ {
+  "feature": "crm",
+  "routefile": "src/features/crm/routes.jsx",
+  "line": 12,
+  "path": "crm/interesados",
+  "roles": [],
+  "module": "",
+  "element": "Interesados",
+  "file": "src/features/crm/pages/Interesados.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "label",
+   "native-select"
+  ],
+  "loc": 225
+ },
+ {
+  "feature": "crm",
+  "routefile": "src/features/crm/routes.jsx",
+  "line": 13,
+  "path": "crm/mis-tareas",
+  "roles": [],
+  "module": "",
+  "element": "MisTareas",
+  "file": "src/features/crm/pages/MisTareas.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "checkbox",
+   "toast-store"
+  ],
+  "loc": 121
+ },
+ {
+  "feature": "data-import",
+  "routefile": "src/features/data-import/routes.jsx",
+  "line": 12,
+  "path": "importacion-inicial",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DataImportListPage",
+  "file": "src/features/data-import/pages/DataImportListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 83
+ },
+ {
+  "feature": "data-import",
+  "routefile": "src/features/data-import/routes.jsx",
+  "line": 13,
+  "path": "importacion-inicial/nueva",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DataImportNewPage",
+  "file": "src/features/data-import/pages/DataImportNewPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 56
+ },
+ {
+  "feature": "data-import",
+  "routefile": "src/features/data-import/routes.jsx",
+  "line": 14,
+  "path": "importacion-inicial/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DataImportDetailPage",
+  "file": "src/features/data-import/pages/DataImportDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper"
+  ],
+  "ui": [],
+  "loc": 72
+ },
+ {
+  "feature": "data-import",
+  "routefile": "src/features/data-import/routes.jsx",
+  "line": 15,
+  "path": "importacion-inicial/:id/deshacer",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DataImportRollbackPage",
+  "file": "src/features/data-import/pages/DataImportRollbackPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 146
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 28,
+  "path": "/catalogo",
+  "roles": [],
+  "module": "",
+  "element": "Catalogo",
+  "file": "src/features/enrollment/pages/Catalogo.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Breadcrumb",
+   "PageContainer"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 67
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 29,
+  "path": "/catalogo/carreras/:id",
+  "roles": [],
+  "module": "",
+  "element": "DetalleCarrera",
+  "file": "src/features/enrollment/pages/DetalleCarrera.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card"
+  ],
+  "ui": [],
+  "loc": 137
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 30,
+  "path": "/catalogo/carreras/:id/inscribirme",
+  "roles": [],
+  "module": "",
+  "element": "InscripcionCarrera",
+  "file": "src/features/enrollment/pages/InscripcionCarrera.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [],
+  "ui": [],
+  "loc": 36
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 31,
+  "path": "/catalogo/cursos/:id",
+  "roles": [],
+  "module": "",
+  "element": "DetalleCurso",
+  "file": "src/features/enrollment/pages/DetalleCurso.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card"
+  ],
+  "ui": [],
+  "loc": 123
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 32,
+  "path": "/catalogo/cursos/:id/inscribirme",
+  "roles": [],
+  "module": "",
+  "element": "InscripcionCurso",
+  "file": "src/features/enrollment/pages/InscripcionCurso.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [],
+  "ui": [],
+  "loc": 29
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 33,
+  "path": "/mis-solicitudes",
+  "roles": [],
+  "module": "",
+  "element": "Navigate",
+  "file": "",
+  "redirect": true,
+  "kind": "shared",
+  "comps": [],
+  "ui": [],
+  "loc": 0
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 34,
+  "path": "/mis-solicitudes/:id",
+  "roles": [],
+  "module": "",
+  "element": "DetalleSolicitud",
+  "file": "src/features/enrollment/pages/DetalleSolicitud.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "dialog"
+  ],
+  "loc": 323
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 37,
+  "path": "alumnos",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "PadronAlumnos",
+  "file": "src/features/identity/pages/PadronAlumnos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "CohortCode",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "native-select"
+  ],
+  "loc": 362
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 38,
+  "path": "alumnos/:id/inscribir",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "InscribirAlumno",
+  "file": "src/features/enrollment/pages/InscribirAlumno.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChangesTable",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "tabs"
+  ],
+  "loc": 442
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 39,
+  "path": "solicitudes-de-ingreso",
+  "roles": [
+   "preceptor",
+   "administrativo"
+  ],
+  "module": "",
+  "element": "SolicitudesDeIngreso",
+  "file": "src/features/enrollment/pages/SolicitudesDeIngreso.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "TabCount",
+   "table/ColumnFilter",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "tooltip"
+  ],
+  "loc": 397
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 40,
+  "path": "solicitudes-de-ingreso/:id",
+  "roles": [
+   "preceptor",
+   "administrativo"
+  ],
+  "module": "",
+  "element": "SolicitudDeIngresoDetalle",
+  "file": "src/features/enrollment/pages/SolicitudDeIngresoDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "LoadErrorState",
+   "ModalMotivo",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "StickyActionBar",
+   "director/UnavailableRequestState"
+  ],
+  "ui": [
+   "button",
+   "checkbox",
+   "label",
+   "toast-store"
+  ],
+  "loc": 501
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 41,
+  "path": "inscripciones/listas-de-espera",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "ListasDeEspera",
+  "file": "src/features/enrollment/pages/ListasDeEspera.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "select"
+  ],
+  "loc": 205
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 42,
+  "path": "inscripciones/listas-de-espera/:kind/:id",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "ListaDeEsperaDetalle",
+  "file": "src/features/enrollment/pages/ListaDeEsperaDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatCard",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "tabs"
+  ],
+  "loc": 269
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 43,
+  "path": "listas-de-espera",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "Navigate",
+  "file": "",
+  "redirect": true,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 0
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 44,
+  "path": "listas-de-espera/:kind/:id",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "LegacyWaitlistDetailRedirect",
+  "file": "src/features/enrollment/components/LegacyWaitlistDetailRedirect.jsx",
+  "redirect": true,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 7
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 45,
+  "path": "mis-cursos",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "AlumnoMisCursos",
+  "file": "src/features/enrollment/pages/AlumnoMisCursos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "ProgressBar",
+   "Skeleton",
+   "StatusPill",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 131
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 46,
+  "path": "mis-cursos/:id",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "StudentCourseDetail",
+  "file": "src/features/enrollment/pages/StudentCourseDetail.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 98
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 47,
+  "path": "reuniones-informativas",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "ReunionesInformativas",
+  "file": "src/features/enrollment/pages/ReunionesInformativas.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [],
+  "loc": 40
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 48,
+  "path": "mis-carreras",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "AlumnoMisCarreras",
+  "file": "src/features/workspace/pages/AlumnoMisCarreras.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "CohortCode",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "ProgressBar",
+   "Skeleton",
+   "Stagger",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "select",
+   "tabs"
+  ],
+  "loc": 221
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 49,
+  "path": "mis-carreras/materias/:id",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "AlumnoMateriaDetalle",
+  "file": "src/features/workspace/pages/AlumnoMateriaDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 238
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 50,
+  "path": "aprobaciones/excepciones",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorAprobacionesExcepciones",
+  "file": "src/features/enrollment/pages/DirectorAprobacionesExcepciones.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BandejaTramites",
+   "PageContainer",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 56
+ },
+ {
+  "feature": "enrollment",
+  "routefile": "src/features/enrollment/routes.jsx",
+  "line": 51,
+  "path": "aprobaciones/excepciones/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorExcepcionDetalle",
+  "file": "src/features/enrollment/pages/DirectorExcepcionDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "director/ModalAprobacion",
+   "director/UnavailableRequestState"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 154
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 17,
+  "path": "mesas-de-examen",
+  "roles": [
+   "preceptor"
+  ],
+  "module": "",
+  "element": "PreceptorMesaExamen",
+  "file": "src/features/evaluation/pages/PreceptorMesaExamen.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "command",
+   "dialog",
+   "popover",
+   "select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 425
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 18,
+  "path": "mesas-de-examen",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "PreceptorMesaExamen",
+  "file": "src/features/evaluation/pages/PreceptorMesaExamen.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "command",
+   "dialog",
+   "popover",
+   "select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 425
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 19,
+  "path": "mesas-de-examen",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "PreceptorMesaExamen",
+  "file": "src/features/evaluation/pages/PreceptorMesaExamen.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "command",
+   "dialog",
+   "popover",
+   "select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 425
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 20,
+  "path": "mesas-de-examen",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "PreceptorMesaExamen",
+  "file": "src/features/evaluation/pages/PreceptorMesaExamen.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "command",
+   "dialog",
+   "popover",
+   "select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 425
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 21,
+  "path": "mesas-de-examen/nuevo",
+  "roles": [
+   "preceptor"
+  ],
+  "module": "",
+  "element": "NuevoLlamadoMesa",
+  "file": "src/features/evaluation/pages/NuevoLlamadoMesa.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 171
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 22,
+  "path": "mesas-de-examen/nuevo",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "NuevoLlamadoMesa",
+  "file": "src/features/evaluation/pages/NuevoLlamadoMesa.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 171
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 23,
+  "path": "mesas-de-examen/nuevo",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "NuevoLlamadoMesa",
+  "file": "src/features/evaluation/pages/NuevoLlamadoMesa.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 171
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 24,
+  "path": "mesas-de-examen/nuevo",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "NuevoLlamadoMesa",
+  "file": "src/features/evaluation/pages/NuevoLlamadoMesa.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "Stepper",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 171
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 25,
+  "path": "mis-comisiones/:sectionId/cierre",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "DocenteClosureSheet",
+  "file": "src/features/evaluation/pages/DocenteClosureSheet.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 154
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 26,
+  "path": "cierre-de-comision/:sectionId",
+  "roles": [
+   "preceptor"
+  ],
+  "module": "",
+  "element": "StaffClosureSheet",
+  "file": "src/features/evaluation/pages/StaffClosureSheet.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BackLink",
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "PageTitle",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "toast-store"
+  ],
+  "loc": 180
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 27,
+  "path": "cierre-de-comision/:sectionId",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "StaffClosureSheet",
+  "file": "src/features/evaluation/pages/StaffClosureSheet.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BackLink",
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "PageTitle",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "toast-store"
+  ],
+  "loc": 180
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 28,
+  "path": "cierre-de-comision/:sectionId",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "StaffClosureSheet",
+  "file": "src/features/evaluation/pages/StaffClosureSheet.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BackLink",
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "PageTitle",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "toast-store"
+  ],
+  "loc": 180
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 29,
+  "path": "cierres-de-comision",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "ClosureListPage",
+  "file": "src/features/evaluation/pages/ClosureListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "charts/InfoTip",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "native-select"
+  ],
+  "loc": 152
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 30,
+  "path": "cierres-de-comision",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "ClosureListPage",
+  "file": "src/features/evaluation/pages/ClosureListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "Paginador",
+   "charts/InfoTip",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "native-select"
+  ],
+  "loc": 152
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 31,
+  "path": "esquemas-evaluacion",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorEsquemasEvaluacion",
+  "file": "src/features/evaluation/pages/DirectorEsquemasEvaluacion.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input"
+  ],
+  "loc": 174
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 32,
+  "path": "revisar-configuracion/:sectionId",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorRevisarConfiguracion",
+  "file": "src/features/evaluation/pages/DirectorRevisarConfiguracion.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "director/ModalAprobacion",
+   "director/UnavailableRequestState"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 264
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 33,
+  "path": "aprobaciones/configuracion-evaluacion",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorAprobacionesConfigEvaluacion",
+  "file": "src/features/evaluation/pages/DirectorAprobacionesConfigEvaluacion.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BandejaTramites",
+   "PageContainer",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 66
+ },
+ {
+  "feature": "evaluation",
+  "routefile": "src/features/evaluation/routes.jsx",
+  "line": 34,
+  "path": "oferta-academica/ciclos/:cycleId/comisiones/:sectionId/notas",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorSectionGrades",
+  "file": "src/features/evaluation/pages/DirectorSectionGrades.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "PageContainer"
+  ],
+  "ui": [],
+  "loc": 33
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 19,
+  "path": "/verificar/:code",
+  "roles": [],
+  "module": "",
+  "element": "VerifyCertificate",
+  "file": "src/features/graduation/certificates/pages/VerifyCertificate.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "Card",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 178
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 22,
+  "path": "mis-certificados",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "MyCertificates",
+  "file": "src/features/graduation/certificates/pages/MyCertificates.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "dialog"
+  ],
+  "loc": 180
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 23,
+  "path": "aprobaciones/egresos",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorAprobacionesEgresos",
+  "file": "src/features/graduation/pages/DirectorAprobacionesEgresos.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BandejaTramites",
+   "PageContainer",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 53
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 24,
+  "path": "aprobaciones/egresos/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorEgresoDetalle",
+  "file": "src/features/graduation/pages/DirectorEgresoDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatCard",
+   "StatusPill",
+   "director/ModalAprobacion",
+   "director/UnavailableRequestState"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 221
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 25,
+  "path": "aprobaciones/excepciones-por-reclamo",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorCertificateExceptions",
+  "file": "src/features/graduation/certificate-exceptions/pages/DirectorCertificateExceptions.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 98
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 26,
+  "path": "aprobaciones/excepciones-por-reclamo/:id",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "CertificateExceptionDetail",
+  "file": "src/features/graduation/certificate-exceptions/pages/CertificateExceptionDetail.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "Notice",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 202
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 27,
+  "path": "constancias",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "StaffRegularCertificates",
+  "file": "src/features/graduation/certificates/pages/StaffRegularCertificates.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "ModalMotivo",
+   "PageContainer",
+   "StatusPill",
+   "TabCount",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "dropdown-menu",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 442
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 28,
+  "path": "constancias/excepciones/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "CertificateExceptionDetail",
+  "file": "src/features/graduation/certificate-exceptions/pages/CertificateExceptionDetail.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ConfirmActionDialog",
+   "EmptyState",
+   "Notice",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 202
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 29,
+  "path": "constancias-por-excepcion",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "EmitDebtException",
+  "file": "src/features/graduation/debt-exceptions/pages/EmitDebtException.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChoiceChip",
+   "Notice",
+   "PageContainer"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "label",
+   "select",
+   "textarea",
+   "toast-store"
+  ],
+  "loc": 212
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 30,
+  "path": "egresos",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "StaffGraduationCertificates",
+  "file": "src/features/graduation/certificates/pages/StaffGraduationCertificates.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer",
+   "Paginador",
+   "TabCount"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "tabs"
+  ],
+  "loc": 215
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 31,
+  "path": "plantilla-de-certificados",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "CertificateTemplateEditor",
+  "file": "src/features/graduation/certificates/pages/CertificateTemplateEditor.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "PageContainer"
+  ],
+  "ui": [
+   "label",
+   "native-select",
+   "tabs"
+  ],
+  "loc": 64
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 32,
+  "path": "firmantes",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "CertificateSignatories",
+  "file": "src/features/graduation/signatories/pages/CertificateSignatories.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 124
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 33,
+  "path": "egresos-por-verificar",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoEgresosPorVerificar",
+  "file": "src/features/graduation/pages/AdministrativoEgresosPorVerificar.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "BandejaTramites",
+   "PageContainer",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 69
+ },
+ {
+  "feature": "graduation",
+  "routefile": "src/features/graduation/routes.jsx",
+  "line": 34,
+  "path": "egresos-por-verificar/:id",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoEgresoDetalle",
+  "file": "src/features/graduation/pages/AdministrativoEgresoDetalle.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ModalMotivo",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "director/UnavailableRequestState"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 207
+ },
+ {
+  "feature": "help",
+  "routefile": "src/features/help/routes.jsx",
+  "line": 6,
+  "path": "/ayuda",
+  "roles": [],
+  "module": "",
+  "element": "HelpPage",
+  "file": "src/features/help/pages/HelpPage.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Buscador",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "switch"
+  ],
+  "loc": 164
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 22,
+  "path": "/login",
+  "roles": [],
+  "module": "",
+  "element": "Login",
+  "file": "src/features/identity/pages/Login.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Notice"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "password-input"
+  ],
+  "loc": 217
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 23,
+  "path": "/registrarse",
+  "roles": [],
+  "module": "",
+  "element": "Registrarse",
+  "file": "src/features/identity/pages/Registrarse.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Notice"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "password-input"
+  ],
+  "loc": 302
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 24,
+  "path": "/olvide-mi-contrasena",
+  "roles": [],
+  "module": "",
+  "element": "ForgotPassword",
+  "file": "src/features/identity/pages/ForgotPassword.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Notice"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "password-input"
+  ],
+  "loc": 267
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 25,
+  "path": "/activar",
+  "roles": [],
+  "module": "",
+  "element": "ActivateAccount",
+  "file": "src/features/identity/pages/ActivateAccount.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Notice",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 386
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 26,
+  "path": "/verificar-email",
+  "roles": [],
+  "module": "",
+  "element": "VerificacionEmail",
+  "file": "src/features/identity/pages/VerificacionEmail.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card"
+  ],
+  "ui": [],
+  "loc": 83
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 27,
+  "path": "/revisar-cambio-email",
+  "roles": [],
+  "module": "",
+  "element": "ReviewEmailChangePage",
+  "file": "src/features/identity/pages/ReviewEmailChangePage.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 303
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 28,
+  "path": "/cancelar-cambio-email",
+  "roles": [],
+  "module": "",
+  "element": "ReviewEmailChangePage",
+  "file": "src/features/identity/pages/ReviewEmailChangePage.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 303
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 29,
+  "path": "/baja",
+  "roles": [],
+  "module": "",
+  "element": "BajaComunicaciones",
+  "file": "src/features/identity/pages/BajaComunicaciones.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card",
+   "Notice"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 101
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 30,
+  "path": "/no-autorizado",
+  "roles": [],
+  "module": "",
+  "element": "NoAutorizado",
+  "file": "src/pages/NoAutorizado.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "Card"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 18
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 31,
+  "path": "/legal/terminos",
+  "roles": [],
+  "module": "",
+  "element": "TermsPage",
+  "file": "src/features/identity/legal/LegalDocumentPage.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "Card",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 62
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 32,
+  "path": "/legal/privacidad",
+  "roles": [],
+  "module": "",
+  "element": "PrivacyPage",
+  "file": "src/features/identity/legal/LegalDocumentPage.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "Card",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 62
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 33,
+  "path": "/confirmar-responsable",
+  "roles": [],
+  "module": "",
+  "element": "ConfirmarResponsable",
+  "file": "src/features/identity/pages/ConfirmarResponsable.jsx",
+  "redirect": false,
+  "kind": "public",
+  "comps": [
+   "AuthCardTitle",
+   "Card"
+  ],
+  "ui": [],
+  "loc": 69
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 35,
+  "path": "/perfil",
+  "roles": [],
+  "module": "",
+  "element": "MiPerfil",
+  "file": "src/features/identity/pages/MiPerfil.jsx",
+  "redirect": false,
+  "kind": "shared",
+  "comps": [
+   "Card",
+   "DocumentField",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "select",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 663
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 37,
+  "path": "personal",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "GestionPersonal",
+  "file": "src/features/identity/pages/GestionPersonal.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 201
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 38,
+  "path": "personal/:id",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "LegajoPersonal",
+  "file": "src/features/identity/pages/LegajoPersonal.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "toast-store"
+  ],
+  "loc": 279
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 39,
+  "path": "alumnos/:id",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "LegajoAlumno",
+  "file": "src/features/identity/pages/LegajoAlumno.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "LoadErrorState",
+   "ModalMotivo",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "toast-store"
+  ],
+  "loc": 230
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 40,
+  "path": "alumnos/nuevo",
+  "roles": [
+   "preceptor",
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "NuevoAlumno",
+  "file": "src/features/identity/pages/NuevoAlumno.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "Notice",
+   "PageContainer",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "toast-store"
+  ],
+  "loc": 291
+ },
+ {
+  "feature": "identity",
+  "routefile": "src/features/identity/routes.jsx",
+  "line": 41,
+  "path": "opciones",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "Navigate",
+  "file": "",
+  "redirect": true,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 0
+ },
+ {
+  "feature": "informative-sessions",
+  "routefile": "src/features/informative-sessions/routes.jsx",
+  "line": 11,
+  "path": "reuniones-informativas",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "InformativeSessionsManagement",
+  "file": "src/features/informative-sessions/pages/InformativeSessionsManagement.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 123
+ },
+ {
+  "feature": "institution",
+  "routefile": "src/features/institution/routes.jsx",
+  "line": 9,
+  "path": "ajustes-del-instituto",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorInstitutionSettings",
+  "file": "src/features/institution/pages/DirectorInstitutionSettings.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "ChangesTable",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "Stepper",
+   "StickyActionBar",
+   "charts/InfoTip"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "switch",
+   "toast-store"
+  ],
+  "loc": 311
+ },
+ {
+  "feature": "institution",
+  "routefile": "src/features/institution/routes.jsx",
+  "line": 10,
+  "path": "whatsapp",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "WhatsAppApiPage",
+  "file": "src/features/institution/whatsapp/WhatsAppApiPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton",
+   "TabCount"
+  ],
+  "ui": [
+   "tabs",
+   "tooltip"
+  ],
+  "loc": 109
+ },
+ {
+  "feature": "notifications",
+  "routefile": "src/features/notifications/routes.jsx",
+  "line": 15,
+  "path": "comunicaciones/nuevo",
+  "roles": [
+   "administrativo",
+   "director"
+  ],
+  "module": "",
+  "element": "BroadcastWizard",
+  "file": "src/features/broadcasts/pages/BroadcastWizard.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "Notice",
+   "PageContainer",
+   "PageTitle",
+   "Stepper"
+  ],
+  "ui": [
+   "button",
+   "dialog",
+   "toast-store"
+  ],
+  "loc": 237
+ },
+ {
+  "feature": "notifications",
+  "routefile": "src/features/notifications/routes.jsx",
+  "line": 16,
+  "path": "invitaciones",
+  "roles": [],
+  "module": "",
+  "element": "InvitationWaveListPage",
+  "file": "src/features/notifications/invitation-waves/pages/InvitationWaveListPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Paginador",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 120
+ },
+ {
+  "feature": "notifications",
+  "routefile": "src/features/notifications/routes.jsx",
+  "line": 17,
+  "path": "invitaciones/nueva",
+  "roles": [],
+  "module": "",
+  "element": "InvitationWaveCreatePage",
+  "file": "src/features/notifications/invitation-waves/pages/InvitationWaveCreatePage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 83
+ },
+ {
+  "feature": "notifications",
+  "routefile": "src/features/notifications/routes.jsx",
+  "line": 18,
+  "path": "invitaciones/:waveId",
+  "roles": [],
+  "module": "",
+  "element": "InvitationWaveDetailPage",
+  "file": "src/features/notifications/invitation-waves/pages/InvitationWaveDetailPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "KpiFilterChip",
+   "KpiSegmentedGroup",
+   "LoadErrorState",
+   "PageContainer",
+   "PageTitle",
+   "Paginador",
+   "Skeleton"
+  ],
+  "ui": [],
+  "loc": 196
+ },
+ {
+  "feature": "notifications",
+  "routefile": "src/features/notifications/routes.jsx",
+  "line": 19,
+  "path": "invitaciones/:waveId/vista-previa",
+  "roles": [],
+  "module": "",
+  "element": "InvitationWavePreviewPage",
+  "file": "src/features/notifications/invitation-waves/pages/InvitationWavePreviewPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Paginador",
+   "Skeleton",
+   "StatCard",
+   "StatusPill",
+   "StickyActionBar"
+  ],
+  "ui": [
+   "button",
+   "tabs"
+  ],
+  "loc": 182
+ },
+ {
+  "feature": "permissions",
+  "routefile": "src/features/permissions/routes.jsx",
+  "line": 7,
+  "path": "permisos",
+  "roles": [
+   "director",
+   "subdirector"
+  ],
+  "module": "",
+  "element": "PermissionsPage",
+  "file": "src/features/permissions/pages/PermissionsPage.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill"
+  ],
+  "ui": [
+   "button",
+   "tabs",
+   "toast-store",
+   "tooltip"
+  ],
+  "loc": 305
+ },
+ {
+  "feature": "platform",
+  "routefile": "src/features/platform/routes.jsx",
+  "line": 10,
+  "path": "inicio",
+  "roles": [
+   "platform_admin"
+  ],
+  "module": "",
+  "element": "Navigate",
+  "file": "",
+  "redirect": true,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 0
+ },
+ {
+  "feature": "platform",
+  "routefile": "src/features/platform/routes.jsx",
+  "line": 11,
+  "path": "modulos",
+  "roles": [
+   "platform_admin"
+  ],
+  "module": "",
+  "element": "ModulosPlataforma",
+  "file": "src/features/platform/pages/ModulosPlataforma.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "PageContainer",
+   "Skeleton"
+  ],
+  "ui": [],
+  "loc": 100
+ },
+ {
+  "feature": "platform",
+  "routefile": "src/features/platform/routes.jsx",
+  "line": 12,
+  "path": "primer-director",
+  "roles": [
+   "platform_admin"
+  ],
+  "module": "",
+  "element": "PrimerDirector",
+  "file": "src/features/platform/pages/PrimerDirector.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "PageContainer",
+   "StatusPill"
+  ],
+  "ui": [],
+  "loc": 156
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 18,
+  "path": "inicio",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "AlumnoInicio",
+  "file": "src/features/workspace/pages/AlumnoInicio.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "LoadErrorState",
+   "Notice",
+   "PageContainer",
+   "Skeleton",
+   "StatusPill",
+   "offline/StaleStamp"
+  ],
+  "ui": [
+   "button",
+   "tooltip"
+  ],
+  "loc": 311
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 19,
+  "path": "calendario",
+  "roles": [
+   "alumno"
+  ],
+  "module": "",
+  "element": "AlumnoCalendario",
+  "file": "src/features/workspace/pages/AlumnoCalendario.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "PageContainer"
+  ],
+  "ui": [
+   "button"
+  ],
+  "loc": 158
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 20,
+  "path": "inicio",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorInicio",
+  "file": "src/features/workspace/pages/StaffHome.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 25
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 21,
+  "path": "inicio",
+  "roles": [
+   "administrativo"
+  ],
+  "module": "",
+  "element": "AdministrativoInicio",
+  "file": "src/features/workspace/pages/StaffHome.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 25
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 22,
+  "path": "inicio",
+  "roles": [
+   "subdirector"
+  ],
+  "module": "",
+  "element": "SubdirectorInicio",
+  "file": "src/features/workspace/pages/StaffHome.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 25
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 23,
+  "path": "inicio",
+  "roles": [
+   "preceptor"
+  ],
+  "module": "",
+  "element": "PreceptorInicio",
+  "file": "src/features/workspace/pages/StaffHome.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 25
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 24,
+  "path": "inicio",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "DocenteInicio",
+  "file": "src/features/workspace/pages/StaffHome.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [],
+  "ui": [],
+  "loc": 25
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 25,
+  "path": "mis-comisiones",
+  "roles": [
+   "docente"
+  ],
+  "module": "",
+  "element": "DocenteMisComisiones",
+  "file": "src/features/workspace/pages/DocenteMisComisiones.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "StatusPill",
+   "TabCount",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "input",
+   "tabs"
+  ],
+  "loc": 244
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 26,
+  "path": "oferta-academica/ciclos/:cycleId/comisiones/:sectionId/inscriptos",
+  "roles": [
+   "preceptor",
+   "director"
+  ],
+  "module": "",
+  "element": "StaffSectionRoster",
+  "file": "src/features/workspace/pages/StaffSectionRoster.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Breadcrumb",
+   "Buscador",
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "PageTitle",
+   "ProgressBar",
+   "Skeleton",
+   "Stagger",
+   "StatCard",
+   "StatusPill",
+   "table/DataTable"
+  ],
+  "ui": [
+   "button",
+   "tooltip"
+  ],
+  "loc": 243
+ },
+ {
+  "feature": "workspace",
+  "routefile": "src/features/workspace/routes.jsx",
+  "line": 27,
+  "path": "aprobaciones",
+  "roles": [
+   "director"
+  ],
+  "module": "",
+  "element": "DirectorAprobaciones",
+  "file": "src/features/workspace/pages/DirectorAprobaciones.jsx",
+  "redirect": false,
+  "kind": "role",
+  "comps": [
+   "Card",
+   "EmptyState",
+   "PageContainer",
+   "Skeleton",
+   "StatCard"
+  ],
+  "ui": [],
+  "loc": 205
+ }
+]

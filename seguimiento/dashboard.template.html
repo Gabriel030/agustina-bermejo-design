@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alineación de UI: seguimiento</title>
+<meta name="claude:search" content="Tablero de seguimiento del plan de alineación de las pantallas de la app con el criterio de consistencia. Muestra avance global y por ola, pantallas conformes por rol y por criterio, decisiones pendientes, agentes activos y la tendencia diaria. Tablero de control, scorecard, claro y oscuro.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16202a;--soft:#52606d;--faint:#7b8794;--line:#e1e5ea;--acc:#0b7285;--acc2:#b45309;--ok:#2f855a;--warn:#b7791f;--bad:#c53030;--neu:#cbd2d9}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e8edf2;--soft:#aab4bf;--faint:#7f8b97;--line:#2a3541;--acc:#4fb3c6;--acc2:#e0a45a;--ok:#5cc08a;--warn:#e0b04f;--bad:#f08a8a;--neu:#3a4654}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:0 0 10px}.sub{color:var(--soft);margin:0 0 16px}
+.grid{display:grid;gap:12px}.k4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.k2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.big{font-size:30px;font-weight:700;line-height:1.1}.lab{font-size:12px;color:var(--soft);font-weight:600}.cap{font-size:12px;color:var(--faint);margin-top:4px}
+.bar{height:10px;background:var(--neu);border-radius:5px;overflow:hidden;display:flex;gap:2px}.bar i{display:block;height:100%}
+.row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.row .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-size:12px}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:600;background:var(--neu);color:var(--ink)}
+.p-ok{background:color-mix(in srgb,var(--ok) 25%,transparent)}.p-warn{background:color-mix(in srgb,var(--warn) 28%,transparent)}.p-bad{background:color-mix(in srgb,var(--bad) 25%,transparent)}
+.heat{display:grid;grid-template-columns:repeat(13,12px);gap:2px}.heat b{width:12px;height:12px;border-radius:2px;display:block}
+.c{background:var(--ok)}.d{background:var(--bad)}.v{background:var(--neu)}.n{background:transparent;border:1px solid var(--neu)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:6px 0}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--x)}
+svg text{fill:var(--soft);font-size:11px}.how{font-size:12px;color:var(--soft)}code{background:var(--bg);padding:1px 5px;border-radius:4px}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Alineación de UI con el criterio de consistencia</h1>
+<p class="sub" id="sub"></p>
+<div class="grid k4" id="kpis"></div>
+<div class="grid k2" style="margin-top:12px">
+<div class="card"><h2>Avance por ola (ponderado por tamaño)</h2><div id="olas"></div></div>
+<div class="card"><h2>Tendencia diaria</h2><div id="tend"></div></div>
+<div class="card"><h2>Pantallas por rol (celdas aplicables)</h2><div class="leg"><span style="--x:var(--ok)">conforme</span><span style="--x:var(--bad)">divergente</span><span style="--x:var(--neu)">no verificado</span></div><div id="roles"></div></div>
+<div class="card"><h2>Por criterio</h2><div class="leg"><span style="--x:var(--ok)">conforme</span><span style="--x:var(--bad)">divergente</span><span style="--x:var(--neu)">no verificado</span></div><div id="crit"></div></div>
+</div>
+<div class="grid k2" style="margin-top:12px">
+<div class="card"><h2>Decisiones pendientes de Gabriel</h2><div id="dec"></div></div>
+<div class="card"><h2>Componentes, PR y agentes</h2><div id="comp"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Tareas</h2><div id="tareas"></div></div>
+<div class="card" style="margin-top:12px"><details><summary>Matriz de pantallas (106 filas, 13 criterios)</summary><div class="leg"><span style="--x:var(--ok)">conforme</span><span style="--x:var(--bad)">divergente</span><span style="--x:var(--neu)">no verificado</span><span style="--x:transparent">no aplica (hueco)</span></div><div id="matriz"></div><p class="how">Orden de las 13 columnas: <span id="ord"></span></p></details></div>
+<div class="card" style="margin-top:12px"><h2>Cómo refrescar</h2><p class="how">En la carpeta de diseño: <code>node seguimiento/progreso.mjs</code> (lee GitHub con gh y regenera progreso.json, progreso.md, la matriz, el historial y dashboard.html) y volver a publicar el archivo; pasos exactos en <code>seguimiento/publicar-dashboard.md</code>. Los datos de esta página son los del momento de generación.</p></div>
+</main>
+<script id="d" type="application/json">__DATOS__</script>
+<script>
+const D=JSON.parse(document.getElementById('d').textContent)
+const $=(i)=>document.getElementById(i)
+const f=(n)=>String(n).replace('.',',')
+$('sub').textContent='Generado '+D.generado.slice(0,16).replace('T',' ')+' UTC. Repo '+D.repo+' (tracker #2130).'
+const T=D.tareas_resumen,C=D.celdas
+const kp=(l,v,c)=>`<div class="card"><div class="lab">${l}</div><div class="big">${v}</div><div class="cap">${c}</div></div>`
+$('kpis').innerHTML=kp('Avance global de tareas',f(T.global_pct)+' %','Ponderado S=1, M=3, L=5. Sin iniciar 0, PR abierto 50, mergeada 100')+
+kp('Sin contar las bloqueadas por decisión',f(T.desbloqueadas_pct)+' %',T.bloqueadas_decision+' tareas bloqueadas ('+T.peso_bloqueado_por_decision+' de '+T.peso_total+' de peso)')+
+kp('Celdas conformes',f(C.conformes_pct)+' %',C.conforme+' de '+C.aplicables+' celdas aplicables ('+D.pantallas_resumen.total+' pantallas)')+
+kp('Cobertura de la línea base',f(C.cobertura_pct)+' %',C.verificadas+' verificadas; el resto es no verificado, nunca conforme')+
+kp('Decisiones pendientes',D.decisiones_pendientes,'de Gabriel; ver lista abajo')+
+kp('Componentes nuevos creados',D.componentes.nuevos_creados+' / '+D.componentes.nuevos_total,'Desvíos de medidas resueltos: '+D.componentes.desvios_resueltos+' / '+D.componentes.existentes_con_desvios)
+$('olas').innerHTML=D.olas.map(o=>`<div class="row"><span>Ola ${o.ola}</span><div class="bar"><i style="width:${o.pct}%;background:var(--acc)"></i></div><span class="n">${f(o.pct)} %</span></div><div class="cap" style="margin:-4px 0 6px 160px">${o.paquetes} paquetes: ${o.hechos} hechos, ${o.en_pr} en PR, ${o.listos} listos, ${o.esperando} esperando, ${o.bloqueados} bloqueados por decisión</div>`).join('')
+function stack(rows,key){return rows.map(r=>{const a=r.aplicables||1;const w=(x)=>(100*x/a).toFixed(1);return `<div class="row"><span>${r[key]}</span><div class="bar" title="${r.conforme} conforme, ${r.divergente} divergente, ${r.no_verificado} no verificado"><i style="width:${w(r.conforme)}%;background:var(--ok)"></i><i style="width:${w(r.divergente)}%;background:var(--bad)"></i><i style="width:${w(r.no_verificado)}%;background:var(--neu)"></i></div><span class="n">${f(r.conformes_pct)} %</span></div>`}).join('')}
+$('roles').innerHTML=stack(D.por_rol,'rol')
+$('crit').innerHTML=stack(D.por_criterio.map(c=>({...c,nombre:c.nombre.split(':')[0]})),'nombre')
+const H=D.historial
+if(H.length<2){$('tend').innerHTML='<p class="how">Un solo punto en el historial ('+H[0].fecha+'): '+f(H[0].tareas_global_pct)+' % de tareas y '+f(H[0].celdas_conformes_pct)+' % de celdas conformes. La línea aparece desde el segundo día de ejecución.</p>'}
+else{const W=520,Hh=190,p=34,x=(i)=>p+i*(W-2*p)/(H.length-1),y=(v)=>Hh-p-(v/100)*(Hh-2*p);const line=(k,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+H.map((h,i)=>x(i)+','+y(h[k])).join(' ')+'"/>'+H.map((h,i)=>'<circle cx="'+x(i)+'" cy="'+y(h[k])+'" r="3.5" fill="'+c+'"><title>'+h.fecha+': '+h[k]+' %</title></circle>').join('');
+$('tend').innerHTML='<div class="leg"><span style="--x:var(--acc)">Tareas (global)</span><span style="--x:var(--acc2)">Celdas conformes</span></div><svg viewBox="0 0 '+W+' '+Hh+'" width="100%">'+[0,50,100].map(v=>'<line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)"/><text x="4" y="'+(y(v)+4)+'">'+v+' %</text>').join('')+line('tareas_global_pct','var(--acc)')+line('celdas_conformes_pct','var(--acc2)')+'<text x="'+p+'" y="'+(Hh-8)+'">'+H[0].fecha+'</text><text x="'+(W-p-60)+'" y="'+(Hh-8)+'">'+H[H.length-1].fecha+'</text></svg>'}
+$('dec').innerHTML='<table><tr><th>Decisión</th><th>Desbloquea</th><th>Recomendación</th></tr>'+D.decisiones.filter(d=>d.estado!=='decidida').map(d=>`<tr><td><a href="https://github.com/${D.repo}/issues/${d.issue}">${d.id}</a>${d.origen==='inferida'?' <span class="pill">inferida</span>':''}</td><td>${d.desbloquea_total} tareas, ${d.celdas_que_toca} celdas</td><td>${d.recomendacion}</td></tr>`).join('')+'</table>'
+const pr=D.prs.map(p=>`<li><a href="${p.url}">#${p.numero}</a> ${p.estado === 'OPEN' ? 'abierto' : 'mergeado'}: ${p.titulo}</li>`).join('')
+$('comp').innerHTML=`<p>Componentes que no existen: <b>${D.componentes.nuevos_creados} de ${D.componentes.nuevos_total}</b> creados (más el panel de demo, excluido). Existentes con desvío de medidas: <b>${D.componentes.desvios_resueltos} de ${D.componentes.existentes_con_desvios}</b> resueltos.</p><p class="lab">PR del plan</p><ul>${pr||'<li>ninguno</li>'}</ul><p class="lab">Agentes de alineación corriendo</p><p>${D.agentes.length?D.agentes.map(a=>a.paquete).join('; '):'0 (según agentes.json)'}</p>`
+const cls={cerrada:'p-ok',en_curso:'p-warn',lista:'',esperando_dependencia:'',bloqueada_decision:'p-bad'}
+$('tareas').innerHTML='<table><tr><th>Tarea</th><th>Peso</th><th>Avance</th><th>Estado</th><th>Pendiente</th></tr>'+D.tareas.map(t=>`<tr><td><a href="https://github.com/${D.repo}/issues/${t.issue}">${t.id}</a> ${t.titulo}</td><td>${t.peso}${t.tamFuente==='provisional'?'*':''}</td><td>${t.pct} %</td><td><span class="pill ${cls[t.estado]}">${t.estado.replace('_',' ')}</span></td><td>${[...t.decisionesPendientes,...t.depsPendientes].join(', ')||'-'}</td></tr>`).join('')+'</table><p class="how">* tamaño provisorio estimado por este plan (las fuentes no lo estiman).</p>'
+$('ord').textContent=D.criterios.join(', ')
+$('matriz').innerHTML='<table>'+D.matriz.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td>${m[2]}</td><td><div class="heat">${m[3].split('').map(l=>'<b class="'+l+'"></b>').join('')}</div></td></tr>`).join('')+'</table>'
+</script>
+</body>
+</html>

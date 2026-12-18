@@ -1,0 +1,67 @@
+# Anatomía administrativo/pedido-3 · móvil 390 · claro
+
+Pantalla: ![](pedido-3.390.claro.png)  Anatomía: ![](pedido-3.390.anatomia.png)
+
+Documento 390×1119px · 59 grupos de elementos (69 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+
+| nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
+|---|---|---|---|---|---|---|
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 390×1117.7 · pad 12 |  |  | 1 |  |
+| 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
+| 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 366×56 · pad 0 8 0 8 · gap 6 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
+| 4 | Button (frontend/src/components/ui/button.jsx) `<button class="icon-btn hamb">` {"variant":"outline (size icon-lg)","size":"icon-lg"} | 40×40 · pad 1 6 1 6 · radio 8 · borde 1 | Manrope 14px/20.3px 400 | bg: --surface (card, popover) \| --on-accent; color: --ink-soft (ink-soft); border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default; ⚠ padding-top 1px sin token; ⚠ padding-bottom 1px sin token | 1 | Abrir menú |
+| 5 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 5 |  |
+| 6 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="brand">` | 96×54 · pad 0 12 0 0 · gap 12 |  |  | 1 | Agustina Bermejo, ir al inicio |
+| 7 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<span class="logo">` | 36×36 · radio 8 | Sora 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | AB |
+| 8 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-right">` | 200×40 · gap 8 |  |  | 1 |  |
+| 9 | Button (components/ui/button.jsx) `<button class="search-btn">` {"variant":"outline","size":"lg (36px)"} | 40×40 · gap 8 · radio 8 · borde 1 | Manrope 13px/18.9px 400 | bg: --surface (card, popover) \| --on-accent; color: --ink-soft (ink-soft); border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Buscar persona |
+| 10 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 1 |  |
+| 11 | ThemeToggle (frontend/src/components/ThemeToggle.jsx) `<button class="theme-toggle">` {"variant":"outline","size":"lg (36px)","role":"switch"} | 48×28 · radio full · borde 1 | Manrope 14px/20.3px 400 | bg: --neutral-bg (muted, neutral-bg) \| --disabled-bg; color: --ink (foreground, card-foreground); border: --border (border, input) \| --ring-surface; radius: rounded-full (full); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Tema oscuro |
+| 12 | Contenedor con caja (sin componente real identificado) `<span>` | 22×22 · radio 50 |  | bg: --surface (card, popover) \| --on-accent; ⚠ radius 50px sin token | 1 |  |
+| 13 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 40×40 |  |  | 1 |  |
+| 14 | Button (frontend/src/components/ui/button.jsx) `<button class="icon-btn">` {"variant":"outline (size icon-lg)","size":"icon-lg"} | 40×40 · pad 1 6 1 6 · radio 8 · borde 1 | Manrope 14px/20.3px 400 | bg: --surface (card, popover) \| --on-accent; color: --accent (primary, ring) \| --focus-ring; border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default; ⚠ padding-top 1px sin token; ⚠ padding-bottom 1px sin token | 1 | Notificaciones (2 pendientes) |
+| 15 | Contenedor con caja (sin componente real identificado) `<i class="dot">` | 8×8 · radio 50 · borde 2 |  | bg: --highlight (highlight); border: --surface (card, popover) \| --on-accent; ⚠ radius 50px sin token | 1 |  |
+| 16 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
+| 17 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
+| 18 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | AD |
+| 19 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 366×1037.7 · pad 20 0 48 0 |  |  | 1 |  |
+| 20 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 366×43.7 · gap 6 |  |  | 1 | Migas de pan |
+| 21 | Texto `<a>` | 84.4×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Aprobaciones |
+| 22 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
+| 23 | Texto `<span class="cur">` {"current":"page"} | 262.3×18.8 | Manrope 13px/18.9px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-13 (text-size-13) | 1 | Constancia por excepción · Zapata, Camila |
+| 24 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<header class="ph">` | 366×183.6 · gap 16 |  |  | 1 |  |
+| 25 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<h1>` | 366×57.6 · gap 8 | Sora 24px/28.8px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-page-title (text-size-page-title) \| tailwind-default | 1 | Constancia por excepción · Zapata, Camila |
+| 26 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<div class="desc">` | 366×24 |  |  | 1 |  |
+| 27 | Contenedor de layout (flex/grid) `<span class="inl">` | 330.5×24 · gap 8 |  |  | 1 |  |
+| 28 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill danger">` {"tone":"danger"} | 97.4×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --danger-bg (danger-bg) \| --tone-danger-bg; color: --danger-ink (danger-ink) \| --pill-danger-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | A devolver |
+| 29 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 13×13 |  |  | 1 |  |
+| 30 | Texto `<span>` | 225.1×20.3 | Manrope 14px/20.3px 400 | color: --ink-soft (ink-soft); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Constancia · enviado el 02/12/2026 |
+| 31 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<div class="act">` | 366×82 · pad 2 0 0 0 |  |  | 1 |  |
+| 32 | Contenedor de layout (flex/grid) `<div class="actrow">` | 366×80 · gap 8 |  |  | 1 |  |
+| 33 | Button (frontend/src/components/ui/button.jsx) `<button class="btn">` {"variant":"outline","size":"lg (36px)"} | 137.8×36 · pad 0 14 0 14 · gap 8 · radio 8 · borde 1 | Manrope 13px/18.9px 600 | bg: --surface (card, popover) \| --on-accent; color: --ink (foreground, card-foreground); border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Más acciones |
+| 34 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 2 |  |
+| 35 | Button (frontend/src/components/ui/button.jsx) `<button class="btn primary">` {"variant":"primary","size":"lg (36px)"} | 366×36 · pad 0 14 0 14 · gap 8 · radio 8 · borde 1 | Manrope 13px/18.9px 600 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; border: --btn-primary-border; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Corregir y reenviar |
+| 36 | Notice (frontend/src/components/Notice.jsx) `<div class="notice danger">` {"tone":"danger"} | 366×90 · pad 14 16 14 16 · gap 12 · radio 12 · borde 1 |  | bg: --danger-bg (danger-bg) \| --tone-danger-bg; border: --danger (danger) \| --tone-danger-mark; radius: --r-large (large) \| --r-card | 1 |  |
+| 37 | Notice con borde e icono (.notice.info/.warning/.danger) [NO EXISTE] (crear) `<svg class="i">` | 18×18 |  |  | 1 |  |
+| 38 | Texto `<div class="nt">` | 302×20.3 | Manrope 14px/20.3px 700 | color: --danger-ink (danger-ink) \| --pill-danger-fg; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Dirección lo devolvió |
+| 39 | Texto `<div class="nb">` | 302×37.7 | Manrope 13px/18.9px 400 | color: --ink (foreground, card-foreground); fontSize: --fs-13 (text-size-13) | 1 | Falta el comprobante de la presentación. Corregí el motivo y reenviá. |
+| 40 | Contenedor de layout (flex/grid) `<div class="grid g2 top">` | 366×535.6 · gap 16 |  |  | 1 |  |
+| 41 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad">` | 366×357 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 42 | Texto `<h2 class="mb8">` | 324×23.2 | Sora 16px/23.2px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-16 (text-size-16) \| tailwind-default | 2 | Qué pediste / Seguimiento |
+| 43 | Lista clave-valor (.kv) [NO EXISTE] (crear) `<div class="kv">` | 324×283.9 |  |  | 1 |  |
+| 44 | Texto `<div class="k">` | 324×30.8 · pad 12 0 0 0 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 4 | Tipo / Detalle / Motivo / Plazo de respuesta |
+| 45 | Contenedor con caja (sin componente real identificado) `<div>` | 324×35.3 · pad 2 0 12 0 · borde 0 0 1 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); border: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 2 | Constancia / Necesita presentarla en una obra social. |
+| 46 | Contenedor con caja (sin componente real identificado) `<div>` | 324×55.6 · pad 2 0 12 0 · borde 0 0 1 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); border: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Emitir constancia de alumno regular con 1 cuota vencida. |
+| 47 | Texto `<div>` | 324×34.3 · pad 2 0 12 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | 09/12/2026 |
+| 48 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad">` | 366×162.6 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 49 | Contenedor de layout (flex/grid) `<ol class="tl">` | 324×89.4 · gap 14 |  |  | 1 |  |
+| 50 | Contenedor de layout (flex/grid) `<li class="done">` | 324×37.7 · gap 12 |  |  | 1 |  |
+| 51 | Contenedor con caja (sin componente real identificado) `<span class="tdot">` | 28×28 · radio 50 |  | bg: --success-bg (success-bg) \| --tone-success-bg; ⚠ radius 50px sin token | 1 |  |
+| 52 | Texto `<b>` | 123.2×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Enviaste el pedido |
+| 53 | Texto `<div class="sub">` | 123.2×17.4 | Manrope 12px/17.4px 400 | color: --ink-soft (ink-soft); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | 02/12/2026 |
+| 54 | Contenedor de layout (flex/grid) `<li class="bad">` | 324×37.7 · gap 12 |  |  | 1 |  |
+| 55 | Contenedor con caja (sin componente real identificado) `<span class="tdot">` | 28×28 · radio 50 |  | bg: --danger-bg (danger-bg) \| --tone-danger-bg; ⚠ radius 50px sin token | 1 |  |
+| 56 | Texto `<b>` | 136×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Dirección respondió |
+| 57 | Texto `<div class="sub">` | 136×17.4 | Manrope 12px/17.4px 400 | color: --ink-soft (ink-soft); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | A devolver |
+| 58 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 366×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 59 | Texto `<summary>` | 336×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |

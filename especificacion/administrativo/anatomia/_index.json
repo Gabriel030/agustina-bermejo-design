@@ -1,0 +1,1122 @@
+[
+ {
+  "route": "inicio",
+  "viewport": 1280,
+  "items": 117,
+  "instances": 170,
+  "noComponent": 12
+ },
+ {
+  "route": "inicio",
+  "viewport": 390,
+  "items": 100,
+  "instances": 151,
+  "noComponent": 12
+ },
+ {
+  "route": "main",
+  "viewport": 1280,
+  "items": 117,
+  "instances": 170,
+  "noComponent": 12
+ },
+ {
+  "route": "main",
+  "viewport": 390,
+  "items": 100,
+  "instances": 151,
+  "noComponent": 12
+ },
+ {
+  "route": "alumnos",
+  "viewport": 1280,
+  "items": 122,
+  "instances": 361,
+  "noComponent": 9
+ },
+ {
+  "route": "alumnos",
+  "viewport": 390,
+  "items": 89,
+  "instances": 368,
+  "noComponent": 7
+ },
+ {
+  "route": "personal",
+  "viewport": 1280,
+  "items": 103,
+  "instances": 209,
+  "noComponent": 8
+ },
+ {
+  "route": "personal",
+  "viewport": 390,
+  "items": 68,
+  "instances": 156,
+  "noComponent": 6
+ },
+ {
+  "route": "preceptores",
+  "viewport": 1280,
+  "items": 126,
+  "instances": 207,
+  "noComponent": 11
+ },
+ {
+  "route": "preceptores",
+  "viewport": 390,
+  "items": 85,
+  "instances": 182,
+  "noComponent": 9
+ },
+ {
+  "route": "invitaciones",
+  "viewport": 1280,
+  "items": 100,
+  "instances": 149,
+  "noComponent": 9
+ },
+ {
+  "route": "invitaciones",
+  "viewport": 390,
+  "items": 62,
+  "instances": 103,
+  "noComponent": 7
+ },
+ {
+  "route": "comunicaciones",
+  "viewport": 1280,
+  "items": 133,
+  "instances": 179,
+  "noComponent": 9
+ },
+ {
+  "route": "comunicaciones",
+  "viewport": 390,
+  "items": 74,
+  "instances": 133,
+  "noComponent": 7
+ },
+ {
+  "route": "solicitudes-ingreso",
+  "viewport": 1280,
+  "items": 106,
+  "instances": 166,
+  "noComponent": 9
+ },
+ {
+  "route": "solicitudes-ingreso",
+  "viewport": 390,
+  "items": 69,
+  "instances": 130,
+  "noComponent": 7
+ },
+ {
+  "route": "listas-espera",
+  "viewport": 1280,
+  "items": 113,
+  "instances": 191,
+  "noComponent": 10
+ },
+ {
+  "route": "listas-espera",
+  "viewport": 390,
+  "items": 75,
+  "instances": 173,
+  "noComponent": 8
+ },
+ {
+  "route": "crm-resumen",
+  "viewport": 1280,
+  "items": 90,
+  "instances": 191,
+  "noComponent": 20
+ },
+ {
+  "route": "crm-resumen",
+  "viewport": 390,
+  "items": 73,
+  "instances": 172,
+  "noComponent": 20
+ },
+ {
+  "route": "crm-tablero",
+  "viewport": 1280,
+  "items": 60,
+  "instances": 129,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-tablero",
+  "viewport": 390,
+  "items": 41,
+  "instances": 110,
+  "noComponent": 7
+ },
+ {
+  "route": "crm-interesados",
+  "viewport": 1280,
+  "items": 126,
+  "instances": 279,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-interesados",
+  "viewport": 390,
+  "items": 90,
+  "instances": 278,
+  "noComponent": 7
+ },
+ {
+  "route": "crm-mis-tareas",
+  "viewport": 1280,
+  "items": 88,
+  "instances": 135,
+  "noComponent": 9
+ },
+ {
+  "route": "crm-mis-tareas",
+  "viewport": 390,
+  "items": 61,
+  "instances": 103,
+  "noComponent": 7
+ },
+ {
+  "route": "crm-presupuesto",
+  "viewport": 1280,
+  "items": 112,
+  "instances": 174,
+  "noComponent": 13
+ },
+ {
+  "route": "crm-presupuesto",
+  "viewport": 390,
+  "items": 74,
+  "instances": 134,
+  "noComponent": 11
+ },
+ {
+  "route": "gestion-academica",
+  "viewport": 1280,
+  "items": 133,
+  "instances": 466,
+  "noComponent": 12
+ },
+ {
+  "route": "gestion-academica",
+  "viewport": 390,
+  "items": 101,
+  "instances": 416,
+  "noComponent": 11
+ },
+ {
+  "route": "mesas",
+  "viewport": 1280,
+  "items": 110,
+  "instances": 158,
+  "noComponent": 9
+ },
+ {
+  "route": "mesas",
+  "viewport": 390,
+  "items": 72,
+  "instances": 128,
+  "noComponent": 7
+ },
+ {
+  "route": "cierres",
+  "viewport": 1280,
+  "items": 119,
+  "instances": 256,
+  "noComponent": 10
+ },
+ {
+  "route": "cierres",
+  "viewport": 390,
+  "items": 84,
+  "instances": 230,
+  "noComponent": 8
+ },
+ {
+  "route": "solicitudes-asistencia",
+  "viewport": 1280,
+  "items": 124,
+  "instances": 211,
+  "noComponent": 9
+ },
+ {
+  "route": "solicitudes-asistencia",
+  "viewport": 390,
+  "items": 90,
+  "instances": 173,
+  "noComponent": 8
+ },
+ {
+  "route": "en-riesgo",
+  "viewport": 1280,
+  "items": 145,
+  "instances": 282,
+  "noComponent": 16
+ },
+ {
+  "route": "en-riesgo",
+  "viewport": 390,
+  "items": 94,
+  "instances": 257,
+  "noComponent": 14
+ },
+ {
+  "route": "periodos",
+  "viewport": 1280,
+  "items": 106,
+  "instances": 171,
+  "noComponent": 9
+ },
+ {
+  "route": "periodos",
+  "viewport": 390,
+  "items": 69,
+  "instances": 133,
+  "noComponent": 7
+ },
+ {
+  "route": "feriados",
+  "viewport": 1280,
+  "items": 111,
+  "instances": 335,
+  "noComponent": 10
+ },
+ {
+  "route": "feriados",
+  "viewport": 390,
+  "items": 93,
+  "instances": 327,
+  "noComponent": 8
+ },
+ {
+  "route": "facturacion",
+  "viewport": 1280,
+  "items": 140,
+  "instances": 456,
+  "noComponent": 12
+ },
+ {
+  "route": "facturacion",
+  "viewport": 390,
+  "items": 105,
+  "instances": 454,
+  "noComponent": 11
+ },
+ {
+  "route": "simulador",
+  "viewport": 1280,
+  "items": 56,
+  "instances": 66,
+  "noComponent": 7
+ },
+ {
+  "route": "simulador",
+  "viewport": 390,
+  "items": 41,
+  "instances": 47,
+  "noComponent": 7
+ },
+ {
+  "route": "descuentos",
+  "viewport": 1280,
+  "items": 105,
+  "instances": 182,
+  "noComponent": 11
+ },
+ {
+  "route": "descuentos",
+  "viewport": 390,
+  "items": 71,
+  "instances": 138,
+  "noComponent": 9
+ },
+ {
+  "route": "precios",
+  "viewport": 1280,
+  "items": 132,
+  "instances": 278,
+  "noComponent": 10
+ },
+ {
+  "route": "precios",
+  "viewport": 390,
+  "items": 80,
+  "instances": 244,
+  "noComponent": 9
+ },
+ {
+  "route": "recordatorios",
+  "viewport": 1280,
+  "items": 101,
+  "instances": 156,
+  "noComponent": 11
+ },
+ {
+  "route": "recordatorios",
+  "viewport": 390,
+  "items": 73,
+  "instances": 127,
+  "noComponent": 9
+ },
+ {
+  "route": "medios-de-pago",
+  "viewport": 1280,
+  "items": 101,
+  "instances": 142,
+  "noComponent": 9
+ },
+ {
+  "route": "medios-de-pago",
+  "viewport": 390,
+  "items": 63,
+  "instances": 106,
+  "noComponent": 7
+ },
+ {
+  "route": "bloqueo-deuda",
+  "viewport": 1280,
+  "items": 97,
+  "instances": 126,
+  "noComponent": 12
+ },
+ {
+  "route": "bloqueo-deuda",
+  "viewport": 390,
+  "items": 62,
+  "instances": 84,
+  "noComponent": 7
+ },
+ {
+  "route": "emision-mensual",
+  "viewport": 1280,
+  "items": 92,
+  "instances": 119,
+  "noComponent": 9
+ },
+ {
+  "route": "emision-mensual",
+  "viewport": 390,
+  "items": 62,
+  "instances": 82,
+  "noComponent": 7
+ },
+ {
+  "route": "corridas",
+  "viewport": 1280,
+  "items": 115,
+  "instances": 460,
+  "noComponent": 9
+ },
+ {
+  "route": "corridas",
+  "viewport": 390,
+  "items": 81,
+  "instances": 452,
+  "noComponent": 7
+ },
+ {
+  "route": "financiero",
+  "viewport": 1280,
+  "items": 88,
+  "instances": 158,
+  "noComponent": 13
+ },
+ {
+  "route": "financiero",
+  "viewport": 390,
+  "items": 75,
+  "instances": 139,
+  "noComponent": 13
+ },
+ {
+  "route": "aprobaciones",
+  "viewport": 1280,
+  "items": 106,
+  "instances": 146,
+  "noComponent": 11
+ },
+ {
+  "route": "aprobaciones",
+  "viewport": 390,
+  "items": 73,
+  "instances": 100,
+  "noComponent": 10
+ },
+ {
+  "route": "egresos-por-verificar",
+  "viewport": 1280,
+  "items": 100,
+  "instances": 139,
+  "noComponent": 9
+ },
+ {
+  "route": "egresos-por-verificar",
+  "viewport": 390,
+  "items": 68,
+  "instances": 95,
+  "noComponent": 7
+ },
+ {
+  "route": "egresos",
+  "viewport": 1280,
+  "items": 100,
+  "instances": 167,
+  "noComponent": 9
+ },
+ {
+  "route": "egresos",
+  "viewport": 390,
+  "items": 71,
+  "instances": 134,
+  "noComponent": 7
+ },
+ {
+  "route": "constancias",
+  "viewport": 1280,
+  "items": 91,
+  "instances": 119,
+  "noComponent": 8
+ },
+ {
+  "route": "constancias",
+  "viewport": 390,
+  "items": 61,
+  "instances": 86,
+  "noComponent": 6
+ },
+ {
+  "route": "constancias-excepcion",
+  "viewport": 1280,
+  "items": 66,
+  "instances": 78,
+  "noComponent": 7
+ },
+ {
+  "route": "constancias-excepcion",
+  "viewport": 390,
+  "items": 52,
+  "instances": 59,
+  "noComponent": 7
+ },
+ {
+  "route": "plantilla-certificados",
+  "viewport": 1280,
+  "items": 87,
+  "instances": 108,
+  "noComponent": 16
+ },
+ {
+  "route": "plantilla-certificados",
+  "viewport": 390,
+  "items": 71,
+  "instances": 89,
+  "noComponent": 16
+ },
+ {
+  "route": "firmantes",
+  "viewport": 1280,
+  "items": 91,
+  "instances": 123,
+  "noComponent": 9
+ },
+ {
+  "route": "firmantes",
+  "viewport": 390,
+  "items": 59,
+  "instances": 83,
+  "noComponent": 7
+ },
+ {
+  "route": "perfil",
+  "viewport": 1280,
+  "items": 53,
+  "instances": 62,
+  "noComponent": 7
+ },
+ {
+  "route": "perfil",
+  "viewport": 390,
+  "items": 37,
+  "instances": 43,
+  "noComponent": 6
+ },
+ {
+  "route": "mesa-1",
+  "viewport": 1280,
+  "items": 97,
+  "instances": 169,
+  "noComponent": 9
+ },
+ {
+  "route": "mesa-1",
+  "viewport": 390,
+  "items": 69,
+  "instances": 129,
+  "noComponent": 8
+ },
+ {
+  "route": "corrida-30",
+  "viewport": 1280,
+  "items": 94,
+  "instances": 152,
+  "noComponent": 11
+ },
+ {
+  "route": "corrida-30",
+  "viewport": 390,
+  "items": 71,
+  "instances": 122,
+  "noComponent": 10
+ },
+ {
+  "route": "corrida-31",
+  "viewport": 1280,
+  "items": 106,
+  "instances": 162,
+  "noComponent": 13
+ },
+ {
+  "route": "corrida-31",
+  "viewport": 390,
+  "items": 83,
+  "instances": 132,
+  "noComponent": 12
+ },
+ {
+  "route": "facturacion-carga",
+  "viewport": 1280,
+  "items": 42,
+  "instances": 53,
+  "noComponent": 6
+ },
+ {
+  "route": "facturacion-carga",
+  "viewport": 390,
+  "items": 27,
+  "instances": 34,
+  "noComponent": 5
+ },
+ {
+  "route": "facturacion-error",
+  "viewport": 1280,
+  "items": 46,
+  "instances": 53,
+  "noComponent": 7
+ },
+ {
+  "route": "facturacion-error",
+  "viewport": 390,
+  "items": 32,
+  "instances": 34,
+  "noComponent": 7
+ },
+ {
+  "route": "aprobaciones-vacio",
+  "viewport": 1280,
+  "items": 45,
+  "instances": 51,
+  "noComponent": 7
+ },
+ {
+  "route": "aprobaciones-vacio",
+  "viewport": 390,
+  "items": 30,
+  "instances": 32,
+  "noComponent": 6
+ },
+ {
+  "route": "corridas-carga",
+  "viewport": 1280,
+  "items": 42,
+  "instances": 53,
+  "noComponent": 6
+ },
+ {
+  "route": "corridas-carga",
+  "viewport": 390,
+  "items": 27,
+  "instances": 34,
+  "noComponent": 5
+ },
+ {
+  "route": "egresos-vacio",
+  "viewport": 1280,
+  "items": 45,
+  "instances": 51,
+  "noComponent": 7
+ },
+ {
+  "route": "egresos-vacio",
+  "viewport": 390,
+  "items": 30,
+  "instances": 32,
+  "noComponent": 6
+ },
+ {
+  "route": "alumnos-error",
+  "viewport": 1280,
+  "items": 48,
+  "instances": 56,
+  "noComponent": 7
+ },
+ {
+  "route": "alumnos-error",
+  "viewport": 390,
+  "items": 34,
+  "instances": 37,
+  "noComponent": 7
+ },
+ {
+  "route": "ajustes-instituto",
+  "viewport": 1280,
+  "items": 46,
+  "instances": 52,
+  "noComponent": 7
+ },
+ {
+  "route": "ajustes-instituto",
+  "viewport": 390,
+  "items": 31,
+  "instances": 33,
+  "noComponent": 6
+ },
+ {
+  "route": "crm-tablero-sin-permiso",
+  "viewport": 1280,
+  "items": 49,
+  "instances": 55,
+  "noComponent": 8
+ },
+ {
+  "route": "crm-tablero-sin-permiso",
+  "viewport": 390,
+  "items": 34,
+  "instances": 36,
+  "noComponent": 7
+ },
+ {
+  "route": "alumno-7",
+  "viewport": 1280,
+  "items": 70,
+  "instances": 86,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-7",
+  "viewport": 390,
+  "items": 55,
+  "instances": 67,
+  "noComponent": 9
+ },
+ {
+  "route": "cuenta-7",
+  "viewport": 1280,
+  "items": 123,
+  "instances": 262,
+  "noComponent": 11
+ },
+ {
+  "route": "cuenta-7",
+  "viewport": 390,
+  "items": 93,
+  "instances": 251,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-12",
+  "viewport": 1280,
+  "items": 73,
+  "instances": 91,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-12",
+  "viewport": 390,
+  "items": 57,
+  "instances": 72,
+  "noComponent": 10
+ },
+ {
+  "route": "emision-mensual-en-curso",
+  "viewport": 1280,
+  "items": 127,
+  "instances": 361,
+  "noComponent": 12
+ },
+ {
+  "route": "emision-mensual-en-curso",
+  "viewport": 390,
+  "items": 100,
+  "instances": 390,
+  "noComponent": 10
+ },
+ {
+  "route": "emision-mensual-fallida",
+  "viewport": 1280,
+  "items": 132,
+  "instances": 361,
+  "noComponent": 10
+ },
+ {
+  "route": "emision-mensual-fallida",
+  "viewport": 390,
+  "items": 102,
+  "instances": 390,
+  "noComponent": 8
+ },
+ {
+  "route": "corrida-29",
+  "viewport": 1280,
+  "items": 136,
+  "instances": 236,
+  "noComponent": 11
+ },
+ {
+  "route": "corrida-29",
+  "viewport": 390,
+  "items": 102,
+  "instances": 193,
+  "noComponent": 10
+ },
+ {
+  "route": "pedido-3",
+  "viewport": 1280,
+  "items": 75,
+  "instances": 88,
+  "noComponent": 14
+ },
+ {
+  "route": "pedido-3",
+  "viewport": 390,
+  "items": 59,
+  "instances": 69,
+  "noComponent": 12
+ },
+ {
+  "route": "verificacion-2",
+  "viewport": 1280,
+  "items": 66,
+  "instances": 82,
+  "noComponent": 10
+ },
+ {
+  "route": "verificacion-2",
+  "viewport": 390,
+  "items": 51,
+  "instances": 63,
+  "noComponent": 9
+ },
+ {
+  "route": "cierre-3",
+  "viewport": 1280,
+  "items": 133,
+  "instances": 388,
+  "noComponent": 11
+ },
+ {
+  "route": "cierre-3",
+  "viewport": 390,
+  "items": 102,
+  "instances": 321,
+  "noComponent": 10
+ },
+ {
+  "route": "feriados-2027",
+  "viewport": 1280,
+  "items": 93,
+  "instances": 183,
+  "noComponent": 10
+ },
+ {
+  "route": "feriados-2027",
+  "viewport": 390,
+  "items": 64,
+  "instances": 143,
+  "noComponent": 8
+ },
+ {
+  "route": "periodo-5",
+  "viewport": 1280,
+  "items": 80,
+  "instances": 95,
+  "noComponent": 12
+ },
+ {
+  "route": "periodo-5",
+  "viewport": 390,
+  "items": 53,
+  "instances": 60,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-1",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-1",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-26",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-26",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-2",
+  "viewport": 1280,
+  "items": 67,
+  "instances": 82,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-2",
+  "viewport": 390,
+  "items": 52,
+  "instances": 63,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-27",
+  "viewport": 1280,
+  "items": 73,
+  "instances": 91,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-27",
+  "viewport": 390,
+  "items": 57,
+  "instances": 72,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-3",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 83,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-3",
+  "viewport": 390,
+  "items": 53,
+  "instances": 64,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-28",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-28",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-29",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-29",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-4",
+  "viewport": 1280,
+  "items": 67,
+  "instances": 82,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-4",
+  "viewport": 390,
+  "items": 52,
+  "instances": 63,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-5",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-5",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-30",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 83,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-30",
+  "viewport": 390,
+  "items": 53,
+  "instances": 64,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-6",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 83,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-6",
+  "viewport": 390,
+  "items": 53,
+  "instances": 64,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-31",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-31",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-8",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-8",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-9",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 83,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-9",
+  "viewport": 390,
+  "items": 53,
+  "instances": 64,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-10",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-10",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-11",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-11",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-13",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-13",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-14",
+  "viewport": 1280,
+  "items": 63,
+  "instances": 78,
+  "noComponent": 10
+ },
+ {
+  "route": "alumno-14",
+  "viewport": 390,
+  "items": 48,
+  "instances": 59,
+  "noComponent": 9
+ },
+ {
+  "route": "alumno-15",
+  "viewport": 1280,
+  "items": 68,
+  "instances": 83,
+  "noComponent": 11
+ },
+ {
+  "route": "alumno-15",
+  "viewport": 390,
+  "items": 53,
+  "instances": 64,
+  "noComponent": 10
+ }
+]

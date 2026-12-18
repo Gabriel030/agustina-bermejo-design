@@ -1,0 +1,755 @@
+{
+ "version": "2026-12-15",
+ "fuentes": [
+  "relevamiento/tareas-alineacion.md",
+  "relevamiento/pendientes-admin-director.md",
+  "issue #2130 (tracker)"
+ ],
+ "pesos": {
+  "S": 1,
+  "M": 3,
+  "L": 5
+ },
+ "tareas": [
+  {
+   "id": "UI-T01",
+   "issue": 2131,
+   "titulo": "Banner de términos solo en Inicio",
+   "decisiones": [
+    "D-T01"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-9",
+     "ola": 2,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T02",
+   "issue": 2132,
+   "titulo": "Un solo dueño del encabezado",
+   "decisiones": [],
+   "decisionesParciales": {
+    "PR-12": [
+     "D-T02"
+    ]
+   },
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-3",
+     "ola": 1,
+     "tam": "S"
+    },
+    {
+     "id": "PR-12",
+     "ola": 2,
+     "tam": "M",
+     "deps": [
+      "PR-3"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T03",
+   "issue": 2133,
+   "titulo": "EmptyState con ícono lucide y 3 variantes",
+   "decisiones": [
+    "D-T03"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-6",
+     "ola": 2,
+     "tam": "M"
+    },
+    {
+     "id": "T03b-1",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6"
+     ]
+    },
+    {
+     "id": "T03b-2",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6"
+     ]
+    },
+    {
+     "id": "T03b-3",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6"
+     ]
+    },
+    {
+     "id": "T03b-4",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6"
+     ]
+    },
+    {
+     "id": "T03b-5",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T04",
+   "issue": 2134,
+   "titulo": "Kit de filtros de tabla",
+   "decisiones": [
+    "D-T04"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-17",
+     "ola": 3,
+     "tam": "S",
+     "deps": [
+      "PR-6",
+      "PR-16"
+     ]
+    },
+    {
+     "id": "PR-18",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6",
+      "PR-16"
+     ]
+    },
+    {
+     "id": "PR-19",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-6",
+      "PR-16"
+     ]
+    },
+    {
+     "id": "PR-20",
+     "ola": 3,
+     "tam": "L",
+     "deps": [
+      "PR-6",
+      "PR-16"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T05",
+   "issue": 2135,
+   "titulo": "Paginación estándar con Mostrando X–Y de N",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-16",
+     "ola": 1,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T06",
+   "issue": 2136,
+   "titulo": "Listados de personas del staff a DataTable",
+   "decisiones": [],
+   "deps": [],
+   "maven": true,
+   "paquetes": [
+    {
+     "id": "PR-21",
+     "ola": 4,
+     "tam": "M",
+     "deps": [
+      "PR-16"
+     ]
+    },
+    {
+     "id": "PR-22",
+     "ola": 4,
+     "tam": "L",
+     "deps": [
+      "PR-16",
+      "PR-21"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T07",
+   "issue": 2137,
+   "titulo": "Pills: rol neutro y alertas visibles",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-2",
+     "ola": 1,
+     "tam": "S"
+    },
+    {
+     "id": "PR-22",
+     "ola": 4,
+     "tam": "S",
+     "peso": 0,
+     "compartido": "UI-T06",
+     "deps": [
+      "PR-21"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T08",
+   "issue": 2138,
+   "titulo": "Pestañas, segmentado y chips",
+   "decisiones": [],
+   "decisionesParciales": {
+    "T08c": [
+     "D-T08"
+    ]
+   },
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-5",
+     "ola": 1,
+     "tam": "S"
+    },
+    {
+     "id": "T08b",
+     "ola": 2,
+     "tam": "M"
+    },
+    {
+     "id": "T08c",
+     "ola": 2,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T09",
+   "issue": 2139,
+   "titulo": "StatCard único",
+   "decisiones": [
+    "D-T09"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-13",
+     "ola": 2,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T10",
+   "issue": 2140,
+   "titulo": "InfoTip único y Notice para condiciones permanentes",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-14",
+     "ola": 1,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T11",
+   "issue": 2141,
+   "titulo": "Buscador único",
+   "decisiones": [
+    "D-T11"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-23",
+     "ola": 3,
+     "tam": "M",
+     "deps": [
+      "PR-17"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T12",
+   "issue": 2142,
+   "titulo": "Calendario único",
+   "decisiones": [
+    "D-T12"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T12a",
+     "ola": 2,
+     "tam": "S"
+    },
+    {
+     "id": "PR-26",
+     "ola": 4,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T13",
+   "issue": 2143,
+   "titulo": "Acciones por fila",
+   "decisiones": [
+    "D-T13"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-24",
+     "ola": 2,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T14",
+   "issue": 2144,
+   "titulo": "Jerarquía de botones",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-4",
+     "ola": 1,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T15",
+   "issue": 2145,
+   "titulo": "Nada deshabilitado sin explicar",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-4",
+     "ola": 1,
+     "tam": "S",
+     "peso": 0.5
+    },
+    {
+     "id": "PR-15",
+     "ola": 2,
+     "tam": "S",
+     "peso": 0.5,
+     "deps": [
+      "PR-4",
+      "PR-14"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T16",
+   "issue": 2146,
+   "titulo": "Barra superior a 1280 px",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-1a",
+     "ola": 1,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "fuente",
+   "nota": "D-T16 solo si wide no alcanza; falta confirmar renderizando a 1280 px"
+  },
+  {
+   "id": "UI-T17",
+   "issue": 2147,
+   "titulo": "Formularios en Esquemas de evaluación",
+   "decisiones": [
+    "D-T17"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T17-1",
+     "ola": 4,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T18",
+   "issue": 2148,
+   "titulo": "Cabecera de DataTable compact",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-25",
+     "ola": 1,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T19",
+   "issue": 2149,
+   "titulo": "Microcopy",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-4",
+     "ola": 1,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T20",
+   "issue": 2150,
+   "titulo": "Vista previa del PDF rota (CSP frame-src blob:)",
+   "decisiones": [
+    "D-T20"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "PR-1b",
+     "ola": 2,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T21",
+   "issue": 2151,
+   "titulo": "BandejaTramites a PageContainer + DataTable + TableToolbar",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T21",
+     "ola": 2,
+     "tam": "M",
+     "deps": [
+      "PR-16"
+     ]
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T22",
+   "issue": 2152,
+   "titulo": "Estados vacíos: copy, CTA duplicada y Limpiar",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T22",
+     "ola": 1,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T23",
+   "issue": 2153,
+   "titulo": "Paginación de listados que crecen sin tope",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T23",
+     "ola": 2,
+     "tam": "M",
+     "deps": [
+      "PR-16"
+     ]
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T24",
+   "issue": 2154,
+   "titulo": "Notice con ícono y título; avisos hechos a mano",
+   "decisiones": [
+    "D-T24"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T24",
+     "ola": 3,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T25",
+   "issue": 2155,
+   "titulo": "Patrón único para cambiar una configuración",
+   "decisiones": [
+    "D-T25"
+   ],
+   "deps": [
+    "UI-T17"
+   ],
+   "paquetes": [
+    {
+     "id": "T25",
+     "ola": 4,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T26",
+   "issue": 2156,
+   "titulo": "Filtros de estado y pestañas mal usadas",
+   "decisiones": [
+    "D-T08"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T26",
+     "ola": 3,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T27",
+   "issue": 2157,
+   "titulo": "Mesas de examen: listado, menú de acciones y motivos",
+   "decisiones": [
+    "D-T27"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T27",
+     "ola": 3,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T28",
+   "issue": 2158,
+   "titulo": "Microcopy y candidatas a ⓘ (Administrativo/Director)",
+   "decisiones": [
+    "D-T28"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T28",
+     "ola": 2,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T29",
+   "issue": 2159,
+   "titulo": "Nombres duplicados o ambiguos entre pantallas",
+   "decisiones": [
+    "D-T29"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T29",
+     "ola": 2,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T30",
+   "issue": 2160,
+   "titulo": "Medidas de componentes: alinear con el diseño",
+   "decisiones": [
+    "D-T30"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T30",
+     "ola": 3,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T31",
+   "issue": 2161,
+   "titulo": "Crear los 12 componentes que no existen",
+   "decisiones": [
+    "D-T31"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T31",
+     "ola": 3,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T32",
+   "issue": 2162,
+   "titulo": "Breakpoint móvil: 768 px contra 1024 px",
+   "decisiones": [
+    "D-T32"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T32",
+     "ola": 3,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T33",
+   "issue": 2163,
+   "titulo": "AlumnoPagos lista inscripciones y el diseño lista cuotas",
+   "decisiones": [
+    "D-T33"
+   ],
+   "deps": [],
+   "maven": true,
+   "paquetes": [
+    {
+     "id": "T33",
+     "ola": 4,
+     "tam": "M"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T34",
+   "issue": 2164,
+   "titulo": "Adoptar visual-diff como criterio de aceptación",
+   "decisiones": [
+    "D-T34"
+   ],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T34",
+     "ola": 2,
+     "tam": "S"
+    }
+   ],
+   "tamFuente": "provisional"
+  },
+  {
+   "id": "UI-T35",
+   "issue": 2165,
+   "titulo": "Pantallas nuevas del Alumno del prototipo ampliado",
+   "decisiones": [
+    "D-T35"
+   ],
+   "deps": [
+    "UI-T33",
+    "UI-T34"
+   ],
+   "maven": true,
+   "paquetes": [
+    {
+     "id": "T35",
+     "ola": 4,
+     "tam": "L"
+    }
+   ],
+   "tamFuente": "fuente"
+  },
+  {
+   "id": "UI-T36",
+   "issue": 2166,
+   "titulo": "Navegación: migas, flecha volver y gesto atrás",
+   "decisiones": [],
+   "deps": [],
+   "paquetes": [
+    {
+     "id": "T36",
+     "ola": 2,
+     "tam": "M",
+     "deps": [
+      "PR-3"
+     ]
+    }
+   ],
+   "tamFuente": "fuente"
+  }
+ ]
+}

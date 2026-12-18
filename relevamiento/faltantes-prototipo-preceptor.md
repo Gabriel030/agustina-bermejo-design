@@ -1,0 +1,33 @@
+# Faltantes del prototipo — Preceptor
+
+Estado al 2026-12-15, comparando `prototipos/preceptor/index.html` con los 18 puntos P1 a P18 de `reglas-y-condicionales.md`. En los lienzos de caso de uso aparecen como nodos ámbar (estado no dibujado en el prototipo) o violeta (regla a confirmar con el dueño). Ninguno se dibujó: son insumos para decidir si se completa el prototipo.
+
+## Estados no dibujados
+
+| Caso | Faltante | Regla | Ruta o pantalla de origen | Tipo |
+|---|---|---|---|---|
+| Inicio del preceptor | Estado "Todo al día" con todos los pendientes resueltos | derivado | `#inicio` | estado |
+| Padrón de alumnos | Alumno sin deuda con "Inscribir a materias" habilitado tras el pago de Administración | P7 | `#alumno-N` | estado |
+| Baja y reactivación | Baja rechazada por el sistema (CANNOT_WITHDRAW, WITHDRAWAL_DATE_OUT_OF_ALLOWED_RANGE) | P6 | diálogo Dar de baja | estado |
+| Baja y reactivación | Reactivación bloqueada por deuda (OUTSTANDING_DEBT_BLOCKS_REENROLLMENT, STUDENT_NOT_WITHDRAWN) | P7 | `#alumno-38` | estado |
+| Baja y reactivación | Reactivación hecha por Dirección (el preceptor ve el botón deshabilitado) | P7 | `#alumno-38` | estado |
+| Solicitudes de asistencia | Justificación fuera de plazo: obliga a indicar el motivo de la excepción (máx. 500) | P2 | `#solicitudes-asistencia` | estado |
+| Solicitudes de asistencia | Revertir una decisión dentro de 7 días (ATTENDANCE_DECISION_REVERT_WINDOW_EXPIRED) | P1 | `#solicitudes-asistencia` (Resueltas) | estado |
+| Solicitudes de ingreso | Aprobación bloqueada con documentación incompleta (ApplicationDocumentsIncompleteException) | P3, P5 | `#solicitudes-ingreso` | regla a confirmar: el prototipo permite aprobar y deja los documentos pendientes |
+| Solicitudes de ingreso | El prospecto vuelve a CONTACTED al rechazar o vencer a los 30 días | P4 | `#crm-interesados` | estado |
+| Listas de espera | Errores al ofrecer cupo (WAITLIST_NO_FREE_SEAT, WAITLIST_CANDIDATE_NOT_ELIGIBLE) | P8 | `#listas-espera` | estado |
+| Listas de espera | Quitar de la lista con motivo de 10 a 500 y bloqueo por comprobante pendiente | P8 | `#listas-espera` | estado |
+| Mesas de examen | Fecha pasada, fin de semana o feriado al agendar o mover | P13 | diálogo Nuevo llamado | estado (el prototipo solo valida que sea posterior a hoy) |
+| Mesas de examen | Cerrar el acta antes de tomar la mesa (EXAM_BOARD_NOT_YET_TAKEN) | P14 | `#mesa-N` | estado (el prototipo deshabilita el botón con un motivo) |
+| Mesas de examen | Reabrir el acta con motivo (INVALID_EXAM_BOARD_REOPEN_REASON) | P14 | `#mesa-N` cerrada | estado |
+| CRM: interesados y etapas | Seguimiento con versión vieja (PROSPECT_FOLLOW_UP_STALE) | P9 | `#interesado-N` | estado |
+| CRM: interesados y etapas | Ya asignado o responsable no elegible (PROSPECT_ALREADY_ASSIGNED, PROSPECT_ASSIGNEE_NOT_ELIGIBLE) | P11 | `#interesado-N` | estado |
+| CRM: interesados y etapas | Cambio automático a "Solicitud enviada" al iniciar la solicitud | P12 | `#interesado-N` | estado |
+| CRM: interesados y etapas | Etapas: el prototipo tiene 6 (Nuevo a Inscripto) más Perdido; la regla enumera NEW, CONTACTED, MEETING, DOCUMENTATION, APPLICATION_SUBMITTED, ENROLLED, LOST | P9 | `#crm-tablero` | regla a confirmar (nombres y orden) |
+| CRM: tareas y presupuesto | Vacío "No tenés tareas pendientes" al completar todas | derivado | `#crm-mis-tareas` | estado |
+| CRM: tareas y presupuesto | Carga del presupuesto por Dirección | derivado | `#crm-presupuesto` | regla a confirmar (qué rol carga) |
+| Oferta académica y ciclos | Envío a aprobación (PENDING_APPROVAL), aprobación y rechazo con motivo; ciclo sin comisiones o con comisiones sin preceptor (CycleIncomplete, CourseCycleNotReady) | P18 | `#oferta-N` | estado (el prototipo solo crea el ciclo en borrador) |
+
+## Rutas sin pantalla propia en el prototipo
+
+Estados de demo del prototipo ya cubiertos como pantallas: `#alumnos-carga`, `#alumnos-error`, `#alumnos-vacio`, `#alumno-12`, `#alumno-7`, `#alumno-33`, `#alumno-38`, `#solicitudes-asistencia-vacio`, `#solicitudes-ingreso-vacio`, `#listas-espera-vacio`, `#crm-tablero-sin-permiso`, `#mesas-carga`, `#mesas-error`, `#en-riesgo-vacio`, `#mesa-2`, `#mesa-6`.

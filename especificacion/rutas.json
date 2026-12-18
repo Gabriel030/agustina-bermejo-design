@@ -1,0 +1,156 @@
+{
+  "alumno": {
+    "extra": [
+      "materia-dm01",
+      "materia-dm02",
+      "cuota-matricula",
+      "pago-tarjeta-1",
+      "pago-transferencia-1",
+      "oferta-tec-produccion-eventos",
+      "oferta-curso-gestion-museos",
+      "oferta-curso-comunicacion-cultural",
+      "pago-medio-1-con-tarjeta",
+      "pago-medio-1-proximamente",
+      "pago-medio-1-sin-medios",
+      "pago-exitoso-1",
+      "pago-fallido-1",
+      "cuota-1-revision",
+      "cuota-1-aprobado",
+      "cuota-1-parcial",
+      "cuota-2-aplicado",
+      "cuota-1-rechazado",
+      "cuota-1-rechazado-fecha",
+      "cuota-1-vencida",
+      "cuota-1-mora-antes",
+      "cuota-1-mora-despues",
+      "inscripcion-materias",
+      "inscripcion-sin-bloqueos",
+      "inscripcion-matricula-impaga",
+      "inscripcion-matricula-revision",
+      "inscripcion-matricula-anulada",
+      "inscripcion-lista-espera",
+      "inscripcion-exito",
+      "carrera-1-matricula",
+      "carrera-1-matricula-revision",
+      "carrera-1-matricula-anulada",
+      "carrera-1-mesas",
+      "carrera-1-lista-espera",
+      "materia-dm02-asistencia",
+      "materia-dm02-asistencia-riesgo",
+      "materia-dm02-asistencia-pendiente",
+      "materia-dm02-asistencia-rechazada",
+      "materia-dm02-asistencia-justificada"
+    ],
+    "seed": [
+      "inicio"
+    ],
+    "exclude": "^cuota-([2-9]|10)$"
+  },
+  "docente": {
+    "seed": [
+      "inicio"
+    ],
+    "extra": [
+      "inicio-al-dia",
+      "asistencia-dm01-20261209",
+      "notas-dm04",
+      "notas-dm07",
+      "pedido-p1",
+      "pedido-p2",
+      "pedido-p3",
+      "mesa-m1",
+      "mesa-m4",
+      "mesa-m5"
+    ]
+  },
+  "preceptor": {
+    "seed": [
+      "inicio"
+    ],
+    "extra": [
+      "alumno-1",
+      "alumno-999",
+      "interesado-1",
+      "interesado-11",
+      "interesado-15",
+      "mesa-1",
+      "mesa-3",
+      "mesa-8",
+      "oferta-c1",
+      "oferta-c5",
+      "oferta-k1",
+      "crm-tablero",
+      "crm-resumen",
+      "mesas",
+      "periodos",
+      "perfil"
+    ],
+    "exclude": "^(alumno-(?!1$|7$|12$|33$|38$)\\d+|interesado-(?!1$|11$|15$)\\d+|mesa-(?![1236]$)\\d+|oferta-(?!c1$|c5$|k1$).+)$"
+  },
+  "administrativo": {
+    "seed": [
+      "inicio"
+    ],
+    "extra": [
+      "facturacion-carga",
+      "facturacion-error",
+      "aprobaciones-vacio",
+      "corridas-carga",
+      "egresos-vacio",
+      "alumnos-error",
+      "ajustes-instituto",
+      "crm-tablero-sin-permiso",
+      "alumno-7",
+      "cuenta-7",
+      "alumno-12",
+      "emision-mensual-en-curso",
+      "emision-mensual-fallida",
+      "corrida-31",
+      "corrida-29",
+      "pedido-3",
+      "verificacion-2",
+      "cierre-3",
+      "feriados-2027",
+      "periodo-5"
+    ]
+  },
+  "director": {
+    "seed": [
+      "inicio"
+    ],
+    "extra": [
+      "reportes",
+      "reportes-matriz-de-estados",
+      "crm-contactos",
+      "anios-lectivos",
+      "financiero",
+      "carrera-nueva",
+      "materia-nueva",
+      "periodo-nuevo",
+      "periodo-editar-1",
+      "oferta-c1",
+      "ciclo-12",
+      "aprobaciones-materias",
+      "aprobaciones-reclamos",
+      "aprobaciones-notas",
+      "nota-de-credito-7-1",
+      "reembolso-7",
+      "cargar-comprobante-7",
+      "otorgar-descuento-7",
+      "descuento-1",
+      "precio-1",
+      "precio-1-nueva-version",
+      "emision-borradores",
+      "recordatorios-mails-simulados",
+      "bloqueo-por-deuda",
+      "medios-de-pago",
+      "medios-de-pago-sin-plataforma",
+      "backups",
+      "backups-atencion",
+      "importacion-inicial",
+      "importacion-1-deshacer",
+      "ajustes-del-instituto"
+    ]
+  },
+  "subdirector": {"seed":["inicio"],"extra":["alumnos-error", "alumnos-carga", "alumno-7", "alumno-12", "solicitudes-ingreso-vacio", "solicitudes-ingreso-error", "listas-espera-sin-permiso", "crm-tablero-sin-permiso", "crm-contactos-vacio", "crm-contactos-error", "crm-contactos-carga", "mesas-vacio", "solicitudes-asistencia-error", "feriados-2027", "periodo-5", "reportes-carga", "reportes-error", "reportes-sin-permiso", "reportes-matriz", "reportes-matriz-sin-exportacion", "reportes-matriz-error", "facturacion-carga", "facturacion-error", "cuenta-7", "cuenta-14", "nota-de-credito-14-1400", "reembolso-14", "reembolso-7", "cargar-comprobante-7", "otorgar-descuento-7", "emision-mensual-en-curso", "emision-mensual-fallida", "corrida-31", "corrida-29", "corridas-carga", "financiero-vacio", "aprobaciones-vacio", "pedido-2", "pedido-3", "aprobaciones-notas", "aprobaciones-notas-carga", "aprobaciones-notas-error", "aprobaciones-notas-vacio", "aprobaciones-notas-sin-permiso", "verificacion-2", "verificacion-3", "egresos-vacio", "roles-y-permisos", "roles-y-permisos-carga", "roles-y-permisos-error", "roles-y-permisos-sin-permiso", "roles-y-permisos-sin-guardar", "roles-y-permisos-vacio", "preceptores", "bloqueo-deuda", "constancias-excepcion", "ajustes-instituto", "auditoria", "cierre-3"]}
+}

@@ -1,0 +1,12 @@
+{
+  "name": "agustina-bermejo-design",
+  "private": true,
+  "type": "module",
+  "description": "Diseño de agustina-bermejo-app: prototipos, especificación, lienzos y contrato visual",
+  "scripts": {
+    "validar": "node scripts/validar.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

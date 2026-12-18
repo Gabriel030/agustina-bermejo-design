@@ -1,0 +1,1121 @@
+[
+ {
+  "path": "components/AuthCardTitle.jsx",
+  "n": 8,
+  "pages": 8,
+  "features": 1,
+  "loc": 12,
+  "importers": [
+   "features/identity/pages/ReviewEmailChangePage.jsx",
+   "features/identity/pages/BajaComunicaciones.jsx",
+   "features/identity/pages/ForgotPassword.jsx"
+  ]
+ },
+ {
+  "path": "components/BackLink.jsx",
+  "n": 4,
+  "pages": 1,
+  "features": 2,
+  "loc": 14,
+  "importers": [
+   "features/graduation/procedures/components/StudentProceduresSection.jsx",
+   "features/graduation/procedures/components/ProcedureDetail.jsx",
+   "features/evaluation/pages/StaffClosureSheet.jsx"
+  ]
+ },
+ {
+  "path": "components/BandejaTramites.jsx",
+  "n": 4,
+  "pages": 4,
+  "features": 3,
+  "loc": 184,
+  "importers": [
+   "features/graduation/pages/AdministrativoEgresosPorVerificar.jsx",
+   "features/graduation/pages/DirectorAprobacionesEgresos.jsx",
+   "features/enrollment/pages/DirectorAprobacionesExcepciones.jsx"
+  ]
+ },
+ {
+  "path": "components/Breadcrumb.jsx",
+  "n": 9,
+  "pages": 8,
+  "features": 5,
+  "loc": 75,
+  "importers": [
+   "features/enrollment/pages/Catalogo.jsx",
+   "features/enrollment/pages/ListaDeEsperaDetalle.jsx",
+   "features/enrollment/pages/ListasDeEspera.jsx"
+  ]
+ },
+ {
+  "path": "components/Buscador.jsx",
+  "n": 14,
+  "pages": 8,
+  "features": 9,
+  "loc": 18,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/enrollment/pages/SolicitudesDeIngreso.jsx",
+   "features/workspace/pages/StaffSectionRoster.jsx"
+  ]
+ },
+ {
+  "path": "components/Card.jsx",
+  "n": 270,
+  "pages": 118,
+  "features": 19,
+  "loc": 16,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/MisPedidosDeAsistencia.jsx",
+   "features/attendance/components/AttendanceRiskCard.jsx"
+  ]
+ },
+ {
+  "path": "components/ChangeSectionSheet.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 2,
+  "loc": 270,
+  "importers": [
+   "features/graduation/procedures/components/ChangeMySectionFlow.jsx",
+   "features/identity/pages/tabs/AcademicoTab.jsx"
+  ]
+ },
+ {
+  "path": "components/ChangesTable.jsx",
+  "n": 19,
+  "pages": 3,
+  "features": 9,
+  "loc": 37,
+  "importers": [
+   "features/attendance/components/JustificarFaltaDialog.jsx",
+   "features/broadcasts/components/ReviewStep.jsx",
+   "features/enrollment/pages/InscribirAlumno.jsx"
+  ]
+ },
+ {
+  "path": "components/ChoiceChip.jsx",
+  "n": 17,
+  "pages": 7,
+  "features": 7,
+  "loc": 57,
+  "importers": [
+   "features/attendance/pages/SolicitudesAsistencia.jsx",
+   "features/graduation/procedures/components/RecipientField.jsx",
+   "features/graduation/debt-exceptions/pages/EmitDebtException.jsx"
+  ]
+ },
+ {
+  "path": "components/CohortCode.jsx",
+  "n": 4,
+  "pages": 2,
+  "features": 3,
+  "loc": 37,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/identity/pages/PadronAlumnos.jsx",
+   "features/identity/pages/tabs/AcademicoTab.jsx"
+  ]
+ },
+ {
+  "path": "components/ConfirmActionDialog.jsx",
+  "n": 37,
+  "pages": 11,
+  "features": 12,
+  "loc": 57,
+  "importers": [
+   "features/graduation/certificate-exceptions/pages/CertificateExceptionDetail.jsx",
+   "features/graduation/certificates/components/TemplateHistorySheet.jsx",
+   "features/graduation/certificates/components/EligibleBatchConfirmDialog.jsx"
+  ]
+ },
+ {
+  "path": "components/DocumentField.jsx",
+  "n": 5,
+  "pages": 1,
+  "features": 3,
+  "loc": 40,
+  "importers": [
+   "features/identity/components/AltaPersonalModal.jsx",
+   "features/identity/steps/DatosConfirmacionStep.jsx",
+   "features/identity/pages/MiPerfil.jsx"
+  ]
+ },
+ {
+  "path": "components/EmptyState.jsx",
+  "n": 175,
+  "pages": 74,
+  "features": 20,
+  "loc": 15,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/MisPedidosDeAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/ErrorBoundary.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 0,
+  "loc": 24,
+  "importers": [
+   "App.jsx",
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/ErrorFallback.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 0,
+  "loc": 57,
+  "importers": [
+   "App.jsx",
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/HeroSlider.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 2,
+  "loc": 265,
+  "importers": [
+   "features/enrollment/components/CatalogHero.jsx",
+   "features/news/components/NewsCarousel.jsx"
+  ]
+ },
+ {
+  "path": "components/InstitutionBrand.jsx",
+  "n": 5,
+  "pages": 0,
+  "features": 0,
+  "loc": 47,
+  "importers": [
+   "components/PublicTopBar.jsx",
+   "components/TopNav.jsx",
+   "components/MobileMenu.jsx"
+  ]
+ },
+ {
+  "path": "components/KpiFilterChip.jsx",
+  "n": 11,
+  "pages": 6,
+  "features": 7,
+  "loc": 67,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/pages/AttendanceRiskListPage.jsx",
+   "features/broadcasts/components/AudienceCounter.jsx"
+  ]
+ },
+ {
+  "path": "components/KpiSegmentedGroup.jsx",
+  "n": 8,
+  "pages": 6,
+  "features": 6,
+  "loc": 25,
+  "importers": [
+   "features/attendance/pages/AttendanceRiskListPage.jsx",
+   "features/identity/pages/PadronAlumnos.jsx",
+   "features/identity/pages/GestionPersonal.jsx"
+  ]
+ },
+ {
+  "path": "components/LoadErrorState.jsx",
+  "n": 120,
+  "pages": 68,
+  "features": 20,
+  "loc": 40,
+  "importers": [
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/TabAsistencia.jsx",
+   "features/attendance/pages/DocenteTomarAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/MobileDrawerLevel.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 87,
+  "importers": [
+   "components/MobileMenu.jsx"
+  ]
+ },
+ {
+  "path": "components/MobileMenu.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 183,
+  "importers": [
+   "components/TopHeader.jsx"
+  ]
+ },
+ {
+  "path": "components/ModalMotivo.jsx",
+  "n": 24,
+  "pages": 15,
+  "features": 8,
+  "loc": 79,
+  "importers": [
+   "features/attendance/pages/SolicitudesAsistencia.jsx",
+   "features/graduation/certificates/components/ImportedReviewPanel.jsx",
+   "features/graduation/certificates/pages/StaffRegularCertificates.jsx"
+  ]
+ },
+ {
+  "path": "components/NavGroups.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 59,
+  "importers": [
+   "components/Sidebar.jsx"
+  ]
+ },
+ {
+  "path": "components/Notice.jsx",
+  "n": 107,
+  "pages": 31,
+  "features": 17,
+  "loc": 19,
+  "importers": [
+   "features/attendance/components/MisPedidosDeAsistencia.jsx",
+   "features/attendance/components/ExportAttendanceDialog.jsx",
+   "features/attendance/components/JustificarAusenciaDialog.jsx"
+  ]
+ },
+ {
+  "path": "components/OtherCohortMark.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 2,
+  "loc": 19,
+  "importers": [
+   "features/attendance/components/AttendanceStudentRow.jsx",
+   "features/evaluation/components/closureColumns.jsx",
+   "features/evaluation/components/GradeGridTable.jsx"
+  ]
+ },
+ {
+  "path": "components/PageContainer.jsx",
+  "n": 137,
+  "pages": 121,
+  "features": 20,
+  "loc": 34,
+  "importers": [
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/attendance/pages/SolicitudesAsistencia.jsx",
+   "features/attendance/pages/AttendanceRiskListPage.jsx"
+  ]
+ },
+ {
+  "path": "components/PageTitle.jsx",
+  "n": 10,
+  "pages": 6,
+  "features": 6,
+  "loc": 10,
+  "importers": [
+   "features/graduation/certificates/components/CertificateVerdict.jsx",
+   "features/broadcasts/pages/BroadcastWizard.jsx",
+   "features/workspace/components/StudentHomeIdentity.jsx"
+  ]
+ },
+ {
+  "path": "components/Paginador.jsx",
+  "n": 32,
+  "pages": 20,
+  "features": 14,
+  "loc": 30,
+  "importers": [
+   "features/attendance/pages/AttendanceRiskListPage.jsx",
+   "features/graduation/certificates/components/ImportedReviewPanel.jsx",
+   "features/graduation/certificates/components/IssuedCertificatesTable.jsx"
+  ]
+ },
+ {
+  "path": "components/PopoverMark.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 0,
+  "loc": 45,
+  "importers": [
+   "components/OtherCohortMark.jsx",
+   "components/RepeaterMark.jsx"
+  ]
+ },
+ {
+  "path": "components/PreceptorMultiSelect.jsx",
+  "n": 4,
+  "pages": 1,
+  "features": 1,
+  "loc": 239,
+  "importers": [
+   "features/academic-structure/components/CohortResponsibleDialog.jsx",
+   "features/academic-structure/components/NuevaCohortDialog.jsx",
+   "features/academic-structure/components/SectionPreceptorsEditor.jsx"
+  ]
+ },
+ {
+  "path": "components/ProgressBar.jsx",
+  "n": 23,
+  "pages": 5,
+  "features": 12,
+  "loc": 40,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/AttendanceSummaryCard.jsx",
+   "features/attendance/components/attendanceRiskColumns.jsx"
+  ]
+ },
+ {
+  "path": "components/PublicTopBar.jsx",
+  "n": 0,
+  "pages": 0,
+  "features": 0,
+  "loc": 45,
+  "importers": []
+ },
+ {
+  "path": "components/ReceiptDropzone.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 1,
+  "loc": 79,
+  "importers": [
+   "features/attendance/components/JustificarAusenciaDialog.jsx",
+   "components/billing/BankTransferReceiptFields.jsx"
+  ]
+ },
+ {
+  "path": "components/RepeaterMark.jsx",
+  "n": 4,
+  "pages": 0,
+  "features": 2,
+  "loc": 15,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/AttendanceStudentRow.jsx",
+   "features/evaluation/components/closureColumns.jsx"
+  ]
+ },
+ {
+  "path": "components/RoleSwitcher.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 0,
+  "loc": 109,
+  "importers": [
+   "components/TopNav.jsx",
+   "components/MobileMenu.jsx",
+   "components/Sidebar.jsx"
+  ]
+ },
+ {
+  "path": "components/RoleSync.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 26,
+  "importers": [
+   "routes/AppRouter.jsx"
+  ]
+ },
+ {
+  "path": "components/SectionCode.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 2,
+  "loc": 11,
+  "importers": [
+   "features/evaluation/components/closureListColumns.jsx",
+   "features/evaluation/components/ClosureCardList.jsx",
+   "features/academic-structure/components/CoverageTargetsTable.jsx"
+  ]
+ },
+ {
+  "path": "components/SectionTargetPicker.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 77,
+  "importers": [
+   "components/ChangeSectionSheet.jsx"
+  ]
+ },
+ {
+  "path": "components/Sidebar.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 89,
+  "importers": [
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/Skeleton.jsx",
+  "n": 199,
+  "pages": 86,
+  "features": 21,
+  "loc": 8,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/AttendanceRiskCard.jsx"
+  ]
+ },
+ {
+  "path": "components/SkipToContent.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 11,
+  "importers": [
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/StablePageHeight.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 1,
+  "loc": 27,
+  "importers": [
+   "features/evaluation/components/TabNotas.jsx",
+   "components/BandejaTramites.jsx"
+  ]
+ },
+ {
+  "path": "components/Stagger.jsx",
+  "n": 5,
+  "pages": 2,
+  "features": 3,
+  "loc": 21,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/workspace/pages/RoleHome.jsx",
+   "features/workspace/pages/AlumnoMisCarreras.jsx"
+  ]
+ },
+ {
+  "path": "components/StatCard.jsx",
+  "n": 26,
+  "pages": 11,
+  "features": 13,
+  "loc": 17,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/graduation/pages/DirectorEgresoDetalle.jsx"
+  ]
+ },
+ {
+  "path": "components/StatusPill.jsx",
+  "n": 214,
+  "pages": 70,
+  "features": 21,
+  "loc": 45,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/MisPedidosDeAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/Stepper.jsx",
+  "n": 30,
+  "pages": 15,
+  "features": 11,
+  "loc": 100,
+  "importers": [
+   "features/data-import/pages/DataImportDetailPage.jsx",
+   "features/broadcasts/pages/BroadcastWizard.jsx",
+   "features/identity/pages/NuevoAlumno.jsx"
+  ]
+ },
+ {
+  "path": "components/StickyActionBar.jsx",
+  "n": 27,
+  "pages": 13,
+  "features": 12,
+  "loc": 190,
+  "importers": [
+   "features/attendance/components/AttendanceSaveBar.jsx",
+   "features/graduation/certificates/components/TemplateActionsBar.jsx",
+   "features/graduation/certificates/components/ImportedReviewPanel.jsx"
+  ]
+ },
+ {
+  "path": "components/TabCount.jsx",
+  "n": 13,
+  "pages": 13,
+  "features": 7,
+  "loc": 18,
+  "importers": [
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/attendance/pages/SolicitudesAsistencia.jsx",
+   "features/graduation/certificate-exceptions/pages/DirectorCertificateExceptions.jsx"
+  ]
+ },
+ {
+  "path": "components/ThemeToggle.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 0,
+  "loc": 36,
+  "importers": [
+   "components/TopNav.jsx",
+   "components/TopHeader.jsx",
+   "pages/DesignCatalog.jsx"
+  ]
+ },
+ {
+  "path": "components/TopHeader.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 74,
+  "importers": [
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/TopNav.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 149,
+  "importers": [
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/TopNavGridPanel.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 96,
+  "importers": [
+   "components/TopNav.jsx"
+  ]
+ },
+ {
+  "path": "components/TopNavMenu.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 1,
+  "loc": 153,
+  "importers": [
+   "features/enrollment/components/TopNavCatalogPanel.jsx",
+   "components/TopNav.jsx",
+   "components/TopNavGridPanel.jsx"
+  ]
+ },
+ {
+  "path": "components/VersionLabel.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 16,
+  "importers": [
+   "layouts/RoleShell.jsx"
+  ]
+ },
+ {
+  "path": "components/alumno/AnioGroupHeaderRow.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 2,
+  "loc": 12,
+  "importers": [
+   "features/workspace/components/TabPlanDeEstudio.jsx",
+   "features/evaluation/components/TabNotas.jsx"
+  ]
+ },
+ {
+  "path": "components/billing/BankTransferReceiptFields.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 2,
+  "loc": 102,
+  "importers": [
+   "features/enrollment/components/InscripcionWizard.jsx",
+   "features/billing/components/BankTransferReceiptForm.jsx"
+  ]
+ },
+ {
+  "path": "components/charts/CartesianChart.jsx",
+  "n": 6,
+  "pages": 0,
+  "features": 0,
+  "loc": 209,
+  "importers": [
+   "components/charts/TrendLineChart.jsx",
+   "components/charts/ComposedTrendChart.jsx",
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/ChartDataTable.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 0,
+  "loc": 45,
+  "importers": [
+   "components/charts/ChartFrame.jsx",
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/ChartFrame.jsx",
+  "n": 2,
+  "pages": 0,
+  "features": 0,
+  "loc": 105,
+  "importers": [
+   "components/charts/CartesianChart.jsx",
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/ComposedTrendChart.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 6,
+  "importers": [
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/InfoTip.jsx",
+  "n": 29,
+  "pages": 6,
+  "features": 6,
+  "loc": 24,
+  "importers": [
+   "features/attendance/components/AttendanceRiskCard.jsx",
+   "features/attendance/pages/AttendanceRiskListPage.jsx",
+   "features/workspace/components/HomeTaskCard.jsx"
+  ]
+ },
+ {
+  "path": "components/charts/StackedAreaChart.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 6,
+  "importers": [
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/StackedBarChart.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 6,
+  "importers": [
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/TrendBarChart.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 6,
+  "importers": [
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/charts/TrendLineChart.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 6,
+  "importers": [
+   "components/charts/index.js"
+  ]
+ },
+ {
+  "path": "components/director/ModalAprobacion.jsx",
+  "n": 3,
+  "pages": 3,
+  "features": 3,
+  "loc": 43,
+  "importers": [
+   "features/graduation/pages/DirectorEgresoDetalle.jsx",
+   "features/enrollment/pages/DirectorExcepcionDetalle.jsx",
+   "features/evaluation/pages/DirectorRevisarConfiguracion.jsx"
+  ]
+ },
+ {
+  "path": "components/director/UnavailableRequestState.jsx",
+  "n": 6,
+  "pages": 6,
+  "features": 4,
+  "loc": 33,
+  "importers": [
+   "features/graduation/pages/DirectorEgresoDetalle.jsx",
+   "features/graduation/pages/AdministrativoEgresoDetalle.jsx",
+   "features/enrollment/pages/DirectorExcepcionDetalle.jsx"
+  ]
+ },
+ {
+  "path": "components/offline/OfflineAwareButton.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 3,
+  "loc": 21,
+  "importers": [
+   "features/attendance/components/SeccionAsistencia.jsx",
+   "features/enrollment/components/InscripcionMaterias.jsx",
+   "features/workspace/components/TabMaterias.jsx"
+  ]
+ },
+ {
+  "path": "components/offline/RequiresConnection.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 1,
+  "loc": 16,
+  "importers": [
+   "features/billing/routes.jsx"
+  ]
+ },
+ {
+  "path": "components/offline/StaleStamp.jsx",
+  "n": 3,
+  "pages": 1,
+  "features": 3,
+  "loc": 29,
+  "importers": [
+   "features/attendance/components/SeccionAsistencia.jsx",
+   "features/workspace/pages/AlumnoInicio.jsx",
+   "features/notifications/components/NotificationBell.jsx"
+  ]
+ },
+ {
+  "path": "components/table/ColumnFilter.jsx",
+  "n": 4,
+  "pages": 1,
+  "features": 3,
+  "loc": 84,
+  "importers": [
+   "features/enrollment/pages/SolicitudesDeIngreso.jsx",
+   "features/audit/components/AuditFilters.jsx",
+   "features/evaluation/components/GradeGridTable.jsx"
+  ]
+ },
+ {
+  "path": "components/table/DataTable.jsx",
+  "n": 63,
+  "pages": 23,
+  "features": 17,
+  "loc": 513,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/MisPedidosDeAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/alert-dialog.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 133,
+  "importers": [
+   "components/ConfirmActionDialog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/badge.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 70,
+  "importers": [
+   "pages/DesignCatalog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/button.jsx",
+  "n": 414,
+  "pages": 103,
+  "features": 22,
+  "loc": 91,
+  "importers": [
+   "features/attendance/components/TabAlumnos.jsx",
+   "features/attendance/components/FaltasDeMateria.jsx",
+   "features/attendance/components/AttendanceRiskCard.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/card.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 115,
+  "importers": [
+   "pages/DesignCatalog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/checkbox.jsx",
+  "n": 21,
+  "pages": 5,
+  "features": 9,
+  "loc": 31,
+  "importers": [
+   "features/graduation/certificates/components/EligibleGraduatesTable.jsx",
+   "features/graduation/certificates/components/ImportedReviewTable.jsx",
+   "features/graduation/signatories/components/SignatoryForm.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/collapsible.jsx",
+  "n": 6,
+  "pages": 0,
+  "features": 5,
+  "loc": 32,
+  "importers": [
+   "features/graduation/signatories/components/SignatoryAccordionItem.jsx",
+   "features/enrollment/components/CourseSubjectPanel.jsx",
+   "features/workspace/components/GraduationProjectionCard.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/command.jsx",
+  "n": 4,
+  "pages": 1,
+  "features": 4,
+  "loc": 154,
+  "importers": [
+   "features/broadcasts/components/OptionCombobox.jsx",
+   "features/people-search/components/PeopleSearchPanel.jsx",
+   "features/evaluation/pages/PreceptorMesaExamen.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/dialog.jsx",
+  "n": 65,
+  "pages": 7,
+  "features": 14,
+  "loc": 154,
+  "importers": [
+   "features/attendance/components/ExportAttendanceDialog.jsx",
+   "features/attendance/components/JustificarAusenciaDialog.jsx",
+   "features/attendance/components/SeccionAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/dropdown-menu.jsx",
+  "n": 11,
+  "pages": 2,
+  "features": 7,
+  "loc": 258,
+  "importers": [
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/graduation/certificates/pages/StaffRegularCertificates.jsx",
+   "features/identity/components/EnrollmentActionsMenu.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/input.jsx",
+  "n": 108,
+  "pages": 36,
+  "features": 17,
+  "loc": 23,
+  "importers": [
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/graduation/procedures/components/RecipientField.jsx",
+   "features/graduation/certificate-exceptions/components/ExceptionFormFields.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/label.jsx",
+  "n": 65,
+  "pages": 14,
+  "features": 13,
+  "loc": 24,
+  "importers": [
+   "features/attendance/components/ExportAttendanceDialog.jsx",
+   "features/attendance/components/ClassNotesCard.jsx",
+   "features/attendance/components/JustificarFaltaDialog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/native-select.jsx",
+  "n": 40,
+  "pages": 11,
+  "features": 14,
+  "loc": 58,
+  "importers": [
+   "features/attendance/pages/AttendanceRiskListPage.jsx",
+   "features/graduation/certificate-exceptions/components/ExceptionFormFields.jsx",
+   "features/graduation/certificate-exceptions/components/CreateDirectExceptionDialog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/password-input.jsx",
+  "n": 4,
+  "pages": 3,
+  "features": 1,
+  "loc": 41,
+  "importers": [
+   "features/identity/pages/ForgotPassword.jsx",
+   "features/identity/pages/Login.jsx",
+   "features/identity/pages/Registrarse.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/popover.jsx",
+  "n": 16,
+  "pages": 3,
+  "features": 8,
+  "loc": 90,
+  "importers": [
+   "features/broadcasts/components/OptionCombobox.jsx",
+   "features/identity/components/NotificationMatrix.jsx",
+   "features/enrollment/components/WaitlistPositionCard.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/radio-group.jsx",
+  "n": 13,
+  "pages": 1,
+  "features": 7,
+  "loc": 42,
+  "importers": [
+   "features/attendance/components/ExportAttendanceDialog.jsx",
+   "features/graduation/procedures/components/ExamPicker.jsx",
+   "features/enrollment/components/StaffEnrollmentOptions.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/select.jsx",
+  "n": 31,
+  "pages": 10,
+  "features": 9,
+  "loc": 183,
+  "importers": [
+   "features/attendance/components/ExportAttendanceDialog.jsx",
+   "features/attendance/components/ModalSolicitarModificacion.jsx",
+   "features/attendance/pages/DocenteTomarAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/sheet.jsx",
+  "n": 27,
+  "pages": 2,
+  "features": 9,
+  "loc": 137,
+  "importers": [
+   "features/graduation/certificate-exceptions/components/ResponsiveFormDialog.jsx",
+   "features/graduation/certificates/components/TemplateHistorySheet.jsx",
+   "features/workspace/components/SubjectDetailSheet.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/switch.jsx",
+  "n": 13,
+  "pages": 3,
+  "features": 6,
+  "loc": 27,
+  "importers": [
+   "features/graduation/certificates/components/TemplatePreview.jsx",
+   "features/identity/components/NotificationMatrix.jsx",
+   "features/identity/components/RoleEntryPreference.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/table.jsx",
+  "n": 28,
+  "pages": 5,
+  "features": 9,
+  "loc": 145,
+  "importers": [
+   "features/graduation/components/GraduationDebtCard.jsx",
+   "features/identity/components/NotificationMatrix.jsx",
+   "features/identity/legal/legalContent.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/tabs.jsx",
+  "n": 47,
+  "pages": 36,
+  "features": 15,
+  "loc": 86,
+  "importers": [
+   "features/attendance/components/TabAsistencia.jsx",
+   "features/attendance/pages/DocenteTomarAsistencia.jsx",
+   "features/attendance/pages/SolicitudesAsistencia.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/textarea.jsx",
+  "n": 45,
+  "pages": 11,
+  "features": 13,
+  "loc": 21,
+  "importers": [
+   "features/attendance/components/ClassNotesCard.jsx",
+   "features/attendance/components/JustificarFaltaDialog.jsx",
+   "features/attendance/components/ModalSolicitarModificacion.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/toaster.jsx",
+  "n": 1,
+  "pages": 0,
+  "features": 0,
+  "loc": 138,
+  "importers": [
+   "App.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/toggle-group.jsx",
+  "n": 4,
+  "pages": 1,
+  "features": 3,
+  "loc": 80,
+  "importers": [
+   "features/workspace/components/EquivalencesSection.jsx",
+   "features/workspace/components/PlanViewSwitch.jsx",
+   "features/evaluation/components/ExamBoardForm.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/toggle.jsx",
+  "n": 3,
+  "pages": 0,
+  "features": 1,
+  "loc": 44,
+  "importers": [
+   "features/evaluation/components/ExamBoardCorrectionSheet.jsx",
+   "features/evaluation/components/ExamBoardGradeCell.jsx",
+   "pages/DesignCatalog.jsx"
+  ]
+ },
+ {
+  "path": "components/ui/tooltip.jsx",
+  "n": 27,
+  "pages": 7,
+  "features": 9,
+  "loc": 55,
+  "importers": [
+   "features/broadcasts/components/ChannelStep.jsx",
+   "features/identity/components/ContactConsentMatrix.jsx",
+   "features/enrollment/components/WaitlistVerdictPill.jsx"
+  ]
+ }
+]
