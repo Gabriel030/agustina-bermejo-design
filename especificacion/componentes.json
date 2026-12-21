@@ -1711,6 +1711,75 @@
    "variants": {},
    "sizes": {},
    "measures": {}
+  },
+  {
+   "id": "mirror-external-payer-card",
+   "name": "MirrorExternalPayerCard",
+   "exists": true,
+   "file": "frontend/src/features/identity/components/MirrorExternalPayerCard.jsx",
+   "protoSelectors": [
+    "section[aria-label=\"Paga por fuera\"]",
+    ".sw .track[data-act=\"extsw\"]"
+   ],
+   "props": {
+    "studentId": "number, alumno del legajo"
+   },
+   "example": "",
+   "notes": "Tarjeta «Paga por fuera» de la pestaña Financiero del legajo (app PR #2479, #2559). Switch + pill «Vigente» + alcance, desde y quién, con ⓘ de ayuda; historial de marcas debajo. Visible también con facturación apagada (sin llamadas de facturación). Con facturación completa no se puede cargar ni quitar: aviso «No aplica con facturación activa» y solo historial. Solo Director, Subdirector y Administrativo; el Preceptor no la ve.",
+   "status": "EXISTE",
+   "tokens": [],
+   "behavior": {
+    "marcar": "El switch abre un diálogo con motivo (mínimo 10 caracteres) y, si el alumno tiene más de una carrera, alcance.",
+    "quitar": "Mismo diálogo; la marca queda en el historial como terminada, con quién y cuándo."
+   },
+   "deviationsPrototype": [],
+   "variants": {},
+   "sizes": {},
+   "measures": {}
+  },
+  {
+   "id": "paid-externally-pill",
+   "name": "PaidExternallyPill",
+   "exists": true,
+   "file": "frontend/src/features/identity/components/MirrorExternalPayerCard.jsx",
+   "protoSelectors": [
+    ".pill.accent"
+   ],
+   "props": {
+    "studentId": "number",
+    "enabled": "bool"
+   },
+   "example": "",
+   "notes": "Pill «Paga por fuera» (tono accent) en el encabezado del legajo. Es la única parte de la marca que ve el Preceptor: sin motivo, historial ni importes. Informativa: no cambia mora ni bloqueos (D-564).",
+   "status": "EXISTE",
+   "tokens": [],
+   "behavior": {},
+   "deviationsPrototype": [],
+   "variants": {},
+   "sizes": {},
+   "measures": {}
+  },
+  {
+   "id": "payment-standing-pills",
+   "name": "PaymentStandingPills",
+   "exists": true,
+   "file": "frontend/src/features/identity/components/PaymentStandingPills.jsx",
+   "protoSelectors": [
+    ".pill.success",
+    ".pill.danger"
+   ],
+   "props": {
+    "studentId": "number"
+   },
+   "example": "",
+   "notes": "Pills «Al día» / «En mora» (Suspendido y Dado de baja según estado) por carrera del alumno; con más de una carrera el texto lleva el nombre del programa. Solo con facturación espejo o completa (app PR #2573). Lo ve también el Preceptor.",
+   "status": "EXISTE",
+   "tokens": [],
+   "behavior": {},
+   "deviationsPrototype": [],
+   "variants": {},
+   "sizes": {},
+   "measures": {}
   }
  ]
 }

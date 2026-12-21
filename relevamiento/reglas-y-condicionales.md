@@ -225,3 +225,12 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 - **Umbral de deuda para el bloqueo:** configurable; se expresa como cantidad de cuotas impagas.
 - **Subdirector:** sí se prototipa.
 - **Director:** el prototipo está incompleto. Faltan los reportes financieros que ve el Director, la parte de backups (con muchas configuraciones), la creación de carreras y la creación de materias. Esos flujos pueden ser flujos puntuales de ciertos roles.
+
+## «Paga por fuera» en el legajo del alumno (app PR #2479, #2559, #2573 · 2026-12-21)
+
+- **Dónde:** pestaña Financiero del legajo. La tarjeta se ve también con facturación apagada, sin llamadas de facturación.
+- **Qué hace:** la marca es informativa (D-564): no crea facturas, pagos ni asientos, no genera ni bloquea deuda y no cambia los avisos de mora (D-546). Es reversible; quitarla la termina y queda en el historial con quién y cuándo.
+- **Alcance:** «Todas sus carreras» o una carrera concreta; el selector aparece solo si el alumno tiene más de una carrera.
+- **Quién edita:** Director, Subdirector y Administrativo. El motivo es obligatorio (mínimo 10 caracteres).
+- **Preceptor:** ve solo la pill «Paga por fuera» y las pills «Al día / En mora» (D-563); sin motivo, historial ni importes.
+- **Facturación completa:** la marca no se carga ni se quita; la tarjeta muestra el aviso «No aplica con facturación activa» y el historial de solo lectura.

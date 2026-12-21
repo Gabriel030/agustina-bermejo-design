@@ -8,7 +8,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 ## Resumen
 
-- Entradas: 58. Existen: 45. Parciales: 1. NO EXISTE (hay que crearlos): 12.
+- Entradas: 61. Existen: 48. Parciales: 1. NO EXISTE (hay que crearlos): 12.
 
 | componente | estado | archivo | clases del prototipo |
 |---|---|---|---|
@@ -70,6 +70,9 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 | Grilla de calendario del prototipo (.cal-grid, .cal-cell, .ev) | NO EXISTE | crear | `.cal-grid` `.cal-cell` `.ev` `.cal-head` `.cal-layout` |
 | Cabecera de perfil (.profile) | NO EXISTE | crear | `.profile` |
 | Panel 'Estados de demo' (.demo) | NO EXISTE | crear | `.demo` |
+| MirrorExternalPayerCard | EXISTE | `frontend/src/features/identity/components/MirrorExternalPayerCard.jsx` | `section[aria-label="Paga por fuera"]` `.sw .track[data-act="extsw"]` |
+| PaidExternallyPill | EXISTE | `frontend/src/features/identity/components/MirrorExternalPayerCard.jsx` | `.pill.accent` |
+| PaymentStandingPills | EXISTE | `frontend/src/features/identity/components/PaymentStandingPills.jsx` | `.pill.success` `.pill.danger` |
 
 ## NO EXISTE: hay que crearlos
 
@@ -1657,3 +1660,39 @@ toast.success('Recibimos tu comprobante.')
 
 - **Clase(s) equivalente(s) en el prototipo**: `.demo`
 - **Notas**: NO EXISTE: hay que crearlo. Solo prototipo; no se implementa. Propuesta: Ignorar en la implementacion.
+
+### MirrorExternalPayerCard — EXISTE
+
+- **Archivo**: `frontend/src/features/identity/components/MirrorExternalPayerCard.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `section[aria-label="Paga por fuera"]`, `.sw .track[data-act="extsw"]`
+- **Notas**: Tarjeta «Paga por fuera» de la pestaña Financiero del legajo (app PR #2479, #2559). Switch + pill «Vigente» + alcance, desde y quién, con ⓘ de ayuda; historial de marcas debajo. Visible también con facturación apagada (sin llamadas de facturación). Con facturación completa no se puede cargar ni quitar: aviso «No aplica con facturación activa» y solo historial. Solo Director, Subdirector y Administrativo; el Preceptor no la ve.
+
+**Props relevantes**
+
+- **studentId**: number, alumno del legajo
+
+**Comportamiento**
+
+- **marcar**: El switch abre un diálogo con motivo (mínimo 10 caracteres) y, si el alumno tiene más de una carrera, alcance.
+- **quitar**: Mismo diálogo; la marca queda en el historial como terminada, con quién y cuándo.
+
+### PaidExternallyPill — EXISTE
+
+- **Archivo**: `frontend/src/features/identity/components/MirrorExternalPayerCard.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.pill.accent`
+- **Notas**: Pill «Paga por fuera» (tono accent) en el encabezado del legajo. Es la única parte de la marca que ve el Preceptor: sin motivo, historial ni importes. Informativa: no cambia mora ni bloqueos (D-564).
+
+**Props relevantes**
+
+- **studentId**: number
+- **enabled**: bool
+
+### PaymentStandingPills — EXISTE
+
+- **Archivo**: `frontend/src/features/identity/components/PaymentStandingPills.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.pill.success`, `.pill.danger`
+- **Notas**: Pills «Al día» / «En mora» (Suspendido y Dado de baja según estado) por carrera del alumno; con más de una carrera el texto lleva el nombre del programa. Solo con facturación espejo o completa (app PR #2573). Lo ve también el Preceptor.
+
+**Props relevantes**
+
+- **studentId**: number

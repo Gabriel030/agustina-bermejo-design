@@ -280,6 +280,7 @@ a.row:hover,button.row:hover{background:var(--row-hover);border-color:var(--popo
 .chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;color:var(--ink-soft)}
 .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
 .stat{padding:16px 20px}
+.eyebrow{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .stat .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .stat .val{font-family:'Sora',system-ui,sans-serif;font-size:28px;font-weight:700;margin-top:6px;line-height:1.1}
 .stat .val small{font-size:16px;color:var(--ink-soft);font-weight:600}
@@ -871,7 +872,13 @@ function makeStudent(i, estado, cohortOverride) {
 }
 const STUDENTS = [];
 for (let i = 1; i <= 40; i++) STUDENTS.push(makeStudent(i, i <= 31 ? 'activo' : i <= 36 ? 'prospecto' : 'baja'));
+STUDENTS.forEach((s) => { s.ext = []; });
+STUDENTS[3].ext.push({ id: 1, scope: 'Todas sus carreras', date: '2026-11-18', by: 'Marina Ledesma', reason: 'Paga por transferencia al contador', active: true });
+STUDENTS[5].ext.push({ id: 2, scope: 'Todas sus carreras', date: '2026-09-02', by: 'Marina Ledesma', reason: 'Convenio con la empresa', active: false, endDate: '2026-10-20', endBy: 'Marina Ledesma', endReason: 'Pasó a pagar con el instituto' });
 const stById = (id) => STUDENTS.find((s) => s.id === +id);
+const extActive = (s) => s.ext.find((m) => m.active);
+const standingPill = (s) => (s.estado !== 'activo' ? '' : s.debt ? pill('danger', 'En mora') : pill('success', 'Al día'));
+const extPills = (s) => (extActive(s) ? pill('accent', 'Paga por fuera') : '') + standingPill(s);
 const fullName = (s) => `${s.last}, ${s.first}`;
 const courseStatus = (c) => {
   const allowed = Math.floor(c.held * c.max / 100);
@@ -1472,6 +1479,10 @@ const FORMS = {
     done: (F, id) => { const a = ADMISSIONS.find((x) => x.id === +id); a.status = 'rejected'; a.note = F.note.trim(); a.resolved = TODAY; return 'Rechazaste la solicitud de ingreso.'; } },
   dropstudent: { title: 'Dar de baja al alumno', desc: 'El alumno deja de figurar como activo y no puede cursar ni inscribirse. Solo Dirección puede reactivarlo.', submit: 'Dar de baja', danger: true, fields: () => [{ k: 'reason', label: 'Motivo de la baja', type: 'select', placeholder: 'Elegí un motivo', options: stageOpts(['Abandono', 'Cambio de carrera', 'Motivos personales', 'Sin contacto']), req: 'Elegí un motivo.' }],
     done: (F, id) => { const s = stById(id); s.estado = 'baja'; s.baja = { date: TODAY, reason: F.reason }; s.courses = []; s.docsMissing = []; S.tab.alumno = 'datos'; return `${fullName(s)} quedó dado de baja.`; } },
+  markext: { title: 'Marcar como «Paga por fuera»', desc: 'Queda en el historial con tu nombre.', submit: 'Marcar', fields: () => [{ k: 'reason', label: 'Motivo', type: 'textarea', req: 'Escribí el motivo.', check: (v) => (v.length >= 10 ? '' : 'Escribí al menos 10 caracteres.') }],
+    done: (F, id) => { const s = stById(id); s.ext.push({ id: s.ext.length + 1, scope: 'Todas sus carreras', date: TODAY, by: 'Laura Giménez', reason: F.reason.trim(), active: true }); S.tab.alumno = 'financiero'; return 'Marca registrada.'; } },
+  unmarkext: { title: 'Quitar la marca «Paga por fuera»', desc: 'La marca queda en el historial como terminada.', submit: 'Quitar marca', fields: () => [{ k: 'reason', label: 'Motivo', type: 'textarea', req: 'Escribí el motivo.', check: (v) => (v.length >= 10 ? '' : 'Escribí al menos 10 caracteres.') }],
+    done: (F, id) => { const m = extActive(stById(id)); Object.assign(m, { active: false, endDate: TODAY, endBy: 'Laura Giménez', endReason: F.reason.trim() }); S.tab.alumno = 'financiero'; return 'Marca quitada.'; } },
   lostlead: { title: 'Marcar como perdido', desc: 'Sale del tablero y del embudo. Podés ver los perdidos desde el Tablero.', submit: 'Marcar como perdido', danger: true, fields: () => [{ k: 'reason', label: 'Motivo', type: 'select', placeholder: 'Elegí un motivo', options: stageOpts(['No responde', 'Eligió otra institución', 'Horarios incompatibles', 'Motivos económicos']), req: 'Elegí un motivo.' }],
     done: (F, id) => { const l = leadById(id); l.lost = true; l.lostReason = F.reason; return `${l.name} pasó a perdidos.`; } },
   cancelmeet: { title: 'Cancelar reunión', desc: 'Los inscriptos reciben un aviso de la cancelación.', submit: 'Cancelar reunión', danger: true, fields: () => [{ k: 'note', label: 'Motivo', type: 'textarea', req: 'Escribí el motivo.' }],
@@ -1681,12 +1692,24 @@ function vAlumno(id) {
       { h: 'Estado', type: 'category', v: (r) => (r.miss ? 'pending' : 'received'), label: (k) => (k === 'pending' ? 'Pendiente' : 'Recibido'), order: ['pending', 'received'], cell: (r) => (r.miss ? pill('warning', 'Pendiente', 'alert') : pill('success', 'Recibido', 'check')) },
       s.estado === 'baja' ? null : { sr: 'Acciones', type: 'action', cell: (r) => (r.miss ? rowActions('doc-' + r.i, 'Acciones', [{ act: 'docok', id: s.id, v: r.i, label: 'Marcar como recibido', aria: `Marcar como recibido: ${r.d}` }]) : '') }
     ] });
+  } else if (tab === 'financiero') {
+    const act = extActive(s);
+    const help = 'Marca al alumno que ya paga por otro medio. Hoy solo informa: no crea facturas, pagos ni asientos, no genera ni bloquea deuda y no cambia los avisos de mora. Es reversible: quitar la marca la termina y queda en el historial con quién y cuándo.';
+    const card = `<section class="card card-pad" aria-label="Paga por fuera"><div class="inl" style="justify-content:space-between;align-items:flex-start;gap:16px"><div><h3 class="eyebrow">Paga por fuera ${infotip('ext-help', help)}</h3><div class="inl" style="margin-top:6px">${act ? pill('success', 'Vigente') + `<span>${act.scope}</span><span>desde ${fmtDate(act.date)}</span><span>${act.by}</span>` : '<span class="muted">No está marcado.</span>'}</div></div><div style="margin-left:auto">${sw({ id: 'ext', label: act ? 'Quitar la marca «Paga por fuera»' : 'Marcar como «Paga por fuera»', on: !!act, act: 'extsw', v: s.id })}</div></div></section>`;
+    const hist = dtable({ id: 'ext-hist', label: 'Historial de marcas', rows: s.ext.slice().reverse().map((m) => ({ m })), emptyHtml: emptyInitial('file', 'Sin marcas', 'Cuando se marque o se quite, queda acá.'), cols: [
+      { h: 'Estado', type: 'category', v: (r) => (r.m.active ? 'active' : 'ended'), label: (k) => (k === 'active' ? 'Vigente' : 'Terminada'), order: ['active', 'ended'], cell: (r) => (r.m.active ? pill('success', 'Vigente') : pill('neutral', 'Terminada')) },
+      { h: 'Alcance', type: 'text', v: (r) => r.m.scope, cell: (r) => r.m.scope },
+      { h: 'Marcada', type: 'date', v: (r) => r.m.date, cell: (r) => `${fmtDate(r.m.date)} · ${r.m.by}` },
+      { h: 'Motivo', type: 'text', v: (r) => r.m.reason, cell: (r) => esc(r.m.reason) },
+      { h: 'Quitada', type: 'text', v: (r) => r.m.endDate || '', cell: (r) => (r.m.active ? '—' : `${fmtDate(r.m.endDate)} · ${r.m.endBy}. ${esc(r.m.endReason)}`) }
+    ] });
+    body = card + `<section class="card card-pad" style="margin-top:16px"><h3 class="eyebrow">Historial de marcas</h3>${hist}</section>`;
   } else {
     body = `<section class="card card-pad"><h2 style="margin-bottom:8px">Datos personales</h2><div class="kv"><div class="k">DNI</div><div>${s.dni}</div><div class="k">Correo</div><div>${s.email}</div><div class="k">Teléfono</div><div>${s.phone}</div><div class="k">Carrera</div><div>${CAREERS[s.career].name}</div><div class="k">Cohorte</div><div>${s.cohort}</div><div class="k">Legajo</div><div class="mono">${s.legajo}</div></div></section>`;
   }
-  return pageHeader({ crumbs: [['Alumnos', '#alumnos'], [fullName(s)]], title: fullName(s), desc: `<span class="inl">${stPill}<span>Legajo ${s.legajo} · ${CAREERS[s.career].short} · Cohorte ${s.cohort}</span></span>`, action: `<div class="actrow">${drop}${primary}</div>` })
+  return pageHeader({ crumbs: [['Alumnos', '#alumnos'], [fullName(s)]], title: fullName(s), desc: `<span class="inl">${stPill}${extPills(s)}<span>Legajo ${s.legajo} · ${CAREERS[s.career].short} · Cohorte ${s.cohort}</span></span>`, action: `<div class="actrow">${drop}${primary}</div>` })
     + notes.join('')
-    + tabs('alumno', [['datos', 'Datos'], ['cursada', 'Cursada y asistencia'], ['docs', 'Documentación', s.docsMissing.length || undefined]], tab) + panel('alumno', tab, body);
+    + tabs('alumno', [['datos', 'Datos'], ['cursada', 'Cursada y asistencia'], ['docs', 'Documentación', s.docsMissing.length || undefined], ['financiero', 'Financiero']], tab) + panel('alumno', tab, body);
 }
 
 function vAsistReq(state) {
@@ -1967,6 +1990,7 @@ function handleBase(el) {
     case 'newperiod': return openForm('newperiod', null, '[data-act=newperiod]');
     case 'asist-no': return openForm('rejectasist', id, `[data-act=asist-no][data-id="${id}"]`);
     case 'adm-no': return openForm('rejectadm', id, `[data-act=adm-no][data-id="${id}"]`);
+    case 'extsw': return openForm(extActive(stById(v)) ? 'unmarkext' : 'markext', v, '[data-act=extsw]');
     case 'dropdlg': return openForm('dropstudent', id, '[data-act=dropdlg]');
     case 'lostdlg': return openForm('lostlead', id, '[data-act=lostdlg]');
     case 'meet-cancel': return openForm('cancelmeet', id, `[data-act=meet-cancel][data-id="${id}"]`);

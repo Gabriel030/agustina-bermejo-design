@@ -27,3 +27,7 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
+
+## Legajo del alumno: estado de pago (2026-12-21)
+
+El legajo suma la pestaña Financiero con solo el estado de pago: pill «Paga por fuera» (si está marcado) y pills «Al día / En mora» por carrera (app PR #2479 y #2573). Sin motivo, historial ni importes (D-563). En el encabezado las mismas pills acompañan al estado del alumno.

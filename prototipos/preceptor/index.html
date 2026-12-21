@@ -301,6 +301,7 @@ a.row:hover,button.row:hover{background:var(--row-hover);border-color:var(--popo
 
 /* Stat */
 .stat{padding:16px 20px}
+.eyebrow{display:flex;align-items:center;gap:4px;margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .stat .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
 .stat .val{font-family:'Sora',system-ui,sans-serif;font-size:28px;font-weight:700;margin-top:6px;line-height:1.1}
 .stat .val small{font-size:16px;color:var(--ink-soft);font-weight:600}
@@ -764,7 +765,13 @@ function makeStudent(i, estado, cohortOverride) {
 }
 const STUDENTS = [];
 for (let i = 1; i <= 40; i++) STUDENTS.push(makeStudent(i, i <= 31 ? 'activo' : i <= 36 ? 'prospecto' : 'baja'));
+STUDENTS.forEach((s) => { s.ext = []; });
+STUDENTS[3].ext.push({ id: 1, scope: 'Todas sus carreras', date: '2026-11-18', by: 'Marina Ledesma', reason: 'Paga por transferencia al contador', active: true });
+STUDENTS[5].ext.push({ id: 2, scope: 'Todas sus carreras', date: '2026-09-02', by: 'Marina Ledesma', reason: 'Convenio con la empresa', active: false, endDate: '2026-10-20', endBy: 'Marina Ledesma', endReason: 'Pasó a pagar con el instituto' });
 const stById = (id) => STUDENTS.find((s) => s.id === +id);
+const extActive = (s) => s.ext.find((m) => m.active);
+const standingPill = (s) => (s.estado !== 'activo' ? '' : s.debt ? pill('danger', 'En mora') : pill('success', 'Al día'));
+const extPills = (s) => (extActive(s) ? pill('accent', 'Paga por fuera') : '') + standingPill(s);
 const fullName = (s) => `${s.last}, ${s.first}`;
 const courseStatus = (c) => {
   const allowed = Math.floor(c.held * c.max / 100);
@@ -1191,12 +1198,14 @@ function vAlumno(id) {
       { h: 'Estado', type: 'category', v: (r) => (r.miss ? 'pending' : 'received'), label: (k) => (k === 'pending' ? 'Pendiente' : 'Recibido'), order: ['pending', 'received'], cell: (r) => (r.miss ? pill('warning', 'Pendiente', 'alert') : pill('success', 'Recibido', 'check')) },
       s.estado === 'baja' ? null : { sr: 'Acciones', type: 'action', cell: (r) => (r.miss ? rowActions('doc-' + r.i, 'Acciones', [{ act: 'docok', id: s.id, v: r.i, label: 'Marcar como recibido', aria: `Marcar como recibido: ${r.d}` }]) : '') }
     ] });
+  } else if (tab === 'financiero') {
+    body = `<section class="card card-pad" aria-label="Estado de pago"><h3 class="eyebrow">Estado de pago</h3><div class="inl" style="margin-top:6px">${extPills(s) || '<span class="muted">Sin estado de pago para mostrar.</span>'}</div></section>`;
   } else {
     body = `<section class="card card-pad"><h2 style="margin-bottom:8px">Datos personales</h2><div class="kv"><div class="k">DNI</div><div>${s.dni}</div><div class="k">Correo</div><div>${s.email}</div><div class="k">Teléfono</div><div>${s.phone}</div><div class="k">Carrera</div><div>${CAREERS[s.career].name}</div><div class="k">Cohorte</div><div>${s.cohort}</div><div class="k">Legajo</div><div class="mono">${s.legajo}</div></div></section>`;
   }
-  return pageHeader({ crumbs: [['Alumnos', '#alumnos'], [fullName(s)]], title: fullName(s), desc: `<span class="inl">${stPill}<span>Legajo ${s.legajo} · ${CAREERS[s.career].short} · Cohorte ${s.cohort}</span></span>`, action: `<div class="actrow">${drop}${primary}</div>` })
+  return pageHeader({ crumbs: [['Alumnos', '#alumnos'], [fullName(s)]], title: fullName(s), desc: `<span class="inl">${stPill}${extPills(s)}<span>Legajo ${s.legajo} · ${CAREERS[s.career].short} · Cohorte ${s.cohort}</span></span>`, action: `<div class="actrow">${drop}${primary}</div>` })
     + notes.join('')
-    + tabs('alumno', [['datos', 'Datos'], ['cursada', 'Cursada y asistencia'], ['docs', 'Documentación', s.docsMissing.length || undefined]], tab) + panel('alumno', tab, body);
+    + tabs('alumno', [['datos', 'Datos'], ['cursada', 'Cursada y asistencia'], ['docs', 'Documentación', s.docsMissing.length || undefined], ['financiero', 'Financiero']], tab) + panel('alumno', tab, body);
 }
 
 function vAsistReq(state) {
