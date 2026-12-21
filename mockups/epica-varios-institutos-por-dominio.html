@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Épica: varios institutos, cada uno con su dominio</title>
+<meta name="claude:search" content="Propuesta explicada paso a paso para que una misma plataforma sirva a varios institutos, cada uno con su dominio y sus datos separados, más un panel de administración propio. Incluye diagramas interactivos, qué cambia, costos, riesgos, plan por etapas y decisiones pendientes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#17231f;--soft:#53655e;--line:#d5ded9;--accent:#1f6f5c;--tunnel:#6a55b8;--warn:#a85b0c;--bad:#b3261e;--display:"Fraunces",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101613;--card:#18211d;--ink:#e6eeea;--soft:#9db0a8;--line:#2b3832;--accent:#5cc3a8;--tunnel:#a996ee;--warn:#e9a355;--bad:#f08a8d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+main{max-width:860px;margin:0 auto;padding:40px 18px 90px}
+h1{font:600 clamp(28px,6vw,44px)/1.12 var(--display);margin:0 0 10px;text-wrap:balance}
+h2{font:600 26px/1.2 var(--display);margin:54px 0 12px}
+h3{margin:0 0 4px;font-size:18px}
+p{margin:0 0 10px;max-width:66ch}
+.soft{color:var(--soft)}
+code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.card.key{border-top:4px solid var(--accent)}
+.card.no{border-top:4px solid var(--bad)}
+.card.warn{border-top:4px solid var(--warn)}
+.lead{font-size:20px;line-height:1.5;max-width:60ch}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:600px;height:auto}
+svg text{fill:var(--ink);font:600 14px var(--body)}
+svg text.s{fill:var(--soft);font-weight:400;font-size:12.5px}
+.box{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+.box.on{stroke:var(--accent);stroke-width:3}
+.box.new{stroke:var(--accent);stroke-dasharray:6 4;stroke-width:2}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font:600 15px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;min-height:40px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--tunnel);outline-offset:2px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15.5px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.03em}
+tr:last-child td{border:0}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:1px 9px;border:1px solid var(--line);color:var(--soft)}
+.tag.est{border-color:var(--warn);color:var(--warn)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.steps li{counter-increment:n;position:relative;padding:0 0 16px 46px}
+ol.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:14px}
+ol.steps li::after{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:var(--line)}
+ol.steps li:last-child::after{display:none}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+.q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.q b.n{color:var(--accent)}
+.q ul{margin:6px 0 0;padding-left:20px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:15px}
+nav.toc a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Varios institutos, cada uno con su dominio</h1>
+<p class="lead">Una sola «puerta de entrada» para todos los dominios, y detrás de ella cada instituto con su propia instalación y su propia base. Más un panel de administración en <code>admin.…</code> desde donde ves y controlás todo.</p>
+<p class="soft">Documento para pensar y decidir, no para implementar todavía. Es la opción 1 de la conversación: <strong>no es multi-tenant de datos</strong>; los datos de cada instituto siguen separados. Estado al 21 de diciembre de 2026.</p>
+<nav class="toc" aria-label="Secciones"><a href="#idea">La idea</a><a href="#recorrido">Cómo viaja una visita</a><a href="#cambia">Qué cambia</a><a href="#donde">Dónde vive cada cosa</a><a href="#costo">Costo y riesgos</a><a href="#plan">Plan por etapas</a><a href="#decidir">Qué necesito de vos</a></nav>
+
+<h2 id="idea">La idea en tres frases</h2>
+<div class="grid">
+<div class="card key"><h3>1. Una puerta</h3><p>El puente de DonWeb (que ya existe) recibe todos los dominios y decide a qué instalación mandar cada visita según el nombre que escribió la persona.</p></div>
+<div class="card key"><h3>2. Un stack por instituto</h3><p>Cada instituto tiene su app y su base, como hoy. Sumar uno es repetir un procedimiento que ya existe (<code>provision-institute.sh</code>), no reescribir la app.</p></div>
+<div class="card key"><h3>3. Un panel aparte</h3><p>En <code>admin.…</code> vive la instalación del panel, sin datos de alumnos. Ahí se ven la salud, las métricas y el interruptor de mantenimiento de cada instituto (épica E68).</p></div>
+</div>
+
+<h2 id="recorrido">Cómo viaja una visita</h2>
+<p class="soft">Hoy y como quedaría. Tocá un dominio para seguir el camino.</p>
+<h3>Hoy</h3>
+<div class="scroll"><svg viewBox="0 0 760 150" role="img" aria-label="Hoy: el visitante llega al puente, que reenvía por el túnel al servidor del instituto, puerto 8081">
+<g fill="none" stroke="var(--line)" stroke-width="2"><path d="M150 75H270"/></g><path d="M430 75H540" stroke="var(--tunnel)" stroke-width="10" opacity=".35"/>
+<rect class="box" x="20" y="45" width="130" height="60" rx="10"/><text x="85" y="72" text-anchor="middle">Visitante</text><text class="s" x="85" y="90" text-anchor="middle">plataforma.…</text>
+<rect class="box" x="270" y="45" width="160" height="60" rx="10"/><text x="350" y="72" text-anchor="middle">Puente DonWeb</text><text class="s" x="350" y="90" text-anchor="middle">Caddy: un solo sitio</text>
+<rect class="box" x="540" y="30" width="200" height="90" rx="10"/><text x="640" y="62" text-anchor="middle">Servidor del instituto</text><text class="s" x="640" y="82" text-anchor="middle">1 stack: app + base</text><text class="s" x="640" y="100" text-anchor="middle">puerto 8081</text>
+<text class="s" x="485" y="68" text-anchor="middle">túnel</text></svg></div>
+<h3>Como quedaría</h3>
+<div class="btns" id="tabs" role="group" aria-label="Dominio de la visita">
+<button data-k="a" aria-pressed="true">plataforma.…</button><button data-k="p" aria-pressed="false">admin.…</button><button data-k="b" aria-pressed="false">otroinstituto.…</button>
+</div>
+<div class="scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Como quedaría: tres dominios llegan al mismo puente, que reenvía a tres stacks separados, dos en el servidor del instituto y uno en otro servidor">
+<g fill="none" stroke="var(--line)" stroke-width="2"><path d="M150 50H240V165"/><path d="M150 165H240"/><path d="M150 280H240V165"/>
+<path id="r-a" d="M410 165H470V60H520"/><path id="r-p" d="M410 165H520"/><path id="r-b" d="M410 165H470V270H520"/></g>
+<rect class="box" id="v-a" x="20" y="25" width="130" height="50" rx="10"/><text x="85" y="48" text-anchor="middle">plataforma.…</text><text class="s" x="85" y="64" text-anchor="middle">instituto actual</text>
+<rect class="box" id="v-p" x="20" y="140" width="130" height="50" rx="10"/><text x="85" y="163" text-anchor="middle">admin.…</text><text class="s" x="85" y="179" text-anchor="middle">solo el dueño</text>
+<rect class="box" id="v-b" x="20" y="255" width="130" height="50" rx="10"/><text x="85" y="278" text-anchor="middle">otroinstituto.…</text><text class="s" x="85" y="294" text-anchor="middle">instituto nuevo</text>
+<rect class="box" x="240" y="130" width="170" height="70" rx="10"/><text x="325" y="160" text-anchor="middle">Puente DonWeb</text><text class="s" x="325" y="178" text-anchor="middle">Caddy: un bloque por dominio</text>
+<rect class="box" x="520" y="10" width="225" height="100" rx="10" fill="none" stroke-dasharray="3 5"/><text class="s" x="632" y="26" text-anchor="middle">Servidor del instituto</text>
+<rect class="box" id="s-a" x="535" y="36" width="195" height="32" rx="8"/><text x="632" y="57" text-anchor="middle">stack instituto · :8081</text>
+<rect class="box new" id="s-p" x="535" y="148" width="195" height="34" rx="8"/><text x="632" y="170" text-anchor="middle">stack panel · :8082</text>
+<rect class="box" x="520" y="226" width="225" height="90" rx="10" fill="none" stroke-dasharray="3 5"/><text class="s" x="632" y="242" text-anchor="middle">Otro servidor (opcional)</text>
+<rect class="box new" id="s-b" x="535" y="256" width="195" height="40" rx="8"/><text x="632" y="281" text-anchor="middle">stack otro instituto</text>
+<text class="s" x="465" y="118" text-anchor="middle">túnel</text></svg></div>
+<p id="explica" aria-live="polite"></p>
+<p class="soft">Línea punteada verde = pieza nueva. El panel y el instituto actual pueden compartir servidor; el instituto nuevo puede vivir en el mismo o en otro.</p>
+
+<h2 id="cambia">Qué cambia y qué no</h2>
+<div class="grid">
+<div class="card key"><h3>Qué se suma</h3><ul><li>Un bloque por dominio en el Caddy del puente.</li><li>Un procedimiento para levantar un stack nuevo sin pisar al anterior (puerto, nombre de proyecto, carpeta de código).</li><li>Un registro DNS y un certificado por dominio.</li><li>La instalación del panel en <code>admin.…</code>.</li></ul></div>
+<div class="card no"><h3>Qué NO cambia</h3><ul><li>La app y su base: no se reescribe nada.</li><li>Los datos de cada instituto siguen en su propia base.</li><li>El túnel Tailscale y el SSH de administración.</li><li>La web y el correo de DonWeb.</li></ul></div>
+<div class="card warn"><h3>Qué NO es</h3><p>No es una sola app y una sola base para todos (multi-tenant de datos). Eso contradice la decisión del 3-oct (infraestructura separada) y son meses de trabajo con riesgo de mezclar datos entre institutos.</p></div>
+</div>
+<details><summary>¿Y si un instituto tiene su propia computadora?</summary><p>Funciona igual: su servidor se une a Tailscale y el puente le reenvía su dominio. Es lo mejor para institutos lejanos o grandes, porque un corte de luz en un lugar no afecta a los demás.</p></details>
+<details><summary>¿El panel puede ver los datos de los alumnos?</summary><p>No. El panel es una instalación aparte, sin alumnos. Recibe solo números (CPU, errores, latencia) y el estado de cada instituto, nunca datos personales (decisión D-484 del ADR 0005).</p></details>
+
+<h2 id="donde">Dónde vive cada cosa</h2>
+<table><thead><tr><th>Pieza</th><th>Dónde</th><th>Nota</th></tr></thead><tbody>
+<tr><td>Puente (Caddy, firewall)</td><td>Cloud Server de DonWeb</td><td>Único punto de entrada; hoy un solo sitio.</td></tr>
+<tr><td>Stack del instituto actual</td><td>Servidor del instituto, :8081</td><td>Como hoy.</td></tr>
+<tr><td>Stack del panel (<code>admin.…</code>)</td><td>El mismo servidor, :8082 (o uno propio)</td><td>Sin datos de alumnos. Decisión P1 de E68.</td></tr>
+<tr><td>Stack del instituto nuevo</td><td>El mismo servidor u otro</td><td>Su propia base, su propio <code>.env</code> y su propia carpeta de código.</td></tr>
+<tr><td>Copias de seguridad</td><td>Una por instituto</td><td>Con su propia clave de cifrado y copia fuera del servidor.</td></tr>
+</tbody></table>
+
+<h2 id="costo">Costo y riesgos</h2>
+<h3>Recursos</h3>
+<p>Cada stack tiene un tope de unos <strong>2,25 GB de RAM</strong> (Postgres 1 GB, app 1 GB, Caddy 256 MB, según <code>docker-compose.prod.yml</code>). Son topes, no consumo medido. Con producción + DEV el análisis del 20-dic ya pedía 8 GB o más. <strong>Cada instituto nuevo en el mismo servidor suma otro tanto</strong>, más disco para sus copias. El hardware real del servidor sigue sin estar registrado: ver «Qué necesito de vos».</p>
+<h3>Lo que hay que cuidar</h3>
+<details><summary>Un solo servidor y un solo puente son puntos de falla</summary><p>Si todos los institutos viven en el servidor actual, un corte de luz o de internet ahí los tumba a todos, y si cae el puente no entra nadie. Mitigación: repartir institutos en servidores propios y mantener el aviso externo de caída.</p></details>
+<details><summary>Una sola carpeta de código para varios stacks</summary><p>Hoy <code>deploy.sh</code> cambia la versión del código en la carpeta del servidor. Con varios stacks compartiendo carpeta, desplegar uno cambiaría el código de los otros. Hace falta una carpeta (worktree) por instituto, y eso permite la actualización escalonada que ya está decidida (ADR 0005, decisión 2).</p></details>
+<details><summary>Borrar el stack equivocado</summary><p>El comando <code>down -v</code> borra los datos del proyecto en el que se corre. Con varios proyectos conviene una guarda en un script que verifique el nombre, no confiar en la atención.</p></details>
+<details><summary>Certificados y límites de Let's Encrypt</summary><p>Un certificado por dominio, y el primer intento puede tardar (en la instalación actual tardó más de una hora). Hay que crear el registro DNS antes de instalar el bloque en Caddy.</p></details>
+<details><summary>Aislamiento entre institutos</summary><p>Redes Docker separadas, un <code>.env</code> con secretos nuevos por instituto y nunca compartir base. La base de Postgres no publica puertos: solo se ve dentro de su propia red.</p></details>
+<details><summary>Cloudflare por delante</summary><p>La propuesta de Cloudflare se vuelve «una zona por dominio». Conviene decidirla antes de sumar el segundo dominio, para no mover DNS dos veces.</p></details>
+
+<h2 id="plan">Plan por etapas</h2>
+<p class="soft"><span class="tag est">estimado</span> Los días son cuentas mías a partir de lo que ya existe, no mediciones. Cada etapa se puede desplegar sola.</p>
+<ol class="steps">
+<li><strong>Medir antes de decidir</strong> (1–2 h tuyas). Sacar <code>free -h</code>, <code>nproc</code>, <code>df -h</code> y <code>docker stats</code> del servidor. Sin eso no sabemos cuántos institutos entran. <span class="tag est">estimado</span></li>
+<li><strong>Panel en <code>admin.…</code></strong> (≈ 2 días). Stack del panel aparte, bloque en el puente, registro DNS. Reusa E68: S1 y S2. <span class="tag est">estimado</span></li>
+<li><strong>Plantilla de «stack nuevo»</strong> (≈ 3 días). Ampliar <code>provision-institute.sh</code> para asignar puerto y nombre de proyecto, y crear la carpeta de código propia. Con guarda para <code>down -v</code>.</li>
+<li><strong>Puente multi-sitio</strong> (≈ 1 día). Un bloque de Caddy por dominio y Tailscale limitado a la lista de puertos en vez del 8081 fijo.</li>
+<li><strong>Despliegue y reversa por instituto</strong> (≈ 2 días). <code>deploy.sh</code> y <code>rollback.sh</code> aceptan el instituto y su carpeta; actualización escalonada.</li>
+<li><strong>Copias y monitoreo por instituto</strong> (≈ 2 días). Backup cifrado por instituto y cada uno reportando al panel (E68).</li>
+<li><strong>Cloudflare por dominio</strong> (≈ 1–2 días, opcional). Solo si decidís hacerlo.</li>
+<li><strong>Primer instituto nuevo de punta a punta</strong> (≈ 1 día). Alta en el panel, provisión, dominio, certificado y prueba de cada rol.</li>
+</ol>
+<p>Total aproximado: <strong>10–13 días</strong> más lo de E68 (≈ 17 días ya descritos en la spec). <span class="tag est">estimado</span></p>
+
+<h2 id="decidir">Qué necesito de vos</h2>
+<div class="q"><b class="n">1.</b> <strong>Hardware del servidor.</strong> ¿Podés pasarme la salida de <code>free -h</code>, <code>nproc</code> y <code>df -h</code>? Define cuántos stacks entran en la misma máquina.</div>
+<div class="q"><b class="n">2.</b> <strong>Panel en <code>admin.…</code> como instalación aparte.</strong> ¿Confirmás esta dirección (cierra la P1 de E68 en su opción (b))?
+<ul><li>Recomiendo que sí: separa los datos y un instituto caído no apaga el panel.</li><li>Mientras tanto desarrollo E68 con el panel dentro de la instalación actual; el código es el mismo.</li></ul></div>
+<div class="q"><b class="n">3.</b> <strong>El primer instituto nuevo.</strong> ¿Existe ya, y va en este servidor o en uno propio?
+<ul><li>Recomiendo en el mismo mientras haya RAM, y en servidor propio cuando se sume el tercero o sea de otro cliente.</li></ul></div>
+<div class="q"><b class="n">4.</b> <strong>Cloudflare.</strong> ¿Se hace antes del segundo dominio, o se deja para después?
+<ul><li>Recomiendo decidirlo antes: evita mover el DNS dos veces.</li></ul></div>
+
+<h2>Lo que no sé todavía</h2>
+<ul>
+<li>La configuración real del puente (no está en el repo; solo vi lo que cuenta la página de infraestructura).</li>
+<li>El hardware y el consumo real del servidor.</li>
+<li>Que <code>deploy.sh</code> y el <code>docker-compose.prod.yml</code> actuales funcionen con dos stacks de producción en la misma máquina: hoy solo está previsto producción + DEV; hay que probarlo.</li>
+<li>Cuántos institutos se esperan a un año: define si alcanza un servidor o conviene pensar en varios desde el principio.</li>
+</ul>
+</main>
+<script>
+const T={a:{p:'r-a',v:'v-a',s:'s-a',t:'La visita a plataforma.… llega al puente; Caddy ve el nombre y la manda al stack del instituto actual, puerto 8081. Todo sigue como hoy.'},p:{p:'r-p',v:'v-p',s:'s-p',t:'La visita a admin.… llega al mismo puente y se reenvía al stack del panel (puerto 8082). Es una instalación aparte, sin datos de alumnos.'},b:{p:'r-b',v:'v-b',s:'s-b',t:'La visita al instituto nuevo llega al mismo puente y se reenvía a su propio stack, en este servidor o en otro unido a Tailscale. Su base es solo suya.'}};
+const ids=['r-a','r-p','r-b'],box=['v-a','v-p','v-b','s-a','s-p','s-b'];
+function pick(k){document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ids.forEach(i=>{const e=document.getElementById(i);e.setAttribute('stroke',i===T[k].p?'var(--tunnel)':'var(--line)');e.setAttribute('stroke-width',i===T[k].p?'6':'2')});
+box.forEach(i=>document.getElementById(i).classList.toggle('on',i===T[k].v||i===T[k].s));
+document.getElementById('explica').textContent=T[k].t}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>pick(b.dataset.k));pick('a');
+</script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E68 — Backoffice de plataforma (mockup, dirección B)</title>
+<meta name="claude:search" content="Mockup interactivo de un backoffice de plataforma para un administrador: elige ambiente (producción o desarrollo) e instituto, ve un tablero de salud con semáforo, detalle de métricas con gráficos y rango de tiempo, y el estado de una instancia caída. Estilo plano claro y oscuro, parecido a un panel de monitoreo.">
+<style>
+:root{--bg1:oklch(94.8% .007 265);--surface:#fff;--table-head:oklch(95.8% .006 258);--border:oklch(83.5% .016 265);--ink:oklch(20.6% .024 274);--ink-soft:oklch(42.8% .034 270);--ink-faint:oklch(49.2% .033 270);--accent:oklch(41.8% .071 211);--accent-soft:oklch(92.4% .028 205);--on-accent:#fff;--accent-ink:oklch(37.2% .062 210);--success:oklch(49.6% .108 158);--success-bg:oklch(95.2% .022 160);--success-ink:oklch(38.8% .08 160);--warning:oklch(50.8% .108 65);--warning-bg:oklch(95.8% .038 85);--warning-ink:oklch(43.4% .096 68);--danger:oklch(52.2% .174 30);--danger-bg:oklch(93.9% .025 27);--danger-ink:oklch(47% .158 30);--neutral-bg:oklch(91.8% .01 261);--neutral-ink:oklch(41.3% .032 271);--row-hover:oklch(96.5% .006 258);--r-small:.375rem;--r-medium:.5rem;--r-card:.75rem;--r-dialog:1rem;--overlay:oklch(23.3% .024 274/.45)}
+[data-theme=dark]{--bg1:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--table-head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--ink-soft:oklch(78.7% .023 272);--ink-faint:oklch(67.1% .029 272);--accent:oklch(75.8% .094 204);--accent-soft:oklch(28.5% .038 204);--on-accent:oklch(19.2% .015 272);--accent-ink:oklch(82.9% .076 203);--success:oklch(76.1% .135 157);--success-bg:oklch(28.3% .045 154);--success-ink:var(--success);--warning:oklch(79.4% .134 81);--warning-bg:oklch(29.1% .041 85);--warning-ink:var(--warning);--danger:oklch(74% .126 28);--danger-bg:oklch(27% .046 27);--danger-ink:var(--danger);--neutral-bg:oklch(28.6% .023 271);--neutral-ink:oklch(78.7% .023 272);--row-hover:oklch(26% .02 272)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg1);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--border);padding:16px 12px;position:sticky;top:0;height:100vh}
+.brand{font-weight:700;font-size:15px;padding:4px 10px 16px;color:var(--accent-ink)}
+nav a{display:flex;gap:10px;align-items:center;padding:10px;border-radius:var(--r-medium);color:var(--ink-soft);text-decoration:none;cursor:pointer;min-height:40px}
+nav a[aria-current=page]{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+nav a:hover{background:var(--row-hover)}
+nav svg{width:18px;height:18px;flex:none}
+main{min-width:0}
+header.top{display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.who{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink-soft)}
+.who select,.btn{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-medium);padding:7px 12px;cursor:pointer;min-height:36px}
+.btn:hover{background:var(--row-hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.primary:hover{filter:brightness(.92)}
+.btn.ghost{border-color:transparent;background:transparent}
+.page{padding:24px;max-width:1280px;margin:0 auto}
+.crumb{font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.crumb a{color:var(--accent-ink);cursor:pointer;text-decoration:underline}
+h1{font-size:24px;margin:0 0 4px}
+.sub{color:var(--ink-soft);margin:0 0 16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-medium);background:var(--surface);padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:var(--r-small);padding:7px 14px;cursor:pointer;color:var(--ink-soft);min-height:36px;display:flex;gap:8px;align-items:center}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.seg .n{font-size:12px;border-radius:99px;padding:0 7px;background:var(--neutral-bg);color:var(--neutral-ink);min-width:20px;text-align:center}
+.seg button[aria-pressed=true] .n{background:color-mix(in oklch,var(--on-accent) 22%,transparent);color:var(--on-accent)}
+.seg .n.danger{background:var(--danger-bg);color:var(--danger-ink)}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill svg{width:13px;height:13px}
+.pill.success{background:var(--success-bg);color:var(--success-ink)}.pill.warning{background:var(--warning-bg);color:var(--warning-ink)}.pill.danger{background:var(--danger-bg);color:var(--danger-ink)}.pill.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}.pill.accent{background:var(--accent-soft);color:var(--accent-ink)}
+.box{border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--table-head);text-align:left;font-size:12px;padding:10px 12px;color:var(--ink-soft);border-bottom:1px solid var(--border);font-weight:600;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr.click{cursor:pointer}tbody tr.click:hover{background:var(--row-hover)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.link{background:none;border:0;padding:0;color:var(--accent-ink);text-decoration:underline;cursor:pointer;font-weight:600;text-align:left}
+.foot{padding:10px 12px;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--border)}
+.dim{opacity:.62}
+.notice{display:flex;gap:10px;border-radius:var(--r-card);padding:12px 14px;border:1px solid;margin:0 0 16px}
+.notice svg{width:18px;height:18px;flex:none;margin-top:2px}
+.notice.danger{background:var(--danger-bg);border-color:var(--danger);color:var(--danger-ink)}
+.notice.warning{background:var(--warning-bg);border-color:var(--warning);color:var(--warning-ink)}
+.notice.info{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.notice.success{background:var(--success-bg);border-color:var(--success);color:var(--success-ink)}
+.notice ul{margin:4px 0 0;padding-left:18px}
+.notice b{color:inherit}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin:16px 0;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--ink-soft);border-bottom:2px solid transparent;white-space:nowrap;min-height:40px}
+.tabs button[aria-selected=true]{color:var(--accent-ink);border-bottom-color:var(--accent);font-weight:600}
+.grid{display:grid;gap:12px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec{margin:20px 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;display:flex;gap:8px;align-items:center}
+.stat .l{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.stat .pill{text-transform:none;letter-spacing:0}.stat .v{font-size:26px;font-weight:700;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:13px;font-weight:500;color:var(--ink-soft)}
+.stat .h{font-size:12px;color:var(--ink-soft)}
+.bar{height:6px;border-radius:99px;background:var(--neutral-bg);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--success)}
+.bar.warning i{background:var(--warning)}.bar.danger i{background:var(--danger)}
+.chart-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.chart-h h3{margin:0;font-size:15px}.chart-h p{margin:2px 0 0;font-size:12px;color:var(--ink-soft)}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-small);padding:6px 9px;font-size:12px;box-shadow:0 8px 24px -8px rgba(0,0,0,.3);z-index:5;white-space:nowrap}
+.rel{position:relative}
+.chart .rel,.chart .tblbox{min-height:262px}.tbl-sm td,.tbl-sm th{padding:8px 10px;font-size:13px}
+.overlay{position:fixed;inset:0;background:var(--overlay);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.overlay.open{display:flex}
+.dialog{background:var(--surface);border-radius:var(--r-dialog);border:1px solid var(--border);padding:22px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.dialog h2{margin:0 0 4px;font-size:18px}
+.field{margin:14px 0}.field label{display:block;font-weight:600;margin-bottom:4px}.field .hint{font-size:12px;color:var(--ink-soft);margin-top:4px}
+.field input[type=text]{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:var(--r-medium);padding:9px 11px;min-height:40px}
+code{background:var(--neutral-bg);padding:1px 6px;border-radius:4px;font-size:12px}
+.cards{display:none}
+.empty{text-align:center;padding:56px 16px}
+.empty h2{margin:12px 0 4px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;align-items:center}
+.timeline li:last-child{border:0}
+.timeline time{color:var(--ink-soft);min-width:96px;font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--surface);padding:8px;z-index:50}
+.screens-note{font-size:12px;color:var(--ink-soft);padding:8px 24px;background:var(--neutral-bg)}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:8px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap}.brand{display:none}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g2{grid-template-columns:1fr}}
+@media (max-width:767px){.page{padding:14px}.box table{display:none}.cards{display:grid;gap:10px;padding:10px}.cards .c{border:1px solid var(--border);border-radius:var(--r-card);padding:12px;background:var(--surface);cursor:pointer}.cards .c .t{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}.cards dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0;font-size:13px}.cards dt{color:var(--ink-soft)}.cards dd{margin:0;text-align:right}.seg button{min-height:44px}.btn{min-height:44px}.g4{grid-template-columns:1fr 1fr}.box.keep table{display:table}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="app">
+<aside aria-label="Navegación de plataforma">
+  <div class="brand">Plataforma</div>
+  <nav>
+    <a id="nav-inst" aria-current="page" tabindex="0" role="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>Institutos</a>
+    <a tabindex="0" role="link" data-stub="Módulos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 3H5v5h5zM19 3h-5v5h5zM10 12H5v5h5zM19 12h-5v5h5z"/></svg>Módulos</a>
+    <a tabindex="0" role="link" data-stub="Primer director"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg>Primer director</a>
+    <a tabindex="0" role="link" data-stub="Auditoría"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8M4 12v7h14"/></svg>Auditoría</a>
+    <a tabindex="0" role="link" data-stub="Backups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>Backups</a>
+  </nav>
+</aside>
+<main id="main">
+<header class="top">
+  <div class="who"><label for="role">Ver como</label>
+    <select id="role"><option value="admin">Administrador de plataforma</option><option value="director">Director de un instituto</option></select></div>
+  <button class="btn" id="theme" type="button" aria-label="Cambiar a modo oscuro">Modo oscuro</button>
+</header>
+<div class="screens-note">Mockup E68 · dirección B (plana) · datos de ejemplo inventados · los gráficos reales usarán <code>ChartFrame</code> (Recharts) con «Ver como tabla»; acá se dibujan con SVG con el mismo aspecto.</div>
+<div class="page" id="view"></div>
+</main>
+</div>
+
+<div class="overlay" id="ov-register" role="dialog" aria-modal="true" aria-labelledby="reg-t">
+  <div class="dialog">
+    <h2 id="reg-t">Registrar instituto</h2>
+    <p class="sub">Se crea una credencial para que esa instalación reporte al panel. Se muestra una sola vez.</p>
+    <div class="field"><label for="reg-name">Nombre del instituto</label><input type="text" id="reg-name" value="Instituto Sur"></div>
+    <div class="field"><label for="reg-web">Dirección web</label><input type="text" id="reg-web" value="https://sur.example.org"></div>
+    <div class="field"><span style="font-weight:600;display:block;margin-bottom:4px" id="env-l">Ambiente</span>
+      <div class="seg" role="group" aria-labelledby="env-l" id="reg-env"><button type="button" aria-pressed="true" data-v="PROD">Producción</button><button type="button" aria-pressed="false" data-v="DEV">Desarrollo</button></div>
+      <div class="hint">El mismo instituto puede registrarse en los dos ambientes; cada uno tiene su propia credencial.</div></div>
+    <div class="field"><label for="reg-host">Servidor <span style="font-weight:400;color:var(--ink-soft)">(opcional)</span></label><input type="text" id="reg-host" value="pc-servidor">
+      <div class="hint">Sirve para agrupar instalaciones que comparten máquina (por ejemplo DEV y PROD).</div></div>
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button class="btn" data-close type="button">Cancelar</button><button class="btn primary" id="reg-ok" type="button">Registrar</button></div>
+  </div>
+</div>
+<div class="overlay" id="ov-cred" role="dialog" aria-modal="true" aria-labelledby="cred-t">
+  <div class="dialog">
+    <h2 id="cred-t">Credencial de «Instituto Sur» (Producción)</h2>
+    <div class="notice warning" style="margin-top:12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div>Copiala ahora: no se vuelve a mostrar. Va en el <code>.env</code> de esa instalación.</div></div>
+    <div class="field"><label>Variables para la instalación</label>
+      <pre style="background:var(--neutral-bg);padding:10px;border-radius:8px;overflow:auto;font-size:12px;margin:0">PLATFORM_PANEL_CLIENT_ENABLED=true
+PLATFORM_PANEL_URL=https://panel.example.org
+PLATFORM_PANEL_CREDENTIAL=••••••••••••••••••••
+PLATFORM_HOST_LABEL=pc-servidor
+APP_ENV=prod</pre></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button">Copiar variables</button><button class="btn primary" data-close type="button">Ya la copié</button></div>
+  </div>
+</div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ICON={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 8v5M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>',off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M2 2l20 20M8.5 8.5a6 6 0 0 0 7 7M5 12.5a9 9 0 0 1 3-6M19 12.5a9 9 0 0 0-3.6-5.7"/></svg>',none:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>'};
+const STATE={OK:{t:'Todo bien',tone:'success',i:'ok'},WARNING:{t:'Atención',tone:'warning',i:'warn'},CRITICAL:{t:'Crítico',tone:'danger',i:'bad'},STALE:{t:'Reporte atrasado',tone:'warning',i:'warn'},OFFLINE:{t:'Sin conexión',tone:'danger',i:'off'},NEVER:{t:'Nunca conectó',tone:'neutral',i:'none'}};
+const pill=s=>`<span class="pill ${STATE[s].tone}">${ICON[STATE[s].i]}${STATE[s].t}</span>`;
+const INST=[
+ {id:1,name:'Instituto Agustina Bermejo',env:'PROD',host:'pc-servidor',state:'OK',version:'53',commit:'ed905b2',mig:634,last:'hace 40 s',reasons:[],p95:240,e5:0.2,e4:5.8,disk:62,rps:6.9,cpu:23,mem:44,heap:52,pool:15},
+ {id:2,name:'Instituto Norte',env:'PROD',host:'servidor-norte',state:'OFFLINE',version:'52',commit:'db14109',mig:633,last:'hace 42 min',lastAt:'14:02',reasons:['Sin reporte hace 42 min (umbral: 15 min)'],p95:310,e5:0.4,e4:6.1,disk:71,rps:3.1,cpu:31,mem:58,heap:61,pool:20},
+ {id:3,name:'Instituto Sur',env:'PROD',host:'pc-servidor',state:'WARNING',version:'53',commit:'ed905b2',mig:634,last:'hace 55 s',reasons:['Disco libre 21 % (amarillo < 25 %)','p95 1,3 s (amarillo > 1 s)'],p95:1300,e5:0.9,e4:7.4,disk:79,rps:4.4,cpu:68,mem:71,heap:78,pool:55},
+ {id:4,name:'Instituto Agustina Bermejo',env:'DEV',host:'pc-servidor',state:'OK',version:'54-rc',commit:'a91f3c0',mig:635,last:'hace 33 s',reasons:[],p95:120,e5:0,e4:2.1,disk:62,rps:.4,cpu:23,mem:44,heap:30,pool:5},
+ {id:5,name:'Instituto Sur',env:'DEV',host:'pc-servidor',state:'NEVER',version:'—',commit:'—',mig:null,last:'nunca',reasons:['Todavía no reportó: falta cargar la credencial en esa instalación'],p95:null,e5:null,e4:null,disk:null,rps:null,cpu:null,mem:null,heap:null,pool:null}
+];
+const ST={env:'PROD',filter:'ALL',role:'admin',view:'list',inst:null,tab:'health',range:'24h',sort:'p95',tables:{}};
+const fmtMs=v=>v==null?'—':v>=1000?(v/1000).toFixed(1).replace('.',',')+' s':v+' ms';
+const pct=v=>v==null?'—':String(v).replace('.',',')+' %';
+
+function seeded(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+function series(inst,range,down){
+  const n={'1h':60,'24h':96,'7d':84,'30d':90}[range],step={'1h':'min','24h':'15 min','7d':'2 h','30d':'8 h'}[range];
+  const r=seeded(inst.id*97+n),out=[];
+  for(let i=0;i<n;i++){
+    const day=Math.sin(i/n*Math.PI*(range==='24h'?2:range==='1h'?1:range==='7d'?14:8)-1)*.5+.5;
+    const base=inst.rps*(.35+day*.9);const rps=Math.max(0,base+(r()-.5)*base*.35);
+    const e4=rps*(.04+r()*.04),e5=rps*(inst.state==='WARNING'&&i>n*.78?.025+r()*.02:r()*.004);
+    let p95=inst.p95*(.55+day*.5)*(.8+r()*.4);if(inst.state==='WARNING'&&i>n*.78)p95=1000+r()*500;
+    const gap=down&&i>=n-Math.max(2,Math.round(n*.06));
+    out.push({i,label:labelFor(i,n,range),rps:gap?null:rps,e4:gap?null:e4,e5:gap?null:e5,p50:gap?null:p95*.18,p95:gap?null:p95,p99:gap?null:p95*2.1,cpu:gap?null:Math.min(98,inst.cpu*(.6+day*.8)+r()*6),mem:gap?null:inst.mem+(r()-.5)*4,pool:gap?null:Math.round(inst.pool/5*(.4+day)+r()*2),conn:gap?null:Math.round(8+day*10+r()*3)});
+  }
+  return {pts:out,step};
+}
+function labelFor(i,n,range){
+  if(range==='1h'){const m=(60-(n-i));return '14:'+String(Math.max(0,(i)%60)).padStart(2,'0')}
+  if(range==='24h'){const h=Math.floor(i*24/n),m=Math.round(((i*24/n)-h)*60/15)*15%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')}
+  const d=Math.floor(i*(range==='7d'?7:30)/n)+1;return 'd'+d+(range==='7d'?'':'')
+}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v||1)));const m=v/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p}
+const COL={a:'var(--accent)',s:'var(--success)',w:'var(--warning)',d:'var(--danger)',n:'var(--ink-faint)'};
+function lineChart(id,pts,keys,unit,opts={}){
+  const W=640,H=230,L=44,R=12,T=10,B=26;
+  const vals=pts.flatMap(p=>keys.map(k=>p[k.k])).filter(v=>v!=null);
+  const mx=unit==='pct'?100:niceMax(Math.max(...vals,opts.min||0)*1.05);
+  const x=i=>L+(W-L-R)*i/(pts.length-1),y=v=>T+(H-T-B)*(1-v/mx);
+  let g='';for(let t=0;t<=4;t++){const v=mx*t/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--border)" stroke-width="1"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--ink-soft)">${fmtAx(v,unit)}</text>`}
+  const step=Math.ceil(pts.length/6);pts.forEach((p,i)=>{if(i%step===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink-soft)">${p.label}</text>`});
+  let lines='',areas='';
+  keys.forEach(k=>{let d='',seg=false;pts.forEach((p,i)=>{const v=p[k.k];if(v==null){seg=false;return}d+=(seg?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);seg=true});lines+=`<path d="${d}" fill="none" stroke="${k.c}" stroke-width="2" ${k.dash?'stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`});
+  if(opts.threshold){const yy=y(opts.threshold.v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${COL.w}" stroke-dasharray="6 4"/><text x="${W-R}" y="${yy-4}" text-anchor="end" font-size="11" fill="var(--warning-ink)">${opts.threshold.t}</text>`}
+  const gapIdx=pts.map((p,i)=>p[keys[0].k]==null?i:-1).filter(i=>i>=0);
+  if(gapIdx.length){const a=x(gapIdx[0]-.5),b=x(pts.length-1);g+=`<rect x="${a}" y="${T}" width="${b-a}" height="${H-T-B}" fill="var(--danger-bg)" opacity=".7"/><text x="${(a+b)/2}" y="${T+16}" text-anchor="middle" font-size="12" fill="var(--danger-ink)">sin datos</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.aria}" data-chart="${id}">${g}${lines}<line class="cur" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink-soft)" stroke-dasharray="3 3" opacity="0"/><rect class="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+}
+function stackChart(id,pts,keys,unit,opts={}){
+  const W=640,H=230,L=44,R=12,T=10,B=26;
+  const tot=p=>keys.reduce((a,k)=>a+(p[k.k]||0),0);
+  const mx=niceMax(Math.max(...pts.map(tot))*1.1||1);
+  const bw=(W-L-R)/pts.length,y=v=>T+(H-T-B)*(1-v/mx);
+  let g='';for(let t=0;t<=4;t++){const v=mx*t/4,yy=y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="var(--border)"/><text x="${L-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="var(--ink-soft)">${fmtAx(v,unit)}</text>`}
+  const step=Math.ceil(pts.length/6);pts.forEach((p,i)=>{if(i%step===0)g+=`<text x="${L+bw*(i+.5)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink-soft)">${p.label}</text>`});
+  let bars='';pts.forEach((p,i)=>{let acc=0;keys.forEach(k=>{const v=p[k.k]||0;if(!v)return;const h=(H-T-B)*v/mx;bars+=`<rect x="${(L+bw*i+bw*.12).toFixed(1)}" y="${(y(acc+v)).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${h.toFixed(1)}" fill="${k.c}" rx="1"/>`;acc+=v})});
+  const gapIdx=pts.map((p,i)=>p[keys[0].k]==null?i:-1).filter(i=>i>=0);
+  if(gapIdx.length){const a=L+bw*gapIdx[0],b=W-R;g+=`<rect x="${a}" y="${T}" width="${b-a}" height="${H-T-B}" fill="var(--danger-bg)" opacity=".7"/><text x="${(a+b)/2}" y="${T+16}" text-anchor="middle" font-size="12" fill="var(--danger-ink)">sin datos</text>`}
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${opts.aria}" data-chart="${id}">${g}${bars}<rect class="hit" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="transparent"/></svg>`;
+}
+function fmtAx(v,u){if(u==='ms')return v>=1000?(v/1000).toFixed(1).replace('.',',')+' s':Math.round(v)+' ms';if(u==='pct')return Math.round(v)+' %';if(u==='rps')return v<10?(+v.toFixed(1)).toString().replace('.',','):Math.round(v);return Math.round(v)}
+function chartCard(id,title,sub,info,svg,legend,pts,cols,unit){
+  const on=ST.tables[id];
+  const tbl=`<div class="tblbox" tabindex="0" aria-label="Tabla de datos del gráfico" style="max-height:262px;overflow:auto"><table class="tbl-sm"><thead><tr><th>Momento</th>${cols.map(c=>`<th class="num">${c.l}</th>`).join('')}</tr></thead><tbody>${pts.filter((_,i)=>i%Math.ceil(pts.length/24)===0).map(p=>`<tr><td>${p.label}</td>${cols.map(c=>`<td class="num">${p[c.k]==null?'sin datos':fmtVal(p[c.k],unit)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  return `<section class="card chart" aria-labelledby="${id}-t"><div class="chart-h"><div><h3 id="${id}-t">${title}</h3><p>${sub}</p></div><button class="btn ghost" type="button" data-tbl="${id}" aria-pressed="${!!on}">${on?'Ver como gráfico':'Ver como tabla'}</button></div>${on?tbl:`<div class="rel" data-wrap="${id}">${svg}</div><div class="legend">${legend}</div>`}</section>`;
+}
+function fmtVal(v,u){if(u==='ms')return fmtMs(Math.round(v));if(u==='pct')return pct(+v.toFixed(1));if(u==='rps')return (+v.toFixed(2)).toString().replace('.',',')+' /s';return Math.round(v)}
+const LG=(c,t)=>`<span><i style="background:${c}"></i>${t}</span>`;
+
+function listView(){
+  const items=INST.filter(i=>i.env===ST.env);
+  const cnt=s=>items.filter(i=>s==='ALL'?true:s==='ATT'?['WARNING','CRITICAL','STALE'].includes(i.state):s==='DOWN'?['OFFLINE'].includes(i.state):i.state===s).length;
+  const shown=items.filter(i=>ST.filter==='ALL'?true:ST.filter==='ATT'?['WARNING','CRITICAL','STALE'].includes(i.state):ST.filter==='DOWN'?i.state==='OFFLINE':i.state===ST.filter);
+  const down=items.filter(i=>i.state==='OFFLINE');
+  return `
+  <div class="row spread"><div><h1>Institutos</h1><p class="sub">Instalaciones registradas en el panel, con su salud en tiempo casi real.</p></div>
+  <button class="btn primary" type="button" id="open-reg">Registrar instituto</button></div>
+  <div class="row spread" style="margin:4px 0 12px">
+    <div class="seg" role="group" aria-label="Ambiente"><button type="button" data-env="PROD" aria-pressed="${ST.env==='PROD'}">Producción</button><button type="button" data-env="DEV" aria-pressed="${ST.env==='DEV'}">Desarrollo</button></div>
+    <div class="seg" role="group" aria-label="Filtrar por estado">
+      <button type="button" data-f="ALL" aria-pressed="${ST.filter==='ALL'}">Todos <span class="n">${cnt('ALL')}</span></button>
+      <button type="button" data-f="ATT" aria-pressed="${ST.filter==='ATT'}">Con atención <span class="n">${cnt('ATT')}</span></button>
+      <button type="button" data-f="DOWN" aria-pressed="${ST.filter==='DOWN'}">Sin conexión <span class="n ${cnt('DOWN')?'danger':''}">${cnt('DOWN')}</span></button>
+    </div>
+  </div>
+  ${down.length&&ST.filter==='ALL'?`<div class="notice danger" role="alert">${ICON.off}<div><b>${down[0].name} no reporta hace ${down[0].last.replace('hace ','')}.</b> Último dato conocido a las ${down[0].lastAt}. <button class="link" type="button" data-open="${down[0].id}" style="color:inherit">Ver qué pasó</button></div></div>`:''}
+  <div class="box" role="region" aria-label="Institutos del ambiente ${ST.env==='PROD'?'Producción':'Desarrollo'}">
+  <table><caption class="skip">Institutos</caption><thead><tr><th scope="col">Instituto</th><th scope="col">Estado</th><th scope="col">Qué pasa</th><th scope="col">Versión</th><th scope="col">Último reporte</th><th scope="col" class="num">p95</th><th scope="col" class="num">5xx</th><th scope="col" class="num">Disco libre</th></tr></thead><tbody>
+  ${shown.map(i=>`<tr class="click ${i.state==='OFFLINE'?'':''}" data-open="${i.id}"><td><button class="link" type="button" data-open="${i.id}">${i.name}</button><div style="font-size:12px;color:var(--ink-soft)">${i.host}${i.host==='pc-servidor'&&i.env?' · comparte equipo':''}</div></td><td>${pill(i.state)}</td><td style="max-width:280px">${i.reasons[0]||'—'}${i.reasons.length>1?` <span class="pill neutral">+${i.reasons.length-1}</span>`:''}</td><td>${i.version}</td><td>${i.last}</td><td class="num">${fmtMs(i.p95)}</td><td class="num">${pct(i.e5)}</td><td class="num">${i.disk==null?'—':pct(100-i.disk)}</td></tr>`).join('')||`<tr><td colspan="8"><div class="empty">Ningún instituto con ese estado.</div></td></tr>`}
+  </tbody></table>
+  <div class="cards" role="group" aria-label="Institutos">${shown.map(i=>`<div class="c" data-open="${i.id}"><div class="t"><a href="#" data-open="${i.id}" style="color:var(--accent-ink);font-weight:700">${i.name}</a>${pill(i.state)}</div><dl><dt>Qué pasa</dt><dd>${i.reasons[0]||'—'}</dd><dt>Último reporte</dt><dd>${i.last}</dd><dt>p95</dt><dd>${fmtMs(i.p95)}</dd><dt>5xx</dt><dd>${pct(i.e5)}</dd></dl></div>`).join('')}</div>
+  <div class="foot">Mostrando 1–${shown.length} de ${shown.length} · el estado se recalcula con cada reporte (cada 60 s)</div></div>`;
+}
+
+function pl(t){const m={ok:['success','ok','Bien'],warn:['warning','warn','Atención'],bad:['danger','bad','Crítico'],off:['neutral','none','Sin dato actual'],info:['neutral','none','Informativo']}[t];return t?`<span class="pill ${m[0]}">${ICON[m[1]]}${m[2]}</span>`:''}
+function stat(l,v,h,tone,bar){return `<div class="card stat"><div class="l"><span>${l}</span>${pl(tone)}</div><div class="v">${v}</div><div class="h">${h||'&nbsp;'}</div>${bar!=null&&tone!=='off'?`<div class="bar ${tone==='warn'?'warning':tone==='bad'?'danger':''}"><i style="width:${bar}%"></i></div>`:''}</div>`}
+
+function healthTab(i){
+  const off=i.state==='OFFLINE',never=i.state==='NEVER';
+  const dim=off?'dim':'';
+  if(never)return `<div class="card empty"><h2>Todavía no reportó</h2><p class="sub">Cargá la credencial en el <code>.env</code> de esa instalación y reiniciá el backend. El primer reporte llega en un minuto.</p><button class="btn primary" type="button">Regenerar credencial</button></div>`;
+  const diskFree=100-i.disk;
+  const t=(v,w,c)=>v>=c?'bad':v>=w?'warn':'ok';
+  const info=i=>i.host==='pc-servidor'?`<span class="pill neutral" title="Servidor pc-servidor compartido con ${i.env==='PROD'?'Desarrollo':'Producción'}: CPU, memoria y disco son del equipo.">Equipo compartido</span>`:'';
+  const st=(x,off)=>off?'off':x;
+  const w=(a,b)=>[a,b].includes('bad')?'bad':[a,b].includes('warn')?'warn':'ok';
+  const sSrv=w(t(i.cpu,80,95),diskFree<15?'bad':diskFree<25?'warn':'ok'),sDb=t(i.pool,80,90),sApp=w(i.p95>2000?'bad':i.p95>1000?'warn':'ok',i.e5>5?'bad':i.e5>1?'warn':'ok'),sBk='ok';
+  const sum=(l,v,off)=>{const k=off?'off':v;return `<div class="card stat"><div class="l"><span>${l}</span>${pl(k)}</div></div>`};
+  return `
+  ${off?`<div class="notice danger" role="alert">${ICON.off}<div><b>Sin reporte hace ${i.last.replace('hace ','')}.</b> Los datos de abajo son del último reporte (${i.lastAt}), no del estado actual.
+  <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:600">Cómo diagnosticarlo</summary><ul><li>Ya salió el aviso por Telegram.</li><li>Desde acá no se sabe si cayó la aplicación o el equipo: revisá el latido externo.</li><li>Para entrar al servidor: Tailscale y SSH; guía «Qué hacer ante una caída».</li></ul></details></div></div>`:''}
+  ${!off&&i.reasons.length?`<div class="notice warning">${ICON.warn}<div><b>Qué requiere atención</b><ul>${i.reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div></div>`:''}
+  ${!off&&!i.reasons.length?`<div class="notice success">${ICON.ok}<div><b>Todo en orden.</b> Ninguna señal pasó su umbral en los últimos 10 minutos.</div></div>`:''}
+  <div class="grid g4" aria-label="Resumen">
+   ${sum('Servidor',sSrv,off)}${sum('Base de datos',sDb,off)}${sum('Aplicación',sApp,off)}${sum('Backup',sBk,off)}
+  </div>
+  <div class="${dim}">
+  <details class="card" style="margin-top:12px" ${sSrv!=='ok'&&!off?'open':''}><summary style="cursor:pointer;font-weight:700">Servidor ${off?'· último dato':''} ${info(i)}</summary><div class="grid g4" style="margin-top:12px">
+   ${stat('CPU del equipo',i.cpu+' <small>%</small>','promedio 10 min',st(t(i.cpu,80,95),off),i.cpu)}
+   ${stat('Memoria disponible',(100-i.mem)+' <small>%</small>','de 16 GB',st(t(i.mem,85,93),off),i.mem)}
+   ${stat('Disco libre',diskFree+' <small>%</small>','de 477 GB',st(diskFree<15?'bad':diskFree<25?'warn':'ok',off),i.disk)}
+   ${stat('Encendido hace','14 <small>días</small>','host · app: '+(i.env==='DEV'?'3 h':'6 días'),st('ok',off),null)}
+  </div></details>
+  <details class="card" style="margin-top:12px" ${sDb!=='ok'&&!off?'open':''}><summary style="cursor:pointer;font-weight:700">Base de datos</summary><div class="grid g4" style="margin-top:12px">
+   ${stat('Pool de conexiones',Math.round(i.pool/5)+' <small>de 20</small>','pendientes: 0',st(t(i.pool,80,90),off),i.pool)}
+   ${stat('Conexiones Postgres','9 <small>de 100</small>','consulta más larga: 120 ms',st('ok',off),9)}
+   ${stat('Tamaño de la base','700 <small>MB</small>','+2,1 MB en 7 días',st('ok',off),null)}
+   ${stat('Último backup',i.state==='WARNING'?'hace 2 h':'hace 5 h','OK · 38 MB · cifrado',st('ok',off),null)}
+  </div></details>
+  <details class="card" style="margin-top:12px" ${sApp!=='ok'&&!off?'open':''}><summary style="cursor:pointer;font-weight:700">Aplicación (últimos 5 min)</summary><div class="grid g4" style="margin-top:12px">
+   ${stat('Tráfico',String(i.rps).replace('.',',')+' <small>pedidos/s</small>',Math.round(i.rps*60*(1-i.e5/100))+' pedidos sin error por minuto',st('ok',off),null)}
+   ${stat('Latencia p95',fmtMs(i.p95),'la mitad tarda menos de '+fmtMs(Math.round(i.p95*.18)),st(i.p95>2000?'bad':i.p95>1000?'warn':'ok',off),null)}
+   ${stat('Errores 5xx',pct(i.e5),'rojo desde 5 %',st(i.e5>5?'bad':i.e5>1?'warn':'ok',off),null)}
+   ${stat('Errores 4xx',pct(i.e4),'errores del cliente','info',null)}
+   ${stat('Jobs atrasados','0 <small>de 47</small>','fallando: 0',st('ok',off),null)}
+   ${stat('Cola de eventos','0 <small>pendientes</small>','dead-letter: 0',st('ok',off),null)}
+   ${stat('Memoria heap',i.heap+' <small>%</small>','de 768 MB',st(t(i.heap,85,95),off),i.heap)}
+   ${stat('Circuitos abiertos','0','mail y Mercado Pago',st('ok',off),null)}
+  </div></details>
+  <div class="sec">Despliegue</div>
+  <div class="card"><div class="row" style="gap:28px"><div><div class="h" style="font-size:12px;color:var(--ink-soft)">Versión</div><b>${i.version}</b></div><div><div style="font-size:12px;color:var(--ink-soft)">Commit</div><b><code>${i.commit}</code></b></div><div><div style="font-size:12px;color:var(--ink-soft)">Última migración</div><b>V${i.mig}</b></div><div><div style="font-size:12px;color:var(--ink-soft)">Reportando cada</div><b>60 s</b></div></div></div>
+  </div>`;
+}
+
+function hist(i){
+  const ev=i.state==='OFFLINE'?[['14:47','Sin conexión','danger','sin reporte hace 45 min'],['14:17','Reporte atrasado','warning','sin reporte hace 15 min'],['14:02','Todo bien','success','último reporte recibido']]:
+  i.state==='WARNING'?[['hoy 13:10','Atención','warning','disco libre 21 %; p95 1,3 s'],['ayer 22:40','Todo bien','success','p95 normalizado'],['ayer 21:55','Atención','warning','p95 1,1 s']]:
+  [['hace 3 días','Todo bien','success','recuperado tras el deploy de la versión '+i.version],['hace 3 días','Reporte atrasado','warning','reinicio durante el deploy (4 min)']];
+  return `<div class="sec">Cambios de estado</div><div class="card"><ul class="timeline">${ev.map(e=>`<li><time>${e[0]}</time><span class="pill ${e[2]}">${e[1]}</span><span>${e[3]}</span></li>`).join('')}</ul><div class="foot" style="padding:10px 0 0;border:0">Disponibilidad 30 días: <b>${i.state==='OFFLINE'?'99,1 %':'99,9 %'}</b> (tiempo con reporte)</div></div>`;
+}
+
+function metricsTab(i){
+  const down=i.state==='OFFLINE';
+  if(i.state==='NEVER')return `<div class="card empty"><h2>Sin métricas todavía</h2><p class="sub">Aparecen después del primer reporte.</p></div>`;
+  const {pts,step}=series(i,ST.range,down);
+  const rb=['1h','24h','7d','30d'].map(r=>`<button type="button" data-r="${r}" aria-pressed="${ST.range===r}">${{'1h':'1 hora','24h':'24 horas','7d':'7 días','30d':'30 días'}[r]}</button>`).join('');
+  const lat=lineChart('lat',pts,[{k:'p50',c:COL.s},{k:'p95',c:COL.a},{k:'p99',c:COL.d,dash:1}],'ms',{aria:'Latencia p50, p95 y p99 en el rango elegido',threshold:{v:2000,t:'rojo: 2 s'}});
+  const traf=stackChart('traf',pts.map(p=>({...p,ok:p.rps==null?null:p.rps-p.e4-p.e5})),[{k:'ok',c:'var(--accent)'},{k:'e4',c:'var(--warning)'},{k:'e5',c:'var(--danger)'}],'rps',{aria:'Pedidos por segundo: correctos, 4xx y 5xx'});
+  const host=lineChart('host',pts,[{k:'cpu',c:COL.a},{k:'mem',c:COL.w}],'pct',{aria:'CPU y memoria usada del equipo',threshold:{v:80,t:'amarillo: 80 %'}});
+  const db=lineChart('db',pts,[{k:'pool',c:COL.a},{k:'conn',c:COL.s,dash:1}],'n',{aria:'Conexiones del pool y de Postgres'});
+  const routes=[['GET','/students/{id}',9620,24,0,180],['GET','/sections/{id}/attendance',4210,12,0,95],['POST','/auth/login',1805,310,0,420],['GET','/me/modules',8802,0,0,12],['POST','/payments/webhooks/mp',610,2,3,2100],['GET','/billing/accounts/{id}/statement',1120,0,2,1480],['GET','/reports/enrollment',204,0,0,2650],['PUT','/evaluations/{id}/grades',930,18,1,310]];
+  routes.sort((a,b)=>ST.sort==='p95'?b[5]-a[5]:ST.sort==='errors'?(b[3]+b[4])-(a[3]+a[4]):b[2]-a[2]);
+  return `
+  <div class="row spread" style="margin-bottom:12px"><div class="seg" role="group" aria-label="Rango de tiempo">${rb}</div><span style="font-size:12px;color:var(--ink-soft)">Un punto cada ${step}${ST.range==='24h'||ST.range==='1h'?' ':' (promedio por hora)'} · actualizado ${down?'a las '+i.lastAt:'hace 40 s'}</span></div>
+  ${down?`<div class="notice danger">${ICON.off}<div>Hay un tramo <b>sin datos</b> al final: la instancia dejó de reportar. Los gráficos no inventan valores.</div></div>`:''}
+  <div class="grid g2">
+  ${chartCard('traf','Tráfico y errores','Pedidos por segundo: correctos, 4xx y 5xx','',traf,LG(COL.a,'Correctos')+LG(COL.w,'4xx (cliente)')+LG(COL.d,'5xx (servidor)'),pts.map(p=>({...p,ok:p.rps==null?null:p.rps-p.e4-p.e5})),[{k:'ok',l:'Correctos'},{k:'e4',l:'4xx'},{k:'e5',l:'5xx'}],'rps')}
+  ${chartCard('lat','Latencia','Percentiles de todos los pedidos de la API','',lat,LG(COL.s,'p50')+LG(COL.a,'p95')+LG(COL.d,'p99'),pts,[{k:'p50',l:'p50'},{k:'p95',l:'p95'},{k:'p99',l:'p99'}],'ms')}
+  ${chartCard('host','Equipo: CPU y memoria','Porcentaje de uso del servidor','',host,LG(COL.a,'CPU')+LG(COL.w,'Memoria usada'),pts,[{k:'cpu',l:'CPU'},{k:'mem',l:'Memoria usada'}],'pct')}
+  ${chartCard('db','Base de datos: conexiones','Pool de la aplicación y conexiones abiertas en Postgres','',db,LG(COL.a,'Pool activas')+LG(COL.s,'Postgres'),pts,[{k:'pool',l:'Pool'},{k:'conn',l:'Postgres'}],'n')}
+  </div>
+  <div class="sec">Rutas (normalizadas, sin ids)</div>
+  <div class="box keep"><div class="row spread" style="padding:10px 12px"><span style="font-size:13px;color:var(--ink-soft)">Top 8 del rango · el resto se agrupa en «(otras)»</span>
+  <div class="seg" role="group" aria-label="Ordenar rutas"><button type="button" data-sort="p95" aria-pressed="${ST.sort==='p95'}">Más lentas</button><button type="button" data-sort="errors" aria-pressed="${ST.sort==='errors'}">Más errores</button><button type="button" data-sort="count" aria-pressed="${ST.sort==='count'}">Más tráfico</button></div></div>
+  <div style="overflow:auto"><table class="tbl-sm"><thead><tr><th scope="col">Método</th><th scope="col">Ruta</th><th scope="col" class="num">Pedidos</th><th scope="col" class="num">4xx</th><th scope="col" class="num">5xx</th><th scope="col" class="num">p95</th></tr></thead><tbody>${routes.map(r=>`<tr><td><span class="pill neutral">${r[0]}</span></td><td><code>${r[1]}</code></td><td class="num">${r[2].toLocaleString('es-AR')}</td><td class="num">${r[3]}</td><td class="num" style="${r[4]?'color:var(--danger-ink);font-weight:700':''}">${r[4]}</td><td class="num" style="${r[5]>2000?'color:var(--danger-ink);font-weight:700':r[5]>1000?'color:var(--warning-ink);font-weight:700':''}">${fmtMs(r[5])}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function otherTab(name){return `<div class="card"><p class="sub" style="margin:0">«${name}»: pestaña que ya existe hoy (E56) y no cambia en esta épica.</p></div>`}
+
+function detailView(){
+  const i=INST.find(x=>x.id===ST.inst);
+  const tabs=[['health','Salud'],['metrics','Métricas'],['modules','Módulos'],['history','Historial'],['cred','Credencial']];
+  return `
+  <div class="crumb"><a data-back>Institutos</a> › ${i.name} · ${i.env==='PROD'?'Producción':'Desarrollo'}</div>
+  <div class="row spread"><div><h1>${i.name} <span class="pill ${i.env==='PROD'?'accent':'neutral'}" style="vertical-align:middle">${i.env==='PROD'?'Producción':'Desarrollo'}</span></h1>
+  <p class="sub">${i.host} · versión ${i.version} · último reporte ${i.last}</p></div><div>${pill(i.state)}</div></div>
+  ${(()=>{const o=INST.find(x=>x.name===i.name&&x.id!==i.id);return o?`<p style="margin:-4px 0 0;font-size:13px">También registrado en <button class="link" type="button" data-open="${o.id}">${o.env==='PROD'?'Producción':'Desarrollo'}</button></p>`:''})()}
+  <div class="tabs" role="tablist" aria-label="Secciones del instituto">${tabs.map(t=>`<button role="tab" type="button" aria-selected="${ST.tab===t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>
+  <div role="tabpanel">${ST.tab==='health'?healthTab(i)+'<div class="sec" style="margin-top:24px">Historial reciente</div>'+hist(i):ST.tab==='metrics'?metricsTab(i):ST.tab==='history'?otherTab('Historial de pedidos de módulos'):ST.tab==='modules'?otherTab('Módulos'):otherTab('Credencial')}</div>`;
+}
+
+function forbidden(){return `<div class="card empty" role="alert"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--ink-soft)" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h2>No tenés acceso a esta sección</h2><p class="sub">El panel de plataforma es solo para el administrador de plataforma. Si creés que es un error, escribile al responsable de tu instalación.</p><button class="btn primary" type="button" id="goback">Volver al inicio</button></div>`}
+
+function render(){
+  const v=$('#view');
+  if(ST.role==='director'){v.innerHTML=forbidden();$('#nav-inst').parentElement.style.opacity=.4;return}
+  $('#nav-inst').parentElement.style.opacity=1;
+  v.innerHTML=ST.view==='list'?listView():detailView();
+  bind();
+}
+function bind(){
+  $$('[data-env]').forEach(b=>b.onclick=()=>{ST.env=b.dataset.env;ST.filter='ALL';render();$('[data-env="'+ST.env+'"]').focus()});
+  $$('[data-f]').forEach(b=>b.onclick=()=>{ST.filter=ST.filter===b.dataset.f&&b.dataset.f!=='ALL'?'ALL':b.dataset.f;render();$('[data-f="'+ST.filter+'"]').focus()});
+  $$('[data-open]').forEach(b=>b.onclick=e=>{e.stopPropagation();ST.inst=+b.dataset.open;ST.env=INST.find(x=>x.id===ST.inst).env;ST.view='detail';ST.tab='health';render();window.scrollTo(0,0)});
+  $$('.cards .c').forEach(c=>c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});
+  const back=$('[data-back]');if(back){back.tabIndex=0;back.onclick=()=>{ST.view='list';render()};back.onkeydown=e=>{if(e.key==='Enter')back.click()}}
+  $$('[data-tab]').forEach(b=>b.onclick=()=>{ST.tab=b.dataset.tab;render();$('[data-tab="'+ST.tab+'"]').focus()});
+  $$('[data-r]').forEach(b=>b.onclick=()=>{ST.range=b.dataset.r;render();$('[data-r="'+ST.range+'"]').focus()});
+  $$('[data-sort]').forEach(b=>b.onclick=()=>{ST.sort=b.dataset.sort;render();$('[data-sort="'+ST.sort+'"]').focus()});
+  $$('[data-tbl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tbl;ST.tables[k]=!ST.tables[k];render();$('[data-tbl="'+k+'"]').focus()});
+  
+  const reg=$('#open-reg');if(reg)reg.onclick=()=>openOv('ov-register');
+  const gb=$('#goback');if(gb)gb.onclick=()=>{$('#role').value='admin';ST.role='admin';render()};
+  $$('[data-wrap]').forEach(w=>{
+    const svg=w.querySelector('svg'),hit=svg.querySelector('.hit'),cur=svg.querySelector('.cur'),pts=window.__pts;
+  });
+  tooltips();
+}
+function tooltips(){
+  $$('.chart .rel').forEach(w=>{
+    const svg=w.querySelector('svg');const id=svg.dataset.chart;const hit=svg.querySelector('.hit');if(!hit)return;
+    const i=INST.find(x=>x.id===ST.inst);const {pts}=series(i,ST.range,i.state==='OFFLINE');
+    const defs={lat:[['p50','p50','ms'],['p95','p95','ms'],['p99','p99','ms']],traf:[['rps','Total','rps'],['e4','4xx','rps'],['e5','5xx','rps']],host:[['cpu','CPU','pct'],['mem','Memoria','pct']],db:[['pool','Pool','n'],['conn','Postgres','n']]}[id];
+    const tip=document.createElement('div');tip.className='tip';tip.style.display='none';w.appendChild(tip);
+    hit.onmousemove=e=>{const r=svg.getBoundingClientRect();const fx=(e.clientX-r.left)/r.width*640;const k=Math.max(0,Math.min(pts.length-1,Math.round((fx-44)/(640-56)*(pts.length-1))));const p=pts[k];
+      tip.innerHTML=`<b>${p.label}</b><br>`+defs.map(d=>`${d[1]}: ${p[d[0]]==null?'sin datos':fmtVal(p[d[0]],d[2])}`).join('<br>');tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+12,r.width-150)+'px';tip.style.top='8px';
+      const c=svg.querySelector('.cur');if(c){const xx=44+(640-56)*k/(pts.length-1);c.setAttribute('x1',xx);c.setAttribute('x2',xx);c.setAttribute('opacity',1)}};
+    hit.onmouseleave=()=>{tip.style.display='none';const c=svg.querySelector('.cur');if(c)c.setAttribute('opacity',0)};
+  });
+}
+function openOv(id){const o=$('#'+id);o.classList.add('open');o.dataset.prev=document.activeElement.id||'';const f=o.querySelector('input,button');f&&f.focus()}
+function closeOv(o){o.classList.remove('open')}
+$$('.overlay').forEach(o=>{o.addEventListener('click',e=>{if(e.target===o||e.target.hasAttribute('data-close'))closeOv(o)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$$('.overlay.open').forEach(closeOv)});
+$$('#reg-env button').forEach(b=>b.onclick=()=>$$('#reg-env button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+$('#reg-ok').onclick=()=>{closeOv($('#ov-register'));openOv('ov-cred')};
+$('#role').onchange=e=>{ST.role=e.target.value;render()};
+$('#theme').onclick=()=>{const d=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=d?'':'dark';$('#theme').textContent=d?'Modo oscuro':'Modo claro';$('#theme').setAttribute('aria-label',d?'Cambiar a modo oscuro':'Cambiar a modo claro')};
+$$('[data-stub]').forEach(a=>a.onclick=()=>{});
+$('#nav-inst').onclick=()=>{ST.view='list';render()};
+document.addEventListener('keydown',e=>{if((e.key==='Enter')&&e.target.matches('nav a'))e.target.click()});
+render();
+</script>
+</body>
+</html>
