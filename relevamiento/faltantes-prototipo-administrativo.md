@@ -9,6 +9,7 @@ Ya dibujado y enlazado en los lienzos: Inicio con pendientes, menús y términos
 | Inicio, navegación y perfil | AD15 | Alerta de feriados faltantes del año siguiente en Inicio (hoy solo en Feriados) | `#inicio` | estado no dibujado |
 | Padrón de alumnos | AD19 | Acción de excepción de matrícula con motivo (Director o Administrativo) | `#alumno-<id>` | regla a confirmar |
 | Personal y preceptores | AD17 | Error INSTRUCTOR_SCHEDULE_CONFLICT al asignar una comisión solapada | `#personal-<id>` | estado no dibujado |
+| Personal y preceptores | AD20 | Sección «Ingreso con huella»: estados de carga, error de carga y sin permiso; con las passkeys apagadas no se muestra. Solo están dibujados con huellas (`#personal-1`, `#alumno-1`) y vacío | `#personal-<id>`, `#alumno-<id>` | estado no dibujado |
 | Comunicaciones e invitaciones | importación inicial | Lote de la importación inicial que origina la oleada | `#importacion-inicial` | estado no dibujado |
 | Solicitudes e inscripciones | lista de espera | Oferta vencida y promoción del siguiente en espera | `#listas-espera` | estado no dibujado |
 | Oferta académica | — | Asistente de alta de materia en 4 pasos (hoy es un diálogo de un paso) | `#nueva-materia` | estado no dibujado |

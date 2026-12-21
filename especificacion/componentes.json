@@ -1711,6 +1711,99 @@
    "variants": {},
    "sizes": {},
    "measures": {}
+  },
+  {
+   "id": "passkey-device-row",
+   "name": "PasskeyDeviceRow",
+   "file": "frontend/src/features/identity/components/passkeys/PasskeyDeviceRow.jsx",
+   "protoSelectors": [
+    ".pk-row"
+   ],
+   "props": {
+    "passkey": "{ id, deviceName, deviceKind: PHONE|COMPUTER|OTHER, createdAt, lastUsedAt, suspect }",
+    "onRename": "fn (solo editable)",
+    "onRemove": "fn (solo editable)",
+    "readOnly": "bool: sin botones y texto «Todavía no la usó»"
+   },
+   "example": "<PasskeyDeviceRow passkey={passkey} readOnly />",
+   "tokens": [
+    "border-border",
+    "bg-surface",
+    "rounded-card",
+    "bg-accent-soft + text-accent-ink (tile del icono)",
+    "text-ink (nombre)",
+    "text-ink-faint (alta y último uso)"
+   ],
+   "measures": {
+    "layout": "flex gap-3 (12px) px-3 py-3 (12px)",
+    "icon": "tile 40x40 rounded-control, icono lucide 20px (Smartphone, Laptop, KeyRound)",
+    "name": "text-size-13 bold",
+    "meta": "text-size-12"
+   },
+   "deviationsPrototype": [],
+   "exists": true,
+   "behavior": {
+    "readOnly": "Lista de solo lectura en los legajos (E65 S4); editable en Mi perfil"
+   },
+   "variants": {
+    "readOnly": "sin acciones"
+   },
+   "sizes": {},
+   "status": "EXISTE",
+   "source": {
+    "repo": "Gabriel030/agustina-bermejo-app",
+    "pr": 2630,
+    "branch": "feature/e65-s4-front",
+    "commit": "de172fb3b7ebe891bf8913ec7ad0da9b8b0a390d",
+    "note": "Todavía no está en develop: actualizar source.commit cuando se mergee #2630."
+   }
+  },
+  {
+   "id": "person-passkeys-section",
+   "name": "PersonPasskeysSection",
+   "file": "frontend/src/features/identity/components/passkeys/PersonPasskeysSection.jsx",
+   "protoSelectors": [
+    ".pk-card",
+    ".pk-sect"
+   ],
+   "props": {
+    "ownerPath": "string: /staff/:id o /students/:id",
+    "personName": "string",
+    "framed": "bool: true = Card propia mt-4 p-5 con título 14px (legajo de alumno); false = subsección con título 12px en mayúsculas dentro de la Card del legajo (legajo de personal)"
+   },
+   "example": "<PersonPasskeysSection ownerPath={`/students/${id}`} personName=\"Luna Pérez\" framed />",
+   "tokens": [
+    "text-ink (título framed)",
+    "text-ink-faint (título sin marco)"
+   ],
+   "measures": {
+    "title": "framed: text-size-14 semibold; sin marco: text-size-12 semibold uppercase tracking-wider",
+    "list": "flex-col gap-2 (8px)",
+    "action": "Button destructive sm alineado a la derecha; min-h-11 (44px) en móvil"
+   },
+   "deviationsPrototype": [
+    "Prototipo: solo estados con huellas y vacío. Carga (Skeleton), error (LoadErrorState), sin permiso (EmptyState forbidden) y passkeys apagadas (no se muestra) no están representados.",
+    "Prototipo: el contador del motivo es un hint estático «Entre 5 y 200 caracteres.»; el app usa ModalMotivo con contador en vivo."
+   ],
+   "exists": true,
+   "behavior": {
+    "revoke": "ModalMotivo con motivo obligatorio de 5 a 200 caracteres; al confirmar, toast «Revocamos las huellas de X y cerramos sus sesiones.»",
+    "permission": "identity.passkeys.revoke (DIRECTOR, ADMINISTRATIVO)",
+    "hidden": "no se muestra con las passkeys apagadas"
+   },
+   "variants": {
+    "framed": "Card propia",
+    "inline": "subsección"
+   },
+   "sizes": {},
+   "status": "EXISTE",
+   "source": {
+    "repo": "Gabriel030/agustina-bermejo-app",
+    "pr": 2630,
+    "branch": "feature/e65-s4-front",
+    "commit": "de172fb3b7ebe891bf8913ec7ad0da9b8b0a390d",
+    "note": "Todavía no está en develop: actualizar source.commit cuando se mergee #2630."
+   }
   }
  ]
 }

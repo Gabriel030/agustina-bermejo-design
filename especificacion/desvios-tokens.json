@@ -1,9 +1,9 @@
 {
  "perRole": {
   "alumno": {
-   "routes": 28,
-   "nodes": 2076,
-   "offNodes": 165
+   "routes": 30,
+   "nodes": 2628,
+   "offNodes": 181
   },
   "docente": {
    "routes": 30,
@@ -22,8 +22,8 @@
   },
   "director": {
    "routes": 30,
-   "nodes": 5180,
-   "offNodes": 256
+   "nodes": 5534,
+   "offNodes": 264
   }
  },
  "rows": [
@@ -31,7 +31,7 @@
    "prop": "radius",
    "value": "50px",
    "mode": "light",
-   "count": 466,
+   "count": 495,
    "roles": [
     "alumno",
     "docente",
@@ -45,7 +45,7 @@
    "prop": "padding",
    "value": "1px",
    "mode": "light",
-   "count": 465,
+   "count": 469,
    "roles": [
     "alumno",
     "docente",
@@ -59,7 +59,7 @@
    "prop": "padding",
    "value": "3px",
    "mode": "light",
-   "count": 276,
+   "count": 280,
    "roles": [
     "alumno",
     "docente",
@@ -85,7 +85,7 @@
    "prop": "radius",
    "value": "50px",
    "mode": "dark",
-   "count": 196,
+   "count": 197,
    "roles": [
     "alumno",
     "docente",
@@ -149,7 +149,7 @@
    "prop": "height",
    "value": "42.8px",
    "mode": "light",
-   "count": 59,
+   "count": 54,
    "roles": [
     "alumno",
     "docente",
@@ -239,14 +239,24 @@
    "example": "alumno#cursos div.tabs > button#tab-cursos-curso.tab.active"
   },
   {
+   "prop": "fontSize",
+   "value": "13.3333px",
+   "mode": "light",
+   "count": 9,
+   "roles": [
+    "alumno",
+    "director"
+   ],
+   "example": "alumno#pago-medio-1-con-tarjeta label.opt > input"
+  },
+  {
    "prop": "height",
    "value": "24.3px",
    "mode": "light",
-   "count": 11,
+   "count": 9,
    "roles": [
     "preceptor",
-    "administrativo",
-    "director"
+    "administrativo"
    ],
    "example": "preceptor#alumnos-docs div.toolbar > button.linkbtn"
   },
@@ -302,25 +312,35 @@
    "example": "alumno#pagos label.search > input#pay-q"
   },
   {
-   "prop": "fontSize",
-   "value": "13.3333px",
+   "prop": "color",
+   "value": "rgba(0, 0, 0, 1)",
    "mode": "light",
-   "count": 4,
+   "count": 6,
    "roles": [
     "alumno",
     "director"
    ],
-   "example": "alumno#pago-transferencia-1 div.field > input#f-file"
+   "example": "alumno#pago-medio-1-con-tarjeta label.opt > input"
+  },
+  {
+   "prop": "height",
+   "value": "13px",
+   "mode": "light",
+   "count": 6,
+   "roles": [
+    "alumno"
+   ],
+   "example": "alumno#pago-medio-1-con-tarjeta label.opt > input"
   },
   {
    "prop": "color",
-   "value": "rgba(0, 0, 0, 1)",
+   "value": "rgba(84, 84, 84, 1)",
    "mode": "light",
    "count": 3,
    "roles": [
-    "director"
+    "alumno"
    ],
-   "example": "director#bloqueo-por-deuda label > input"
+   "example": "alumno#pago-medio-1-proximamente label.opt.off > input"
   },
   {
    "prop": "radius",
@@ -331,16 +351,6 @@
     "administrativo"
    ],
    "example": "administrativo#feriados button.cal-cell.hol > span.ev.hol"
-  },
-  {
-   "prop": "height",
-   "value": "21px",
-   "mode": "light",
-   "count": 1,
-   "roles": [
-    "alumno"
-   ],
-   "example": "alumno#pago-transferencia-1 div.field > input#f-file"
   },
   {
    "prop": "border",

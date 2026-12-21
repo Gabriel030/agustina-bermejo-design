@@ -2,11 +2,11 @@
 
 Pantalla: ![](alumno-1.1280.claro.png)  Anatomía: ![](alumno-1.1280.anatomia.png)
 
-Documento 1280×800px · 64 grupos de elementos (79 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+Documento 1280×1007px · 75 grupos de elementos (93 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
 
 | nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
 |---|---|---|---|---|---|---|
-| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×743.6 · pad 16 |  |  | 1 |  |
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×1005.9 · pad 16 |  |  | 1 |  |
 | 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
 | 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 1216×56 · pad 0 12 0 12 · gap 4 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
 | 4 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="brand">` | 44×54 · pad 0 8 0 0 · gap 12 |  |  | 1 | Agustina Bermejo, ir al inicio |
@@ -41,7 +41,7 @@ Documento 1280×800px · 64 grupos de elementos (79 instancias). Elementos con l
 | 33 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
 | 34 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
 | 35 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | DD |
-| 36 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×655.6 · pad 20 0 48 0 |  |  | 1 |  |
+| 36 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×917.9 · pad 20 0 48 0 |  |  | 1 |  |
 | 37 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 1216×18.8 · gap 6 |  |  | 1 | Migas de pan |
 | 38 | Texto `<a>` | 53.1×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Alumnos |
 | 39 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
@@ -68,5 +68,16 @@ Documento 1280×800px · 64 grupos de elementos (79 instancias). Elementos con l
 | 60 | Contenedor con caja (sin componente real identificado) `<div>` | 954×45.3 · pad 12 0 12 0 · borde 0 0 1 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); border: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 5 | 29.234.567 / sofia.acosta@mail.com / 11 4037-1091 / Tecnicatura en Producción Escénica |
 | 61 | Texto `<div class="k">` | 220×42.8 · pad 12 0 12 0 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Legajo |
 | 62 | Texto `<div class="mono">` | 954×42.8 · pad 12 0 12 0 | ui-monospace 12px/17.4px 400 | color: --ink (foreground, card-foreground); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | L-1007 |
-| 63 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 64 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |
+| 63 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad pk-card">` | 1216×246.3 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 64 | Texto `<h2 class="mb8">` | 1174×20.3 | Sora 14px/20.3px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ingreso con huella |
+| 65 | Contenedor de layout (flex/grid) `<ul class="pk-list">` | 1174×140 · gap 8 |  |  | 1 | Huellas activas de Sofía Acosta |
+| 66 | Contenedor con caja (sin componente real identificado) `<li class="pk-row">` | 1174×66 · pad 12 · gap 12 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 2 |  |
+| 67 | Contenedor con caja (sin componente real identificado) `<span class="pk-ic">` | 40×40 · radio 8 |  | bg: --accent-soft (accent-soft) \| --row-selected; radius: --r-medium (medium) \| --r-control | 2 |  |
+| 68 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 20×20 |  |  | 2 |  |
+| 69 | Texto `<b class="pk-name">` | 59.9×18 | Manrope 13px/18.9px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-13 (text-size-13) | 1 | iPhone 15 |
+| 70 | Texto `<div class="pk-meta">` | 291×17.4 | Manrope 12px/17.4px 400 | color: --ink-faint (ink-faint) \| --tone-neutral-mark; fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Activada el 03/11/2026 · Último uso: 13/12/2026 08:42 |
+| 71 | Texto `<b class="pk-name">` | 109.5×18 | Manrope 13px/18.9px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-13 (text-size-13) | 1 | Notebook Lenovo |
+| 72 | Texto `<div class="pk-meta">` | 225.2×17.4 | Manrope 12px/17.4px 400 | color: --ink-faint (ink-faint) \| --tone-neutral-mark; fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Activada el 20/11/2026 · Todavía no la usó |
+| 73 | Button (frontend/src/components/ui/button.jsx) `<button class="btn danger sm">` {"variant":"outline","size":"default (32px)"} | 119.9×32 · pad 0 10 0 10 · gap 8 · radio 8 · borde 1 | Manrope 13px/18.9px 600 | bg: --danger (danger) \| --tone-danger-mark; color: --surface (card, popover) \| --on-accent; border: --danger (danger) \| --tone-danger-mark; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Revocar huellas |
+| 74 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 75 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |

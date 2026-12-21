@@ -21,6 +21,8 @@ Estado al 2026-12-15, comparando `prototipos/director/index.html` con los 15 pun
 | Alta y roles de personal | Mensaje de baja bloqueada por comisiones asignadas | STAFF_HAS_ACTIVE_TEACHING_ASSIGNMENTS | `#personal` | estado |
 | Alta y roles de personal | Diálogo de impacto de un permiso sensible | SENSITIVE_PERMISSION_CONFIRMATION_REQUIRED | `#roles-y-permisos` | estado |
 | Alta y roles de personal | Mensaje de permiso fijo no revocable | DIRECTOR_FIXED_PERMISSION_NOT_REVOCABLE | `#roles-y-permisos` | estado |
+| Alta y roles de personal | Legajo de personal con la sección «Ingreso con huella» y «Revocar huellas»: el prototipo del Director no tiene `#personal-<id>`; en el app existe la ruta y la sección (app #2630) | DR16 | `#personal` | estado |
+| Padrón de alumnos | Sección «Ingreso con huella»: estados de carga, error de carga y sin permiso; con las passkeys apagadas no se muestra | DR16 | `#alumno-<id>` | estado |
 | Crear carrera (wizard de 2 pasos) | Paso 2 con errores de campo | validación del contenido | `#carrera-nueva` | estado |
 | Crear carrera (wizard de 2 pasos) | Carrera creada con confirmación | a confirmar: quién aprueba una carrera | `#carrera-nueva` | regla a confirmar con el dueño |
 | Crear materia (wizard de 4 pasos) | Pasos 2, 3 y 4 con sus validaciones | correlativas, carga horaria y régimen | `#materia-nueva` | estado |

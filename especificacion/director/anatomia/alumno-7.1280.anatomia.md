@@ -2,11 +2,11 @@
 
 Pantalla: ![](alumno-7.1280.claro.png)  Anatomía: ![](alumno-7.1280.anatomia.png)
 
-Documento 1280×832px · 72 grupos de elementos (88 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+Documento 1280×1065px · 78 grupos de elementos (94 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
 
 | nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
 |---|---|---|---|---|---|---|
-| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×830.8 · pad 16 |  |  | 1 |  |
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×1064.3 · pad 16 |  |  | 1 |  |
 | 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
 | 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 1216×56 · pad 0 12 0 12 · gap 4 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
 | 4 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="brand">` | 44×54 · pad 0 8 0 0 · gap 12 |  |  | 1 | Agustina Bermejo, ir al inicio |
@@ -41,7 +41,7 @@ Documento 1280×832px · 72 grupos de elementos (88 instancias). Elementos con l
 | 33 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
 | 34 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
 | 35 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | DD |
-| 36 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×742.8 · pad 20 0 48 0 |  |  | 1 |  |
+| 36 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×976.3 · pad 20 0 48 0 |  |  | 1 |  |
 | 37 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 1216×18.8 · gap 6 |  |  | 1 | Migas de pan |
 | 38 | Texto `<a>` | 53.1×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Alumnos |
 | 39 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
@@ -76,5 +76,11 @@ Documento 1280×832px · 72 grupos de elementos (88 instancias). Elementos con l
 | 68 | Contenedor con caja (sin componente real identificado) `<div>` | 954×45.3 · pad 12 0 12 0 · borde 0 0 1 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); border: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 5 | 36.641.969 / florencia.gomez@mail.com / 11 4259-1637 / Profesorado de Educación Primaria |
 | 69 | Texto `<div class="k">` | 220×42.8 · pad 12 0 12 0 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Legajo |
 | 70 | Texto `<div class="mono">` | 954×42.8 · pad 12 0 12 0 | ui-monospace 12px/17.4px 400 | color: --ink (foreground, card-foreground); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | L-1049 |
-| 71 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 72 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |
+| 71 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad pk-card">` | 1216×217.5 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 72 | Texto `<h2 class="mb8">` | 1174×20.3 | Sora 14px/20.3px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ingreso con huella |
+| 73 | EmptyState (frontend/src/components/EmptyState.jsx) `<div class="empty">` | 1174×155.2 · pad 32 24 32 24 · gap 6 |  |  | 1 |  |
+| 74 | EmptyState con tile de icono lucide (.empty .ic) [NO EXISTE] (crear) `<div class="ic">` | 48×48 · radio 12 |  | bg: --accent-soft (accent-soft) \| --row-selected; radius: --r-large (large) \| --r-card | 1 |  |
+| 75 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 24×24 |  |  | 1 |  |
+| 76 | Texto `<div class="et">` | 459×23.2 | Sora 16px/23.2px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-16 (text-size-16) \| tailwind-default | 1 | Florencia Gómez no tiene el ingreso con huella activado. |
+| 77 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 78 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |

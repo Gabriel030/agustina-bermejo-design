@@ -53,6 +53,7 @@ export const SCREENS = [
   S('alumno-1-cursada', 'alumno-1', 'Alumno · Cursada y asistencia', 'personas', 'Pestaña Cursada y asistencia', { pre: [TAB('cursada')] }),
   S('alumno-1-docs', 'alumno-1', 'Alumno · Documentación', 'personas', 'Pestaña Documentación', { pre: [TAB('docs')] }),
   S('alumno-1-inscribir', 'alumno-1', 'Alumno · diálogo Inscribir a materias', 'personas', 'Inscripción manual a materias', { pre: [ACT('enroll', 1)] }),
+  S('alumno-1-revocar-huellas', 'alumno-1', 'Alumno · diálogo Revocar huellas', 'personas', 'Revocación de las huellas con motivo obligatorio', { pre: [ACT('revokepk', 'student-1')] }),
   S('alumno-1-baja', 'alumno-1', 'Alumno · diálogo Dar de baja', 'personas', 'Confirmación de baja con motivo', { pre: [ACT('dropdlg', 1)] }),
   S('alumno-7', 'alumno-7', 'Alumno · bloqueado por deuda', 'personas', 'Estado de demo: la inscripción queda bloqueada por cuotas vencidas'),
   S('alumno-7-infotip', 'alumno-7', 'Alumno · por qué no puede inscribirse', 'personas', 'Popover con el motivo del bloqueo', { pre: [POP('p-enroll')] }),

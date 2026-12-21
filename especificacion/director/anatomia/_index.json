@@ -2,16 +2,16 @@
  {
   "route": "alumno-1",
   "viewport": 1280,
-  "items": 64,
-  "instances": 79,
-  "noComponent": 12
+  "items": 75,
+  "instances": 93,
+  "noComponent": 15
  },
  {
   "route": "alumno-1",
   "viewport": 390,
-  "items": 49,
-  "instances": 60,
-  "noComponent": 10
+  "items": 61,
+  "instances": 74,
+  "noComponent": 14
  },
  {
   "route": "interesado-1",
@@ -376,5 +376,19 @@
   "items": 81,
   "instances": 161,
   "noComponent": 9
+ },
+ {
+  "route": "alumno-7",
+  "viewport": 1280,
+  "items": 78,
+  "instances": 94,
+  "noComponent": 13
+ },
+ {
+  "route": "alumno-7",
+  "viewport": 390,
+  "items": 63,
+  "instances": 75,
+  "noComponent": 11
  }
 ]

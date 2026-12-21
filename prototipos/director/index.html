@@ -750,6 +750,8 @@ td.ctr{text-align:center}
 
 tbody tr[data-dlg]{cursor:pointer}
 tbody tr[data-dlg]:hover{background:var(--row-hover)}
+.pk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.pk-row{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);padding:12px}.pk-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink)}.pk-ic svg.i{width:20px;height:20px}.pk-row>div{min-width:0}.pk-name{font-size:var(--fs-13);color:var(--ink);overflow-wrap:anywhere}.pk-meta{font-size:var(--fs-12);color:var(--ink-faint)}.pk-foot{display:flex;justify-content:flex-end;margin-top:12px}.pk-sect{margin-top:20px}.pk-sub{font-size:var(--fs-12);font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-faint);margin:0 0 8px}.pk-card{margin-top:16px}.pk-card h2{font-size:var(--fs-14)}
+@media (max-width:768px){.pk-foot .btn{min-height:44px}}
 </style>
 </head>
 <body>
@@ -758,6 +760,9 @@ tbody tr[data-dlg]:hover{background:var(--row-hover)}
 <script>
 'use strict';
 const ICONS = {
+  smartphone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  laptop: '<path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/>',
+  key: '<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',
   'chevron-right': '<path d="m9 18 6-6-6-6"/>',
   'chevron-left': '<path d="m15 18-6-6 6-6"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
@@ -1493,15 +1498,39 @@ function fieldHtml(f) {
   const id = 'f-' + f.k; const lab = `<label for="${id}">${f.label}</label>`;
   const hint = f.hint ? `<div class="hint">${f.hint}</div>` : '';
   if (f.type === 'select') return `<div class="field">${lab}<select class="sel" id="${id}" data-f="${f.k}"${bad(f.k)}>${f.placeholder ? `<option value="">${f.placeholder}</option>` : ''}${f.options.map((o) => `<option value="${esc(o[0])}" ${S.form[f.k] === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${fieldErr(f.k)}</div>`;
-  if (f.type === 'textarea') return `<div class="field">${lab}<textarea id="${id}" rows="3" data-f="${f.k}"${bad(f.k)}>${fv(f.k)}</textarea>${fieldErr(f.k)}</div>`;
+  if (f.type === 'textarea') return `<div class="field">${lab}<textarea id="${id}" rows="3" data-f="${f.k}"${bad(f.k)}>${fv(f.k)}</textarea>${hint}${fieldErr(f.k)}</div>`;
   if (f.type === 'checks') return `<fieldset class="fset"><legend>${f.label}</legend>${f.options.length ? f.options.map((o) => `<label class="opt"><input type="checkbox" data-fc="${f.k}" value="${esc(o[0])}" ${(S.form[f.k] || []).includes(o[0]) ? 'checked' : ''}${bad(f.k)}><span>${o[1]}</span></label>`).join('') : `<div class="muted">${f.empty}</div>`}${fieldErr(f.k)}</fieldset>`;
   return `<div class="field">${lab}<input type="${f.type || 'text'}" id="${id}" data-f="${f.k}" value="${fv(f.k)}" ${f.type === 'date' ? `min="${TODAY}"` : ''}${bad(f.k)}>${hint}${fieldErr(f.k)}</div>`;
 }
 function buildForm() {
   const F = FORMS[S.formName]; const fs = F.fields(S.formCtx);
   const none = fs.length === 1 && fs[0].type === 'checks' && !fs[0].options.length;
-  return `<h2 id="dlg-title">${F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
+  return `<h2 id="dlg-title">${typeof F.title === 'function' ? F.title(S.formCtx) : F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
 }
+const PASSKEYS = {
+  'student-1': [{ name: 'iPhone 15', kind: 'phone', since: '2026-11-03', last: '2026-12-13 08:42' }, { name: 'Notebook Lenovo', kind: 'computer', since: '2026-11-20', last: null }],
+  'staff-1': [{ name: 'Galaxy A54', kind: 'phone', since: '2026-10-15', last: '2026-12-14 07:55' }]
+};
+const PK_ICON = { phone: 'smartphone', computer: 'laptop' };
+const staffById = (id) => STAFF.find((p) => p.id === +id);
+function pkOwner(key) {
+  const [kind, id] = key.split('-');
+  if (kind === 'staff') return staffById(id).name.split(', ').reverse().join(' ');
+  const s = stById(id);
+  return `${s.first} ${s.last}`;
+}
+const pkLast = (k) => (k.last ? `Último uso: ${fmtDate(k.last.slice(0, 10))} ${k.last.slice(11)}` : 'Todavía no la usó');
+const pkRow = (k) => `<li class="pk-row"><span class="pk-ic">${ic(PK_ICON[k.kind] || 'key')}</span><div><b class="pk-name">${esc(k.name)}</b><div class="pk-meta">Activada el ${fmtDate(k.since)} · ${pkLast(k)}</div></div></li>`;
+function passkeysBody(key) {
+  const name = esc(pkOwner(key));
+  const list = PASSKEYS[key] || [];
+  if (!list.length) return emptyInitial('key', `${name} no tiene el ingreso con huella activado.`, '');
+  return `<ul class="pk-list" aria-label="Huellas activas de ${name}">${list.map(pkRow).join('')}</ul><div class="pk-foot"><button type="button" class="btn danger sm" data-act="revokepk" data-id="${key}">Revocar huellas</button></div>`;
+}
+const passkeysCard = (key) => `<section class="card card-pad pk-card"><h2 class="mb8">Ingreso con huella</h2>${passkeysBody(key)}</section>`;
+FORMS.revokepk = { title: (key) => `Revocar las huellas de ${esc(pkOwner(key))}`, desc: 'Todas sus huellas dejan de servir y se cierran sus sesiones. El motivo queda en la auditoría.', submit: 'Revocar', danger: true,
+  fields: () => [{ k: 'reason', label: 'Motivo de la revocación', type: 'textarea', hint: 'Entre 5 y 200 caracteres.', req: 'El motivo de la revocación es obligatorio.', check: (v) => (v.length < 5 ? 'Escribí al menos 5 caracteres.' : v.length > 200 ? 'Usá 200 caracteres como máximo.' : '') }],
+  done: (F, key) => { const name = pkOwner(key); delete PASSKEYS[key]; return `Revocamos las huellas de ${name} y cerramos sus sesiones.`; } };
 function openForm(name, ctx, returnSel) {
   S.formName = name; S.formCtx = ctx; S.form = { err: null };
   FORMS[name].fields(ctx).forEach((f) => { S.form[f.k] = f.type === 'checks' ? [] : f.type === 'select' && !f.placeholder ? f.options[0][0] : ''; });
@@ -1682,7 +1711,7 @@ function vAlumno(id) {
       s.estado === 'baja' ? null : { sr: 'Acciones', type: 'action', cell: (r) => (r.miss ? rowActions('doc-' + r.i, 'Acciones', [{ act: 'docok', id: s.id, v: r.i, label: 'Marcar como recibido', aria: `Marcar como recibido: ${r.d}` }]) : '') }
     ] });
   } else {
-    body = `<section class="card card-pad"><h2 style="margin-bottom:8px">Datos personales</h2><div class="kv"><div class="k">DNI</div><div>${s.dni}</div><div class="k">Correo</div><div>${s.email}</div><div class="k">Teléfono</div><div>${s.phone}</div><div class="k">Carrera</div><div>${CAREERS[s.career].name}</div><div class="k">Cohorte</div><div>${s.cohort}</div><div class="k">Legajo</div><div class="mono">${s.legajo}</div></div></section>`;
+    body = `<section class="card card-pad"><h2 style="margin-bottom:8px">Datos personales</h2><div class="kv"><div class="k">DNI</div><div>${s.dni}</div><div class="k">Correo</div><div>${s.email}</div><div class="k">Teléfono</div><div>${s.phone}</div><div class="k">Carrera</div><div>${CAREERS[s.career].name}</div><div class="k">Cohorte</div><div>${s.cohort}</div><div class="k">Legajo</div><div class="mono">${s.legajo}</div></div></section>` + passkeysCard('student-' + s.id);
   }
   return pageHeader({ crumbs: [['Alumnos', '#alumnos'], [fullName(s)]], title: fullName(s), desc: `<span class="inl">${stPill}<span>Legajo ${s.legajo} · ${CAREERS[s.career].short} · Cohorte ${s.cohort}</span></span>`, action: `<div class="actrow">${drop}${primary}</div>` })
     + notes.join('')
@@ -1968,6 +1997,7 @@ function handleBase(el) {
     case 'asist-no': return openForm('rejectasist', id, `[data-act=asist-no][data-id="${id}"]`);
     case 'adm-no': return openForm('rejectadm', id, `[data-act=adm-no][data-id="${id}"]`);
     case 'dropdlg': return openForm('dropstudent', id, '[data-act=dropdlg]');
+    case 'revokepk': return openForm('revokepk', id, `[data-act=revokepk][data-id="${id}"]`);
     case 'lostdlg': return openForm('lostlead', id, '[data-act=lostdlg]');
     case 'meet-cancel': return openForm('cancelmeet', id, `[data-act=meet-cancel][data-id="${id}"]`);
     case 'mesa-move': return openForm('movemesa', id, '[data-pop=mm]');

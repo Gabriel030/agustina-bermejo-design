@@ -8,7 +8,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 ## Resumen
 
-- Entradas: 58. Existen: 45. Parciales: 1. NO EXISTE (hay que crearlos): 12.
+- Entradas: 60. Existen: 47. Parciales: 1. NO EXISTE (hay que crearlos): 12.
 
 | componente | estado | archivo | clases del prototipo |
 |---|---|---|---|
@@ -70,6 +70,8 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 | Grilla de calendario del prototipo (.cal-grid, .cal-cell, .ev) | NO EXISTE | crear | `.cal-grid` `.cal-cell` `.ev` `.cal-head` `.cal-layout` |
 | Cabecera de perfil (.profile) | NO EXISTE | crear | `.profile` |
 | Panel 'Estados de demo' (.demo) | NO EXISTE | crear | `.demo` |
+| PasskeyDeviceRow | EXISTE | `frontend/src/features/identity/components/passkeys/PasskeyDeviceRow.jsx` | `.pk-row` |
+| PersonPasskeysSection | EXISTE | `frontend/src/features/identity/components/passkeys/PersonPasskeysSection.jsx` | `.pk-card` `.pk-sect` |
 
 ## NO EXISTE: hay que crearlos
 
@@ -135,6 +137,8 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 - **Toaster**: Prototipo .toast: centrado abajo, fondo --ink invertido -> real: abajo-derecha, fondo surface con borde, icono por tipo.
 - **ThemeToggle**: Prototipo 56x28 con perilla 22px; real pista 56x32 con perilla 24px.
 - **Fila-tarjeta clickeable (row-card)**: Prototipo .row: padding 14/16, min-height 56, hover bg --row-hover + borde --popover-edge; real: py-3 (12), sin min-height, hover bg-neutral-bg. EXISTE solo la cascara; el contenido (codigo, nombre, sub, pill, chevron) se compone a mano: no hay componente ListRow.
+- **PersonPasskeysSection**: Prototipo: solo estados con huellas y vacío. Carga (Skeleton), error (LoadErrorState), sin permiso (EmptyState forbidden) y passkeys apagadas (no se muestra) no están representados.
+- **PersonPasskeysSection**: Prototipo: el contador del motivo es un hint estático «Entre 5 y 200 caracteres.»; el app usa ModalMotivo con contador en vivo.
 
 ## Fichas
 
@@ -1657,3 +1661,89 @@ toast.success('Recibimos tu comprobante.')
 
 - **Clase(s) equivalente(s) en el prototipo**: `.demo`
 - **Notas**: NO EXISTE: hay que crearlo. Solo prototipo; no se implementa. Propuesta: Ignorar en la implementacion.
+
+### PasskeyDeviceRow — EXISTE
+
+- **Archivo**: `frontend/src/features/identity/components/passkeys/PasskeyDeviceRow.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.pk-row`
+
+**Props relevantes**
+
+- **passkey**: { id, deviceName, deviceKind: PHONE|COMPUTER|OTHER, createdAt, lastUsedAt, suspect }
+- **onRename**: fn (solo editable)
+- **onRemove**: fn (solo editable)
+- **readOnly**: bool: sin botones y texto «Todavía no la usó»
+
+**Variantes**
+
+- **readOnly**: sin acciones
+
+**Tokens usados**
+
+- `border-border`
+- `bg-surface`
+- `rounded-card`
+- `bg-accent-soft + text-accent-ink (tile del icono)`
+- `text-ink (nombre)`
+- `text-ink-faint (alta y último uso)`
+
+**Medidas**
+
+- **layout**: flex gap-3 (12px) px-3 py-3 (12px)
+- **icon**: tile 40x40 rounded-control, icono lucide 20px (Smartphone, Laptop, KeyRound)
+- **name**: text-size-13 bold
+- **meta**: text-size-12
+
+**Comportamiento**
+
+- **readOnly**: Lista de solo lectura en los legajos (E65 S4); editable en Mi perfil
+
+**Uso mínimo**
+
+```jsx
+<PasskeyDeviceRow passkey={passkey} readOnly />
+```
+
+### PersonPasskeysSection — EXISTE
+
+- **Archivo**: `frontend/src/features/identity/components/passkeys/PersonPasskeysSection.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.pk-card`, `.pk-sect`
+
+**Props relevantes**
+
+- **ownerPath**: string: /staff/:id o /students/:id
+- **personName**: string
+- **framed**: bool: true = Card propia mt-4 p-5 con título 14px (legajo de alumno); false = subsección con título 12px en mayúsculas dentro de la Card del legajo (legajo de personal)
+
+**Variantes**
+
+- **framed**: Card propia
+- **inline**: subsección
+
+**Tokens usados**
+
+- `text-ink (título framed)`
+- `text-ink-faint (título sin marco)`
+
+**Medidas**
+
+- **title**: framed: text-size-14 semibold; sin marco: text-size-12 semibold uppercase tracking-wider
+- **list**: flex-col gap-2 (8px)
+- **action**: Button destructive sm alineado a la derecha; min-h-11 (44px) en móvil
+
+**Comportamiento**
+
+- **revoke**: ModalMotivo con motivo obligatorio de 5 a 200 caracteres; al confirmar, toast «Revocamos las huellas de X y cerramos sus sesiones.»
+- **permission**: identity.passkeys.revoke (DIRECTOR, ADMINISTRATIVO)
+- **hidden**: no se muestra con las passkeys apagadas
+
+**Uso mínimo**
+
+```jsx
+<PersonPasskeysSection ownerPath={`/students/${id}`} personName="Luna Pérez" framed />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Prototipo: solo estados con huellas y vacío. Carga (Skeleton), error (LoadErrorState), sin permiso (EmptyState forbidden) y passkeys apagadas (no se muestra) no están representados.
+- Prototipo: el contador del motivo es un hint estático «Entre 5 y 200 caracteres.»; el app usa ModalMotivo con contador en vivo.
