@@ -19,7 +19,7 @@ export const FLOWS = [
       SC('notif', 2, 2, 'inicio-notif', 'Campanita: pedido devuelto y términos'),
       R('apro', 3, 2, 'Aprobaciones: corrige y reenvía el pedido devuelto'),
       P('acceso', 3, 0, 'La bandeja de notas no tiene acceso propio para el Subdirector en el código', 'regla a confirmar', { route: '#aprobaciones-notas', state: 'El permiso existe (authorize_grade_publication) pero ni el menú ni las tarjetas de inicio lo enlazan; el prototipo lo cuelga de Aprobaciones e Inicio' }, { tipo: 'rule' }),
-      SC('menu', 0, 4, 'inicio-menu-facturacion', 'Menú de grupo (Facturación)'),
+      SC('menu', 0, 4, 'inicio-menu-cobranza', 'Menú de grupo (Cobranza)'),
       SC('usr', 0, 5, 'inicio-usuario', 'Menú de usuario'),
       SC('perfil', 1, 5, 'perfil', 'Mi perfil · términos pendientes'),
       SC('perfilok', 2, 5, 'perfil-aceptado', 'Mi perfil · aceptados'),

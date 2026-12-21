@@ -31,3 +31,10 @@ Estado al 2026-12-15, comparando `prototipos/preceptor/index.html` con los 18 pu
 ## Rutas sin pantalla propia en el prototipo
 
 Estados de demo del prototipo ya cubiertos como pantallas: `#alumnos-carga`, `#alumnos-error`, `#alumnos-vacio`, `#alumno-12`, `#alumno-7`, `#alumno-33`, `#alumno-38`, `#solicitudes-asistencia-vacio`, `#solicitudes-ingreso-vacio`, `#listas-espera-vacio`, `#crm-tablero-sin-permiso`, `#mesas-carga`, `#mesas-error`, `#en-riesgo-vacio`, `#mesa-2`, `#mesa-6`.
+
+## Entradas del menú sin pantalla en el prototipo (E62, 21-dic)
+
+El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero estas entradas del app no tienen pantalla en el prototipo y quedaron fuera del menú:
+
+- Ingreso › Interesados (CRM): Contactos (`crm/contactos`)
+- Oferta y calendario › Qué se dicta: Aulas (`aulas`)

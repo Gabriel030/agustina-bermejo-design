@@ -36,7 +36,7 @@
  {
   "role": "alumno",
   "slug": "mis-cursos",
-  "label": "Mis cursos",
+  "label": "Mis comisiones y notas",
   "hidden": false,
   "finalPath": "/alumno/mis-cursos",
   "h1": "Mis cursos",
@@ -53,7 +53,7 @@
  {
   "role": "alumno",
   "slug": "mis-carreras",
-  "label": "Mis carreras",
+  "label": "Mis carreras y notas",
   "hidden": false,
   "finalPath": "/alumno/mis-carreras",
   "h1": "Mis carreras",
@@ -172,7 +172,7 @@
  {
   "role": "docente",
   "slug": "mesas-de-examen",
-  "label": "Mesas de examen",
+  "label": "Mesas de examen (finales)",
   "hidden": false,
   "finalPath": "/docente/mesas-de-examen",
   "h1": "Mesa de examen",
@@ -329,7 +329,7 @@
  {
   "role": "preceptor",
   "slug": "crm/presupuesto",
-  "label": "Presupuesto",
+  "label": "Presupuesto de descuentos",
   "hidden": false,
   "finalPath": "/preceptor/crm/presupuesto",
   "h1": "Presupuesto",
@@ -363,7 +363,7 @@
  {
   "role": "preceptor",
   "slug": "oferta-academica",
-  "label": "Oferta académica",
+  "label": "Ciclos y comisiones",
   "hidden": false,
   "finalPath": "/preceptor/oferta-academica",
   "h1": "Oferta académica",
@@ -380,7 +380,7 @@
  {
   "role": "preceptor",
   "slug": "mesas-de-examen",
-  "label": "Mesas de examen",
+  "label": "Mesas de examen (finales)",
   "hidden": false,
   "finalPath": "/preceptor/mesas-de-examen",
   "h1": "Mesa de examen",
@@ -601,7 +601,7 @@
  {
   "role": "administrativo",
   "slug": "crm/presupuesto",
-  "label": "Presupuesto",
+  "label": "Presupuesto de descuentos",
   "hidden": false,
   "finalPath": "/administrativo/crm/presupuesto",
   "h1": "Presupuesto",
@@ -618,7 +618,7 @@
  {
   "role": "administrativo",
   "slug": "mesas-de-examen",
-  "label": "Mesas de examen",
+  "label": "Mesas de examen (finales)",
   "hidden": false,
   "finalPath": "/administrativo/mesas-de-examen",
   "h1": "Mesa de examen",
@@ -652,7 +652,7 @@
  {
   "role": "administrativo",
   "slug": "facturacion",
-  "label": "Facturación",
+  "label": "Estados de cuenta",
   "hidden": false,
   "finalPath": "/administrativo/facturacion",
   "h1": "Facturación",
@@ -875,7 +875,7 @@
  {
   "role": "administrativo",
   "slug": "financiero",
-  "label": "Financiero",
+  "label": "Balance financiero",
   "hidden": false,
   "finalPath": "/administrativo/financiero",
   "h1": "Financiero",
@@ -909,7 +909,7 @@
  {
   "role": "administrativo",
   "slug": "constancias-por-excepcion",
-  "label": "Emitir por excepción",
+  "label": "Constancia por excepción de deuda",
   "hidden": false,
   "finalPath": "/administrativo/constancias-por-excepcion",
   "h1": "Emitir por excepción",
@@ -960,7 +960,7 @@
  {
   "role": "administrativo",
   "slug": "gestion-academica",
-  "label": "Gestión académica",
+  "label": "Carreras y materias",
   "hidden": false,
   "finalPath": "/administrativo/gestion-academica",
   "h1": "Gestión académica",
@@ -977,7 +977,7 @@
  {
   "role": "administrativo",
   "slug": "preceptores",
-  "label": "Preceptores",
+  "label": "Cobertura de preceptores",
   "hidden": false,
   "finalPath": "/administrativo/preceptores",
   "h1": "Preceptores",
@@ -1045,7 +1045,7 @@
  {
   "role": "administrativo",
   "slug": "invitaciones",
-  "label": "Invitaciones",
+  "label": "Invitaciones para activar la cuenta",
   "hidden": false,
   "finalPath": "/administrativo/invitaciones",
   "h1": "Invitaciones",
@@ -1181,7 +1181,7 @@
  {
   "role": "director",
   "slug": "crm/presupuesto",
-  "label": "Presupuesto",
+  "label": "Presupuesto de descuentos",
   "hidden": false,
   "finalPath": "/director/crm/presupuesto",
   "h1": "Presupuesto",
@@ -1232,7 +1232,7 @@
  {
   "role": "director",
   "slug": "invitaciones",
-  "label": "Invitaciones",
+  "label": "Invitaciones para activar la cuenta",
   "hidden": false,
   "finalPath": "/director/invitaciones",
   "h1": "Invitaciones",
@@ -1249,7 +1249,7 @@
  {
   "role": "director",
   "slug": "oferta-academica",
-  "label": "Oferta académica",
+  "label": "Ciclos y comisiones",
   "hidden": false,
   "finalPath": "/director/oferta-academica",
   "h1": "Oferta académica",
@@ -1353,7 +1353,7 @@
  {
   "role": "director",
   "slug": "gestion-academica",
-  "label": "Gestión académica",
+  "label": "Carreras y materias",
   "hidden": false,
   "finalPath": "/director/gestion-academica",
   "h1": "Banco de materias",
@@ -1387,7 +1387,7 @@
  {
   "role": "director",
   "slug": "mesas-de-examen",
-  "label": "Mesas de examen",
+  "label": "Mesas de examen (finales)",
   "hidden": false,
   "finalPath": "/director/mesas-de-examen",
   "h1": "Mesa de examen",
@@ -1455,7 +1455,7 @@
  {
   "role": "director",
   "slug": "preceptores",
-  "label": "Preceptores",
+  "label": "Cobertura de preceptores",
   "hidden": false,
   "finalPath": "/director/preceptores",
   "h1": "Preceptores",
@@ -1506,7 +1506,7 @@
  {
   "role": "director",
   "slug": "importacion-inicial",
-  "label": "Importación inicial",
+  "label": "Importar alumnos",
   "hidden": false,
   "finalPath": "/director/importacion-inicial",
   "h1": "Importación inicial",
@@ -1574,7 +1574,7 @@
  {
   "role": "director",
   "slug": "facturacion",
-  "label": "Facturación",
+  "label": "Estados de cuenta",
   "hidden": false,
   "finalPath": "/director/facturacion",
   "h1": "Facturación",
@@ -1744,7 +1744,7 @@
  {
   "role": "director",
   "slug": "financiero",
-  "label": "Financiero",
+  "label": "Balance financiero",
   "hidden": false,
   "finalPath": "/director/financiero",
   "h1": "Financiero",
@@ -1778,7 +1778,7 @@
  {
   "role": "director",
   "slug": "constancias-por-excepcion",
-  "label": "Emitir por excepción",
+  "label": "Constancia por excepción de deuda",
   "hidden": false,
   "finalPath": "/director/constancias-por-excepcion",
   "h1": "Emitir por excepción",

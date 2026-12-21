@@ -187,5 +187,12 @@
   "bytes": 178258,
   "nodes1280": 182,
   "off": 8
+ },
+ {
+  "route": "inicio",
+  "file": "inicio.spec.json",
+  "bytes": 184897,
+  "nodes1280": 187,
+  "off": 5
  }
 ]

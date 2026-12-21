@@ -31,3 +31,12 @@ Cada una está marcada «Regla a confirmar con el dueño»; el prototipo sigue l
 - Rutas de estado de demo nuevas: `-carga`, `-error`, `-vacio`, `-sin-permiso` para notas, permisos, reportes y contactos; `roles-y-permisos-sin-guardar`; `reportes-matriz-sin-exportacion`; `aprobaciones-notas-conflicto`.
 - Formularios de plata en página propia (`nota-de-credito-*`, `reembolso-*`, `cargar-comprobante-*`, `otorgar-descuento-*`) con validación de campos y submit único.
 - No se creó cuenta de demo real para el Subdirector.
+
+## Entradas del menú sin pantalla en el prototipo (E62, 21-dic)
+
+El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero estas entradas del app no tienen pantalla en el prototipo y quedaron fuera del menú:
+
+- Personas › Comunicación: Novedades para alumnos (`novedades`)
+- Ingreso › Interesados (CRM): Cobranza (`crm/cobranza`)
+- Cursada › Seguimiento: Retención por cohorte y Riesgo combinado (`analitica/*`)
+- Oferta y calendario › Qué se dicta: Aulas (`aulas`)

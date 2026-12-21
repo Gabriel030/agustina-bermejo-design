@@ -22,6 +22,7 @@ export const SCREENS = [
   S('inicio-menu', 'inicio', 'Navegación · menú (móvil: menú abierto)', 'inicio', 'Menú de navegación desplegado en móvil', { mpre: ['[data-act=mnav]'] }),
   S('inicio-notif', 'inicio', 'Inicio · notificaciones', 'inicio', 'Menú de notificaciones abierto (términos pendientes)', { pre: ['[data-menu=bell]'] }),
   S('inicio-usuario', 'inicio', 'Inicio · menú de usuario', 'inicio', 'Menú de usuario abierto', { pre: ['[data-menu=user]'] }),
+  S('inicio-ayuda', 'inicio', 'Inicio · menú Ayuda', 'inicio', 'Menú «?» abierto con «Manual de ayuda» (en móvil, diálogo Ayuda)', { pre: ['[data-menu=help]'], mpre: ['[data-act=help-dialog]'] }),
   S('inicio-infotip', 'inicio', 'Inicio · ayuda contextual (infotip)', 'inicio', 'Popover de ayuda abierto', { pre: ['[data-pop=p-k1]'] }),
   S('perfil', 'perfil', 'Mi perfil · términos pendientes', 'inicio', 'Términos y condiciones pendientes'),
   S('perfil-aceptado', 'perfil', 'Mi perfil · términos aceptados', 'inicio', 'Tras aceptar: aviso "Aceptaste los términos actualizados."', { pre: ['[data-act=accept-terms]'] }),

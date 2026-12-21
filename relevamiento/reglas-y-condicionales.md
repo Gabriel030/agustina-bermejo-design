@@ -168,6 +168,14 @@ Convenciones:
 
 Nota sobre permisos: el contexto de permisos sembrados y las reglas de rol que se enumeran en `domainErrorMessages.js` (ROLE_NOT_ASSIGNABLE_BY_ACTOR, DIRECTOR_ROLE_NOT_CHANGEABLE, FIXED_TO_DIRECTOR_PERMISSION_NOT_EDITABLE) no fueron leídas en el servicio. El informe anterior cuenta 270 permisos x 5 roles.
 
+## NAVEGACIÓN (todos los roles, actualizado el 21-dic con origin/develop 6f512f30)
+
+| # | Punto de decisión | Condición | Camino A | Camino B | Evidencia |
+|---|---|---|---|---|---|
+| N1 | «?» de Ayuda en la barra | `canReadHelp(roleBase)`: docente, preceptor, administrativo, subdirector, director, platform_admin | Escritorio: menú con «Manual de ayuda» (/ayuda); móvil: diálogo «Ayuda» con la misma fila | Alumno: sin botón | `F/lib/helpAccess.js`, `F/components/TopNav.jsx` (HelpMenu), `F/components/MobileHelpButton.jsx` (app#2596, #2624) |
+| N2 | Atajo de Aprobaciones | Director siempre; Administrativo y Subdirector solo si la entrada `aprobaciones` es visible (para el Administrativo depende de facturación) | Atajo en la barra y la entrada sale del menú | Sin atajo | `F/layouts/AdministrativoLayout.jsx`, `F/layouts/SubdirectorLayout.jsx` (app#2621) |
+| N3 | Forma de cada grupo del menú | Cantidad de pantallas visibles del grupo | 5 o más: panel con subtítulos por sección | 2 a 4: lista plana; 1: enlace suelto | `F/routes/roleMenu.js` (`SECTION_LABELS_MIN_ITEMS`, `groupWithSections`) (app#2621) |
+
 ---
 
 ## Preguntas para Gabriel

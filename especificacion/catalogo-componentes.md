@@ -8,7 +8,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 ## Resumen
 
-- Entradas: 58. Existen: 45. Parciales: 1. NO EXISTE (hay que crearlos): 12.
+- Entradas: 61. Existen: 48. Parciales: 1. NO EXISTE (hay que crearlos): 12.
 
 | componente | estado | archivo | clases del prototipo |
 |---|---|---|---|
@@ -46,6 +46,9 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 | Checkbox / RadioGroup | EXISTE | `frontend/src/components/ui/checkbox.jsx` | `input[type=checkbox]` `input[type=radio]` |
 | TopNav (barra superior desktop) | EXISTE | `frontend/src/components/TopNav.jsx` | `.topnav` `.tabs-nav` `.nav-item` `.nav-wrap` `.brand` `.logo` `.nav-right` `.user-btn` |
 | TopHeader + MobileMenu (encabezado movil) | EXISTE | `frontend/src/components/TopHeader.jsx` | `.hamb` |
+| HelpMenu («?» de Ayuda en la barra desktop) | EXISTE | `frontend/src/components/TopNav.jsx` | `.help-d` `.help-d .icon-btn` `.help-d .menu` |
+| MobileHelpButton («?» de Ayuda en el encabezado móvil) | EXISTE | `frontend/src/components/MobileHelpButton.jsx` | `.help-m` |
+| ApprovalsShortcut (atajo a Aprobaciones) | EXISTE | `frontend/src/components/ApprovalsShortcut.jsx` | `.appr-btn` `.appr-btn .n` |
 | RoleShell / main (contenedor de pantalla) | EXISTE | `frontend/src/layouts/RoleShell.jsx` | `.wrap` `main.page` `#main` |
 | PageContainer + PageTitle (encabezado de pantalla) | EXISTE | `frontend/src/components/PageContainer.jsx` | `.ph` `.ph h1` `.ph .desc` `.ph .act` |
 | Breadcrumb / BackLink | EXISTE | `frontend/src/components/Breadcrumb.jsx` | `.crumbs` |
@@ -128,6 +131,12 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 - **TopNav (barra superior desktop)**: Prototipo .icon-btn 40x40 con borde (campana) -> real NotificationBell (features/notifications) de otro tamano; no medido.
 - **TopNav (barra superior desktop)**: Punto de quiebre: prototipo 768px, real 1024px (entre 769 y 1023px la app ya muestra el encabezado movil).
 - **TopHeader + MobileMenu (encabezado movil)**: Prototipo movil: la misma .topnav con hamburguesa 40x40 y menu desplegable inline; real: tarjeta de encabezado con titulo de pantalla + drawer lateral.
+- **HelpMenu («?» de Ayuda en la barra desktop)**: Prototipo: el trigger es .icon-btn 40x40 con borde; real: boton de TopNavMenu 44x44 sin borde.
+- **HelpMenu («?» de Ayuda en la barra desktop)**: Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+- **MobileHelpButton («?» de Ayuda en el encabezado móvil)**: Prototipo: .icon-btn 40x40; real 44x44.
+- **MobileHelpButton («?» de Ayuda en el encabezado móvil)**: Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+- **ApprovalsShortcut (atajo a Aprobaciones)**: Prototipo: icono clipboard-check y texto «Aprobaciones» desde 1340px; real: icono Inbox sin texto (el contador en texto está pendiente en el app).
+- **ApprovalsShortcut (atajo a Aprobaciones)**: Prototipo móvil: el atajo queda a la derecha (P19); real TopHeader: lo pone a la izquierda junto al logo.
 - **RoleShell / main (contenedor de pantalla)**: Prototipo .wrap: max-width 1248 padding 16 (12 en <=768) y scroll de body; .page padding-top 20 pb 48 -> real: contenedor max 1248 via PageContainer, main px-4 py-5/6.
 - **PageContainer + PageTitle (encabezado de pantalla)**: Prototipo .ph h1: line-height 1.2 sin tracking, gap titulo/desc 4px, margin-bottom 20px -> real: tracking-tight, gap 2px, separacion al contenido gap-6 (24px).
 - **PageContainer + PageTitle (encabezado de pantalla)**: El prototipo no tiene BackLink: usa .crumbs; real usa Breadcrumb en RoleShell o back={{to,label}}.
@@ -1243,6 +1252,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 - **hover**: bg-neutral-bg + texto ink
 - **focus**: outline 2px --focus-ring offset 2
 - **mobile**: <1024px (lg): la barra se OCULTA (hidden lg:flex) y se muestra TopHeader + MobileMenu (drawer). Prototipo colapsa a <=768px.
+- **grupos**: Menú por tareas (app#2621, roleMenu.js MENU_GROUPS): Inicio + Personas, Ingreso, Cursada, Cobranza, Oferta y calendario, Títulos, Instituto; cada rol ve su subconjunto en ese orden. Grupo con 5 o más pantallas visibles: panel con subtítulos por sección; con 2 a 4: lista plana sin subtítulos; con 1: enlace suelto con el nombre de la pantalla.
 
 **Uso mínimo**
 
@@ -1290,6 +1300,121 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 **Desvíos del prototipo respecto del componente real**
 
 - Prototipo movil: la misma .topnav con hamburguesa 40x40 y menu desplegable inline; real: tarjeta de encabezado con titulo de pantalla + drawer lateral.
+
+### HelpMenu («?» de Ayuda en la barra desktop) — EXISTE
+
+- **Archivo**: `frontend/src/components/TopNav.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.help-d`, `.help-d .icon-btn`, `.help-d .menu`
+- **Notas**: Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30). El UserMenu sigue teniendo la fila «Ayuda».
+
+**Props relevantes**
+
+- **menus**: estado compartido de menus de TopNav (useTopNavMenus)
+
+**Tokens usados**
+
+- `text-ink-soft`
+- `bg-neutral-bg (abierto)`
+- `--focus-ring`
+
+**Medidas**
+
+- **trigger**: TopNavMenu chevron={false}: min-h-11 min-w-11 (44px) px-0, icono CircleHelp h-5 w-5 (20px), texto sr-only «Ayuda»
+- **panel**: align end; una fila MENU_ROW «Manual de ayuda» -> /ayuda
+
+**Comportamiento**
+
+- **visibilidad**: solo roles con canReadHelp: docente, preceptor, administrativo, subdirector, director, platform_admin (no alumno)
+- **orden**: barra derecha: Aprobaciones (si hay), Buscar persona, tema, campana, Ayuda, avatar (siempre último)
+
+**Uso mínimo**
+
+```jsx
+// no se usa a mano: TopNav lo monta antes del UserMenu
+<HelpMenu menus={menus} />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Prototipo: el trigger es .icon-btn 40x40 con borde; real: boton de TopNavMenu 44x44 sin borde.
+- Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+
+### MobileHelpButton («?» de Ayuda en el encabezado móvil) — EXISTE
+
+- **Archivo**: `frontend/src/components/MobileHelpButton.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.help-m`
+- **Notas**: Agregado por Gabriel030/agustina-bermejo-app#2596 y movido a la derecha por #2624 (verificado en origin/develop 6f512f30). El drawer móvil conserva la fila «Manual de ayuda» al pie.
+
+**Props relevantes**
+
+- **hiddenFrom**: clase que lo oculta en desktop (breakpoint.mobileHidden)
+
+**Tokens usados**
+
+- `rounded-card`
+- `bg-surface`
+- `text-ink-faint`
+- `hover:bg-muted`
+
+**Medidas**
+
+- **trigger**: Button outline size icon h-11 w-11 (44px), icono CircleHelp 17px
+- **dialog**: Dialog con titulo «Ayuda» y una fila DRAWER_ROW «Manual de ayuda» -> /ayuda
+
+**Comportamiento**
+
+- **visibilidad**: solo roles con canReadHelp (no alumno)
+- **orden**: P19: a la derecha, entre la campana y el avatar; a la izquierda solo hamburguesa y logo
+
+**Uso mínimo**
+
+```jsx
+<MobileHelpButton hiddenFrom={breakpoint.mobileHidden} />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Prototipo: .icon-btn 40x40; real 44x44.
+- Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+
+### ApprovalsShortcut (atajo a Aprobaciones) — EXISTE
+
+- **Archivo**: `frontend/src/components/ApprovalsShortcut.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.appr-btn`, `.appr-btn .n`
+- **Notas**: Pasado también a administrativo y subdirector por Gabriel030/agustina-bermejo-app#2621 (verificado en origin/develop 6f512f30).
+
+**Props relevantes**
+
+- **to**: ruta de aprobaciones del rol; RoleShell lo recibe como approvalsTo
+
+**Tokens usados**
+
+- `rounded-card`
+- `border-border`
+- `bg-surface`
+- `bg-danger (contador)`
+- `text-on-accent`
+
+**Medidas**
+
+- **link**: h-11 (44px) px-2.5 gap-1.5, icono Inbox 17px
+- **badge**: h-5 min-w-5 rounded-full text-size-12 bold
+
+**Comportamiento**
+
+- **visibilidad**: director siempre; administrativo y subdirector solo si la entrada aprobaciones es visible (#2621)
+- **menu**: cuando hay atajo, la entrada Aprobaciones sale del menú
+
+**Uso mínimo**
+
+```jsx
+<RoleShell titulo="Subdirector" items={items} groups={groups} approvalsTo="/subdirector/aprobaciones" topNav="wide" />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Prototipo: icono clipboard-check y texto «Aprobaciones» desde 1340px; real: icono Inbox sin texto (el contador en texto está pendiente en el app).
+- Prototipo móvil: el atajo queda a la derecha (P19); real TopHeader: lo pone a la izquierda junto al logo.
 
 ### RoleShell / main (contenedor de pantalla) — EXISTE
 

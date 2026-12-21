@@ -25,3 +25,9 @@ Notas:
 - El botón "Cargar acta" existe pero está siempre deshabilitado en mesas agendadas; no hay pantalla de acta editable.
 - Los alumnos libres por inasistencias se muestran sin nota ("Libre: no se califica") y se les puede tomar lista igual; la condición la define Preceptoría. El umbral del 75% está fijo en el prototipo y, según la decisión del 2026-12-14, es configurable por el Director.
 - Ver `reglas-y-condicionales.md`, "Preguntas para Gabriel" 2 (circuito de publicación) y 3 (% de inasistencias).
+
+## Entradas del menú sin pantalla en el prototipo (E62, 21-dic)
+
+El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero estas entradas del app no tienen pantalla en el prototipo y quedaron fuera del menú:
+
+- Ninguna. Al revés: el prototipo tiene Calendario (`#calendario`) en el menú y el app no tiene esa entrada ni la ruta `docente/calendario`; se dejó en el prototipo y queda a decidir si se borra o si el app la suma.

@@ -2,9 +2,9 @@
  {
   "route": "inicio",
   "file": "inicio.spec.json",
-  "bytes": 167064,
-  "nodes1280": 173,
-  "off": 5
+  "bytes": 172830,
+  "nodes1280": 178,
+  "off": 7
  },
  {
   "route": "main",

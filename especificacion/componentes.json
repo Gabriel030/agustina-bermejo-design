@@ -1105,7 +1105,8 @@
    "behavior": {
     "hover": "bg-neutral-bg + texto ink",
     "focus": "outline 2px --focus-ring offset 2",
-    "mobile": "<1024px (lg): la barra se OCULTA (hidden lg:flex) y se muestra TopHeader + MobileMenu (drawer). Prototipo colapsa a <=768px."
+    "mobile": "<1024px (lg): la barra se OCULTA (hidden lg:flex) y se muestra TopHeader + MobileMenu (drawer). Prototipo colapsa a <=768px.",
+   "grupos": "Menú por tareas (app#2621, roleMenu.js MENU_GROUPS): Inicio + Personas, Ingreso, Cursada, Cobranza, Oferta y calendario, Títulos, Instituto; cada rol ve su subconjunto en ese orden. Grupo con 5 o más pantallas visibles: panel con subtítulos por sección; con 2 a 4: lista plana sin subtítulos; con 1: enlace suelto con el nombre de la pantalla."
    },
    "deviationsPrototype": [
     "Prototipo .topnav: alto fijo 56, items 13px sin min-height; real: min-h-11 por item, barra min-h-14.",
@@ -1148,6 +1149,120 @@
    "tokens": [],
    "variants": {},
    "sizes": {},
+   "status": "EXISTE"
+  },
+  {
+   "id": "help-menu",
+   "name": "HelpMenu («?» de Ayuda en la barra desktop)",
+   "file": "frontend/src/components/TopNav.jsx",
+   "protoSelectors": [
+    ".help-d",
+    ".help-d .icon-btn",
+    ".help-d .menu"
+   ],
+   "props": {
+    "menus": "estado compartido de menus de TopNav (useTopNavMenus)"
+   },
+   "example": "// no se usa a mano: TopNav lo monta antes del UserMenu\n<HelpMenu menus={menus} />",
+   "tokens": [
+    "text-ink-soft",
+    "bg-neutral-bg (abierto)",
+    "--focus-ring"
+   ],
+   "measures": {
+    "trigger": "TopNavMenu chevron={false}: min-h-11 min-w-11 (44px) px-0, icono CircleHelp h-5 w-5 (20px), texto sr-only «Ayuda»",
+    "panel": "align end; una fila MENU_ROW «Manual de ayuda» -> /ayuda"
+   },
+   "behavior": {
+    "visibilidad": "solo roles con canReadHelp: docente, preceptor, administrativo, subdirector, director, platform_admin (no alumno)",
+    "orden": "barra derecha: Aprobaciones (si hay), Buscar persona, tema, campana, Ayuda, avatar (siempre último)"
+   },
+   "deviationsPrototype": [
+    "Prototipo: el trigger es .icon-btn 40x40 con borde; real: boton de TopNavMenu 44x44 sin borde.",
+    "Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada)."
+   ],
+   "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30). El UserMenu sigue teniendo la fila «Ayuda».",
+   "exists": true,
+   "variants": {
+   },
+   "sizes": {
+   },
+   "status": "EXISTE"
+  },
+  {
+   "id": "mobile-help-button",
+   "name": "MobileHelpButton («?» de Ayuda en el encabezado móvil)",
+   "file": "frontend/src/components/MobileHelpButton.jsx",
+   "protoSelectors": [
+    ".help-m"
+   ],
+   "props": {
+    "hiddenFrom": "clase que lo oculta en desktop (breakpoint.mobileHidden)"
+   },
+   "example": "<MobileHelpButton hiddenFrom={breakpoint.mobileHidden} />",
+   "tokens": [
+    "rounded-card",
+    "bg-surface",
+    "text-ink-faint",
+    "hover:bg-muted"
+   ],
+   "measures": {
+    "trigger": "Button outline size icon h-11 w-11 (44px), icono CircleHelp 17px",
+    "dialog": "Dialog con titulo «Ayuda» y una fila DRAWER_ROW «Manual de ayuda» -> /ayuda"
+   },
+   "behavior": {
+    "visibilidad": "solo roles con canReadHelp (no alumno)",
+    "orden": "P19: a la derecha, entre la campana y el avatar; a la izquierda solo hamburguesa y logo"
+   },
+   "deviationsPrototype": [
+    "Prototipo: .icon-btn 40x40; real 44x44.",
+    "Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada)."
+   ],
+   "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 y movido a la derecha por #2624 (verificado en origin/develop 6f512f30). El drawer móvil conserva la fila «Manual de ayuda» al pie.",
+   "exists": true,
+   "variants": {
+   },
+   "sizes": {
+   },
+   "status": "EXISTE"
+  },
+  {
+   "id": "approvals-shortcut",
+   "name": "ApprovalsShortcut (atajo a Aprobaciones)",
+   "file": "frontend/src/components/ApprovalsShortcut.jsx",
+   "protoSelectors": [
+    ".appr-btn",
+    ".appr-btn .n"
+   ],
+   "props": {
+    "to": "ruta de aprobaciones del rol; RoleShell lo recibe como approvalsTo"
+   },
+   "example": "<RoleShell titulo=\"Subdirector\" items={items} groups={groups} approvalsTo=\"/subdirector/aprobaciones\" topNav=\"wide\" />",
+   "tokens": [
+    "rounded-card",
+    "border-border",
+    "bg-surface",
+    "bg-danger (contador)",
+    "text-on-accent"
+   ],
+   "measures": {
+    "link": "h-11 (44px) px-2.5 gap-1.5, icono Inbox 17px",
+    "badge": "h-5 min-w-5 rounded-full text-size-12 bold"
+   },
+   "behavior": {
+    "visibilidad": "director siempre; administrativo y subdirector solo si la entrada aprobaciones es visible (#2621)",
+    "menu": "cuando hay atajo, la entrada Aprobaciones sale del menú"
+   },
+   "deviationsPrototype": [
+    "Prototipo: icono clipboard-check y texto «Aprobaciones» desde 1340px; real: icono Inbox sin texto (el contador en texto está pendiente en el app).",
+    "Prototipo móvil: el atajo queda a la derecha (P19); real TopHeader: lo pone a la izquierda junto al logo."
+   ],
+   "notes": "Pasado también a administrativo y subdirector por Gabriel030/agustina-bermejo-app#2621 (verificado en origin/develop 6f512f30).",
+   "exists": true,
+   "variants": {
+   },
+   "sizes": {
+   },
    "status": "EXISTE"
   },
   {
