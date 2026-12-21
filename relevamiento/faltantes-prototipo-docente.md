@@ -20,6 +20,8 @@ Ya dibujado y enlazado en los lienzos: Inicio (con y sin pendientes), términos 
 | Mis pedidos de corrección | D10 | Rechazo por permiso cuando la comisión no es del docente | `#pedido-<id>` | estado no dibujado |
 | Mesas de examen | D13 | Carga del acta (presente y nota final por inscripto) y error EXAM_BOARD_NOT_YET_TAKEN | `#mesa-<id>` | estado no dibujado |
 | Mesas de examen | D13 | Bloqueo FINAL_EXAM_BLOCKED_BY_ABSENCES para alumno libre al cargar la nota final; sin evidencia verificada en el código | `#mesa-<id>` | regla a confirmar |
+| Mis comisiones | D15 | Error del servidor por motivo inválido (CLASS_SESSION_CORRECTION_REASON_INVALID) y el Sheet que pasa a solo lectura tras un 403 | `#libro-dm01` | estado no dibujado |
+| Mis comisiones | D16 | Libro de temas con más de un docente en la misma clase (la columna muestra el nombre de cada uno) | `#libro-dm01` | estado no dibujado |
 
 Notas:
 - El botón "Cargar acta" existe pero está siempre deshabilitado en mesas agendadas; no hay pantalla de acta editable.

@@ -60,8 +60,10 @@
       "pedido-p3",
       "mesa-m1",
       "mesa-m4",
-      "mesa-m5"
-    ]
+      "mesa-m5",
+      "libro-dm01"
+    ],
+    "exclude": "^libro-(?!dm01$).+$"
   },
   "preceptor": {
     "seed": [
@@ -79,6 +81,7 @@
       "oferta-c1",
       "oferta-c5",
       "oferta-k1",
+      "libro-c1a",
       "crm-tablero",
       "crm-resumen",
       "mesas",
@@ -110,9 +113,11 @@
       "pedido-3",
       "verificacion-2",
       "cierre-3",
+      "libro-3",
       "feriados-2027",
       "periodo-5"
-    ]
+    ],
+    "exclude": "^libro-(?!3$)\\d+$"
   },
   "director": {
     "seed": [
@@ -129,6 +134,7 @@
       "periodo-nuevo",
       "periodo-editar-1",
       "oferta-c1",
+      "libro-c1a",
       "ciclo-12",
       "aprobaciones-materias",
       "aprobaciones-reclamos",

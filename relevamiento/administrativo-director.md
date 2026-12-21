@@ -33,3 +33,14 @@ Fuente: `origin/develop` @ b791add3b, seed `ci`, `administrativo.demo` y `direct
 
 ## Pendiente
 Revisar las 20 pantallas no vistas; comparar lado a lado cada pantalla compartida entre roles; subpantallas; estados con datos.
+
+## Cambios de pantalla E42 (2026-12-21)
+
+Fuente: app #2619, #2620 y #2632. Prototipos: Director `#oferta-c1` (régimen editable) y `#libro-c1a`; Administrativo `#cierre-3` (botón «Libro de temas») y `#libro-3` (sin columna de asistencia docente).
+
+| # | Pantalla | Hallazgo | Estándar propuesto |
+|---|---|---|---|
+| X19 | Detalle de carrera (Director) | Régimen de asistencia: la app confirma en 2 pasos dentro de la tarjeta (Stepper en línea) y no pide motivo. El patrón aprobado de ajustes del prototipo es barra de cambios + diálogo «Revisar cambios» con «Motivo del cambio» que queda en Auditoría; el prototipo lo dibuja así | Alinear la app al diálogo con motivo, o registrar la excepción como decisión |
+| X20 | Libro de temas (Director) | Ve la asistencia del docente en solo lectura, aunque `V579` le siembra `attendance.record_teacher` (la UI solo deja registrar a preceptor y subdirector) | Confirmar quién registra |
+| X21 | Libro de temas (ambos) | Mismo selector de vista y mismo título sin comisión que en Docente (D8, D10) | Ver docente.md |
+| X22 | Cierre de comisión (Administrativo) | Botón «Libro de temas» junto a la exportación, visible con `attendance.read_section` | Dibujado en el prototipo |

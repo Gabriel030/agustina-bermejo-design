@@ -548,15 +548,15 @@
  {
   "route": "oferta-c1",
   "viewport": 1280,
-  "items": 73,
-  "instances": 85,
+  "items": 80,
+  "instances": 92,
   "noComponent": 9
  },
  {
   "route": "oferta-c1",
   "viewport": 390,
-  "items": 48,
-  "instances": 56,
+  "items": 55,
+  "instances": 63,
   "noComponent": 7
  },
  {
@@ -628,5 +628,19 @@
   "items": 44,
   "instances": 47,
   "noComponent": 7
+ },
+ {
+  "route": "libro-c1a",
+  "viewport": 1280,
+  "items": 125,
+  "instances": 206,
+  "noComponent": 8
+ },
+ {
+  "route": "libro-c1a",
+  "viewport": 390,
+  "items": 108,
+  "instances": 194,
+  "noComponent": 8
  }
 ]

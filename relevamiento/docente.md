@@ -14,3 +14,14 @@ Limitación: el seed deja 40 comisiones "fuera de plazo" (artefacto del reloj de
 | D7 | Todas | Se repiten A1 (miga = título) y A6 (banner de términos) del informe Alumno | Ver alumno.md |
 
 Pendiente: sub-pantallas (tomar asistencia con comisión elegida, carga de notas, detalle de mesa), estados con datos y oscuro/mobile.
+
+## Cambios de pantalla E42 (2026-12-21)
+
+Fuente: app #2619 (asistencia docente), #2632 (resumen del libro) y rama `feat/e42-s3-correction-history` (corrección con motivo). Prototipo: `#libro-dm01`, enlazado desde `#comision-dm01`.
+
+| # | Pantalla | Hallazgo | Estándar propuesto |
+|---|---|---|---|
+| D8 | Libro de temas | La app filtra el estado de la tabla con `ChoiceChip` «Todas (n) / Sin tema (n) / Canceladas (n)»; el criterio de consistencia (§2) pide `KpiSegmentedGroup` con contador en píldora. El prototipo usa el segmentado | Alinear la app al segmentado |
+| D9 | Libro de temas | El resumen (Clases dictadas / Sin tema / Canceladas) repite los conteos del selector que tiene justo debajo | Decidir si el resumen reemplaza a los contadores o al revés |
+| D10 | Libro de temas | Título genérico y miga de un nivel («Libro de temas»): no dice de qué comisión es. El prototipo lleva la comisión en las migas | Miga con la comisión de origen |
+| D11 | Sheet de la clase | Corregir un tema pide motivo de 10 a 500 con contador «n/500 · mínimo 10» y guarda en «Historial de correcciones» (antes/después y motivo) | Dibujado en el prototipo |

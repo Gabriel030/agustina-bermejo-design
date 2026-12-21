@@ -52,6 +52,9 @@ Estado al 2026-12-15, comparando `prototipos/director/index.html` con los 15 pun
 | Egresos, constancias y firmantes | Confirmación de certificado emitido | emisión | `#egresos` | estado |
 | Egresos, constancias y firmantes | Mensaje de excepción propia no permitida | OWN_EXCEPTION_DECISION | `#constancias-por-excepcion` | estado |
 | Egresos, constancias y firmantes | Confirmación de excepción emitida | vigencia en días | `#constancias-por-excepcion` | estado |
+| Alumnos, asistencia, mesas y cierres | Botón «Libro de temas» en «Inscriptos y asistencia» y en el detalle de «Cierre de comisión»: el prototipo del Director no tiene esas pantallas; el libro se abre por `#libro-c1a` | attendance.read_section (app #2632) | `#libro-c1a` | pantalla no dibujada |
+| Alumnos, asistencia, mesas y cierres | El Director tiene `attendance.record_teacher` sembrado pero la UI no lo deja registrar la asistencia del docente | DR17 | `#libro-c1a` | regla a confirmar |
+| Oferta académica: planes | Régimen de asistencia: error al guardar («Tus cambios siguen acá») | DR16 | `#oferta-c1` | estado |
 
 ## Reglas marcadas "a confirmar" en el propio prototipo
 

@@ -121,6 +121,7 @@ export const SCREENS = [
   S('cierre-1-devolver', 'cierre-1', 'Cierre · diálogo Devolver al docente', 'academico', 'Devolución con motivo', { pre: [FORM('returnclosure', 1)] }),
   S('cierre-1-aprobar', 'cierre-1', 'Cierre · diálogo Aprobar cierre', 'academico', 'Confirmación del cierre de la comisión', { pre: [FORM('approveclosure', 1)] }),
   S('cierre-3', 'cierre-3', 'Cierre · con notas pendientes', 'academico', 'Faltan notas: no se puede aprobar el cierre'),
+  S('libro-3', 'libro-3', 'Libro de temas desde el cierre', 'academico', 'Sin columna de asistencia docente; descarga Excel o PDF'),
   S('cierre-4', 'cierre-4', 'Cierre · comisión cerrada', 'academico', 'Cerrada: solo Dirección puede reabrir'),
   S('cierre-7', 'cierre-7', 'Cierre · comisión reabierta', 'academico', 'Reabierta por Dirección'),
   S('periodos', 'periodos', 'Períodos', 'academico', 'Ciclos lectivos, cuatrimestres y mesas'),

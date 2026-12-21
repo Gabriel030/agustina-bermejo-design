@@ -84,6 +84,9 @@ Convenciones:
 | D11 | Confirmar cierre de comisión | ¿Todas las notas publicadas? | TEACHER_CONFIRMED | PUBLISHED_GRADES_INCOMPLETE / ALREADY_CONFIRMED / ALREADY_CLOSED | No | Cierre | `B/evaluation/.../ClosureStatus`; ver "cierres" | parcial: no hay ruta de cierre en el prototipo docente |
 | D12 | Vencimiento del plazo de cierre | Más de 14 días desde el fin del período | Cierre automático si hay notas cargadas; escalamiento y recordatorios | Dentro de la gracia: espera | No | Notificaciones | `TermEndGracePolicy.GRACE_DAYS = 14`, `CommissionClosureAutoCloser`, jobs 08:30 y 09:00 | no |
 | D13 | Mesa de examen | ¿Mesa tomada (fecha pasada)? ¿Alumno libre por inasistencias? | Carga notas finales | EXAM_BOARD_NOT_YET_TAKEN / FINAL_EXAM_BLOCKED_BY_ABSENCES **[msg]** | No | Mesa | mensajes en `domainErrorMessages.js` | sí: `#mesas`, `#mesa-mN` |
+| D14 | Libro de temas: cargar el primer tema | Clase propia, no cancelada, sin tema | Guarda tema (obligatorio, hasta 1000) y observaciones (opcional, hasta 500) | Clase cancelada: solo lectura ("La clase fue cancelada.") | No | `#libro-dm01`, Sheet de la clase | `F/features/attendance/components/ClassSessionSheet.jsx` (app #2575) | sí: `#libro-dm01` |
+| D15 | Libro de temas: corregir un tema cargado | Tema ya cargado; motivo de 10 a 500 caracteres | Guarda la corrección y la suma al "Historial de correcciones" con antes/después y motivo | CLASS_SESSION_CORRECTION_REASON_REQUIRED / CLASS_SESSION_CORRECTION_REASON_INVALID; 403 deja el Sheet en solo lectura | No | Sheet de la clase | `ClassSessionSheet.jsx`, `ClassSessionRevisions.jsx`, `V656__class_session_revision_reason.sql` (rama `feat/e42-s3-correction-history`) | sí: `#libro-dm01` |
+| D16 | Asistencia del docente (lectura) | Permiso `attendance.read_teacher` (el docente ve solo la propia) | Columna "Asistencia docente" y bloque de solo lectura "La asistencia del docente la registra Preceptoría." | Sin registro: "Sin registrar" | No | Libro de temas | `TeacherAttendanceBlock.jsx`, `V579__create_teacher_attendance.sql` (app #2619) | sí: `#libro-dm01` |
 
 ### Casos de bloqueo (docente)
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
@@ -117,6 +120,9 @@ Convenciones:
 | P16 | Alumnos en riesgo | % ≥ 80% del máximo y sin superarlo | Aparece en "en riesgo" | Si supera el máximo: LIBRE | No | Listado | `StudentAttendanceRiskPolicy.java` | sí: `#en-riesgo` |
 | P17 | Cierre de período | Confirmación "No se puede deshacer" | Cierra | — | No | Diálogo `closeperiod` | prototipo | sí |
 | P18 | Crear ciclo | — | Queda en borrador hasta que lo apruebe Dirección | — | Ver DR9 | Diálogo `newcycle` | prototipo; `AcademicOfferingCycleStatus` | sí: diálogo |
+| P19 | Registrar la asistencia del docente | `attendance.record_teacher` y rol base preceptor o subdirector; clase no cancelada | Presente / Tarde (hora de llegada obligatoria) / Ausente / Justificado (motivo obligatorio, hasta 500) | Clase cancelada: no se registra; Justificado muestra "Si nadie dictó la clase, cancelala…" | No | Sheet de la clase en el libro de temas | `F/features/attendance/lib/teacherAttendance.js` (app #2619) | sí: `#libro-c1a` |
+| P20 | Régimen de asistencia de la carrera | Solo lectura para Preceptoría | Muestra "Por clase" o "Por hora cátedra (hora cátedra de N min)" | 403: "Sin acceso" | No | Detalle de carrera | `ProgramAttendanceRegimeCard.jsx` (app #2620) | sí: `#oferta-c1` |
+| P21 | Acceso al libro de temas | `attendance.read_section` | Botón "Libro de temas" en Inscriptos y asistencia y en Cierre de comisión | Sin permiso: no aparece el botón | No | `StaffSectionRoster`, `StaffClosureSheet` | app #2632 | parcial: el prototipo no tiene esas dos pantallas; el libro se abre en `#libro-c1a` |
 
 ---
 
@@ -143,6 +149,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Libro de temas desde el cierre | `attendance.read_section` (sin `attendance.read_teacher`) | Botón "Libro de temas" en el cierre; libro sin la columna "Asistencia docente", con resumen y descarga Excel/PDF | Sin permiso: no aparece el botón | No | Cierre de comisión | `StaffClosureSheet.jsx` (app #2632) | sí: `#cierre-3` → `#libro-3` |
 
 ---
 
@@ -165,6 +172,8 @@ Convenciones:
 | DR13 | Mora y recargo | Recargo diario con tasa versionada; suspensión por umbral de días y de cuotas | Se publica con Director o por propuesta | — | Ver AD13 | Mora | `LatePaymentTerms.java` | parcial |
 | DR14 | Constancias – decisión | No decide la propia ni la que ya se consumió | Aprueba (10..500 de motivo) | OWN_EXCEPTION_DECISION | No | Constancias | `CertificateExceptionDecider` | sí |
 | DR15 | Auditoría y backups | Con o sin permiso; con o sin datos | Muestra | Estados sin permiso, vacío, error, carga | No | Auditoría | prototipo | sí: `#auditoria-*`, `#backups-*` |
+| DR16 | Régimen de asistencia por carrera | Lo edita solo Dirección | "Por clase" o "Por hora cátedra" (1 a 240 min, 40 por defecto); barra de cambios y confirmación en 2 pasos; recalcula las inasistencias ya registradas | Minutos fuera de rango: no deja revisar | No | Detalle de carrera | `ProgramAttendanceRegimeCard.jsx`, `programAttendanceRegime.js` (app #2620) | sí: `#oferta-c1` |
+| DR17 | Asistencia del docente | `attendance.read_teacher` | Ve columna y bloque de solo lectura (con el aviso para cancelar si quedó Justificado) | — | No | Libro de temas | `teacherAttendance.js` `RECORDER_ROLES = [preceptor, subdirector]` (app #2619) | sí: `#libro-c1a`; regla a confirmar: `V579` siembra `attendance.record_teacher` también para DIRECTOR pero la UI no lo deja registrar |
 
 Nota sobre permisos: el contexto de permisos sembrados y las reglas de rol que se enumeran en `domainErrorMessages.js` (ROLE_NOT_ASSIGNABLE_BY_ACTOR, DIRECTOR_ROLE_NOT_CHANGEABLE, FIXED_TO_DIRECTOR_PERMISSION_NOT_EDITABLE) no fueron leídas en el servicio. El informe anterior cuenta 270 permisos x 5 roles.
 

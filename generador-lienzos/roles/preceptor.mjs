@@ -130,6 +130,8 @@ export const SCREENS = [
   S('oferta', 'oferta', 'Oferta académica · carreras', 'academico', 'Carreras con su estado de aprobación'),
   S('oferta-cursos', 'oferta', 'Oferta académica · cursos', 'academico', 'Segmentado Cursos', { pre: [SEG('offer.seg', 'Cursos')] }),
   S('oferta-detalle', 'oferta-c1', 'Oferta · carrera con ciclos', 'academico', 'Ciclos de la carrera: activo y borrador'),
+  S('libro-c1a', 'libro-c1a', 'Libro de temas', 'academico', 'Resumen de clases y columna de asistencia del docente'),
+  S('libro-c1a-docente', 'libro-c1a', 'Libro de temas · registrar asistencia del docente', 'academico', 'Docente que llegó tarde: Presente, Tarde (hora de llegada), Ausente o Justificado (motivo)', { pre: ['.cb-date[data-id="2"]'] }),
   S('oferta-detalle-sin-ciclos', 'oferta-c5', 'Oferta · carrera en revisión sin ciclos', 'academico', 'Sin ciclos: vacío con indicación de crear el primero'),
   S('oferta-detalle-curso', 'oferta-k1', 'Oferta · curso con ciclo en borrador', 'academico', 'Detalle de un curso con un ciclo en borrador'),
   S('oferta-no-encontrada', 'oferta-zz', 'Oferta · no encontrada', 'academico', 'Enlace desactualizado: vacío con vuelta a Oferta académica'),

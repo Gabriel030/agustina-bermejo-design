@@ -77,9 +77,9 @@ export const USECASES = [
     id: 'cierres-comision', rol: 'administrativo', titulo: 'Cierres de comisión',
     descripcion: 'Revisión de los cierres: aprobar cuando las notas están completas, devolver al docente con motivo, cierres con notas pendientes, cerrados y reabiertos por Dirección.',
     actores: ['Administrativo', 'Docente (confirma)', 'Dirección (reabre)'],
-    rutas: ['cierres', 'cierres-aprobar', 'cierre-1', 'cierre-1-devolver', 'cierre-1-aprobar', 'cierre-3', 'cierre-4', 'cierre-7'],
+    rutas: ['cierres', 'cierres-aprobar', 'cierre-1', 'cierre-1-devolver', 'cierre-1-aprobar', 'cierre-3', 'cierre-4', 'cierre-7', 'libro-3'],
     flujo: 'cierres-comision',
-    reglas: ['AD18'],
+    reglas: ['AD18', 'AD20'],
     vecinos: ['solicitudes-inscripciones', 'mesas-examen']
   },
   {

@@ -376,5 +376,33 @@
   "items": 81,
   "instances": 161,
   "noComponent": 9
+ },
+ {
+  "route": "libro-c1a",
+  "viewport": 1280,
+  "items": 130,
+  "instances": 216,
+  "noComponent": 10
+ },
+ {
+  "route": "libro-c1a",
+  "viewport": 390,
+  "items": 111,
+  "instances": 197,
+  "noComponent": 10
+ },
+ {
+  "route": "oferta-c1",
+  "viewport": 1280,
+  "items": 101,
+  "instances": 120,
+  "noComponent": 12
+ },
+ {
+  "route": "oferta-c1",
+  "viewport": 390,
+  "items": 74,
+  "instances": 84,
+  "noComponent": 10
  }
 ]

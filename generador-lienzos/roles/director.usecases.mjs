@@ -97,7 +97,7 @@ export const USECASES = [
     actores: ['Director', 'Preceptor (inicia el ciclo)'],
     rutas: [/^oferta/, /^esquemas/],
     flujo: 'oferta-planes',
-    reglas: ['DR5', 'DR9'],
+    reglas: ['DR5', 'DR9', 'DR16'],
     vecinos: ['crear-carrera', 'periodos-feriados', 'aprobaciones-tramites']
   },
   {
@@ -167,9 +167,9 @@ export const USECASES = [
     id: 'alumnos-asistencia', rol: 'director', titulo: 'Alumnos, asistencia, mesas y cierres',
     descripcion: 'Padrón y ficha de alumnos, alumnos en riesgo, solicitudes de asistencia, listas de espera y reuniones informativas, mesas de examen y cierre de comisión.',
     actores: ['Director', 'Preceptor', 'Docente'],
-    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/],
+    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/, /^libro-/],
     flujo: 'alumnos-asistencia',
-    reglas: ['DR3'],
+    reglas: ['DR3', 'DR17'],
     vecinos: ['bloqueo-deuda', 'aprobaciones-tramites', 'titulaciones']
   },
   {

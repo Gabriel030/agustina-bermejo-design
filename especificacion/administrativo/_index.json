@@ -410,8 +410,8 @@
  {
   "route": "cierre-3",
   "file": "cierre-3.spec.json",
-  "bytes": 344761,
-  "nodes1280": 388,
+  "bytes": 346880,
+  "nodes1280": 390,
   "off": 6
  },
  {
@@ -561,5 +561,12 @@
   "bytes": 80975,
   "nodes1280": 83,
   "off": 3
+ },
+ {
+  "route": "libro-3",
+  "file": "libro-3.spec.json",
+  "bytes": 175889,
+  "nodes1280": 187,
+  "off": 10
  }
 ]

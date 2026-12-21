@@ -2,11 +2,11 @@
 
 Pantalla: ![](oferta-c1.1280.claro.png)  Anatomía: ![](oferta-c1.1280.anatomia.png)
 
-Documento 1280×800px · 73 grupos de elementos (85 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+Documento 1280×800px · 80 grupos de elementos (92 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
 
 | nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
 |---|---|---|---|---|---|---|
-| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×511.9 · pad 16 |  |  | 1 |  |
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 1248×718.7 · pad 16 |  |  | 1 |  |
 | 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
 | 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 1216×56 · pad 0 12 0 12 · gap 8 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
 | 4 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<a class="brand">` | 207.8×54 · pad 0 12 0 0 · gap 12 |  |  | 1 |  |
@@ -35,7 +35,7 @@ Documento 1280×800px · 73 grupos de elementos (85 instancias). Elementos con l
 | 27 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
 | 28 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
 | 29 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | PD |
-| 30 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×423.9 · pad 20 0 48 0 |  |  | 1 |  |
+| 30 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 1216×630.7 · pad 20 0 48 0 |  |  | 1 |  |
 | 31 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 1216×18.8 · gap 6 |  |  | 1 | Migas de pan |
 | 32 | Texto `<a>` | 107.9×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Oferta académica |
 | 33 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
@@ -43,39 +43,46 @@ Documento 1280×800px · 73 grupos de elementos (85 instancias). Elementos con l
 | 35 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<header class="ph">` | 1216×57.9 · gap 16 |  |  | 1 |  |
 | 36 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<h1>` | 1216×33.6 · gap 8 | Sora 28px/33.6px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-page-title (text-size-page-title) | 1 | Tecnicatura en Gestión Cultural |
 | 37 | PageContainer + PageTitle (encabezado de pantalla) (frontend/src/components/PageContainer.jsx) `<div class="desc">` | 1216×20.3 | Manrope 14px/20.3px 400 | color: --ink-soft (ink-soft); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Carrera · 3 años |
-| 38 | Card (frontend/src/components/Card.jsx) `<div class="card tcard">` | 1216×178.3 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 39 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<table class="rt">` | 1214×136.5 |  |  | 1 |  |
-| 40 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<thead>` | 1214×40 |  |  | 1 |  |
-| 41 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×40 |  |  | 1 |  |
-| 42 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 420×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
-| 43 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 88.6×24.4 · gap 6 |  |  | 1 |  |
-| 44 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 66.6×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Ciclo |
-| 45 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 3 |  |
-| 46 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button>` {"variant":"outline","size":"lg (36px)"} | 24×24 · pad 0 4 0 4 · gap 2 · radio 6 | Manrope 12px/17.4px 700 | color: --ink-faint (ink-faint) \| --tone-neutral-mark; radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default | 4 | Filtrar por Ciclo / Filtrar por Desde / Filtrar por Hasta / Filtrar por Estado |
-| 47 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 4 |  |
-| 48 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 272.1×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
-| 49 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.1×24.4 · gap 6 |  |  | 1 |  |
-| 50 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.1×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Desde |
-| 51 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 273.8×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
-| 52 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.9×24.4 · gap 6 |  |  | 1 |  |
-| 53 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.9×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Hasta |
-| 54 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 248.1×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
-| 55 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 80.2×24.4 · gap 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Estado |
-| 56 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tbody>` | 1214×96 |  |  | 1 |  |
-| 57 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×48 |  |  | 2 |  |
-| 58 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td class="first">` | 420×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
-| 59 | Texto `<b>` | 72.1×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ciclo 2026 |
-| 60 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 272.1×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
-| 61 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 273.8×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
-| 62 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 248.1×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
-| 63 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill success">` {"tone":"success"} | 57.3×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --success-bg (success-bg) \| --tone-success-bg; color: --success-ink (success-ink) \| --pill-success-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Activo |
-| 64 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td class="first">` | 420×48 · pad 8 16 8 16 |  |  | 1 |  |
-| 65 | Texto `<b>` | 70.9×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ciclo 2027 |
-| 66 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 272.1×48 · pad 8 16 8 16 |  |  | 1 |  |
-| 67 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 273.8×48 · pad 8 16 8 16 |  |  | 1 |  |
-| 68 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 248.1×48 · pad 8 16 8 16 |  |  | 1 |  |
-| 69 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill neutral">` {"tone":"neutral"} | 71×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --neutral-bg (muted, neutral-bg) \| --disabled-bg; color: --neutral-ink (neutral-ink) \| --pill-neutral-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Borrador |
-| 70 | Paginador (frontend/src/components/Paginador.jsx) `<div class="pager">` | 1214×39.8 · pad 10 16 10 16 · gap 12 · radio 12 · borde 1 0 0 0 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 71 | Texto `<span>` | 115.3×18.8 | Manrope 13px/18.9px 400 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Mostrando 1–2 de 2 |
-| 72 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 73 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |
+| 38 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad">` {"role":"region"} | 1216×190.8 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 39 | Texto `<h2>` | 1174×23.2 | Sora 16px/23.2px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-16 (text-size-16) \| tailwind-default | 1 | Régimen de asistencia |
+| 40 | Texto `<p class="muted">` | 1174×20.3 | Manrope 14px/20.3px 400 | color: --ink-soft (ink-soft); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Cómo se cuentan las inasistencias de los alumnos de esta carrera. |
+| 41 | Texto `<b>` | 61.7×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Por clase |
+| 42 | Notice (frontend/src/components/Notice.jsx) `<div class="notice info compact">` {"tone":"accent","stateClasses":["compact"]} | 1174×41 · pad 10 14 10 14 · gap 12 · radio 12 · borde 1 |  | bg: --accent-soft (accent-soft) \| --row-selected; border: --accent (primary, ring) \| --focus-ring; radius: --r-large (large) \| --r-card | 1 |  |
+| 43 | Notice con borde e icono (.notice.info/.warning/.danger) [NO EXISTE] (crear) `<svg class="i">` | 18×18 |  |  | 1 |  |
+| 44 | Texto `<div class="nb">` | 264.8×18.8 | Manrope 13px/18.9px 400 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | El régimen de asistencia lo define el Director. |
+| 45 | Card (frontend/src/components/Card.jsx) `<div class="card tcard">` | 1216×178.3 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 46 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<table class="rt">` | 1214×136.5 |  |  | 1 |  |
+| 47 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<thead>` | 1214×40 |  |  | 1 |  |
+| 48 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×40 |  |  | 1 |  |
+| 49 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 420×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
+| 50 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 88.6×24.4 · gap 6 |  |  | 1 |  |
+| 51 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 66.6×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Ciclo |
+| 52 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 3 |  |
+| 53 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button>` {"variant":"outline","size":"lg (36px)"} | 24×24 · pad 0 4 0 4 · gap 2 · radio 6 | Manrope 12px/17.4px 700 | color: --ink-faint (ink-faint) \| --tone-neutral-mark; radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default | 4 | Filtrar por Ciclo / Filtrar por Desde / Filtrar por Hasta / Filtrar por Estado |
+| 54 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 16×16 |  |  | 4 |  |
+| 55 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 272.1×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
+| 56 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.1×24.4 · gap 6 |  |  | 1 |  |
+| 57 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.1×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Desde |
+| 58 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 273.8×40 · pad 0 16 0 16 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft) | 1 |  |
+| 59 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 91.9×24.4 · gap 6 |  |  | 1 |  |
+| 60 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<button class="thsort">` {"variant":"outline","size":"lg (36px)"} | 69.9×21.4 · pad 2 4 2 4 · gap 6 · radio 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); radius: --r-small (small) \| --r-sm; fontSize: --fs-12 (text-size-12) \| tailwind-default; ⚠ height 21.4px sin token | 1 | Hasta |
+| 61 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<th>` | 248.1×40 · pad 0 16 0 16 · radio 12 · borde 0 0 1 0 |  | bg: --table-head (table-head) \| --table-head-bg; border: --ink-soft (ink-soft); radius: --r-large (large) \| --r-card | 1 |  |
+| 62 | ColumnFilter (filtro de encabezado) (frontend/src/components/table/ColumnFilter.jsx) `<span class="thf">` | 80.2×24.4 · gap 6 | Manrope 12px/17.4px 700 uppercase ls 0.48px | color: --ink-soft (ink-soft); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Estado |
+| 63 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tbody>` | 1214×96 |  |  | 1 |  |
+| 64 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<tr>` | 1214×48 |  |  | 2 |  |
+| 65 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td class="first">` | 420×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
+| 66 | Texto `<b>` | 72.1×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ciclo 2026 |
+| 67 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 272.1×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
+| 68 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 273.8×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
+| 69 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 248.1×48 · pad 8 16 8 16 · borde 0 0 1 0 |  | border: --ink (foreground, card-foreground) | 1 |  |
+| 70 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill success">` {"tone":"success"} | 57.3×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --success-bg (success-bg) \| --tone-success-bg; color: --success-ink (success-ink) \| --pill-success-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Activo |
+| 71 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td class="first">` | 420×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 72 | Texto `<b>` | 70.9×19 | Manrope 14px/20.3px 700 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ciclo 2027 |
+| 73 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 272.1×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 74 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 273.8×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 75 | DataTable (+ ui/table) (frontend/src/components/table/DataTable.jsx) `<td>` | 248.1×48 · pad 8 16 8 16 |  |  | 1 |  |
+| 76 | StatusPill (frontend/src/components/StatusPill.jsx) `<span class="pill neutral">` {"tone":"neutral"} | 71×24 · pad 0 10 0 10 · gap 4 · radio full | Manrope 12px/17.4px 700 | bg: --neutral-bg (muted, neutral-bg) \| --disabled-bg; color: --neutral-ink (neutral-ink) \| --pill-neutral-fg; radius: rounded-full (full); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | Borrador |
+| 77 | Paginador (frontend/src/components/Paginador.jsx) `<div class="pager">` | 1214×39.8 · pad 10 16 10 16 · gap 12 · radio 12 · borde 1 0 0 0 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 78 | Texto `<span>` | 115.3×18.8 | Manrope 13px/18.9px 400 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Mostrando 1–2 de 2 |
+| 79 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 1216×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 80 | Texto `<summary>` | 1186×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |
