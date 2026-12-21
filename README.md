@@ -8,6 +8,7 @@ Diseño de [agustina-bermejo-app](https://github.com/Gabriel030/agustina-bermejo
 |---|---|---|
 | `prototipos/<rol>/index.html` | Prototipo HTML navegable por rol (alumno, docente, preceptor, administrativo, director, subdirector). `capturas/` son imágenes de apoyo. | **Sí**: referencia visual de cada pantalla |
 | `especificacion/` | Capa de especificación: `tokens-claro-oscuro.json`, `componentes.json` + `catalogo-componentes.md`, `<rol>/<ruta>.spec.json` y `<rol>/anatomia/*.{md,json}`, `desvios-tokens.*`, `plantilla-encargo-implementacion.md` | **Sí** (tokens, catálogo y anatomía); los `.spec.json` son derivados pero versionados |
+| `mockups/` | Mockups de pantallas sin implementar o en obra (índice en su README) | Referencia hasta que la pantalla pase al prototipo del rol |
 | `especificacion/visual-contract/` | `visual-diff.mjs`: compara pantalla implementada vs prototipo (ver su README) | Herramienta; `resultados/` NO se versiona |
 | `relevamiento/` | Inventario de pantallas, reglas de negocio por rol (`reglas-y-condicionales.md`), estándares y criterio de consistencia, faltantes | **Sí** (reglas y criterios) |
 | `generador-lienzos/` | Generador de lienzos Claude Design desde los prototipos (`gen.mjs`, `roles/<rol>.*.mjs`); ver su README | Herramienta + definiciones de casos de uso/flujos (fuente) |

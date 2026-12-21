@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E65 · Ingreso con huella (mockup)</title>
+<meta name="claude:search" content="Mockup de ingreso con huella digital (passkeys) para una app escolar: botón en el login, activación y lista de dispositivos en Mi perfil, revocación por administración y mensajes de error. Claro y oscuro, escritorio y móvil.">
+<style>/* tokens copiados de frontend/src/theme/tokens.css */:root {
+  --bg1: oklch(94.8% 0.007 265);
+  --bg2: oklch(94.8% 0.007 265);
+  --bg3: oklch(94.8% 0.007 265);
+  --surface: oklch(100% 0 0);
+  --table-head: oklch(95.8% 0.006 258);
+  --border: oklch(83.5% 0.016 265);
+  --ink: oklch(20.6% 0.024 274);
+  --ink-soft: oklch(42.8% 0.034 270);
+  --ink-faint: oklch(49.2% 0.033 270);
+  --accent: oklch(41.8% 0.071 211);
+  --accent-soft: oklch(92.4% 0.028 205);
+  --on-accent: oklch(100% 0 0);
+  --highlight: oklch(58.2% 0.150 40);
+  --highlight-bg: oklch(95.0% 0.018 40);
+  --highlight-ink: oklch(47.4% 0.124 40);
+  --on-highlight: oklch(100% 0 0);
+  --accent-ink: oklch(37.2% 0.062 210);
+  --success: oklch(49.6% 0.108 158);
+  --success-bg: oklch(95.2% 0.022 160);
+  --success-ink: oklch(38.8% 0.08 160);
+  --warning: oklch(50.8% 0.108 65);
+  --warning-bg: oklch(95.8% 0.038 85);
+  --warning-ink: oklch(43.4% 0.096 68);
+  --danger: oklch(52.2% 0.174 30);
+  --danger-bg: oklch(93.9% 0.025 27);
+  --danger-ink: oklch(47.0% 0.158 30);
+  --neutral-bg: oklch(91.8% 0.01 261);
+  --neutral-ink: oklch(41.3% 0.032 271);
+  --dialog-bg: var(--surface);
+  --shimmer-hi: oklch(100% 0 0 / 0.7);
+  --sh-overlay: 0 8px 24px -8px oklch(23% 0.024 274 / 0.18);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 88%, black);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, black);
+  --row-hover: oklch(96.5% 0.006 258);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(23.3% 0.024 274 / 0.45);
+  --table-head-border: var(--border);
+  --overlay-bg-sheet: var(--overlay-bg);
+  --overlay-bg-menu: var(--overlay-bg);
+  --on-overlay: oklch(99% 0 0);
+  --sh-popover: var(--sh-overlay);
+  --sh-sticky-left: 6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-sticky-right: -6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-highlight-row: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--accent);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 40ms;
+  --stagger-max: 6;
+  --enter-distance: 8px;
+  --r-small: 0.375rem;
+  --r-medium: 0.5rem;
+  --r-large: 0.75rem;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-page-title: 24px;
+  --fs-greeting: 36px;
+  --r-sm: var(--r-small);
+  --r-control: var(--r-medium);
+  --r-card: var(--r-large);
+  --r-dialog: 1rem;
+  --r-btn-primary: var(--r-medium);
+  --r-seg: var(--r-medium);
+  --r-seg-indicator: var(--r-small);
+  --sh-card: none;
+  --ring-surface: var(--border);
+  --page-bg: var(--bg1);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-shadow: 0 0 0 0 transparent;
+  --btn-primary-shadow-hover: 0 0 0 0 transparent;
+  --btn-lift-y: 0px;
+  --card-lift-y: 0px;
+  --seg-indicator-bg: var(--accent);
+  --seg-indicator-shadow: 0 0 0 0 transparent;
+  --nav-indicator-bg: var(--accent-soft);
+  --nav-active-fg: var(--accent);
+  --seg-active-fg: var(--on-accent);
+  --control-bg: var(--surface);
+  --table-head-bg: var(--table-head);
+  --table-head-size: var(--fs-12);
+  --pill-success-fg: var(--success-ink);
+  --pill-warning-fg: var(--warning-ink);
+  --pill-danger-fg: var(--danger-ink);
+  --pill-neutral-fg: var(--neutral-ink);
+  --tone-neutral-bg: var(--neutral-bg);
+  --tone-neutral-fg: var(--neutral-ink);
+  --tone-neutral-mark: var(--ink-faint);
+  --tone-accent-bg: var(--accent-soft);
+  --tone-accent-fg: var(--accent-ink);
+  --tone-accent-mark: var(--accent);
+  --tone-success-bg: var(--success-bg);
+  --tone-success-fg: var(--success-ink);
+  --tone-success-mark: var(--success);
+  --tone-warning-bg: var(--warning-bg);
+  --tone-warning-fg: var(--warning-ink);
+  --tone-warning-mark: var(--warning);
+  --tone-danger-bg: var(--danger-bg);
+  --tone-danger-fg: var(--danger-ink);
+  --tone-danger-mark: var(--danger);
+  --row-h: 48px;
+  --shell-pad: 0px;
+  --shell-gap: 0px;
+  --focus-ring: var(--accent);
+  --disabled-fg: oklch(57.5% 0.02 270);
+  --disabled-bg: oklch(91.8% 0.01 261);
+  --popover-edge: oklch(62.5% 0.015 265);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(36.8% 0 0);
+  --toast-cancel-bg: oklch(0% 0 0 / 0.08);
+}
+
+:root[data-theme='dark'] {
+  --bg1: oklch(19.2% 0.015 272);
+  --bg2: oklch(19.2% 0.015 272);
+  --bg3: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(75.8% 0.094 204);
+  --accent-soft: oklch(28.5% 0.038 204);
+  --on-accent: oklch(19.2% 0.015 272);
+  --highlight: oklch(75.5% 0.122 44);
+  --highlight-bg: oklch(30.0% 0.040 44);
+  --highlight-ink: var(--highlight);
+  --on-highlight: oklch(19.2% 0.015 272);
+  --accent-ink: oklch(82.9% 0.076 203);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 90%, white);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --table-head-border: var(--border);
+  --disabled-fg: oklch(66% 0.025 272);
+  --disabled-bg: oklch(28.6% 0.023 271);
+  --popover-edge: oklch(56% 0.025 270);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(93.2% 0 0);
+  --toast-cancel-bg: oklch(100% 0 0 / 0.3);
+}
+</style></head><body>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--page-bg);color:var(--ink);font-size:14px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--r-seg);overflow:hidden}
+.seg button{background:var(--control-bg);color:var(--ink-soft);border:0;padding:8px 12px;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.stage{padding:20px 12px 60px;display:flex;justify-content:center}
+.frame{width:100%;max-width:980px;transition:max-width .2s;position:relative}
+.frame.mobile{max-width:390px;border:8px solid var(--ink);border-radius:32px;overflow:hidden;background:var(--page-bg)}
+.card{background:var(--surface);border:1px solid var(--ring-surface);border-radius:var(--r-card);padding:24px}
+.auth{max-width:436px;margin:24px auto;padding:36px 36px 28px}
+.mobile .auth{margin:0;border:0;border-radius:0;padding:28px 20px;min-height:640px}
+h1{font-size:var(--fs-page-title);margin:0 0 4px}h2{font-size:var(--fs-20);margin:0 0 4px;text-align:center}h3{font-size:var(--fs-14);margin:0 0 8px}
+.sub{color:var(--ink-soft);font-size:var(--fs-13);text-align:center;margin:0 0 20px}
+label{display:block;font-size:var(--fs-12);font-weight:600;color:var(--ink-soft);margin:0 0 6px}
+.in{width:100%;min-height:44px;border:1px solid var(--border);background:var(--control-bg);color:var(--ink);border-radius:var(--r-control);padding:8px 12px;font:inherit}
+.in:focus,button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:var(--r-btn-primary);border:1px solid var(--border);background:var(--surface);color:var(--ink);font-weight:600}
+.btn.p{background:var(--btn-primary-bg);color:var(--on-accent);border-color:var(--btn-primary-border)}
+.btn.w{width:100%}.btn.d{color:var(--danger);}.btn.d:hover{border-color:var(--danger)}
+.btn[disabled]{background:var(--disabled-bg);color:var(--disabled-fg);cursor:not-allowed}
+.sep{display:flex;align-items:center;gap:12px;color:var(--ink-faint);font-size:var(--fs-12);margin:14px 0}.sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--border)}
+.notice{display:flex;gap:8px;align-items:flex-start;border-radius:var(--r-control);padding:10px 12px;font-size:var(--fs-13);margin:12px 0}
+.notice.danger{background:var(--danger-bg);color:var(--danger-ink)}.notice.warning{background:var(--warning-bg);color:var(--warning-ink)}.notice.success{background:var(--success-bg);color:var(--success-ink)}.notice.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}.notice.accent{background:var(--accent-soft);color:var(--accent-ink)}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;gap:12px;align-items:center;border:1px solid var(--border);border-radius:var(--r-control);padding:12px 14px;margin-bottom:8px;flex-wrap:wrap}
+.row .ic{width:40px;height:40px;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.row .tx{flex:1;min-width:160px}.row .tx b{display:block}.row small{color:var(--ink-faint);font-size:var(--fs-12)}
+.pill{display:inline-flex;gap:4px;align-items:center;border-radius:99px;padding:2px 10px;font-size:var(--fs-12);font-weight:600;background:var(--tone-neutral-bg);color:var(--tone-neutral-fg)}
+.pill.success{background:var(--tone-success-bg);color:var(--tone-success-fg)}.pill.warning{background:var(--tone-warning-bg);color:var(--tone-warning-fg)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.acts .btn{min-height:44px}
+.empty{text-align:center;padding:20px;border:1px dashed var(--border);border-radius:var(--r-control);color:var(--ink-soft)}
+.empty .ic{width:48px;height:48px;margin:0 auto 8px;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.mobile .ov{position:absolute;align-items:end;padding:0}.mobile .dlg{border-radius:var(--r-dialog) var(--r-dialog) 0 0;max-width:none}.ov{position:fixed;inset:0;background:var(--overlay-bg);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg{background:var(--dialog-bg);border-radius:var(--r-dialog);box-shadow:var(--sh-dialog);padding:22px;width:100%;max-width:440px;border:1px solid var(--border)}
+.sys{background:#1c1c1e;color:#fff;border-radius:18px;padding:22px;text-align:center;max-width:300px;margin:12px auto}
+.sys .fp{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;border:2px solid #4fd1c5;display:grid;place-items:center;color:#4fd1c5;animation:pulse 1.6s infinite}.sys .fp svg{width:34px;height:34px}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #4fd1c533}}@media(prefers-reduced-motion:reduce){.sys .fp{animation:none}}
+.pop{border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh-popover);border-radius:var(--r-control);margin-top:4px;overflow:hidden}
+.pop button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:10px 12px;min-height:44px}.pop button:hover{background:var(--row-hover)}
+table{width:100%;border-collapse:collapse}th{background:var(--table-head);font-size:var(--fs-12);text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}td{padding:10px;border-bottom:1px solid var(--border);vertical-align:top;font-size:var(--fs-13)}
+.mobile .lb{display:none}.mobile .acts .btn{padding:8px 12px}.hint{font-size:var(--fs-12);color:var(--ink-faint);margin:6px 0 0}
+.topnav{display:flex;gap:14px;border-bottom:1px solid var(--border);padding:10px 16px;background:var(--surface);font-size:var(--fs-13);color:var(--ink-soft);margin:-24px -24px 20px;border-radius:var(--r-card) var(--r-card) 0 0}
+.topnav b{color:var(--accent)}
+.sect{border-top:1px solid var(--border);padding-top:20px;margin-top:20px}
+.tabs{display:none}
+.lbl{font-size:var(--fs-12);color:var(--ink-faint);margin:0 0 6px;text-align:center}
+</style>
+<div class="bar" role="toolbar" aria-label="Controles del mockup">
+ <div class="seg" role="group" aria-label="Pantalla"><button data-s="login" aria-pressed="true">Ingreso</button><button data-s="perfil" aria-pressed="false">Mi perfil</button><button data-s="admin" aria-pressed="false">Administración</button><button data-s="msgs" aria-pressed="false">Mensajes</button></div>
+ <div class="seg" role="group" aria-label="Tema"><button data-t="light" aria-pressed="true">Claro</button><button data-t="dark" aria-pressed="false">Oscuro</button></div>
+ <div class="seg" role="group" aria-label="Ancho"><button data-v="desk" aria-pressed="true">Escritorio</button><button data-v="mobile" aria-pressed="false">Móvil (PWA)</button></div>
+ <label style="margin:0;display:flex;gap:6px;align-items:center">Estado
+  <select id="state" class="in" style="min-height:40px;width:auto"></select></label>
+</div>
+<div class="stage"><div class="frame" id="frame"><div id="view"></div><div id="modal"></div></div></div>
+<script>
+const I={
+ fp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11v4a6 6 0 0 1-1 3"/><path d="M8 11a4 4 0 0 1 8 0v2"/><path d="M5 11a7 7 0 0 1 14 0v1a13 13 0 0 1-1 5"/><path d="M8 18c0 1.5-.5 3-1 4"/><path d="M12 7a4 4 0 0 0-4 4"/></svg>',
+ ph:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>',
+ pc:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+ al:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+ tr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+ sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'};
+const S={screen:'login',theme:'light',view:'desk',state:{}};
+const STATES={
+ login:[['idle','Normal (con huella disponible)'],['autofill','Autocompletado condicional abierto'],['wait','Esperando la huella'],['cancel','Error: cancelaste'],['nomatch','Error: no hay passkey para esta cuenta'],['limit','Error: demasiados intentos'],['mfa','Con doble verificación obligatoria'],['unsupported','Dispositivo no compatible (botón oculto)']],
+ perfil:[['empty','Sin dispositivos'],['list','Con 2 dispositivos'],['unsupported','Dispositivo sin biometría o página sin conexión segura'],['limit','Tope de 10 dispositivos'],['tempPass','Contraseña temporal pendiente'],['loading','Cargando la lista'],['loadError','Error al cargar la lista']],
+ admin:[['list','Persona con 2 dispositivos'],['none','Persona sin dispositivos'],['forbidden','Sin permiso (docente, preceptor)']],
+ msgs:[['all','Catálogo']]};
+const $=(s)=>document.querySelector(s);
+function btn(txt,cls='',icon='',attr=''){return `<button class="btn ${cls}" ${attr}>${icon}${txt}</button>`}
+function notice(t,txt,icon=I.al){return `<div class="notice ${t}" role="${t==='danger'?'alert':'status'}">${icon}<span>${txt}</span></div>`}
+function nav(){return `<div class="topnav"><b>Inicio</b><span>Mi perfil</span><span>Mi cursada</span></div>`}
+function login(){const st=S.state.login||'idle';
+ const un=st==='unsupported';
+ let err='';
+ if(st==='cancel')err=notice('neutral','Cancelaste el ingreso con huella. Podés reintentar o usar tu contraseña.');
+ if(st==='nomatch')err=notice('danger','No encontramos una huella activada para este dispositivo. Ingresá con tu contraseña y activala en Mi perfil.');
+ if(st==='limit')err=notice('danger','Demasiados intentos. Esperá un momento antes de reintentar.');
+ const wait=st==='wait';
+ const mfa=st==='mfa'?notice('accent','Tu rol exige verificación en dos pasos: después de la huella te pedimos el código de tu aplicación.',I.sh):'';
+ return `<div class="card auth"><h2>Ingresá a tu cuenta</h2><p class="sub">&nbsp;</p>
+ <label for="u">Usuario</label>
+ <input id="u" class="in" placeholder="DNI o email" autocomplete="username webauthn" ${st==='autofill'?'value=""':''}>
+ ${st==='autofill'?`<div class="pop" role="listbox" aria-label="Sugerencias"><button role="option">${I.fp}<span><b>Passkey · Lucía Fernández</b><br><small>Usar la huella de este celular</small></span></button><button role="option">${I.al}<span>Usar otra cuenta</span></button></div>`:''}
+ <div style="height:14px"></div><label for="p">Contraseña</label><input id="p" class="in" type="password" placeholder="••••••••">
+ <p style="text-align:right;margin:8px 0;font-size:12px;font-weight:600;color:var(--accent)">¿Olvidaste tu contraseña?</p>
+ ${err}${mfa}
+ ${btn('Ingresar','p w')}
+ ${un?'':`<div style="height:10px"></div>${btn(wait?'Esperando tu huella…':'Ingresar con huella','w',I.fp,wait?'disabled aria-busy="true"':'')}`}
+ ${wait?`<div class="sys" role="status">${`<div class="fp">${I.fp}</div>`}<b>Confirmá tu identidad</b><div style="font-size:12px;opacity:.8;margin-top:4px">Diálogo del sistema (huella, rostro o PIN)</div></div>`:''}
+ <div class="sep">o continuá con</div><div style="text-align:center"><span class="btn" style="width:240px;color:var(--ink-soft)">Continuar con Google</span></div>
+ ${un?`<p class="hint" style="text-align:center">El botón «Ingresar con huella» no aparece cuando el navegador no lo permite (se oculta, sin mensajes de error).</p>`:''}
+ </div>`}
+function dev(n,kind,created,last,withActs=true){return `<div class="row"><div class="ic">${kind==='pc'?I.pc:I.ph}</div><div class="tx"><b>${n}</b><small>Activada el ${created} · Último uso: ${last}</small></div>${withActs?`<div class="acts"><button class="btn" data-a="rename" data-n="${n}" aria-label="Renombrar ${n}">${I.pen}<span class="lb">Renombrar</span></button><button class="btn d" data-a="remove" data-n="${n}" aria-label="Quitar ${n}">${I.tr}<span class="lb">Quitar</span></button></div>`:''}</div>`}
+function huellaSection(st){
+ if(st==='loading')return `<h3>Ingreso con huella</h3><div class="empty" role="status" aria-label="Cargando el ingreso con huella">Cargando…</div>`;
+ if(st==='loadError')return `<h3>Ingreso con huella</h3>${notice('danger','No pudimos cargar tus dispositivos.')}${btn('Reintentar','')}`;
+ if(st==='unsupported')return `<h3>Ingreso con huella</h3>${notice('neutral','Este dispositivo o esta página no permite el ingreso con huella. Si estás en la red del instituto, pedile a la administración que active la conexión segura. Vas a seguir ingresando con tu contraseña.',I.ph)}${btn('Activar ingreso con huella','p','','disabled')}`;
+ if(st==='tempPass')return `<h3>Ingreso con huella</h3>${notice('warning','Primero cambiá tu contraseña temporal. Después vas a poder activar la huella.')}${btn('Activar ingreso con huella','p','','disabled')}`;
+ const list=st==='list'||st==='limit';
+ return `<h3>Ingreso con huella</h3><p class="sub" style="text-align:left;margin-bottom:12px">Entrá con la huella, el rostro o el PIN de tu dispositivo, sin escribir la contraseña. Tu contraseña sigue funcionando.</p>
+ ${list?dev('Celular de Lucía (Chrome, Android)','ph','12/12/2026','hoy 08:14')+dev('Notebook de casa (Safari, Mac)','pc','03/12/2026','hace 9 días'):`<div class="empty"><div class="ic" style="color:var(--accent-ink)">${I.fp}</div><b>No activaste ningún dispositivo</b><div style="font-size:13px;margin:4px 0 12px">Activala en este dispositivo para entrar con un toque.</div></div>`}
+ ${list?`<div class="row"><div class="tx"><b>Pedir también el código de dos pasos al entrar con huella</b><small>Más seguridad, un paso más. Tu verificación en dos pasos está activa.</small></div><label style="margin:0;display:flex;gap:8px;align-items:center"><input type="checkbox" aria-label="Pedir también el código al entrar con huella" style="width:22px;height:22px"><span style="font-weight:400">Activada</span></label></div>`:''}${st==='limit'?notice('warning','Llegaste al máximo de 10 dispositivos. Quitá uno para activar otro.'):''}
+ <div style="margin-top:12px">${btn(list?'Activar en este dispositivo':'Activar ingreso con huella','p','',st==='limit'?'disabled':'data-a="activate"')}</div>`}
+function perfil(){const st=S.state.perfil||'empty';
+ return `<div class="card">${nav()}<h1>Mi perfil</h1><p class="sub" style="text-align:left">Administrá tus datos personales, seguridad y notificaciones.</p>
+ <h3>Cambiar contraseña</h3><p class="hint" style="margin:0 0 14px">(sin cambios en esta pantalla)</p>
+ <div class="sect"><h3>Verificación en dos pasos</h3><div style="display:flex;gap:8px;align-items:center;font-size:13px">${I.sh}<span>Estado: <b>activa</b> · Te quedan 8 de 10 códigos de recuperación.</span></div><p class="hint">Con huella entrás directo; si querés más seguridad, podés pedir también este código en «Ingreso con huella». Si tu rol la exige, siempre se pide.</p></div>
+ <div class="sect">${huellaSection(st)}</div>
+ <div class="sect"><h3>Sesiones activas</h3><p class="hint">(sin cambios)</p></div></div>`}
+function admin(){const st=S.state.admin||'list';
+ if(st==='forbidden')return `<div class="card">${nav()}<h1>Personal · Lucía Fernández</h1><div class="empty" role="status"><div class="ic">${I.al}</div><b>No tenés permiso para ver esta sección</b><div style="font-size:13px">Solo la administración y la dirección pueden revisar o revocar el ingreso con huella.</div></div></div>`;
+ return `<div class="card">${nav()}<h1>Personal · Lucía Fernández</h1><p class="sub" style="text-align:left">Docente · Cuenta activa</p>
+ <h3>Ingreso con huella</h3>
+ ${st==='list'?`<div style="margin-bottom:10px"><span class="pill success">2 dispositivos activos</span></div>${dev('Celular de Lucía (Chrome, Android)','ph','12/12/2026','hoy 08:14',false)}${dev('Notebook de casa (Safari, Mac)','pc','03/12/2026','hace 9 días',false)}
+ ${btn('Revocar todas las huellas','d',I.tr,'data-a="revokeAll"')}<p class="hint">Usalo si la persona perdió el celular. Se cierran sus sesiones y puede seguir entrando con su contraseña.</p>`:`<span class="pill">Sin dispositivos</span><p class="hint">Esta persona no activó el ingreso con huella.</p>`}
+ </div>`}
+function msgs(){const rows=[
+ ['Cancelaste el diálogo del sistema','Cancelaste el ingreso con huella. Podés reintentar o usar tu contraseña.','—'],
+ ['Passkey desconocida o revocada','No encontramos una huella activada para este dispositivo. Ingresá con tu contraseña y activala en Mi perfil.','401'],
+ ['Challenge vencido o reusado','Se venció la verificación. Probá de nuevo.','400'],
+ ['Rate limit','Demasiados intentos. Esperá un momento antes de reintentar.','429'],
+ ['Cuenta inactiva o bloqueada','Mismo mensaje genérico que el login con contraseña (no revela el motivo).','401'],
+ ['Dispositivo / dirección no compatible (Perfil)','Este dispositivo o esta dirección no permite el ingreso con huella… Seguís ingresando con tu contraseña.','—'],
+ ['Tope de dispositivos','Llegaste al máximo de 10 dispositivos. Quitá uno para activar otro.','409'],
+ ['Esta passkey ya estaba activada','Este dispositivo ya tiene la huella activada para tu cuenta.','409'],
+ ['Contraseña temporal pendiente','Primero cambiá tu contraseña temporal. Después vas a poder activar la huella.','403'],
+ ['Activada','Listo, activaste el ingreso con huella en «Celular de Lucía».','200'],
+ ['Quitada','Quitamos «Notebook de casa». Ya no podés entrar con ese dispositivo.','204']];
+ return `<div class="card"><h1>Catálogo de mensajes</h1><p class="sub" style="text-align:left">Voseo rioplatense, sin tecnicismos (no se nombra «passkey», «WebAuthn» ni «credencial»).</p><table><caption style="text-align:left;font-size:12px;color:var(--ink-faint);padding-bottom:6px">Mensajes del ingreso con huella</caption><thead><tr><th scope="col">Situación</th><th scope="col">Texto al usuario</th><th scope="col">HTTP</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`}
+function render(){document.documentElement.dataset.theme=S.theme;
+ $('#frame').className='frame '+(S.view==='mobile'?'mobile':'');
+ const sel=$('#state');sel.innerHTML=STATES[S.screen].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');sel.value=S.state[S.screen]||STATES[S.screen][0][0];
+ $('#view').innerHTML={login,perfil,admin,msgs}[S.screen]();
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.screen));
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.theme));
+ document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));}
+function modal(html){$('#modal').innerHTML=html?`<div class="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" tabindex="-1">${html}</div></div>`:''}
+let step=0;S.err=null;
+function activate(){const steps=[
+ `<h3 id="dt">Activar ingreso con huella</h3><p class="sub" style="text-align:left">Confirmá que sos vos con tu contraseña.</p><label for="cp">Contraseña actual</label><input id="cp" class="in" type="password" placeholder="••••••••">${S.err==='pw'?notice('danger','La contraseña no es correcta.'):''}${S.err==='rl'?notice('danger','Demasiados intentos. Esperá un momento antes de reintentar.'):''}<div class="acts" style="margin-top:8px"><button class="btn" data-m="err-pw">Simular contraseña incorrecta</button><button class="btn" data-m="err-rl">Simular límite de intentos</button></div><div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-m="close">Cancelar</button><button class="btn p" data-m="next">Continuar</button></div>`,
+ `<h3 id="dt">Confirmá en tu dispositivo</h3><div class="sys" role="status"><div class="fp">${I.fp}</div><b>Usá tu huella, rostro o PIN</b><div style="font-size:12px;opacity:.8;margin-top:4px">Diálogo del sistema (simulado, no es parte de la app)</div></div>${S.err==='cancel'?notice('neutral','Cancelaste la confirmación. Podés reintentar.'):''}${S.err==='dup'?notice('warning','Este dispositivo ya tiene la huella activada para tu cuenta.'):''}${S.err==='to'?notice('danger','Se venció el tiempo. Probá de nuevo.'):''}<div class="acts"><button class="btn" data-m="err-cancel">Simular cancelación</button><button class="btn" data-m="err-dup">Simular ya activada</button><button class="btn" data-m="err-to">Simular vencimiento</button></div><div class="acts" style="justify-content:flex-end;margin-top:8px"><button class="btn" data-m="close">Cancelar</button><button class="btn p" data-m="next">Simular confirmación</button></div>`,
+ `<h3 id="dt">Poné un nombre a este dispositivo</h3><label for="dn">Nombre</label><input id="dn" class="in" value="Celular de Lucía"><p class="hint">Así lo reconocés en la lista. Lo podés cambiar después.</p><div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-m="close">Ahora no</button><button class="btn p" data-m="done">Guardar</button></div>`];
+ modal(steps[step])}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.s){S.screen=t.dataset.s;render()}
+ if(t.dataset.t){S.theme=t.dataset.t;render()}
+ if(t.dataset.v){S.view=t.dataset.v;render()}
+ const a=t.dataset.a,m=t.dataset.m;
+ if(a==='activate'){step=0;activate()}
+ if(a==='remove')modal(`<h3 id="dt">¿Quitar «${t.dataset.n}»?</h3><p class="sub" style="text-align:left">Ese dispositivo ya no podrá entrar con huella. Seguirás ingresando con tu contraseña.</p><div class="acts" style="justify-content:flex-end"><button class="btn" data-m="close">Cancelar</button><button class="btn d" data-m="close">Quitar dispositivo</button></div>`);
+ if(a==='rename')modal(`<h3 id="dt">Cambiar nombre</h3><label for="rn">Nombre</label><input id="rn" class="in" value="${t.dataset.n}"><div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-m="close">Cancelar</button><button class="btn p" data-m="close">Guardar</button></div>`);
+ if(a==='revokeAll')modal(`<h3 id="dt">¿Revocar las 2 huellas de Lucía Fernández?</h3><p class="sub" style="text-align:left">No podrá entrar con huella en ningún dispositivo y se cerrarán sus sesiones. Su contraseña sigue funcionando. Queda registrado en la auditoría.</p><label for="mo">Motivo (obligatorio, mínimo 5 caracteres)</label><input id="mo" class="in" placeholder="Ej.: perdió el celular" oninput="document.getElementById('rv').disabled=this.value.trim().length<5"><p class="hint">El motivo queda en la auditoría.</p><div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-m="close">Cancelar</button><button id="rv" class="btn d" data-m="close" disabled>Revocar</button></div>`);
+ if(m==='close'){S.err=null;modal('')}
+ if(m&&m.startsWith('err-')){S.err=m.slice(4);activate()}
+ if(m==='next'){step++;S.err=null;activate()}
+ if(m==='done')modal(`<div style="text-align:center">${notice('success','Listo, activaste el ingreso con huella en «Celular de Lucía».',I.ok)}<button class="btn p" data-m="close">Entendido</button></div>`);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').innerHTML){S.err=null;modal('')}});
+$('#state').addEventListener('change',e=>{S.state[S.screen]=e.target.value;render()});
+render();
+</script>
+
+</body></html>
