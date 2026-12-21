@@ -352,8 +352,8 @@
  {
   "route": "alumno-7",
   "file": "alumno-7.spec.json",
-  "bytes": 83324,
-  "nodes1280": 86,
+  "bytes": 89172,
+  "nodes1280": 92,
   "off": 4
  },
  {
@@ -366,8 +366,8 @@
  {
   "route": "alumno-12",
   "file": "alumno-12.spec.json",
-  "bytes": 89706,
-  "nodes1280": 91,
+  "bytes": 95556,
+  "nodes1280": 97,
   "off": 3
  },
  {
@@ -432,134 +432,141 @@
  {
   "route": "alumno-1",
   "file": "alumno-1.spec.json",
-  "bytes": 75728,
-  "nodes1280": 78,
+  "bytes": 89156,
+  "nodes1280": 92,
   "off": 4
  },
  {
   "route": "alumno-26",
   "file": "alumno-26.spec.json",
-  "bytes": 75727,
-  "nodes1280": 78,
+  "bytes": 81577,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-2",
   "file": "alumno-2.spec.json",
-  "bytes": 80204,
-  "nodes1280": 82,
+  "bytes": 86056,
+  "nodes1280": 88,
   "off": 4
  },
  {
   "route": "alumno-27",
   "file": "alumno-27.spec.json",
-  "bytes": 89753,
-  "nodes1280": 91,
+  "bytes": 95609,
+  "nodes1280": 97,
   "off": 3
  },
  {
   "route": "alumno-3",
   "file": "alumno-3.spec.json",
-  "bytes": 81048,
-  "nodes1280": 83,
+  "bytes": 86908,
+  "nodes1280": 89,
   "off": 3
  },
  {
   "route": "alumno-28",
   "file": "alumno-28.spec.json",
-  "bytes": 75777,
-  "nodes1280": 78,
+  "bytes": 81633,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-29",
   "file": "alumno-29.spec.json",
-  "bytes": 75730,
-  "nodes1280": 78,
+  "bytes": 81578,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-4",
   "file": "alumno-4.spec.json",
-  "bytes": 80459,
-  "nodes1280": 82,
+  "bytes": 86311,
+  "nodes1280": 88,
   "off": 4
  },
  {
   "route": "alumno-5",
   "file": "alumno-5.spec.json",
-  "bytes": 75762,
-  "nodes1280": 78,
+  "bytes": 81614,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-30",
   "file": "alumno-30.spec.json",
-  "bytes": 81021,
-  "nodes1280": 83,
+  "bytes": 86877,
+  "nodes1280": 89,
   "off": 3
  },
  {
   "route": "alumno-6",
   "file": "alumno-6.spec.json",
-  "bytes": 81079,
-  "nodes1280": 83,
+  "bytes": 86943,
+  "nodes1280": 89,
   "off": 3
  },
  {
   "route": "alumno-31",
   "file": "alumno-31.spec.json",
-  "bytes": 75745,
-  "nodes1280": 78,
+  "bytes": 81597,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-8",
   "file": "alumno-8.spec.json",
-  "bytes": 75775,
-  "nodes1280": 78,
+  "bytes": 81627,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-9",
   "file": "alumno-9.spec.json",
-  "bytes": 81083,
-  "nodes1280": 83,
+  "bytes": 86939,
+  "nodes1280": 89,
   "off": 3
  },
  {
   "route": "alumno-10",
   "file": "alumno-10.spec.json",
-  "bytes": 75727,
-  "nodes1280": 78,
+  "bytes": 81577,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-11",
   "file": "alumno-11.spec.json",
-  "bytes": 75734,
-  "nodes1280": 78,
+  "bytes": 81584,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-13",
   "file": "alumno-13.spec.json",
-  "bytes": 75762,
-  "nodes1280": 78,
+  "bytes": 81614,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-14",
   "file": "alumno-14.spec.json",
-  "bytes": 75727,
-  "nodes1280": 78,
+  "bytes": 81577,
+  "nodes1280": 84,
   "off": 4
  },
  {
   "route": "alumno-15",
   "file": "alumno-15.spec.json",
-  "bytes": 80975,
-  "nodes1280": 83,
+  "bytes": 86825,
+  "nodes1280": 89,
   "off": 3
+ },
+ {
+  "route": "personal-1",
+  "file": "personal-1.spec.json",
+  "bytes": 108740,
+  "nodes1280": 122,
+  "off": 6
  }
 ]

@@ -14,7 +14,7 @@ export const USECASES = [
     id: 'padron-alumnos', rol: 'administrativo', titulo: 'Padrón de alumnos',
     descripcion: 'Padrón con activos, prospectos y bajas, alta de alumno, ficha por pestañas (datos, cursada, documentación, cuenta), inscripción manual a materias, baja, y los estados de alumno bloqueado por deuda o libre por inasistencias.',
     actores: ['Administrativo'],
-    rutas: ['alumnos', 'alumnos-prospectos', 'alumnos-bajas', 'alumnos-error', 'alumnos-nuevo', 'alumnos-nuevo-error', 'alumno-1', 'alumno-1-cursada', 'alumno-1-docs', 'alumno-1-cuenta', 'alumno-1-inscribir', 'alumno-1-baja', 'alumno-7', 'alumno-12'],
+    rutas: ['alumnos', 'alumnos-prospectos', 'alumnos-bajas', 'alumnos-error', 'alumnos-nuevo', 'alumnos-nuevo-error', 'alumno-1', 'alumno-1-cursada', 'alumno-1-docs', 'alumno-1-cuenta', 'alumno-1-inscribir', 'alumno-1-revocar-huellas', 'alumno-1-baja', 'alumno-7', 'alumno-12'],
     flujo: 'padron-alumnos',
     reglas: ['AD19'],
     vecinos: ['bloqueo-deuda', 'cuentas-cobranza', 'solicitudes-inscripciones']
@@ -23,7 +23,7 @@ export const USECASES = [
     id: 'personal-preceptores', rol: 'administrativo', titulo: 'Personal y preceptores',
     descripcion: 'Alta, ficha y baja del personal, asignación de comisiones a docentes (con conflicto de horario), cobertura de preceptoría por carrera, licencias y reemplazos.',
     actores: ['Administrativo'],
-    rutas: ['personal', 'personal-bajas', 'personal-nuevo', 'personal-1', 'personal-asignar', 'personal-baja', 'preceptores', 'preceptores-sin', 'preceptores-asignar', 'preceptores-licencias', 'preceptores-licencia-nueva'],
+    rutas: ['personal', 'personal-bajas', 'personal-nuevo', 'personal-1', 'personal-asignar', 'personal-revocar-huellas', 'personal-baja', 'preceptores', 'preceptores-sin', 'preceptores-asignar', 'preceptores-licencias', 'preceptores-licencia-nueva'],
     flujo: 'personal-preceptores',
     reglas: ['AD17'],
     vecinos: ['oferta-academica', 'cierres-comision']

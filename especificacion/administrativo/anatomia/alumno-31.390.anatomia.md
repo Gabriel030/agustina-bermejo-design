@@ -2,11 +2,11 @@
 
 Pantalla: ![](alumno-31.390.claro.png)  Anatomía: ![](alumno-31.390.anatomia.png)
 
-Documento 390×982px · 48 grupos de elementos (59 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
+Documento 390×1246px · 54 grupos de elementos (65 instancias). Elementos con la misma firma de medidas/tokens se agrupan (columna ×n).
 
 | nº | componente real | medidas (ancho×alto, padding, gap, radio) | tipografía | tokens de color/borde | ×n | etiquetas |
 |---|---|---|---|---|---|---|
-| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 390×980.8 · pad 12 |  |  | 1 |  |
+| 1 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<div class="wrap">` | 390×1245.4 · pad 12 |  |  | 1 |  |
 | 2 | Contenedor con caja (sin componente real identificado) `<a class="skip">` | 151.6×36.3 · pad 8 12 8 12 · radio 8 | Manrope 14px/20.3px 700 | bg: --accent (primary, ring) \| --focus-ring; color: --surface (card, popover) \| --on-accent; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Saltar al contenido |
 | 3 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<nav class="topnav">` | 366×56 · pad 0 8 0 8 · gap 6 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 | Principal |
 | 4 | Button (frontend/src/components/ui/button.jsx) `<button class="icon-btn hamb">` {"variant":"outline (size icon-lg)","size":"icon-lg"} | 40×40 · pad 1 6 1 6 · radio 8 · borde 1 | Manrope 14px/20.3px 400 | bg: --surface (card, popover) \| --on-accent; color: --ink-soft (ink-soft); border: --border (border, input) \| --ring-surface; radius: --r-medium (medium) \| --r-control; fontSize: --fs-14 (text-size-14) \| tailwind-default; ⚠ padding-top 1px sin token; ⚠ padding-bottom 1px sin token | 1 | Abrir menú |
@@ -24,7 +24,7 @@ Documento 390×982px · 48 grupos de elementos (59 instancias). Elementos con la
 | 16 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<div class="nav-wrap">` | 48×40 |  |  | 1 |  |
 | 17 | TopNav (barra superior desktop) (frontend/src/components/TopNav.jsx) `<button class="user-btn">` {"variant":"outline","size":"lg (36px)"} | 48×40 · pad 4 8 4 8 · gap 8 · radio 8 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | Menú de usuario |
 | 18 | Avatar con iniciales (.avatar / .profile .avatar) [NO EXISTE] (crear) `<span class="avatar">` | 32×32 · radio 8 | Manrope 13px/18.9px 700 | bg: --accent-soft (accent-soft) \| --row-selected; color: --accent-ink (accent-ink) \| --tone-accent-fg; radius: --r-medium (medium) \| --r-control; fontSize: --fs-13 (text-size-13) | 1 | AD |
-| 19 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 366×900.8 · pad 20 0 48 0 |  |  | 1 |  |
+| 19 | RoleShell / main (contenedor de pantalla) (frontend/src/layouts/RoleShell.jsx) `<main class="page">` | 366×1165.4 · pad 20 0 48 0 |  |  | 1 |  |
 | 20 | Breadcrumb / BackLink (frontend/src/components/Breadcrumb.jsx) `<nav class="crumbs">` | 366×18.8 · gap 6 |  |  | 1 | Migas de pan |
 | 21 | Texto `<a>` | 53.1×18.8 | Manrope 13px/18.9px 500 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Alumnos |
 | 22 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 14×14 |  |  | 1 |  |
@@ -52,5 +52,11 @@ Documento 390×982px · 48 grupos de elementos (59 instancias). Elementos con la
 | 44 | Texto `<div class="k">` | 324×30.8 · pad 12 0 0 0 | Manrope 13px/18.9px 600 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 6 | DNI / Correo / Teléfono / Carrera |
 | 45 | Contenedor con caja (sin componente real identificado) `<div>` | 324×35.3 · pad 2 0 12 0 · borde 0 0 1 0 | Manrope 14px/20.3px 400 | color: --ink (foreground, card-foreground); border: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 5 | 38.271.577 / milagros.funes@mail.com / 11 5147-3821 / Profesorado de Educación Primaria |
 | 46 | Texto `<div class="mono">` | 324×31.4 · pad 2 0 12 0 | ui-monospace 12px/17.4px 400 | color: --ink (foreground, card-foreground); fontSize: --fs-12 (text-size-12) \| tailwind-default | 1 | L-1217 |
-| 47 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 366×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
-| 48 | Texto `<summary>` | 336×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |
+| 47 | Card (frontend/src/components/Card.jsx) `<section class="card card-pad pk-card">` | 366×248.7 · pad 20 · radio 12 · borde 1 |  | bg: --surface (card, popover) \| --on-accent; border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 48 | Texto `<h2 class="mb8">` | 324×20.3 | Sora 14px/20.3px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-14 (text-size-14) \| tailwind-default | 1 | Ingreso con huella |
+| 49 | EmptyState (frontend/src/components/EmptyState.jsx) `<div class="empty">` | 324×178.4 · pad 32 24 32 24 · gap 6 |  |  | 1 |  |
+| 50 | EmptyState con tile de icono lucide (.empty .ic) [NO EXISTE] (crear) `<div class="ic">` | 48×48 · radio 12 |  | bg: --accent-soft (accent-soft) \| --row-selected; radius: --r-large (large) \| --r-card | 1 |  |
+| 51 | Ícono lucide-react (nombre no inferible del prototipo) `<svg class="i">` | 24×24 |  |  | 1 |  |
+| 52 | Texto `<div class="et">` | 276×46.4 | Sora 16px/23.2px 600 | color: --ink (foreground, card-foreground); fontSize: --fs-16 (text-size-16) \| tailwind-default | 1 | Milagros Funes no tiene el ingreso con huella activado. |
+| 53 | Panel 'Estados de demo' (.demo) [NO EXISTE] (crear) `<details class="demo">` | 366×40.8 · pad 10 14 10 14 · radio 12 · borde 1 |  | border: --border (border, input) \| --ring-surface; radius: --r-large (large) \| --r-card | 1 |  |
+| 54 | Texto `<summary>` | 336×18.8 | Manrope 13px/18.9px 700 | color: --ink-soft (ink-soft); fontSize: --fs-13 (text-size-13) | 1 | Estados de demo (solo prototipo) |

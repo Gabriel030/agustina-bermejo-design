@@ -143,6 +143,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Revocar las huellas de otra persona (E65 S4) | Permiso `identity.passkeys.revoke` (DIRECTOR, ADMINISTRATIVO) y passkeys encendidas | Revoca todas las huellas activas y cierra sus sesiones; motivo obligatorio de 5 a 200 caracteres que queda en Auditoría | Sin permiso: «No tenés permiso para ver las huellas de otra persona»; passkeys apagadas: la sección no se muestra | No | Sección «Ingreso con huella» en el legajo de alumno y de personal; toast «Revocamos las huellas de X y cerramos sus sesiones.» | app #2630, `PersonPasskeysSection.jsx` | sí: `#alumno-<id>`, `#personal-<id>` |
 
 ---
 
@@ -165,6 +166,7 @@ Convenciones:
 | DR13 | Mora y recargo | Recargo diario con tasa versionada; suspensión por umbral de días y de cuotas | Se publica con Director o por propuesta | — | Ver AD13 | Mora | `LatePaymentTerms.java` | parcial |
 | DR14 | Constancias – decisión | No decide la propia ni la que ya se consumió | Aprueba (10..500 de motivo) | OWN_EXCEPTION_DECISION | No | Constancias | `CertificateExceptionDecider` | sí |
 | DR15 | Auditoría y backups | Con o sin permiso; con o sin datos | Muestra | Estados sin permiso, vacío, error, carga | No | Auditoría | prototipo | sí: `#auditoria-*`, `#backups-*` |
+| DR16 | Revocar las huellas de otra persona (E65 S4) | Igual que AD20 | Revoca y cierra sesiones con motivo de 5 a 200 caracteres | Igual que AD20 | No | Sección «Ingreso con huella» del legajo | app #2630 | parcial: `#alumno-<id>`; el prototipo del Director no tiene legajo de personal |
 
 Nota sobre permisos: el contexto de permisos sembrados y las reglas de rol que se enumeran en `domainErrorMessages.js` (ROLE_NOT_ASSIGNABLE_BY_ACTOR, DIRECTOR_ROLE_NOT_CHANGEABLE, FIXED_TO_DIRECTOR_PERMISSION_NOT_EDITABLE) no fueron leídas en el servicio. El informe anterior cuenta 270 permisos x 5 roles.
 

@@ -2,8 +2,8 @@
  {
   "route": "alumno-1",
   "file": "alumno-1.spec.json",
-  "bytes": 77216,
-  "nodes1280": 79,
+  "bytes": 90604,
+  "nodes1280": 93,
   "off": 6
  },
  {
@@ -187,5 +187,12 @@
   "bytes": 178258,
   "nodes1280": 182,
   "off": 8
+ },
+ {
+  "route": "alumno-7",
+  "file": "alumno-7.spec.json",
+  "bytes": 91448,
+  "nodes1280": 94,
+  "off": 6
  }
 ]
