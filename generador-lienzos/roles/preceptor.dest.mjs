@@ -30,7 +30,9 @@ export function makeResolver(screens) {
   const TABS = { cursada: ['alumno-cursada', 'Cursada y asistencia'], docs: ['alumno-docs', 'Documentación'], datos: ['alumno', 'Datos'] };
   const ACT = {
     theme: () => to('action', null, 'Alterna tema claro u oscuro y guarda la preferencia en el navegador'),
-    mnav: () => to('menu', 'inicio-menu-inscripciones', 'Abre o cierra el menú de navegación (visible solo en móvil)'),
+    mnav: () => to('menu', 'inicio-menu-ingreso', 'Abre o cierra el menú de navegación (visible solo en móvil)'),
+    'help-dialog': () => to('dialog', 'inicio-ayuda', 'Abre el diálogo Ayuda con «Manual de ayuda» (móvil)'),
+    'help-manual': () => to('action', null, 'Abre el Manual de ayuda (/ayuda); en el prototipo muestra un aviso'),
     psearch: () => to('dialog', 'inicio-busqueda', 'Abre la búsqueda de persona por nombre, DNI o legajo (también con Ctrl K)'),
     later: () => to('state', 'inicio-mas-tarde', 'Oculta el aviso de términos hasta que se cierre la sesión del navegador'),
     'accept-terms': () => to('action', 'perfil-aceptado', 'Marca los términos como aceptados y muestra el aviso "Aceptaste los términos actualizados."'),
@@ -75,9 +77,10 @@ export function makeResolver(screens) {
     'per-close': () => to('dialog', 'periodo-cerrar', 'Abre la confirmación Cerrar período (no se puede deshacer)')
   };
   const MENU = {
-    ins: ['inicio-menu-inscripciones', 'Abre el menú Inscripciones (Solicitudes de ingreso, Listas de espera, Reuniones informativas)'],
-    crm: ['inicio-menu-crm', 'Abre el menú CRM (Resumen, Tablero, Interesados, Mis tareas, Presupuesto)'],
-    aca: ['inicio-menu-academico', 'Abre el menú Académico (Oferta académica, Mesas de examen, Solicitudes de asistencia, Alumnos en riesgo, Períodos)'],
+    ing: ['inicio-menu-ingreso', 'Abre el menú Ingreso (Solicitudes y espera, Interesados (CRM))'],
+    cur: ['inicio-menu-cursada', 'Abre el menú Cursada (Solicitudes de asistencia, Alumnos en riesgo, Mesas de examen (finales))'],
+    ofe: ['inicio-menu-oferta', 'Abre el menú Oferta y calendario (Ciclos y comisiones, Períodos)'],
+    help: ['inicio-ayuda', 'Abre el menú Ayuda (Manual de ayuda)'],
     bell: ['inicio-notif', 'Abre el menú de notificaciones'],
     user: ['inicio-usuario', 'Abre el menú de usuario (Mi perfil, Cerrar sesión)']
   };

@@ -19,7 +19,7 @@ export const FLOWS = [
       SC('notif', 2, 2, 'inicio-notif', 'Campanita: pedido devuelto y términos'),
       R('apro', 3, 2, 'Aprobaciones: corrige y reenvía el pedido devuelto'),
       P('alerta', 2, 3, 'Alerta de feriados faltantes del año siguiente', 'regla AD15', { route: '#inicio', state: 'Aviso en Inicio cuando faltan feriados del año siguiente (60 días antes de fin de año); hoy solo se ve en Feriados' }),
-      SC('menu', 0, 4, 'inicio-menu-facturacion', 'Menú de grupo (Facturación)'),
+      SC('menu', 0, 4, 'inicio-menu-cobranza', 'Menú de grupo (Cobranza)'),
       SC('usr', 0, 5, 'inicio-usuario', 'Menú de usuario'),
       SC('perfil', 1, 5, 'perfil', 'Mi perfil · términos pendientes'),
       SC('perfilok', 2, 5, 'perfil-aceptado', 'Mi perfil · aceptados'),

@@ -30,6 +30,8 @@ export function makeResolver(screens) {
   const ACT = {
     theme: () => to('action', null, 'Alterna tema claro u oscuro y guarda la preferencia en el navegador'),
     mnav: () => to('menu', 'inicio-menu', 'Abre o cierra el menú de navegación (visible solo en móvil)'),
+    'help-dialog': () => to('dialog', 'inicio-ayuda', 'Abre el diálogo Ayuda con «Manual de ayuda» (móvil)'),
+    'help-manual': () => to('action', null, 'Abre el Manual de ayuda (/ayuda); en el prototipo muestra un aviso'),
     later: () => to('state', 'inicio-mas-tarde', 'Oculta el aviso de términos hasta que se cierre la sesión del navegador'),
     'accept-terms': () => to('action', 'perfil-aceptado', 'Marca los términos como aceptados y muestra el aviso "Aceptaste los términos actualizados."'),
     scope: (v) => to('state', v === 'historial' ? 'comisiones-historial' : 'comisiones', `Cambia la lista a ${v === 'historial' ? 'Historial' : 'En curso'}`),
@@ -60,7 +62,7 @@ export function makeResolver(screens) {
     addcal: () => to('action', null, 'Copia el enlace de suscripción al calendario y muestra un aviso'),
     closedlg: () => to('dialog', null, 'Cierra el diálogo y devuelve el foco')
   };
-  const MENU = { bell: 'inicio-notif', user: 'inicio-usuario' };
+  const MENU = { bell: 'inicio-notif', user: 'inicio-usuario', help: 'inicio-ayuda' };
   const POP = { 'p-k1': ['inicio-infotip', 'Muestra la ayuda sobre Evaluaciones sin enviar'] };
 
   return function resolve(it) {

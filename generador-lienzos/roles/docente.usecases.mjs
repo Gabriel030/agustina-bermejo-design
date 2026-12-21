@@ -5,7 +5,7 @@ export const USECASES = [
     id: 'inicio-perfil', rol: 'docente', titulo: 'Inicio y perfil del docente',
     descripcion: 'Pantalla de inicio con pendientes (evaluaciones, notas sin publicar, asistencia de hoy), próximos eventos, navegación, ayudas, aviso de términos y Mi perfil.',
     actores: ['Docente'],
-    rutas: ['inicio', 'inicio-al-dia', 'inicio-mas-tarde', 'inicio-aceptado', 'inicio-menu', 'inicio-notif', 'inicio-usuario', 'inicio-infotip', 'perfil', 'perfil-aceptado'],
+    rutas: ['inicio', 'inicio-al-dia', 'inicio-mas-tarde', 'inicio-aceptado', 'inicio-menu', 'inicio-notif', 'inicio-usuario', 'inicio-ayuda', 'inicio-infotip', 'perfil', 'perfil-aceptado'],
     flujo: 'inicio-perfil',
     reglas: [],
     vecinos: ['mis-comisiones', 'tomar-asistencia', 'calendario']

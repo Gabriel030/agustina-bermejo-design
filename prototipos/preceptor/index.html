@@ -657,6 +657,21 @@ a.chip{text-decoration:none}
 .search-btn .lbl,.search-btn .kbd{white-space:nowrap}
 @media (max-width:1340px){.search-btn{width:170px;flex-basis:170px}.search-btn .kbd{display:none}}
 @media (max-width:1180px){.search-btn{width:40px;flex:none}.search-btn .lbl{display:none}}
+.help-m{display:none}
+@media (max-width:768px){.help-d{display:none}.help-m{display:grid}}
+.dialog .help-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-control);background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.dialog .help-row:hover{background:var(--row-hover)}
+.menu.mega{min-width:0;width:max-content;max-width:min(94vw,640px);padding:8px}
+.menu.mega.two{display:none;grid-template-columns:repeat(2,minmax(210px,1fr));gap:0 12px}
+.menu.mega.two.open{display:grid}
+.menu .msec{padding:2px 0 6px}
+.menu .mh{padding:8px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.menu .msec+.msec{border-top:1px solid var(--border);padding-top:4px;margin-top:2px}
+.menu.mega.two .msec+.msec{border-top:0;margin-top:0;padding-top:2px}
+@media (max-width:768px){
+  .tabs-nav .menu.mega,.tabs-nav .menu.mega.two{max-width:none;width:auto;display:none;grid-template-columns:1fr}
+  .tabs-nav .menu.mega.open,.tabs-nav .menu.mega.two.open{display:block}
+}
 </style>
 </head>
 <body>
@@ -665,6 +680,7 @@ a.chip{text-decoration:none}
 <script>
 'use strict';
 const ICONS = {
+  'circle-help': '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   'chevron-right': '<path d="m9 18 6-6-6-6"/>',
   'chevron-left': '<path d="m15 18-6-6 6-6"/>',
   'chevron-down': '<path d="m6 9 6 6 6-6"/>',
@@ -1493,12 +1509,37 @@ function vProfile() {
 }
 
 const GROUPS = [
-  { id: 'ins', label: 'Inscripciones', items: [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera'], ['Reuniones informativas', '#reuniones']] },
-  { id: 'crm', label: 'CRM', items: [['Resumen', '#crm-resumen'], ['Tablero', '#crm-tablero'], ['Interesados', '#crm-interesados'], ['Mis tareas', '#crm-mis-tareas'], ['Presupuesto', '#crm-presupuesto']] },
-  { id: 'aca', label: 'Académico', items: [['Oferta académica', '#oferta'], ['Mesas de examen', '#mesas'], ['Solicitudes de asistencia', '#solicitudes-asistencia'], ['Alumnos en riesgo', '#en-riesgo'], ['Períodos', '#periodos']] }
+  { id: 'per', label: 'Personas', sections: [['', [['Alumnos', '#alumnos']]]] },
+  { id: 'ing', label: 'Ingreso', sections: [
+    ['Solicitudes y espera', [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera'], ['Reuniones informativas', '#reuniones']]],
+    ['Interesados (CRM)', [['Mis tareas', '#crm-mis-tareas'], ['Interesados', '#crm-interesados'], ['Resumen', '#crm-resumen'], ['Tablero', '#crm-tablero'], ['Presupuesto de descuentos', '#crm-presupuesto']]]] },
+  { id: 'cur', label: 'Cursada', sections: [
+    ['Asistencia', [['Solicitudes de asistencia', '#solicitudes-asistencia'], ['Alumnos en riesgo', '#en-riesgo']]],
+    ['Exámenes y cierres', [['Mesas de examen (finales)', '#mesas']]]] },
+  { id: 'ofe', label: 'Oferta y calendario', sections: [
+    ['Qué se dicta', [['Ciclos y comisiones', '#oferta']]],
+    ['Calendario', [['Períodos', '#periodos']]]] }
 ];
-const groupOf = (r) => (/^(solicitudes-ingreso|listas-espera|reuniones)/.test(r) ? 'ins' : /^(crm-|interesado-)/.test(r) ? 'crm' : /^(oferta|mesas?(-|$)|solicitudes-asistencia|en-riesgo|periodos)/.test(r) ? 'aca' : null);
-const itemActive = (h, r) => h === '#' + r || (h === '#oferta' && /^oferta-/.test(r)) || (h === '#mesas' && /^mesa-/.test(r)) || (h === '#crm-interesados' && /^interesado-/.test(r));
+const itemActive = (h, r) => h === '#' + r || (h === '#oferta' && /^oferta-/.test(r)) || (h === '#mesas' && /^mesa-/.test(r)) || (h === '#crm-interesados' && /^interesado-/.test(r)) || (h === '#alumnos' && /^alumnos?(-|$)/.test(r)) || (h === '#solicitudes-ingreso' && /^solicitudes-ingreso/.test(r)) || (h === '#listas-espera' && /^listas-espera/.test(r)) || (h === '#reuniones' && /^reuniones/.test(r)) || (h === '#periodos' && /^periodos/.test(r));
+const groupOf = (r) => { const g = GROUPS.find((G) => G.sections.some((sec) => sec[1].some((i) => itemActive(i[1], r)))); return g ? g.id : (/^crm-/.test(r) ? 'ing' : null); };
+
+const NAV_SECTION_MIN = 5;
+function navGroupHtml(G, g, route, cur) {
+  const items = G.sections.flatMap((sec) => sec[1]);
+  const on = g === G.id;
+  const link = (m) => `<a role="menuitem" href="${m[1]}"${cur(itemActive(m[1], route))}>${m[0]}</a>`;
+  if (items.length === 1) return `<a class="nav-item ${on ? 'active' : ''}" href="${items[0][1]}"${cur(on)}>${items[0][0]}</a>`;
+  const flat = items.length < NAV_SECTION_MIN;
+  const body = flat ? items.map(link).join('') : G.sections.map((sec) => `<div class="msec" role="group" aria-label="${sec[0]}"><div class="mh" aria-hidden="true">${sec[0]}</div>${sec[1].map(link).join('')}</div>`).join('');
+  const cls = flat ? '' : `mega${G.sections.length > 2 ? ' two' : ''}`;
+  return `<div class="nav-wrap"><button class="nav-item ${on ? 'active' : ''}" data-menu="${G.id}" aria-haspopup="menu" aria-expanded="${S.openMenu === G.id}" ${on ? 'aria-current="true"' : ''}>${G.label}${ic('chevron-down')}</button>
+        <div class="menu ${cls} ${S.openMenu === G.id ? 'open' : ''}" role="menu" aria-label="${G.label}">${body}</div></div>`;
+}
+const helpNav = () => `<div class="nav-wrap help-d"><button class="icon-btn" data-menu="help" aria-label="Ayuda" aria-haspopup="menu" aria-expanded="${S.openMenu === 'help'}">${ic('circle-help')}</button>
+        <div class="menu right ${S.openMenu === 'help' ? 'open' : ''}" role="menu" aria-label="Ayuda"><button type="button" role="menuitem" data-act="help-manual">Manual de ayuda</button></div></div>
+      <button class="icon-btn help-m" data-act="help-dialog" aria-label="Ayuda" aria-haspopup="dialog">${ic('circle-help')}</button>`;
+const HELP_DIALOG = () => `<h2 id="dlg-title">Ayuda</h2><div style="margin-top:8px"><button type="button" class="help-row" data-act="help-manual">Manual de ayuda</button></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
+const HELP_TOAST = 'El manual de ayuda se abre en /ayuda. En el prototipo no está incluido.';
 
 function shell(route, page) {
   const g = groupOf(route);
@@ -1511,9 +1552,7 @@ function shell(route, page) {
     <a class="brand" href="#inicio"><span class="logo">AB</span><span class="bt">Agustina Bermejo</span></a>
     <div class="tabs-nav ${S.mnav ? 'open' : ''}" id="tabs-nav">
       <a class="nav-item ${route === 'inicio' ? 'active' : ''}" href="#inicio"${cur(route === 'inicio')}>Inicio</a>
-      <a class="nav-item ${/^alumnos?(-|$)/.test(route) ? 'active' : ''}" href="#alumnos"${cur(/^alumnos?(-|$)/.test(route))}>Alumnos</a>
-      ${GROUPS.map((G) => `<div class="nav-wrap"><button class="nav-item ${g === G.id ? 'active' : ''}" data-menu="${G.id}" aria-haspopup="menu" aria-expanded="${S.openMenu === G.id}" ${g === G.id ? 'aria-current="true"' : ''}>${G.label}${ic('chevron-down')}</button>
-        <div class="menu ${S.openMenu === G.id ? 'open' : ''}" role="menu" aria-label="${G.label}">${G.items.map((m) => `<a role="menuitem" href="${m[1]}"${cur(itemActive(m[1], route))}>${m[0]}</a>`).join('')}</div></div>`).join('')}
+      ${GROUPS.map((G) => navGroupHtml(G, g, route, cur)).join('')}
     </div>
     <div class="nav-right">
       <button class="search-btn" data-act="psearch" aria-label="Buscar persona" aria-keyshortcuts="Control+K Meta+K">${ic('search')}<span class="lbl">Buscar persona</span><kbd class="kbd">Ctrl K</kbd></button>
@@ -1523,6 +1562,7 @@ function shell(route, page) {
           <div style="padding:6px 10px;font-weight:700">Notificaciones</div>
           ${pending ? `<a href="#perfil" style="align-items:flex-start">${ic('info')}<span><b>Términos y condiciones pendientes</b><br><span class="muted">Aceptalos hasta el 13 de enero de 2027.</span></span></a>` : '<div style="padding:10px;color:var(--ink-soft)">No tenés notificaciones pendientes.</div>'}
         </div></div>
+      ${helpNav()}
       <div class="nav-wrap"><button class="user-btn" data-menu="user" aria-label="Menú de usuario" aria-haspopup="menu" aria-expanded="${S.openMenu === 'user'}"><span class="avatar">PD</span><span class="un">Preceptor Demo</span>${ic('chevron-down')}</button>
         <div class="menu right ${S.openMenu === 'user' ? 'open' : ''}" role="menu"><a role="menuitem" href="#perfil">${ic('user')}Mi perfil</a><div class="sep"></div><a role="menuitem" href="#inicio">${ic('logout')}Cerrar sesión</a></div></div>
     </div>
@@ -1708,6 +1748,8 @@ function handle(el) {
     case 'skip': return;
     case 'theme': S.theme = S.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('ab-theme', S.theme); } catch (e) { } document.documentElement.setAttribute('data-theme', S.theme); key('[data-act=theme]'); return rerender();
     case 'mnav': S.mnav = !S.mnav; key('[data-act=mnav]'); return rerender();
+case 'help-dialog': return openDialog(HELP_DIALOG(), '[data-act=help-dialog]');
+case 'help-manual': S.dialog = null; S.mnav = false; return toast(HELP_TOAST);
     case 'later': S.termsHidden = true; return rerender();
     case 'accept-terms': S.termsAccepted = true; rerender(); return toast('Aceptaste los términos actualizados.');
     case 'reset': return location.reload();

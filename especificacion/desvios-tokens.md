@@ -4,11 +4,11 @@ Generado por `audit-desvios.mjs` (medición en navegador de los 5 prototipos, 12
 
 | prototipo | rutas | nodos (claro) | nodos con algún valor sin token |
 |---|---|---|---|
-| alumno | 28 | 2076 | 165 |
-| docente | 30 | 3401 | 246 |
-| preceptor | 30 | 4225 | 202 |
-| administrativo | 30 | 6574 | 280 |
-| director | 30 | 5180 | 256 |
+| alumno | 30 | 2617 | 186 |
+| docente | 30 | 3491 | 276 |
+| preceptor | 30 | 4315 | 232 |
+| administrativo | 30 | 6445 | 335 |
+| director | 30 | 5650 | 299 |
 
 ## Lectura de la lista
 
@@ -24,14 +24,15 @@ Generado por `audit-desvios.mjs` (medición en navegador de los 5 prototipos, 12
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `rgba(255, 255, 255, 0.22)` | light | 40 | alumno, docente, preceptor, administrativo, director | alumno#pagos button.active > span.cnt |
-| `rgba(18, 18, 27, 0.22)` | dark | 19 | alumno, docente, preceptor, administrativo, director | alumno#pagos button.active > span.cnt |
+| `rgba(255, 255, 255, 0.22)` | light | 39 | alumno, docente, preceptor, administrativo, director | alumno#pagos button.active > span.cnt |
+| `rgba(18, 18, 27, 0.22)` | dark | 18 | alumno, docente, preceptor, administrativo, director | alumno#pagos button.active > span.cnt |
 
 ## color
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `rgba(0, 0, 0, 1)` | light | 3 | director | director#bloqueo-por-deuda label > input |
+| `rgba(0, 0, 0, 1)` | light | 6 | alumno, director | alumno#pago-medio-1-con-tarjeta label.opt > input |
+| `rgba(84, 84, 84, 1)` | light | 3 | alumno | alumno#pago-medio-1-proximamente label.opt.off > input |
 
 ## border
 
@@ -43,8 +44,8 @@ Generado por `audit-desvios.mjs` (medición en navegador de los 5 prototipos, 12
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `50px` | light | 466 | alumno, docente, preceptor, administrativo, director | alumno#inicio button.theme-toggle > span |
-| `50px` | dark | 196 | alumno, docente, preceptor, administrativo, director | alumno#inicio button.theme-toggle > span |
+| `50px` | light | 493 | alumno, docente, preceptor, administrativo, director | alumno#inicio button.theme-toggle > span |
+| `50px` | dark | 194 | alumno, docente, preceptor, administrativo, director | alumno#inicio button.theme-toggle > span |
 | `11px` | light | 27 | docente | docente#comisiones tr > th |
 | `11px` | dark | 15 | docente | docente#comisiones tr > th |
 | `3px` | light | 2 | administrativo | administrativo#feriados button.cal-cell.hol > span.ev.hol |
@@ -53,33 +54,33 @@ Generado por `audit-desvios.mjs` (medición en navegador de los 5 prototipos, 12
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `13.3333px` | light | 4 | alumno, director | alumno#pago-transferencia-1 div.field > input#f-file |
+| `13.3333px` | light | 9 | alumno, director | alumno#pago-medio-1-con-tarjeta label.opt > input |
 
 ## padding
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `1px` | light | 465 | alumno, docente, preceptor, administrativo, director | alumno#inicio div.nav-wrap > button.icon-btn |
+| `1px` | light | 707 | alumno, docente, preceptor, administrativo, director | alumno#inicio div.nav-wrap > button.icon-btn |
 | `3px` | light | 276 | alumno, docente, preceptor, administrativo, director | alumno#calendario div.seg-wrap > div.seg |
-| `3px` | dark | 184 | alumno, docente, preceptor, administrativo, director | alumno#calendario div.seg-wrap > div.seg |
-| `1px` | dark | 170 | alumno, docente, preceptor, administrativo, director | alumno#inicio div.nav-wrap > button.icon-btn |
-| `5px` | light | 60 | director | director#inicio a.icon-btn.appr-btn > span.n |
-| `5px` | dark | 20 | director | director#inicio a.icon-btn.appr-btn > span.n |
+| `1px` | dark | 252 | alumno, docente, preceptor, administrativo, director | alumno#inicio div.nav-wrap > button.icon-btn |
+| `3px` | dark | 180 | alumno, docente, preceptor, administrativo, director | alumno#calendario div.seg-wrap > div.seg |
+| `5px` | light | 120 | administrativo, director | administrativo#inicio a.icon-btn.appr-btn > span.n |
+| `5px` | dark | 40 | administrativo, director | administrativo#inicio a.icon-btn.appr-btn > span.n |
 
 ## height
 
 | valor | modo | apariciones | prototipos | ejemplo |
 |---|---|---|---|---|
-| `21.4px` | light | 199 | preceptor, administrativo, director | preceptor#alumnos span.thf > button.thsort.on |
-| `21.4px` | dark | 63 | preceptor, administrativo, director | preceptor#alumnos span.thf > button.thsort.on |
-| `42.8px` | light | 59 | alumno, docente, preceptor, director | alumno#cursos div.tabs > button#tab-cursos-curso.tab.active |
+| `21.4px` | light | 192 | preceptor, administrativo, director | preceptor#alumnos span.thf > button.thsort.on |
+| `42.8px` | light | 69 | alumno, docente, preceptor, administrativo, director | alumno#cursos div.tabs > button#tab-cursos-curso.tab.active |
+| `21.4px` | dark | 65 | preceptor, administrativo, director | preceptor#alumnos span.thf > button.thsort.on |
+| `42.8px` | dark | 14 | alumno, docente | alumno#cursos div.tabs > button#tab-cursos-curso.tab.active |
 | `22.3px` | light | 13 | alumno, docente | alumno#pagos label.search > input#pay-q |
-| `42.8px` | dark | 11 | alumno, docente | alumno#cursos div.tabs > button#tab-cursos-curso.tab.active |
 | `24.3px` | light | 11 | preceptor, administrativo, director | preceptor#alumnos-docs div.toolbar > button.linkbtn |
 | `121px` | light | 7 | docente | docente#calendario div.cal-grid > button.cal-cell.out |
 | `110.9px` | light | 7 | docente | docente#calendario div.cal-grid > button.cal-cell.today |
 | `121px` | dark | 7 | docente | docente#calendario div.cal-grid > button.cal-cell.out |
 | `110.9px` | dark | 7 | docente | docente#calendario div.cal-grid > button.cal-cell.today |
 | `22.3px` | dark | 6 | alumno, docente | alumno#pagos label.search > input#pay-q |
-| `21px` | light | 1 | alumno | alumno#pago-transferencia-1 div.field > input#f-file |
+| `13px` | light | 6 | alumno | alumno#pago-medio-1-con-tarjeta label.opt > input |
 | `21.3px` | light | 1 | director | director#simulador-de-cuota div.field > input#sim-m |

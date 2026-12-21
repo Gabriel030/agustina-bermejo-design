@@ -2,16 +2,16 @@
  {
   "route": "inicio",
   "viewport": 1280,
-  "items": 117,
-  "instances": 170,
-  "noComponent": 12
+  "items": 122,
+  "instances": 176,
+  "noComponent": 14
  },
  {
   "route": "inicio",
   "viewport": 390,
-  "items": 100,
-  "instances": 151,
-  "noComponent": 12
+  "items": 104,
+  "instances": 156,
+  "noComponent": 14
  },
  {
   "route": "main",

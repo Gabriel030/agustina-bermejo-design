@@ -734,18 +734,18 @@ function shell(route, page) {
   const cur = (a) => a ? ' aria-current="page"' : '';
   const item = (label, href, active) => `<a class="nav-item ${active ? 'active' : ''}" href="${href}"${cur(active)}>${label}</a>`;
   const pending = !S.termsAccepted;
-  const sub = [['Mis carreras', '#carreras'], ['Mis cursos', '#cursos'], ['Calendario', '#calendario'], ['Mis certificados', '#certificados']];
-  const subActive = (h) => { const r = route; return (h === '#carreras' && /^(carreras|carrera-|materia-|inscripcion)/.test(r)) || h === '#' + r; };
+  const sub = [['Calendario', '#calendario'], ['Mis comisiones y notas', '#cursos'], ['Mis carreras y notas', '#carreras'], ['Mesas de examen (finales)', '#carrera-1-mesas'], ['Mis certificados', '#certificados']];
+  const subActive = (h) => { const r = route; return (h === '#carreras' && /^(carreras|carrera-|materia-|inscripcion)/.test(r) && r !== 'carrera-1-mesas') || h === '#' + r; };
   return `
   <nav class="topnav" aria-label="Principal">
     <button class="icon-btn hamb" data-act="mnav" aria-label="Abrir menú" aria-expanded="${S.mnav}" aria-controls="tabs-nav">${ic(S.mnav ? 'x' : 'menu')}</button>
     <a class="brand" href="#inicio"><span class="logo">AB</span><span class="bt">Agustina Bermejo</span></a>
     <div class="tabs-nav ${S.mnav ? 'open' : ''}" id="tabs-nav">
       ${item('Inicio', '#inicio', route === 'inicio')}
-      <div class="nav-wrap"><button class="nav-item ${G.estudios ? 'active' : ''}" data-menu="estudios" aria-haspopup="menu" aria-expanded="${S.openMenu === 'estudios'}" ${G.estudios ? 'aria-current="true"' : ''}>Estudios${ic('chevron-down')}</button>
+      <div class="nav-wrap"><button class="nav-item ${G.estudios ? 'active' : ''}" data-menu="estudios" aria-haspopup="menu" aria-expanded="${S.openMenu === 'estudios'}" ${G.estudios ? 'aria-current="true"' : ''}>Mis estudios${ic('chevron-down')}</button>
         <div class="menu ${S.openMenu === 'estudios' ? 'open' : ''}" role="menu">${sub.map((m) => `<a role="menuitem" href="${m[1]}"${cur(subActive(m[1]))}>${m[0]}</a>`).join('')}</div></div>
       ${item('Pagos', '#pagos', G.pagos)}
-      ${item('Oferta académica', '#oferta', G.oferta)}
+      ${item('Carreras y cursos disponibles', '#oferta', G.oferta)}
       ${item('Reuniones informativas', '#reuniones', route === 'reuniones')}
     </div>
     <div class="nav-right">

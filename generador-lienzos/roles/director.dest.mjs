@@ -59,6 +59,8 @@ export function makeResolver(screens) {
   const ACT = {
     theme: () => to('action', null, 'Alterna tema claro u oscuro y guarda la preferencia en el navegador'),
     mnav: () => to('menu', 'inicio-menu-personas', 'Abre o cierra el menú de navegación (visible solo en móvil)'),
+    'help-dialog': () => to('dialog', 'inicio-ayuda', 'Abre el diálogo Ayuda con «Manual de ayuda» (móvil)'),
+    'help-manual': () => to('action', null, 'Abre el Manual de ayuda (/ayuda); en el prototipo muestra un aviso'),
     psearch: () => to('dialog', 'inicio-busqueda', 'Abre la búsqueda de persona por nombre, DNI o legajo (también con Ctrl K)'),
     later: () => to('state', 'inicio-mas-tarde', 'Oculta el aviso de términos hasta que se cierre la sesión del navegador'),
     'accept-terms': () => to('action', 'perfil-aceptado', 'Marca los términos como aceptados y muestra el aviso de confirmación'),
@@ -149,8 +151,9 @@ export function makeResolver(screens) {
     react: () => to('action', null, 'Reactiva al alumno de baja')
   };
   const MENU = {
-    per: ['inicio-menu-personas', 'Abre el menú Personas'], adm: ['inicio-menu-admision', 'Abre el menú Admisión'], aca: ['inicio-menu-academico', 'Abre el menú Académico'],
-    fac: ['inicio-menu-facturacion', 'Abre el menú Facturación'], tit: ['inicio-menu-titulacion', 'Abre el menú Titulación'], ins: ['inicio-menu-instituto', 'Abre el menú Instituto'],
+    per: ['inicio-menu-personas', 'Abre el menú Personas'], ing: ['inicio-menu-ingreso', 'Abre el menú Ingreso'], cur: ['inicio-menu-cursada', 'Abre el menú Cursada'],
+    cob: ['inicio-menu-cobranza', 'Abre el menú Cobranza'], ofe: ['inicio-menu-oferta', 'Abre el menú Oferta y calendario'], tit: ['inicio-menu-titulos', 'Abre el menú Títulos'], ins: ['inicio-menu-instituto', 'Abre el menú Instituto'],
+    help: ['inicio-ayuda', 'Abre el menú Ayuda (Manual de ayuda)'],
     bell: ['inicio-notif', 'Abre el menú de notificaciones'], user: ['inicio-usuario', 'Abre el menú de usuario (Mi perfil, Cerrar sesión)']
   };
   const POPS = {

@@ -60,3 +60,13 @@ Cronograma de Años lectivos, aviso de anticipación, topes de la matriz de esta
 ## Limitaciones del generador de lienzos
 
 Los wizards de Nueva carrera y Nueva materia se dibujan en sus pasos alcanzables desde el prototipo; los pasos intermedios no capturados figuran como estado no dibujado. Los estados "Todo al día" de Inicio y las confirmaciones de éxito que el prototipo muestra solo como aviso breve (toast) no se capturan salvo que el aviso sea persistente.
+
+## Entradas del menú sin pantalla en el prototipo (E62, 21-dic)
+
+El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero estas entradas del app no tienen pantalla en el prototipo y quedaron fuera del menú:
+
+- Personas › Comunicación: Novedades para alumnos (`novedades`)
+- Ingreso › Interesados (CRM): Cobranza (`crm/cobranza`)
+- Cursada › Seguimiento: Retención por cohorte (`analitica/retencion-por-cohorte`) y Riesgo combinado (`analitica/riesgo-combinado`)
+- Oferta y calendario: Aulas (`aulas`) y Turnos de cursada (`turnos`); por eso el grupo queda con 4 pantallas y se ve plano, sin subtítulos (en el app son 6, con secciones)
+- Instituto › Ajustes: Configuración de asistencia (`configuracion-de-asistencia`)

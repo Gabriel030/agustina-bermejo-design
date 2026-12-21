@@ -90,6 +90,8 @@ export function makeResolver(screens) {
   const ACT = {
     theme: () => to('action', null, 'Alterna tema claro u oscuro y guarda la preferencia en el navegador'),
     mnav: () => to('menu', 'inicio-menu', 'Abre o cierra el menú de navegación (visible solo en móvil)'),
+    'help-dialog': () => to('dialog', 'inicio-ayuda', 'Abre el diálogo Ayuda con «Manual de ayuda» (móvil)'),
+    'help-manual': () => to('action', null, 'Abre el Manual de ayuda (/ayuda); en el prototipo muestra un aviso'),
     later: () => to('state', 'inicio-mas-tarde', 'Oculta el aviso de términos hasta que se cierre la sesión del navegador'),
     'accept-terms': () => to('action', 'perfil-aceptado', 'Marca los términos como aceptados y muestra un aviso'),
     reset: () => to('action', null, 'Restablece los datos de demo del prototipo'),
@@ -153,7 +155,7 @@ export function makeResolver(screens) {
     'exc-days': () => to('state', null, 'Elige la vigencia de la constancia por excepción'),
     'exc-submit': () => to('action', 'constancias-excepciones', 'Emite la constancia por excepción: se consume una sola vez, vence y queda registrada en Auditoría')
   };
-  const MENU = { bell: 'inicio-notif', user: 'inicio-usuario', fac: 'inicio-menu-facturacion' };
+  const MENU = { bell: 'inicio-notif', user: 'inicio-usuario', cob: 'inicio-menu-cobranza', help: 'inicio-ayuda' };
   const POP = { 'p-fact': ['inicio-infotip', 'Muestra la ayuda sobre la corrida nocturna'], 'hm-create': ['gestion-academica-crear', 'Abre el menú Crear: carrera, curso y cohorte'] };
 
   return function resolve(it) {

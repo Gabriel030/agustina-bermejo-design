@@ -2,15 +2,15 @@
  {
   "route": "inicio",
   "viewport": 1280,
-  "items": 111,
-  "instances": 162,
+  "items": 113,
+  "instances": 165,
   "noComponent": 10
  },
  {
   "route": "inicio",
   "viewport": 390,
-  "items": 99,
-  "instances": 150,
+  "items": 100,
+  "instances": 152,
   "noComponent": 10
  },
  {

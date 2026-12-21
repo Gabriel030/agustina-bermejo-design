@@ -36,3 +36,13 @@ Notas:
 - En el prototipo la constancia por excepción se decide en Dirección (pedido devuelto en `#pedido-3`) y además hay una pantalla de emisión directa `#constancias-excepcion`; hay que confirmar con el dueño cuál es el circuito vigente.
 - Las llamadas a la importación inicial y a Backups, WhatsApp y Términos del pago anual son pantallas del Director, sin ruta en este prototipo.
 - Ver `reglas-y-condicionales.md`, "Preguntas para Gabriel" 5 (habilitación por deuda) y 7 (emisión mensual, modo de borradores).
+
+## Entradas del menú sin pantalla en el prototipo (E62, 21-dic)
+
+El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero estas entradas del app no tienen pantalla en el prototipo y quedaron fuera del menú:
+
+- Personas › Comunicación: Novedades para alumnos (`novedades`)
+- Ingreso › Interesados (CRM): Contactos (`crm/contactos`) y Cobranza (`crm/cobranza`)
+- Cursada › Seguimiento: Reportes (`reportes`) y Retención por cohorte (`analitica/retencion-por-cohorte`); por eso Cursada queda con 4 pantallas y se ve plano (en el app son 6, con secciones)
+- Oferta y calendario › Qué se dicta: Aulas (`aulas`)
+- El prototipo conserva la pantalla Bloqueo por deuda (`#bloqueo-deuda`), que no está en el menú del Administrativo del app: queda fuera del menú y solo se llega por enlace.

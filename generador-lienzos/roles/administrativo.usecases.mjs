@@ -5,7 +5,7 @@ export const USECASES = [
     id: 'inicio-perfil', rol: 'administrativo', titulo: 'Inicio, navegación y perfil',
     descripcion: 'Mesa de trabajo con los pendientes ordenados por urgencia, navegación por los seis grupos del menú, notificaciones, términos y Mi perfil.',
     actores: ['Administrativo'],
-    rutas: ['inicio', 'inicio-mas-tarde', 'inicio-aceptado', 'inicio-menu', 'inicio-menu-facturacion', 'inicio-notif', 'inicio-usuario', 'inicio-infotip', 'perfil', 'perfil-aceptado'],
+    rutas: ['inicio', 'inicio-mas-tarde', 'inicio-aceptado', 'inicio-menu', 'inicio-menu-cobranza', 'inicio-notif', 'inicio-usuario', 'inicio-ayuda', 'inicio-infotip', 'perfil', 'perfil-aceptado'],
     flujo: 'inicio-perfil',
     reglas: [],
     vecinos: ['solicitudes-inscripciones', 'aprobaciones-credito', 'cuentas-cobranza']
