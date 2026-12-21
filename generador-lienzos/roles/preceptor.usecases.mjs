@@ -95,9 +95,9 @@ export const USECASES = [
     id: 'ciclos-oferta', rol: 'preceptor', titulo: 'Oferta académica y ciclos',
     descripcion: 'Carreras y cursos con sus ciclos; iniciar el alta de un ciclo, que queda en borrador hasta que Dirección lo apruebe (borrador, pendiente de aprobación, aprobado o rechazado).',
     actores: ['Preceptor', 'Dirección (aprueba)'],
-    rutas: [/^oferta/, /^ciclo-/],
+    rutas: [/^oferta/, /^ciclo-/, /^libro-/],
     flujo: 'ciclos-oferta',
-    reglas: ['P18'],
+    reglas: ['P18', 'P19', 'P20', 'P21'],
     vecinos: ['periodos', 'mesas-examen']
   },
   {

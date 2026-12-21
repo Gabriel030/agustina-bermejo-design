@@ -338,16 +338,16 @@
  {
   "route": "comision-dm01",
   "viewport": 1280,
-  "items": 58,
-  "instances": 74,
+  "items": 59,
+  "instances": 76,
   "noComponent": 11
  },
  {
   "route": "comision-dm01",
   "viewport": 390,
-  "items": 49,
-  "instances": 67,
-  "noComponent": 8
+  "items": 51,
+  "instances": 69,
+  "noComponent": 9
  },
  {
   "route": "comision-ev05",
@@ -544,5 +544,19 @@
   "items": 38,
   "instances": 52,
   "noComponent": 8
+ },
+ {
+  "route": "libro-dm01",
+  "viewport": 1280,
+  "items": 118,
+  "instances": 195,
+  "noComponent": 6
+ },
+ {
+  "route": "libro-dm01",
+  "viewport": 390,
+  "items": 103,
+  "instances": 188,
+  "noComponent": 5
  }
 ]

@@ -30,6 +30,7 @@ Ya dibujado y enlazado en los lienzos: Inicio con pendientes, menús y términos
 | Constancias y firmantes | AD12 | Errores CERTIFICATE_EXCEPTION_ALREADY_OPEN, NO_DEBT_TO_EXCEPT y OWN_EXCEPTION_DECISION; estados de excepción usada y vencida | `#constancias-excepcion` | estado no dibujado |
 | Ajustes e importación | importación inicial | Pantalla de importación inicial con lotes, validación y deshacer | `#importacion-inicial` | estado no dibujado |
 | Ajustes e importación | roles y permisos | Vista de permisos del rol | `#permisos` | regla a confirmar |
+| Cierres de comisión | AD20 | Libro de temas vacío («Todavía no hay clases registradas en esta comisión») y descarga fallida | `#libro-3` | estado no dibujado |
 
 Notas:
 - El prototipo es de la rama Administrativo del instituto: Notas de crédito y reembolsos no tienen acción en ninguna pantalla; el único pedido de ejemplo es de precio, descuento y constancia por excepción.

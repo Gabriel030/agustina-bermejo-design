@@ -27,6 +27,9 @@ Estado al 2026-12-15, comparando `prototipos/preceptor/index.html` con los 18 pu
 | CRM: tareas y presupuesto | Vacío "No tenés tareas pendientes" al completar todas | derivado | `#crm-mis-tareas` | estado |
 | CRM: tareas y presupuesto | Carga del presupuesto por Dirección | derivado | `#crm-presupuesto` | regla a confirmar (qué rol carga) |
 | Oferta académica y ciclos | Envío a aprobación (PENDING_APPROVAL), aprobación y rechazo con motivo; ciclo sin comisiones o con comisiones sin preceptor (CycleIncomplete, CourseCycleNotReady) | P18 | `#oferta-N` | estado (el prototipo solo crea el ciclo en borrador) |
+| Libro de temas | Botón «Libro de temas» en «Inscriptos y asistencia» (`StaffSectionRoster`) y en «Cierre de comisión» (`StaffClosureSheet`): el prototipo del preceptor no tiene esas dos pantallas, así que el libro solo se abre por `#libro-c1a` | P21 | `#libro-c1a` | pantalla no dibujada |
+| Libro de temas | Estados de carga y error del bloque «Asistencia del docente» y comisión sin docentes asignados para la fecha | P19 | Sheet de la clase | estado |
+| Oferta académica y ciclos | Régimen de asistencia: estado «Sin acceso» (403) y régimen «Por hora cátedra» en lectura | P20 | `#oferta-c1` | estado |
 
 ## Rutas sin pantalla propia en el prototipo
 

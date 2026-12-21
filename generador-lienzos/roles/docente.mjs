@@ -39,6 +39,9 @@ export const SCREENS = [
   S('comision-dm07', 'comision-dm07', 'Comisión DM07 · suplente, en aprobación', 'comisiones', 'Suplente: el titular envió las notas'),
   S('comision-dm07-notas', 'comision-dm07', 'Comisión DM07 · Notas (suplente)', 'comisiones', 'Pestaña Notas: las gestiona el titular', { pre: [CT('notas')] }),
   S('comision-ev05', 'comision-ev05', 'Comisión EV05 · sin alumnos', 'comisiones', 'Sin inscriptos: sin acción principal'),
+  S('libro-dm01', 'libro-dm01', 'Libro de temas', 'comisiones', 'Resumen de clases, asistencia del docente en solo lectura y tema por clase'),
+  S('libro-dm01-cargar', 'libro-dm01', 'Libro de temas · cargar el primer tema', 'comisiones', 'Clase sin tema: tema dictado y observaciones', { pre: ['.cb-date[data-id="6"]'] }),
+  S('libro-dm01-corregir', 'libro-dm01', 'Libro de temas · corregir un tema', 'comisiones', 'Motivo obligatorio (10 a 500) e historial de correcciones', { pre: ['.cb-date[data-id="3"]'] }),
   S('comision-ev02', 'comision-ev02', 'Comisión EV02 · notas publicadas', 'comisiones', 'Evaluación publicada'),
   S('comision-dm00', 'comision-dm00', 'Comisión DM00 · del historial', 'comisiones', 'Comisión del cuatrimestre anterior, solo consulta'),
 

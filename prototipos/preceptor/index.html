@@ -657,6 +657,36 @@ a.chip{text-decoration:none}
 .search-btn .lbl,.search-btn .kbd{white-space:nowrap}
 @media (max-width:1340px){.search-btn{width:170px;flex-basis:170px}.search-btn .kbd{display:none}}
 @media (max-width:1180px){.search-btn{width:40px;flex:none}.search-btn .lbl{display:none}}
+.cb-page{display:flex;flex-direction:column;gap:16px}
+.cb-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cb-table{overflow-x:auto}
+.cb-row{cursor:pointer}
+.cb-date{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-decoration:underline;padding:2px 0;min-height:24px;cursor:pointer;white-space:nowrap}
+.cb-scrim{position:fixed;inset:0;background:var(--overlay-bg);z-index:100}
+.cb-sheet{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:440px;overflow-y:auto;background:var(--dialog-bg);border-left:1px solid var(--border);box-shadow:var(--sh-dialog);padding:20px;z-index:101;display:flex;flex-direction:column;gap:16px}
+.cb-sheet h2{font-size:18px;font-weight:700;margin:0}
+.cb-sheet h3{font-size:14px;font-weight:700;margin:0;font-family:'Sora',system-ui,sans-serif}
+.cb-desc{margin:-12px 0 0}
+.cb-sec{display:flex;flex-direction:column;gap:8px}
+.cb-hist{border-top:1px solid var(--border);padding-top:16px}
+.cb-box{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);border-radius:var(--r-card);padding:12px;margin:0;min-width:0}
+.cb-box legend{padding:0 4px}
+.cb-box p{margin:0}
+.cb-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb-opt{margin-top:0;min-height:44px;font-weight:600}
+.cb-form{display:flex;flex-direction:column;gap:4px}
+.cb-form .field:first-child{margin-top:0}
+.cb-count{text-align:right;font-size:12px;margin-top:4px}
+.cb-small{font-size:12px;margin-top:4px;gap:12px}
+.cb-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.cb-ro p{margin:4px 0 12px;white-space:pre-line}
+.cb-revs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cb-lbl{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
+.cb-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:13px}
+.cb-dl dt{color:var(--ink-faint)}
+.cb-dl dd{margin:0;white-space:pre-line}
+.cb-quote{border-left:3px solid var(--accent);padding-left:12px;font-size:13px;color:var(--ink-soft);white-space:pre-wrap}
+@media (max-width:767px){.cb-sheet{top:auto;left:0;max-width:none;max-height:85dvh;border-left:0;border-top:1px solid var(--border);border-radius:var(--r-dialog) var(--r-dialog) 0 0}.cb-sum{gap:8px}.cb-sum .stat{padding:12px}}
 </style>
 </head>
 <body>
@@ -1394,10 +1424,14 @@ function vOffer() {
     ] });
 }
 
+function regimeCard(o) {
+  return `<section class="card card-pad" role="region" aria-labelledby="reg-${o.id}" style="margin-bottom:16px"><h2 id="reg-${o.id}" style="margin-bottom:4px">Régimen de asistencia</h2><p class="muted" style="margin:0 0 12px">Cómo se cuentan las inasistencias de los alumnos de esta carrera.</p><p style="margin:0 0 12px"><b>Por clase</b></p>${notice('info', '', 'El régimen de asistencia lo define el Director.', { icon: 'lock', compact: true, status: true })}</section>`;
+}
 function vOfferDetail(id) {
   const o = OFFER.find((x) => x.id === id);
   if (!o) return pageHeader({ title: 'Oferta no encontrada' }) + empty('search', 'No encontramos esta oferta', 'Puede que el enlace esté desactualizado.', '<a class="btn" href="#oferta">Volver a Oferta académica</a>');
   return pageHeader({ crumbs: [['Oferta académica', '#oferta'], [o.name]], title: o.name, desc: `${o.kind === 'Carreras' ? 'Carrera' : 'Curso'} · ${o.dur}` })
+    + (o.kind === 'Carreras' ? regimeCard(o) : '')
     + dtable({ id: 'cycles', label: 'Ciclos', rows: o.cycles, emptyHtml: emptyInitial('calendar', 'Todavía no tiene ciclos', 'Usá «Iniciar alta de ciclo» en Oferta académica para crear el primero.'), cols: [
       { h: 'Ciclo', type: 'text', v: (c) => c[0], cell: (c) => `<b>${c[0]}</b>` },
       { h: 'Desde', type: 'date', v: (c) => c[1], cell: (c) => fmtDate(c[1]) },
@@ -1543,6 +1577,199 @@ function shell(route, page) {
 }
 
 let skTimer;
+const CB_ROLE = { teacher: false, readTeacher: true, recordTeacher: true, section: (id) => (id === 'c1a' ? { teacher: 'Roxana Ferreyra', room: 'Aula 3', crumbs: [['Oferta académica', '#oferta'], ['Tecnicatura en Gestión Cultural', '#oferta-c1'], ['Libro de temas · Introducción a la Gestión Cultural · Comisión A']] } : null) };
+const CB_STATUS = { PRESENT: ['success', 'Presente'], LATE: ['warning', 'Tarde'], ABSENT: ['danger', 'Ausente'], JUSTIFIED: ['accent', 'Justificado'] };
+const CB_HINT = 'Si nadie dictó la clase, cancelala para que no cuente en las inasistencias de los alumnos.';
+const CB_WD = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+const CB = { books: {}, view: 'all', open: null, menu: false, form: null, ta: null, sec: null };
+const cbDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${CB_WD[new Date(y, m - 1, d).getDay()]} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`; };
+const cbMoment = (s) => { const [d, t] = s.split('T'); const [y, m, dd] = d.split('-'); return `${dd}/${m}/${y} ${t}`; };
+function cbSeed(t) {
+  const r = (status, extra = {}) => [{ name: t, status, ...extra }];
+  return [
+    { id: 1, date: '2026-11-02', time: '18:30–20:30', topic: 'Presentación de la materia, programa y criterios de evaluación.', obs: '', ta: r('PRESENT'), revs: [] },
+    { id: 2, date: '2026-11-04', time: '18:30–20:30', topic: 'Actores, recursos y públicos de la gestión cultural.', obs: 'Se entregó la guía de lectura 1.', ta: r('LATE', { arrival: '18:47' }), revs: [] },
+    { id: 3, date: '2026-11-09', time: '18:30–20:30', topic: 'Políticas culturales en la Argentina: recorrido histórico desde 1983.', obs: '', ta: r('PRESENT'), revs: [{ at: '2026-11-10T09:14', author: t, prevTopic: 'Políticas culturales.', newTopic: 'Políticas culturales en la Argentina: recorrido histórico desde 1983.', prevObs: '', newObs: '', reason: 'El tema cargado estaba incompleto: faltaba el recorte histórico.' }] },
+    { id: 4, date: '2026-11-11', time: '18:30–20:30', canceled: true, topic: '', obs: 'Jornada institucional.', ta: [], revs: [] },
+    { id: 5, date: '2026-11-16', time: '18:30–20:30', topic: 'Diagnóstico cultural de un territorio: herramientas de relevamiento.', obs: '', ta: r('JUSTIFIED', { reason: 'Licencia por trámite personal, avisó con anticipación. Dictó la clase la suplente.' }), revs: [] },
+    { id: 6, date: '2026-11-18', time: '18:30–20:30', topic: '', obs: '', ta: r('PRESENT'), revs: [] },
+    { id: 7, date: '2026-11-23', time: '18:30–20:30', topic: 'Financiamiento de proyectos culturales: fondos y convocatorias.', obs: '', ta: r('ABSENT'), revs: [] },
+    { id: 8, date: '2026-11-25', time: '18:30–20:30', topic: '', obs: '', ta: [], revs: [] },
+    { id: 9, date: '2026-11-30', time: '18:30–20:30', topic: 'Trabajo práctico: diagnóstico de un barrio.', obs: 'Entrega en la clase siguiente.', ta: [], revs: [] }
+  ];
+}
+function cbBook(id) {
+  const sec = CB_ROLE.section(id);
+  if (!sec) return null;
+  if (!CB.books[id]) CB.books[id] = cbSeed(sec.teacher).map((e) => ({ ...e, room: sec.room, teacher: sec.teacher }));
+  return { sec, rows: CB.books[id] };
+}
+const cbNoTopic = (e) => !e.canceled && !e.topic;
+function cbCounts(rows) {
+  return { all: rows.length, taught: rows.filter((e) => !e.canceled).length, withoutTopic: rows.filter(cbNoTopic).length, canceled: rows.filter((e) => e.canceled).length };
+}
+function cbFilter(rows, view) {
+  if (view === 'withoutTopic') return rows.filter(cbNoTopic);
+  if (view === 'canceled') return rows.filter((e) => e.canceled);
+  return rows;
+}
+function cbTopicCell(e) {
+  if (e.canceled) return `<span style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">${pill('warning', 'Cancelada', 'x')}${e.obs ? `<span class="faint">${esc(e.obs)}</span>` : ''}</span>`;
+  if (!e.topic) return '<span class="faint"><i>Sin tema cargado</i></span>';
+  return `<span style="display:flex;flex-direction:column;max-width:380px"><span>${esc(e.topic)}</span>${e.obs ? `<span class="faint" style="font-size:12px">Obs.: ${esc(e.obs)}</span>` : ''}</span>`;
+}
+function cbTaCell(e) {
+  if (e.canceled) return '<span class="faint">—</span>';
+  if (!e.ta.length) return '<span class="faint"><i>Sin registrar</i></span>';
+  return e.ta.map((t) => `<span style="display:flex;flex-direction:column;align-items:flex-start;gap:2px">${pill(CB_STATUS[t.status][0], CB_STATUS[t.status][1])}${t.arrival ? `<span class="faint" style="font-size:12px">Llegó ${t.arrival}</span>` : ''}</span>`).join('');
+}
+function cbSummary(c) {
+  const card = (label, n) => `<div class="card stat"><div class="lbl">${label}</div><div class="val">${n}</div></div>`;
+  return `<div class="cb-sum" role="group" aria-label="Resumen de la comisión">${card('Clases dictadas', c.taught)}${card('Sin tema', c.withoutTopic)}${card('Canceladas', c.canceled)}</div>`;
+}
+function cbTable(rows) {
+  const ta = CB_ROLE.readTeacher;
+  const head = ['Fecha', 'Horario y aula', 'Docente', ...(ta ? ['Asistencia docente'] : []), 'Tema y observaciones'].map((h) => `<th scope="col">${h}</th>`).join('') + '<th scope="col"><span class="sr-only">Abrir</span></th>';
+  const body = rows.map((e) => `<tr class="cb-row" data-cb="open" data-id="${e.id}"><td><button class="cb-date" data-cb="open" data-id="${e.id}" aria-label="Abrir clase del ${cbDate(e.date)}">${cbDate(e.date)}</button></td><td><span style="display:flex;flex-direction:column"><span>${e.time}</span><span class="faint" style="font-size:12px">${esc(e.room)}</span></span></td><td>${esc(e.teacher)}</td>${ta ? `<td>${cbTaCell(e)}</td>` : ''}<td style="min-width:260px">${cbTopicCell(e)}</td><td class="faint">${ic('chevron-right')}</td></tr>`).join('');
+  return `<div class="card tcard cb-table"><table style="min-width:${ta ? 860 : 720}px"><caption class="sr-only">Clases de la comisión</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function cbEmpty(view) {
+  if (view === 'all') return empty('book', 'Todavía no hay clases registradas en esta comisión', 'Las clases aparecen acá cuando se toma la asistencia.');
+  return empty('filter', 'Nada para mostrar con ese filtro', 'Probá con otra vista.', '<button class="btn" data-cb="view" data-v="all">Limpiar filtros</button>');
+}
+function cbDownload() {
+  if (CB_ROLE.teacher) return '';
+  return `<div style="position:relative;display:inline-block"><button class="btn" data-cb="menu" aria-haspopup="menu" aria-expanded="${CB.menu}">${ic('download')}Descargar</button>${CB.menu ? '<div class="menu open right" role="menu"><button role="menuitem" data-cb="dl" data-v="xlsx">Excel</button><button role="menuitem" data-cb="dl" data-v="pdf">PDF</button></div>' : ''}</div>`;
+}
+function cbView(id) {
+  const b = cbBook(id);
+  if (!b) return pageHeader({ title: 'Libro de temas' }) + empty('search', 'No encontramos esta comisión', 'Puede que el enlace esté desactualizado.');
+  if (CB.sec !== id) { CB.sec = id; CB.view = 'all'; CB.open = null; CB.menu = false; }
+  const c = cbCounts(b.rows); const rows = cbFilter(b.rows, CB.view);
+  const views = [['all', 'Todas'], ['withoutTopic', 'Sin tema'], ['canceled', 'Canceladas']];
+  const chips = `<div class="seg-wrap"><div class="seg" role="group" aria-label="Ver clases">${views.map(([v, l]) => `<button class="${CB.view === v ? 'active' : ''}" aria-pressed="${CB.view === v}" data-cb="view" data-v="${v}">${l}<span class="cnt">${c[v]}</span></button>`).join('')}</div></div>`;
+  const body = b.rows.length ? cbSummary(c) + chips + (rows.length ? cbTable(rows) : cbEmpty(CB.view)) : cbEmpty('all');
+  return pageHeader({ crumbs: b.sec.crumbs, title: 'Libro de temas', desc: 'El tema dictado en cada clase de la comisión.', action: cbDownload() }) + `<div class="cb-page">${body}</div>` + cbSheet(b);
+}
+function cbField(label, value, emptyText) {
+  return `<div class="cb-ro"><span class="faint" style="font-size:12px">${label}</span>${value ? `<p>${esc(value)}</p>` : `<p class="faint">${emptyText}</p>`}</div>`;
+}
+function cbRecord(t) {
+  return `<div class="cb-box"><div class="between"><b>${esc(t.name)}</b>${pill(CB_STATUS[t.status][0], CB_STATUS[t.status][1])}</div>${t.arrival ? `<p class="faint">Hora de llegada: <span style="color:var(--ink)">${t.arrival}</span></p>` : ''}${t.status === 'JUSTIFIED' && t.reason ? `<p class="faint">Motivo: <span style="color:var(--ink)">${esc(t.reason)}</span></p>` : ''}${!CB_ROLE.teacher && t.status === 'JUSTIFIED' ? notice('info', '', CB_HINT, { compact: true }) : ''}</div>`;
+}
+function cbTaForm(e) {
+  const t = CB.ta; const name = e.teacher; const pid = 'cb-ta';
+  const ready = t.status === 'LATE' ? !!t.arrival : t.status === 'JUSTIFIED' ? !!t.reason.trim() : !!t.status;
+  const opts = Object.entries(CB_STATUS).map(([v, [, l]]) => `<label class="opt cb-opt" for="${pid}-${v}"><input type="radio" id="${pid}-${v}" name="${pid}" value="${v}" data-cbin="ta-status" ${t.status === v ? 'checked' : ''}>${l}</label>`).join('');
+  return `<fieldset class="cb-box"><legend><b>${esc(name)}</b></legend><div class="cb-opts" role="radiogroup" aria-label="Asistencia de ${esc(name)}">${opts}</div>`
+    + (t.status === 'LATE' ? `<div class="field"><label for="${pid}-arrival">Hora de llegada</label><input type="time" id="${pid}-arrival" data-cbin="ta-arrival" value="${t.arrival}"></div>` : '')
+    + (t.status === 'JUSTIFIED' ? `<div class="field"><label for="${pid}-reason">Motivo</label><textarea id="${pid}-reason" rows="3" maxlength="500" data-cbin="ta-reason">${esc(t.reason)}</textarea><div class="faint cb-count" id="${pid}-count">${t.reason.length} / 500</div></div>${notice('info', '', CB_HINT, { compact: true })}` : '')
+    + `<div class="cb-foot"><button class="btn primary" id="${pid}-save" data-cb="ta-save" ${ready ? '' : 'disabled'}>Guardar asistencia</button></div></fieldset>`;
+}
+function cbTaBlock(e) {
+  if (!CB_ROLE.readTeacher) return '';
+  let inner;
+  if (e.canceled) inner = '<p class="faint">La clase está cancelada: no cuenta para las inasistencias y no se registra la asistencia del docente.</p>';
+  else if (CB_ROLE.recordTeacher) inner = cbTaForm(e);
+  else inner = notice('info', '', 'La asistencia del docente la registra Preceptoría.', { icon: 'lock', compact: true }) + (e.ta.length ? e.ta.map(cbRecord).join('') : '<p class="faint">Todavía no se registró la asistencia del docente.</p>');
+  return `<section class="cb-sec" aria-labelledby="cb-ta-title"><h3 id="cb-ta-title">Asistencia del docente</h3>${inner}</section>`;
+}
+function cbReasonError() {
+  const n = CB.form.reason.trim().length;
+  if (n < 10) return 'El motivo debe tener al menos 10 caracteres.';
+  if (n > 500) return 'El motivo no puede superar los 500 caracteres.';
+  return '';
+}
+function cbUnchanged(e) {
+  const f = CB.form; const missing = !f.topic.trim();
+  return e.topic ? missing || (f.topic.trim() === e.topic && f.obs === e.obs) : missing && f.obs === e.obs;
+}
+function cbEditForm(e) {
+  const f = CB.form; const corr = !!e.topic; const err = corr && f.sub ? cbReasonError() : '';
+  const reason = corr ? `<div class="field"><label for="cb-reason">Motivo de la corrección</label><textarea id="cb-reason" rows="3" maxlength="500" placeholder="Ej.: el tema cargado estaba incompleto" data-cbin="reason" ${err ? 'aria-invalid="true" aria-describedby="cb-reason-err"' : 'aria-describedby="cb-reason-hint"'}>${esc(f.reason)}</textarea><div class="between cb-small">${err ? `<span class="err" id="cb-reason-err">${err}</span>` : '<span class="faint" id="cb-reason-hint">Queda en el historial de correcciones.</span>'}<span class="${err ? 'err' : 'faint'}" id="cb-reason-count">${f.reason.length}/500 · mínimo 10</span></div></div>` : '';
+  return `<div class="cb-form"><div class="field"><label for="cb-topic">Tema dictado</label><textarea id="cb-topic" rows="4" maxlength="1000" data-cbin="topic">${esc(f.topic)}</textarea><div class="faint cb-count" id="cb-topic-count">${f.topic.length} / 1000</div></div>`
+    + `<div class="field"><label for="cb-obs">Observaciones (opcional)</label><textarea id="cb-obs" rows="3" maxlength="500" data-cbin="obs">${esc(f.obs)}</textarea><div class="faint cb-count" id="cb-obs-count">${f.obs.length} / 500</div></div>${reason}`
+    + `<div class="cb-foot"><button class="btn" data-cb="close">Cancelar</button><button class="btn primary" id="cb-save" data-cb="save" ${cbUnchanged(e) ? 'disabled' : ''}>${corr ? 'Guardar corrección' : 'Guardar cambios'}</button></div></div>`;
+}
+function cbReadOnly(e) {
+  const why = CB_ROLE.teacher && e.canceled ? 'La clase fue cancelada.' : 'El tema lo carga el docente de la comisión.';
+  return `<div class="cb-form">${notice('info', '', why, { icon: 'lock', compact: true })}${cbField('Tema dictado', e.topic, 'Sin tema cargado')}${cbField('Observaciones', e.obs, 'Sin observaciones')}<div class="cb-foot"><button class="btn" data-cb="close">Cerrar</button></div></div>`;
+}
+function cbChange(label, before, after) {
+  return `<div><span class="cb-lbl">${label}</span><dl class="cb-dl"><dt>Antes</dt><dd class="muted">${esc(before || 'Sin cargar')}</dd><dt>Después</dt><dd>${esc(after || 'Sin cargar')}</dd></dl></div>`;
+}
+function cbHistory(e) {
+  const list = e.revs.length
+    ? `<ul class="cb-revs" aria-label="Correcciones">${e.revs.map((r) => `<li class="cb-box"><div class="between faint cb-small"><span>${cbMoment(r.at)}</span><span>${esc(r.author)}</span></div>${r.prevTopic !== r.newTopic ? cbChange('Tema dictado', r.prevTopic, r.newTopic) : ''}${r.prevObs !== r.newObs ? cbChange('Observaciones', r.prevObs, r.newObs) : ''}${r.reason ? `<div><span class="cb-lbl">Motivo</span><p class="cb-quote">${esc(r.reason)}</p></div>` : ''}</li>`).join('')}</ul>`
+    : `<div class="empty"><div class="ic">${ic('clock')}</div><div class="et">Todavía no hay correcciones</div><div class="eb">Cada corrección del tema queda registrada acá con su motivo.</div></div>`;
+  return `<section class="cb-sec cb-hist" aria-labelledby="cb-hist-title"><h3 id="cb-hist-title">Historial de correcciones</h3>${list}</section>`;
+}
+function cbSheet(b) {
+  const e = b.rows.find((x) => x.id === CB.open);
+  if (!e) return '';
+  const editable = CB_ROLE.teacher && !e.canceled;
+  return `<div class="cb-scrim" data-cb="close"></div><aside class="cb-sheet" role="dialog" aria-modal="true" aria-labelledby="cb-title"><div class="between"><h2 id="cb-title" tabindex="-1">Clase del ${cbDate(e.date)}</h2><button class="icon-btn" data-cb="close" aria-label="Cerrar">${ic('x')}</button></div><p class="muted cb-desc">${e.time} · ${esc(e.room)} · ${esc(e.teacher)}</p>${e.canceled ? `<div>${pill('warning', 'Clase cancelada')}</div>` : ''}${cbTaBlock(e)}${editable ? cbEditForm(e) : cbReadOnly(e)}${cbHistory(e)}</aside>`;
+}
+function cbRefresh(focusSel) {
+  const sc = document.querySelector('.cb-sheet')?.scrollTop || 0;
+  rerender();
+  const sh = document.querySelector('.cb-sheet'); if (sh) sh.scrollTop = sc;
+  if (focusSel) document.querySelector(focusSel)?.focus();
+}
+function cbCurrent() { const b = cbBook(CB.sec); return b && b.rows.find((x) => x.id === CB.open); }
+function cbOpen(id) {
+  const e = cbBook(CB.sec).rows.find((x) => x.id === id);
+  CB.open = id; CB.menu = false;
+  CB.form = { topic: e.topic, obs: e.obs, reason: '', sub: false };
+  const t = e.ta[0] || {};
+  CB.ta = { status: t.status || '', arrival: t.arrival || '', reason: t.reason || '' };
+  cbRefresh('#cb-title');
+}
+function cbClose() { const id = CB.open; CB.open = null; cbRefresh(`.cb-date[data-id="${id}"]`); }
+function cbSave() {
+  const e = cbCurrent(); const f = CB.form; const corr = !!e.topic;
+  f.sub = true;
+  if (corr && cbReasonError()) { cbRefresh('#cb-reason'); return; }
+  if (corr) e.revs.unshift({ at: '2026-12-21T10:05', author: e.teacher, prevTopic: e.topic, newTopic: f.topic.trim(), prevObs: e.obs, newObs: f.obs, reason: f.reason.trim() });
+  e.topic = f.topic.trim(); e.obs = f.obs;
+  const id = e.id; CB.open = null;
+  toast(corr ? 'Corrección guardada.' : 'Tema guardado.');
+  document.querySelector(`.cb-date[data-id="${id}"]`)?.focus();
+}
+function cbTaSave() {
+  const e = cbCurrent(); const t = CB.ta;
+  e.ta = [{ name: e.teacher, status: t.status, ...(t.status === 'LATE' ? { arrival: t.arrival } : {}), ...(t.status === 'JUSTIFIED' ? { reason: t.reason.trim() } : {}) }];
+  toast('Asistencia del docente guardada.');
+}
+document.addEventListener('click', (ev) => {
+  const el = ev.target.closest('[data-cb]');
+  if (!el) { if (CB.menu && !ev.target.closest('.menu')) { CB.menu = false; cbRefresh(); } return; }
+  const a = el.dataset.cb;
+  if (a === 'open') { if (el.tagName === 'TR' && ev.target.closest('button')) return; cbOpen(+el.dataset.id); }
+  else if (a === 'close') cbClose();
+  else if (a === 'view') { CB.view = el.dataset.v; cbRefresh(`[data-cb="view"][data-v="${CB.view}"]`); }
+  else if (a === 'menu') { CB.menu = !CB.menu; cbRefresh('[data-cb="menu"]'); }
+  else if (a === 'dl') { CB.menu = false; toast(`Se descargó libro-de-temas.${el.dataset.v}`); }
+  else if (a === 'save') cbSave();
+  else if (a === 'ta-save') cbTaSave();
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && CB.open) cbClose(); });
+document.addEventListener('input', (ev) => {
+  const t = ev.target; const k = t.dataset && t.dataset.cbin;
+  if (!k) return;
+  const e = cbCurrent(); if (!e) return;
+  if (k === 'topic' || k === 'obs') {
+    CB.form[k] = t.value;
+    document.getElementById(`cb-${k}-count`).textContent = `${t.value.length} / ${k === 'topic' ? 1000 : 500}`;
+    document.getElementById('cb-save').disabled = cbUnchanged(e);
+  } else if (k === 'reason') {
+    CB.form.reason = t.value;
+    if (CB.form.sub) { cbRefresh('#cb-reason'); const r = document.getElementById('cb-reason'); r.setSelectionRange(r.value.length, r.value.length); return; }
+    document.getElementById('cb-reason-count').textContent = `${t.value.length}/500 · mínimo 10`;
+  } else if (k === 'ta-status') { CB.ta.status = t.value; cbRefresh(`#cb-ta-${t.value}`); }
+  else if (k === 'ta-arrival') { CB.ta.arrival = t.value; document.getElementById('cb-ta-save').disabled = !t.value; }
+  else if (k === 'ta-reason') { CB.ta.reason = t.value; document.getElementById('cb-ta-count').textContent = `${t.value.length} / 500`; document.getElementById('cb-ta-save').disabled = !t.value.trim(); }
+});
 function render() {
   document.getElementById('live-pop')?.remove();
   const raw = (location.hash || '#inicio').replace(/^#/, '') || 'inicio';
@@ -1567,6 +1794,7 @@ function render() {
   else if (route === 'crm-presupuesto') page = vBudget();
   else if (route === 'oferta') page = vOffer();
   else if ((m = /^oferta-(.+)$/.exec(route))) page = vOfferDetail(m[1]);
+  else if ((m = /^libro-(.+)$/.exec(route))) page = cbView(m[1]);
   else if (route === 'mesas') page = vMesas(state);
   else if ((m = /^mesa-(\d+)$/.exec(route))) page = vMesa(m[1]);
   else if (route === 'en-riesgo') page = vRisk(state);

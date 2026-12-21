@@ -187,5 +187,19 @@
   "bytes": 178258,
   "nodes1280": 182,
   "off": 8
+ },
+ {
+  "route": "libro-c1a",
+  "file": "libro-c1a.spec.json",
+  "bytes": 204682,
+  "nodes1280": 216,
+  "off": 12
+ },
+ {
+  "route": "oferta-c1",
+  "file": "oferta-c1.spec.json",
+  "bytes": 113708,
+  "nodes1280": 120,
+  "off": 11
  }
 ]

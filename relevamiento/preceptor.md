@@ -27,3 +27,13 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
+
+## Cambios de pantalla E42 (2026-12-21)
+
+Fuente: app #2619, #2620 y #2632. Prototipo: `#libro-c1a` (registro de la asistencia del docente en el Sheet de la clase) y tarjeta «Régimen de asistencia» en solo lectura en `#oferta-c1`.
+
+| # | Pantalla | Hallazgo | Estándar propuesto |
+|---|---|---|---|
+| P14 | Libro de temas | Selector de vista con `ChoiceChip` en lugar de `KpiSegmentedGroup` (ver D8) y título sin la comisión (ver D10) | Ver docente.md |
+| P15 | Inscriptos y asistencia, Cierre de comisión | Botón «Libro de temas» (outline) junto a Cierre y Avisos; el prototipo no tiene esas pantallas | Dibujarlas (ver faltantes-prototipo-preceptor.md) |
+| P16 | Detalle de carrera | Tarjeta «Régimen de asistencia» arriba de los ciclos, solo lectura con «El régimen de asistencia lo define el Director.» | Dibujado en el prototipo |

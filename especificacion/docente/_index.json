@@ -170,8 +170,8 @@
  {
   "route": "comision-dm01",
   "file": "comision-dm01.spec.json",
-  "bytes": 77660,
-  "nodes1280": 74,
+  "bytes": 79985,
+  "nodes1280": 76,
   "off": 4
  },
  {
@@ -271,5 +271,12 @@
   "bytes": 60712,
   "nodes1280": 59,
   "off": 3
+ },
+ {
+  "route": "libro-dm01",
+  "file": "libro-dm01.spec.json",
+  "bytes": 188208,
+  "nodes1280": 195,
+  "off": 11
  }
 ]

@@ -276,8 +276,8 @@
  {
   "route": "oferta-c1",
   "file": "oferta-c1.spec.json",
-  "bytes": 76636,
-  "nodes1280": 85,
+  "bytes": 84438,
+  "nodes1280": 92,
   "off": 6
  },
  {
@@ -314,5 +314,12 @@
   "bytes": 68113,
   "nodes1280": 78,
   "off": 6
+ },
+ {
+  "route": "libro-c1a",
+  "file": "libro-c1a.spec.json",
+  "bytes": 197850,
+  "nodes1280": 206,
+  "off": 10
  }
 ]

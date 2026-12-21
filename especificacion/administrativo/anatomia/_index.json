@@ -814,15 +814,15 @@
  {
   "route": "cierre-3",
   "viewport": 1280,
-  "items": 133,
-  "instances": 388,
+  "items": 134,
+  "instances": 390,
   "noComponent": 11
  },
  {
   "route": "cierre-3",
   "viewport": 390,
-  "items": 102,
-  "instances": 321,
+  "items": 103,
+  "instances": 323,
   "noComponent": 10
  },
  {
@@ -1118,5 +1118,19 @@
   "items": 53,
   "instances": 64,
   "noComponent": 10
+ },
+ {
+  "route": "libro-3",
+  "viewport": 1280,
+  "items": 108,
+  "instances": 187,
+  "noComponent": 8
+ },
+ {
+  "route": "libro-3",
+  "viewport": 390,
+  "items": 94,
+  "instances": 168,
+  "noComponent": 8
  }
 ]
