@@ -388,6 +388,7 @@ Prototipo: `prototipos/director/index.html`. Cada faltante dibujado con su ruta 
 | Backups solo lectura | `#backups` (`-atencion`, `-sin-noticias`, `-sin-configurar`) |
 | Importación inicial con deshacer | `#importacion-inicial`, `#importacion-1-deshacer`, `-facturacion-activa` |
 | Ajustes del instituto (3 campos reales) | `#ajustes-del-instituto` |
+| Configuración de asistencia (tipos de inasistencia y reincorporación, E42-D) | `#configuracion-de-asistencia` |
 
 Quitado por inventado: "Hacer backup ahora" y el estado "en curso", los 5 campos inventados de Ajustes, el alta de ciclo del Director, la configuración de backups.
 
