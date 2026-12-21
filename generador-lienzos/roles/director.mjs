@@ -246,6 +246,8 @@ export const SCREENS = [
   S('ajustes', 'ajustes-del-instituto', 'Ajustes del instituto', 'instituto', 'Los tres campos reales de configuración'),
   S('ajustes-cambio', 'ajustes-del-instituto', 'Ajustes del instituto · Revisar cambios', 'instituto', 'Cambio de un valor: impacto y motivo', { pre: [{ fill: ['#n-ajustes-justify', '7'] }, REVIEW('ajustes')] }),
   S('ajustes-error', 'ajustes-del-instituto', 'Ajustes del instituto · valor fuera de rango', 'instituto', 'Valor inválido en un campo numérico', { pre: [{ fill: ['#n-ajustes-justify', '99'] }] }),
+  S('asistencia-config', 'configuracion-de-asistencia', 'Configuración de asistencia', 'instituto', 'Tipos de inasistencia y reincorporación'),
+  S('asistencia-config-vacio', 'configuracion-de-asistencia-vacio', 'Configuración de asistencia · sin tipos', 'instituto', 'Estado de demo: catálogo vacío'),
   S('whatsapp', 'whatsapp', 'WhatsApp · apagado', 'instituto', 'Canal apagado con pestañas de plantillas e historial'),
   S('whatsapp-activo', 'whatsapp-activo', 'WhatsApp · encendido', 'instituto', 'Canal encendido'),
   S('whatsapp-error', 'whatsapp-error', 'WhatsApp · error', 'instituto', 'Estado de demo: error de conexión'),

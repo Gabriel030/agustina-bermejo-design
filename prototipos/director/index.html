@@ -2988,6 +2988,51 @@ function vSettings(state) {
     + cfgBar(id);
 }
 
+
+const ABS_TYPES = [
+  { id: 1, name: 'Injustificada', weight: 1, active: true },
+  { id: 2, name: 'Tardanza', weight: 0.5, active: true },
+  { id: 3, name: 'Retiro anticipado', weight: 0.5, active: true },
+  { id: 4, name: 'Actividad institucional', weight: 0, active: false }
+];
+const ABS_WEIGHT_LABEL = { 0: 'No cuenta', 0.5: 'Media falta', 1: 'Falta completa' };
+const absWeight = (w) => ABS_WEIGHT_LABEL[w] || `${String(w).replace('.', ',')} de falta`;
+function absCfgInit() {
+  cfgInit('asist', { initial: { reinOn: false, reinMax: 1 },
+    fields: { reinOn: { label: 'Reincorporación de alumnos libres' }, reinMax: { label: 'Reincorporaciones por alumno y ciclo', min: 1, max: 20 } },
+    action: 'Cambio de reincorporación', entity: 'Configuración de asistencia', sensitive: true,
+    impact: (d) => (d.reinOn !== S.cfg.asist.orig.reinOn ? ['Una vez habilitada, la reincorporación no se puede deshabilitar: solo se puede cambiar el tope.'] : []) });
+}
+function vAttendanceConfig(state) {
+  const head = pageHeader({ crumbs: ['Instituto'], title: 'Configuración de asistencia', desc: 'Tipos de inasistencia y reincorporación de alumnos libres.' });
+  const g = stateGate(state, head, 'la configuración de asistencia', 'configuracion-de-asistencia'); if (g) return g;
+  absCfgInit(); const id = 'asist';
+  const rows = E(ABS_TYPES);
+  const only = rows.length === 1 && rows[0].name === 'Injustificada';
+  return head
+    + `<section class="card sectcard"><div class="between"><div><h2>Tipos de inasistencia</h2><div class="muted" style="font-size:13px">Cada tipo define cuánto suma una inasistencia al límite de inasistencias.</div></div></div>`
+    + (only ? notice('info', 'Solo existe «Injustificada»', 'Creá los demás tipos que use el instituto para poder asignarlos a cada inasistencia.', { icon: 'info' }) : '')
+    + dtable({ id: 'abs-types', label: 'Tipos de inasistencia', rows, ph: 'Buscar tipo', search: (r) => r.name, actions: `<button class="btn" data-act="abs-new">${ic('plus')}Nuevo</button>`, emptyHtml: emptyInitial('list', 'Todavía no hay tipos', 'Creá el primero con «Nuevo».'), cols: [
+      { h: 'Nombre', type: 'text', v: (r) => r.name, cell: (r) => `<b>${esc(r.name)}</b>` },
+      { h: 'Ponderación', type: 'category', v: (r) => String(r.weight), label: (k) => absWeight(+k), order: ['1', '0.5', '0'], cell: (r) => absWeight(r.weight) },
+      { h: 'Estado', type: 'category', v: (r) => (r.active ? 'on' : 'off'), label: (k) => (k === 'on' ? 'Activo' : 'Desactivado'), order: ['on', 'off'], cell: (r) => (r.active ? pill('success', 'Activo', 'check') : pill('neutral', 'Desactivado')) },
+      { sr: 'Acciones', type: 'action', cell: (r) => rowActions('at-' + r.id, 'Acciones', [{ act: 'abs-edit', id: r.id, label: 'Editar tipo', aria: `Editar el tipo ${r.name}` }]) }
+    ] })
+    + `</section>`
+    + `<section class="card sectcard"><div class="sgroup"><h2>Reincorporación</h2><div class="muted" style="font-size:13px">Permite que Dirección o Subdirección devuelva a la cursada a un alumno libre por inasistencias.</div>
+      ${swRow({ id, k: 'reinOn', icon: 'refresh', title: 'Habilitar la reincorporación', help: 'Una vez habilitada no se puede deshabilitar: solo se puede cambiar el tope.', disabled: S.cfg[id].orig.reinOn, why: 'Una vez habilitadas, solo se puede cambiar el tope.' })}
+      ${cfgV(id, 'reinOn') ? numRow({ id, k: 'reinMax', icon: 'hash', title: 'Reincorporaciones por alumno y ciclo', help: 'Cantidad máxima de veces que se puede reincorporar al mismo alumno en un ciclo lectivo.', unit: 'reincorporaciones', min: 1, max: 20 }) : notice('warning', 'Reincorporación deshabilitada', 'Mientras esté deshabilitada, nadie puede reincorporar a un alumno libre.', { icon: 'alert' })}</div></section>`
+    + noteBlock('Para asignar un tipo a una inasistencia, abrí el legajo del alumno y elegilo en la columna «Tipo». Para reincorporar, entrá a la lista de la comisión.')
+    + cfgBar(id);
+}
+FORMS.abstype = { title: 'Tipo de inasistencia', wide: false, submit: 'Guardar', desc: 'Lo que cambies rige para las inasistencias nuevas y las que ya tienen este tipo.',
+  fields: () => [{ k: 'n', label: 'Nombre', req: 'Escribí un nombre.', hint: 'Hasta 80 caracteres.' }, { k: 'w', label: 'Cuánto suma al límite', type: 'select', options: [['1', 'Falta completa'], ['0.5', 'Media falta'], ['0', 'No cuenta']] }],
+  done: (F, id) => { const w = +F.w; if (id) { const r = ABS_TYPES.find((x) => x.id === +id); r.name = F.n.trim(); r.weight = w; } else ABS_TYPES.push({ id: ABS_TYPES.length + 1, name: F.n.trim(), weight: w, active: true }); logAudit('Tipo de inasistencia', 'Configuración de asistencia', F.n.trim(), true); return 'Guardaste el tipo.'; } };
+Object.assign(DIRHANDLERS, {
+  'abs-new': () => openForm('abstype', null, '[data-act=abs-new]'),
+  'abs-edit': (el, v, id) => { const r = ABS_TYPES.find((x) => x.id === +id); openForm('abstype', id, `[data-act=abs-edit][data-id="${id}"]`); S.form.n = r.name; S.form.w = String(r.weight); }
+});
+
 const DOC_TYPES = ['Cuotas mensuales', 'Pago anual anticipado', 'Matrícula', 'Derecho de examen', 'Materia recursada', 'Emisión de título', 'Otros cargos administrativos', 'Recargos por mora'];
 const DEBT_SUBJ = [
   { id: 1, name: 'Pedagogía', enroll: { mode: 'own', max: 1 }, exam: { mode: 'general', max: 0 } },
@@ -3565,7 +3610,7 @@ const DIR_ROUTES = {
   'financiero-deudores': (s) => vFinance(s ? 'deudores-' + s : null),
   backups: (s) => (['sin-configurar', 'atencion', 'sin-noticias'].includes(s) ? vBackups(null, s) : vBackups(s, null))
 };
-const DIR_NAV = [['aca', 'Evaluación', ['Reportes', '#reportes']], ['adm', 'CRM', ['Contactos', '#crm-contactos']], ['fac', 'Emisión y balance', ['Años lectivos', '#anios-lectivos']]];
+const DIR_NAV = [['aca', 'Evaluación', ['Reportes', '#reportes']], ['adm', 'CRM', ['Contactos', '#crm-contactos']], ['fac', 'Emisión y balance', ['Años lectivos', '#anios-lectivos']], ['ins', '', ['Configuración de asistencia', '#configuracion-de-asistencia']]];
 
 function handle(el) {
   const a = el.dataset.act;
@@ -3581,7 +3626,7 @@ const ROUTES = {
   facturacion: vBilling, 'recordatorios-de-pago': vReminders, 'bloqueo-por-deuda': vDebt, 'simulador-de-cuota': vSimulator, 'medios-de-pago': vPay,
   precios: vPrices, descuentos: vDiscounts, 'terminos-del-pago-anual': vTerms, 'emision-mensual': vMonthly, 'corridas-de-facturacion': vRuns, financiero: vFinance,
   constancias: vCerts, 'constancias-por-excepcion': vException, egresos: vGrads, 'plantilla-de-certificados': vTemplate, firmantes: vSigners,
-  'ajustes-del-instituto': vSettings, whatsapp: (s) => vWhatsApp(s, false), 'whatsapp-activo': (s) => vWhatsApp(s, true), 'importacion-inicial': vImports, backups: (s) => vBackups(s === 'en-curso' || s === 'sin-configurar' ? null : s, s === 'en-curso' || s === 'sin-configurar' ? s : null),
+  'ajustes-del-instituto': vSettings, 'configuracion-de-asistencia': vAttendanceConfig, whatsapp: (s) => vWhatsApp(s, false), 'whatsapp-activo': (s) => vWhatsApp(s, true), 'importacion-inicial': vImports, backups: (s) => vBackups(s === 'en-curso' || s === 'sin-configurar' ? null : s, s === 'en-curso' || s === 'sin-configurar' ? s : null),
   auditoria: vAudit, 'roles-y-permisos': vPerms, aprobaciones: vApprovals
 };
 Object.assign(ROUTES, DIR_ROUTES);
