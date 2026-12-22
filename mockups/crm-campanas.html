@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campañas del CRM</title>
+<meta name="claude:search" content="Mockup de la pantalla Campañas del CRM de un instituto: lista de campañas, alta y edición en pantalla completa, y detalle con embudo de conversión por canal. Estilo plano, claro y oscuro, responsive. También: promociones de cohorte, difusión a interesados.">
+<style>
+:root {
+  --bg1: oklch(94.8% 0.007 265);
+  --surface: oklch(100% 0 0);
+  --table-head: oklch(95.8% 0.006 258);
+  --border: oklch(83.5% 0.016 265);
+  --ink: oklch(20.6% 0.024 274);
+  --ink-soft: oklch(42.8% 0.034 270);
+  --ink-faint: oklch(49.2% 0.033 270);
+  --accent: oklch(41.8% 0.071 211);
+  --accent-soft: oklch(92.4% 0.028 205);
+  --on-accent: oklch(100% 0 0);
+  --highlight: oklch(58.2% 0.150 40);
+  --highlight-bg: oklch(95.0% 0.018 40);
+  --highlight-ink: oklch(47.4% 0.124 40);
+  --accent-ink: oklch(37.2% 0.062 210);
+  --success: oklch(49.6% 0.108 158);
+  --success-bg: oklch(95.2% 0.022 160);
+  --success-ink: oklch(38.8% 0.08 160);
+  --warning: oklch(50.8% 0.108 65);
+  --warning-bg: oklch(95.8% 0.038 85);
+  --warning-ink: oklch(43.4% 0.096 68);
+  --danger: oklch(52.2% 0.174 30);
+  --danger-bg: oklch(93.9% 0.025 27);
+  --danger-ink: oklch(47.0% 0.158 30);
+  --neutral-bg: oklch(91.8% 0.01 261);
+  --neutral-ink: oklch(41.3% 0.032 271);
+  --dialog-bg: var(--surface);
+  --shimmer-hi: oklch(100% 0 0 / 0.7);
+  --sh-overlay: 0 8px 24px -8px oklch(23% 0.024 274 / 0.18);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 88%, black);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, black);
+  --row-hover: oklch(96.5% 0.006 258);
+  --overlay-bg: oklch(23.3% 0.024 274 / 0.45);
+  --disabled-fg: oklch(57.5% 0.02 270);
+  --disabled-bg: oklch(91.8% 0.01 261);
+  --r-small: 0.375rem;
+  --r-medium: 0.5rem;
+  --r-large: 0.75rem;
+  --r-dialog: 1rem;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-page-title: 24px;
+  --dur-fast: 120ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) { :root { --fs-page-title: 28px; } }
+:root[data-theme='dark'] {
+  --bg1: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(75.8% 0.094 204);
+  --accent-soft: oklch(28.5% 0.038 204);
+  --on-accent: oklch(19.2% 0.015 272);
+  --highlight: oklch(75.5% 0.122 44);
+  --highlight-bg: oklch(30.0% 0.040 44);
+  --highlight-ink: var(--highlight);
+  --accent-ink: oklch(82.9% 0.076 203);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 90%, white);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --disabled-fg: oklch(66% 0.025 272);
+  --disabled-bg: oklch(28.6% 0.023 271);
+}
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg1); color: var(--ink); font-family: system-ui, sans-serif; font-size: var(--fs-14); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p { margin: 0; }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* barra del mockup (no es parte de la app) */
+.mock { background: var(--ink); color: var(--bg1); padding: 8px 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: var(--fs-12); }
+.mock strong { font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.mock label { display: inline-flex; align-items: center; gap: 6px; }
+.mock select { background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--r-small); padding: 3px 6px; font-size: var(--fs-12); }
+
+/* barra superior de la app */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 24px; }
+.logo { width: 32px; height: 32px; border-radius: var(--r-medium); background: var(--accent); color: var(--on-accent); font-family: system-ui, sans-serif; font-weight: 700; font-size: 13px; display: grid; place-items: center; flex: none; }
+.topnav { display: flex; gap: 4px; flex: 1; }
+.topnav a { padding: 8px 12px; border-radius: var(--r-medium); color: var(--ink-soft); text-decoration: none; font-weight: 600; font-size: var(--fs-14); }
+.topnav a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); }
+.top-right { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+.icon-btn { width: 40px; height: 40px; border: 0; background: transparent; border-radius: var(--r-medium); display: grid; place-items: center; color: var(--ink-soft); position: relative; }
+.icon-btn:hover { background: var(--row-hover); }
+.avatar { width: 32px; height: 32px; border-radius: 999px; background: var(--neutral-bg); color: var(--neutral-ink); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
+.burger { display: none; }
+.dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 99px; background: var(--highlight); }
+@media (max-width: 767px) {
+  .topnav { display: none; }
+  .burger { display: grid; }
+  .topbar { gap: 4px; padding: 0 8px; }
+  .icon-btn { width: 44px; height: 44px; }
+}
+
+/* página */
+.page { max-width: 1200px; margin: 0 auto; padding: 24px 16px 96px; display: flex; flex-direction: column; gap: 16px; }
+@media (min-width: 768px) { .page { padding: 24px 32px 96px; } }
+.crumbs { display: flex; align-items: center; gap: 6px; font-size: var(--fs-13); color: var(--ink-soft); flex-wrap: wrap; }
+.crumbs a { color: var(--ink-soft); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); text-decoration: underline; }
+.crumbs .cur { color: var(--ink); font-weight: 600; }
+.head { display: flex; gap: 12px 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 320px; }
+.title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h1 { font-family: system-ui, sans-serif; font-size: var(--fs-page-title); line-height: 1.15; font-weight: 700; }
+.sub { color: var(--ink-soft); font-size: var(--fs-14); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+@media (max-width: 767px) { .actions.head-actions { width: 100%; } }
+h2 { font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700; }
+
+/* botones */
+.btn { height: 40px; padding: 0 16px; border-radius: var(--r-medium); border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-weight: 700; font-size: var(--fs-14); display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; text-decoration: none; transition: background var(--dur-fast) var(--ease-out); }
+.btn:hover { background: var(--row-hover); }
+.btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--btn-primary-border); }
+.btn.primary:hover { background: var(--btn-primary-bg-hover); }
+.btn.danger { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+:root[data-theme='dark'] .btn.danger { color: var(--bg1); }
+.btn.sm { height: 32px; padding: 0 12px; font-size: var(--fs-13); }
+.btn:disabled { background: var(--disabled-bg); color: var(--disabled-fg); border-color: var(--border); cursor: not-allowed; }
+@media (max-width: 767px) { .btn { height: 44px; } .btn.sm { height: 44px; } }
+
+/* piezas */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-large); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 768px) { .card { padding: 20px; } }
+.pill { display: inline-flex; align-items: center; gap: 6px; width: fit-content; border-radius: 999px; padding: 4px 12px; font-size: var(--fs-12); font-weight: 700; white-space: nowrap; }
+.pill .mark { width: 8px; height: 8px; border-radius: 99px; }
+.tone-neutral { background: var(--neutral-bg); color: var(--neutral-ink); } .tone-neutral .mark { background: var(--ink-faint); }
+.tone-accent { background: var(--accent-soft); color: var(--accent-ink); } .tone-accent .mark { background: var(--accent); }
+.tone-success { background: var(--success-bg); color: var(--success-ink); } .tone-success .mark { background: var(--success); }
+.tone-warning { background: var(--warning-bg); color: var(--warning-ink); } .tone-warning .mark { background: var(--warning); }
+.tone-danger { background: var(--danger-bg); color: var(--danger-ink); } .tone-danger .mark { background: var(--danger); }
+.notice { display: flex; gap: 10px; align-items: flex-start; border-radius: var(--r-medium); padding: 12px 14px; font-size: var(--fs-13); border: 1px solid var(--border); }
+.notice svg { margin-top: 2px; }
+.notice.accent { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; }
+.notice.warning { background: var(--warning-bg); color: var(--warning-ink); border-color: transparent; }
+.notice.neutral { background: var(--neutral-bg); color: var(--neutral-ink); border-color: transparent; }
+.notice.danger { background: var(--danger-bg); color: var(--danger-ink); border-color: transparent; }
+.infotip { width: 20px; height: 20px; border: 0; background: transparent; color: var(--ink-faint); display: inline-grid; place-items: center; border-radius: 99px; padding: 0; position: relative; }
+.infotip:hover { color: var(--accent); }
+.infotip .pop { display: none; position: absolute; top: 26px; left: -8px; width: 280px; z-index: 30; text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-medium); box-shadow: var(--sh-overlay); padding: 12px; font-size: var(--fs-13); font-weight: 500; color: var(--ink); cursor: default; }
+.infotip[aria-expanded="true"] .pop { display: block; }
+@media (max-width: 767px) { .infotip { width: 44px; height: 44px; margin: -12px 0; } .infotip .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; } }
+
+/* tarjetas de resumen */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-large); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 767px) { .stat { padding: 12px; } }
+.stat .lbl { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-weight: 700; font-size: var(--fs-13); }
+.stat .val { font-family: system-ui, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2; }
+.stat .hint { color: var(--ink-faint); font-size: var(--fs-12); }
+
+/* segmentado relleno */
+.seg { display: inline-flex; background: var(--neutral-bg); border-radius: var(--r-medium); padding: 4px; gap: 2px; }
+.seg button { border: 0; background: transparent; border-radius: var(--r-small); height: 32px; padding: 0 12px; font-weight: 700; font-size: var(--fs-13); color: var(--ink-soft); display: inline-flex; align-items: center; gap: 8px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.seg .cnt { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--surface); color: var(--ink-soft); font-size: var(--fs-12); display: inline-grid; place-items: center; }
+.seg button[aria-pressed="true"] .cnt { background: var(--on-accent); color: var(--accent); }
+@media (max-width: 767px) { .seg { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } .seg.three { grid-template-columns: repeat(3, 1fr); } .seg button { height: 44px; justify-content: center; padding: 0 8px; } }
+
+/* pestañas de línea */
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tabs button { border: 0; background: transparent; padding: 10px 2px; font-weight: 700; color: var(--ink-soft); border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tabs .cnt { font-size: var(--fs-12); background: var(--neutral-bg); color: var(--neutral-ink); border-radius: 99px; padding: 0 8px; }
+@media (max-width: 767px) { .tabs button { min-height: 44px; } }
+
+/* barra de herramientas y tabla */
+.toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.toolbar-left { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; flex: 1; }
+.search { position: relative; width: min(100%, 340px); }
+.search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-faint); }
+.search input { width: 100%; height: 40px; border: 1px solid var(--border); border-radius: var(--r-medium); background: var(--surface); padding: 0 12px 0 36px; }
+.search input::placeholder { color: var(--ink-faint); }
+@media (max-width: 767px) { .search { width: 100%; } .search input { height: 44px; } }
+.filter-summary { display: flex; gap: 8px; align-items: center; font-size: var(--fs-13); color: var(--ink-soft); }
+.link { border: 0; background: none; color: var(--accent); font-weight: 700; padding: 0; text-decoration: underline; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tbl-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-large); padding: 0 16px; }
+.tbl-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+th { text-align: left; font-size: var(--fs-12); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); font-weight: 800; padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; position: relative; }
+th.r, td.r { text-align: right; }
+th .th-in { display: inline-flex; align-items: center; gap: 2px; }
+th.r .th-in { flex-direction: row-reverse; }
+th button { border: 0; background: transparent; padding: 4px; border-radius: var(--r-small); color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit; display: inline-flex; align-items: center; gap: 4px; }
+th button:hover { background: var(--row-hover); }
+th button.on { color: var(--accent); }
+td { padding: 0 8px; height: 56px; border-bottom: 1px solid var(--border); font-size: var(--fs-13); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr.click { cursor: pointer; }
+tbody tr.click:hover td { background: var(--row-hover); }
+td .main { font-weight: 700; font-size: var(--fs-14); color: var(--ink); }
+td .aux { color: var(--ink-faint); font-size: var(--fs-12); }
+td .stack { display: flex; flex-direction: column; gap: 2px; }
+td.chev { width: 32px; color: var(--ink-faint); text-align: right; }
+.row-link { all: unset; cursor: pointer; display: block; }
+.row-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.conv { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; }
+.conv .bar { width: 48px; height: 6px; border-radius: 99px; background: var(--neutral-bg); overflow: hidden; }
+.conv .bar i { display: block; height: 100%; background: var(--accent); }
+.tbl-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--border); color: var(--ink-soft); font-size: var(--fs-13); }
+.pager { display: flex; align-items: center; gap: 12px; }
+.pop-col { position: absolute; top: 100%; left: 0; z-index: 25; width: 240px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-medium); box-shadow: var(--sh-overlay); padding: 8px; text-transform: none; letter-spacing: 0; font-size: var(--fs-13); color: var(--ink); font-weight: 600; }
+th.r .pop-col { left: auto; right: 0; }
+.chk { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--r-small); cursor: pointer; min-height: 36px; }
+.chk:hover { background: var(--row-hover); }
+.chk input { width: 16px; height: 16px; accent-color: var(--accent); }
+.chk .n { margin-left: auto; color: var(--ink-faint); font-size: var(--fs-12); }
+.pop-col .foot { display: flex; justify-content: space-between; padding: 6px 8px 2px; border-top: 1px solid var(--border); margin-top: 4px; }
+
+/* lista móvil */
+.mlist { display: none; }
+@media (max-width: 767px) {
+  .tbl-scroll.desk { display: none; }
+  .mlist { display: block; }
+  .tbl-box { padding: 0 12px; }
+}
+.mrow { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--border); cursor: pointer; min-height: 44px; }
+.mrow:last-child { border-bottom: 0; }
+.mrow-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.mrow-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.mrow-stats { display: flex; gap: 12px; flex-wrap: wrap; font-size: var(--fs-12); color: var(--ink-soft); }
+.mrow-stats b { color: var(--ink); }
+.only-mobile { display: none; }
+@media (max-width: 767px) { .only-mobile { display: inline-flex; } .only-desk { display: none !important; } }
+
+/* estados */
+.state-box { padding: 48px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.state-icon { width: 48px; height: 48px; border-radius: var(--r-large); background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+.state-icon.danger { background: var(--danger-bg); color: var(--danger-ink); }
+.state-icon svg { width: 24px; height: 24px; }
+.state-box h3 { font-family: system-ui, sans-serif; font-size: var(--fs-16); font-weight: 700; }
+.state-box p { color: var(--ink-soft); max-width: 420px; }
+.state-box .btn { margin-top: 8px; }
+.skel { display: block; height: 14px; border-radius: var(--r-small); background: var(--neutral-bg); animation: pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+@keyframes pulse { 50% { opacity: .45; } }
+
+/* formulario */
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+@media (min-width: 1024px) { .form-grid { grid-template-columns: minmax(0, 1fr) 340px; } .aside { position: sticky; top: 16px; } }
+.stack-col { display: flex; flex-direction: column; gap: 16px; }
+.card h2 { display: flex; align-items: center; gap: 8px; }
+.card .desc { color: var(--ink-soft); font-size: var(--fs-13); margin-top: -6px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label, .field .lab { font-weight: 700; font-size: var(--fs-13); display: flex; align-items: center; gap: 6px; }
+.field .req { color: var(--danger); }
+.input, .select { height: 40px; border: 1px solid var(--border); border-radius: var(--r-medium); background: var(--surface); padding: 0 12px; width: 100%; min-width: 0; }
+.select { appearance: none; background-image: none; padding-right: 36px; }
+.sel-wrap { position: relative; }
+.sel-wrap svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--ink-faint); }
+.input:disabled, .select:disabled { background: var(--disabled-bg); color: var(--disabled-fg); cursor: not-allowed; }
+.input.err, .select.err { border-color: var(--danger); }
+.err-msg { color: var(--danger-ink); font-size: var(--fs-12); font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.help { color: var(--ink-faint); font-size: var(--fs-12); }
+@media (max-width: 767px) { .input, .select { height: 44px; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+.date { position: relative; }
+.date .input { padding-right: 44px; }
+.cal-btn { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; border-radius: var(--r-small); color: var(--ink-faint); display: grid; place-items: center; }
+.cal-btn:hover:not(:disabled) { background: var(--row-hover); color: var(--accent); }
+.cal-btn:disabled { color: var(--disabled-fg); cursor: not-allowed; }
+.calpop { position: absolute; top: calc(100% + 4px); left: 0; z-index: 40; width: min(300px, calc(100vw - 32px)); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-medium); box-shadow: var(--sh-overlay); padding: 12px; }
+.calpop.r { left: auto; right: 0; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cal-label { font-weight: 700; text-transform: capitalize; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-dow { color: var(--ink-faint); font-size: var(--fs-12); font-weight: 800; padding: 4px 0; }
+.cal-day { height: 36px; border: 0; background: transparent; border-radius: var(--r-small); font-variant-numeric: tabular-nums; }
+.cal-day:hover:not(:disabled) { background: var(--row-hover); }
+.cal-day.sel { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.cal-day:disabled { color: var(--disabled-fg); cursor: not-allowed; }
+.icon-btn.sm { width: 32px; height: 32px; }
+.tipwrap { position: relative; display: inline-flex; }
+.tiptext { display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: max-content; max-width: 260px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-medium); box-shadow: var(--sh-overlay); padding: 8px 12px; font-size: var(--fs-13); font-weight: 600; }
+.tipwrap:hover .tiptext, .tipwrap:focus-within .tiptext { display: block; }
+.btn.locked, .btn.locked:hover { background: var(--disabled-bg); color: var(--disabled-fg); border-color: var(--border); cursor: not-allowed; }
+.radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (max-width: 560px) { .radio-row { grid-template-columns: 1fr; } }
+.opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--r-medium); padding: 12px; cursor: pointer; background: var(--surface); }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); }
+.opt .t { font-weight: 700; font-size: var(--fs-14); }
+.opt .d { color: var(--ink-soft); font-size: var(--fs-12); }
+.opt .extra { margin-top: 8px; }
+.readonly { background: var(--table-head); border: 1px solid var(--border); border-radius: var(--r-medium); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.readonly .ro-head { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: var(--fs-12); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+@media (max-width: 560px) { .kv { grid-template-columns: 1fr; } }
+.kv dt { color: var(--ink-faint); font-size: var(--fs-12); }
+.kv dd { margin: 0; font-weight: 700; font-size: var(--fs-14); }
+.kv .big { font-family: system-ui, sans-serif; font-size: 20px; }
+.actionbar { position: sticky; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--border); padding: 12px 16px; display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 0 -16px; }
+@media (min-width: 768px) { .actionbar { margin: 0 -32px; padding: 12px 32px; } }
+.actionbar .grp { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 767px) { .actionbar .grp { width: 100%; } .actionbar .grp .btn { flex: 1; } }
+
+/* embudo */
+.funnel { display: flex; flex-direction: column; gap: 10px; }
+.f-row { display: grid; grid-template-columns: 170px 1fr 150px; gap: 12px; align-items: center; }
+@media (max-width: 767px) { .f-row { grid-template-columns: 1fr; gap: 4px; } }
+.f-lbl { font-weight: 700; }
+.f-track { height: 28px; background: var(--neutral-bg); border-radius: var(--r-small); overflow: hidden; }
+.f-bar { height: 100%; display: flex; align-items: center; padding: 0 10px; color: var(--on-accent); font-weight: 800; font-size: var(--fs-13); background: var(--accent); min-width: 56px; }
+.f-bar.last { background: var(--success); }
+:root[data-theme='dark'] .f-bar.last { color: var(--bg1); }
+.f-meta { color: var(--ink-soft); font-size: var(--fs-12); }
+.funnel-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px; color: var(--ink-soft); font-size: var(--fs-13); }
+.funnel-foot b { font-family: system-ui, sans-serif; font-size: 20px; color: var(--accent-ink); }
+.notes { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--r-large); padding: 16px; color: var(--ink-soft); font-size: var(--fs-13); }
+.notes h2 { color: var(--ink); margin-bottom: 8px; }
+.notes dl { display: grid; grid-template-columns: 200px 1fr; gap: 6px 16px; margin: 0; }
+.notes dt { font-weight: 800; color: var(--ink); }
+.notes dd { margin: 0; }
+@media (max-width: 767px) { .notes dl { grid-template-columns: 1fr; gap: 0; } .notes dd { margin-bottom: 8px; } }
+.legend { color: var(--ink-faint); font-size: var(--fs-12); }
+
+/* diálogos */
+.overlay { position: fixed; inset: 0; background: var(--overlay-bg); display: grid; place-items: center; padding: 16px; z-index: 100; }
+.dialog { background: var(--dialog-bg); border: 1px solid var(--border); border-radius: var(--r-dialog); box-shadow: var(--sh-dialog); width: 100%; max-width: 460px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.dialog h2 { font-size: var(--fs-20); }
+.dialog p { color: var(--ink-soft); }
+.dialog ul { margin: 0; padding-left: 18px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 4px; }
+.dialog .foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+@media (max-width: 767px) { .dialog .foot .btn { flex: 1; } }
+.sheet { align-self: end; max-width: none; border-radius: var(--r-dialog) var(--r-dialog) 0 0; }
+.overlay.bottom { align-items: end; padding: 0; }
+.overlay.bottom .dialog { max-width: none; border-radius: var(--r-dialog) var(--r-dialog) 0 0; max-height: 85vh; overflow: auto; }
+.toast { position: fixed; right: 16px; bottom: 16px; z-index: 120; background: var(--surface); border: 1px solid var(--success); color: var(--ink); border-radius: var(--r-medium); padding: 12px 16px; display: flex; gap: 10px; align-items: center; box-shadow: var(--sh-overlay); font-weight: 600; max-width: calc(100vw - 32px); }
+.toast svg { color: var(--success); }
+.chan { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); border-radius: 99px; padding: 4px 10px; font-size: var(--fs-12); font-weight: 700; color: var(--ink-soft); background: var(--surface); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="mock" id="mockbar">
+  <strong>Mockup</strong>
+  <label>Pantalla
+    <select id="m-view">
+      <option value="list">1 · Lista</option>
+      <option value="new">2 · Alta</option>
+      <option value="edit">2 · Edición (vigente)</option>
+      <option value="detail">3 · Detalle (vigente)</option>
+      <option value="detail-draft">3 · Detalle (borrador)</option>
+      <option value="detail-done">3 · Detalle (finalizada)</option>
+    </select>
+  </label>
+  <label>Datos
+    <select id="m-data">
+      <option value="ok">Normal</option>
+      <option value="loading">Cargando</option>
+      <option value="empty">Vacío</option>
+      <option value="error">Error</option>
+    </select>
+  </label>
+  <label>Formulario
+    <select id="m-form">
+      <option value="full">Completo</option>
+      <option value="blank">Vacío</option>
+      <option value="errors">Con errores</option>
+    </select>
+  </label>
+  <label>Rol
+    <select id="m-role"><option value="manage">Director (gestiona)</option><option value="read">Administrativo (solo lectura)</option><option value="none">Sin permiso</option></select>
+  </label>
+  <label>Servidor al activar
+    <select id="m-server"><option value="ok">Responde bien</option><option value="window">Fuera de la ventana</option><option value="unavailable">Definición no disponible</option></select>
+  </label>
+  <label>Tema
+    <select id="m-theme"><option value="light">Claro</option><option value="dark">Oscuro</option></select>
+  </label>
+</div>
+<header class="topbar">
+  <button class="icon-btn burger" aria-label="Abrir menú"><svg class="i"><use/></svg></button>
+  <div class="logo" aria-hidden="true">AB</div>
+  <nav class="topnav" aria-label="Principal">
+    <a href="#lista">Inicio</a><a href="#lista">Personas</a><a href="#lista" aria-current="page">Admisión</a><a href="#lista">Académico</a><a href="#lista">Facturación</a>
+  </nav>
+  <div class="top-right">
+    <button class="icon-btn" id="theme-btn" aria-label="Cambiar tema"></button>
+    <button class="icon-btn" aria-label="Notificaciones: 3 sin leer"><span data-ic="bell"></span><span class="dot"></span></button>
+    <div class="avatar" aria-label="Valeria Sosa">VS</div>
+  </div>
+</header>
+<main class="page" id="app"></main>
+<div id="layer"></div>
+
+<script>
+const IC = {
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  right:'<path d="m9 18 6-6-6-6"/>', down:'<path d="m6 9 6 6 6-6"/>',
+  updown:'<path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/>',
+  up:'<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>', dn:'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
+  filter:'<path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  cal:'<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  menu:'<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', check:'<path d="M20 6 9 17l-5-5"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  retry:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  pencil:'<path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/>',
+  play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>',
+  ext:'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  mail:'<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+  book:'<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  sliders:'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'
+};
+const ic = (n, cls='') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+const TYPES = { COHORT_PROMOTION: 'Promoción de cohorte', COHORT_ENTRY: 'Ingreso de cohorte' };
+const DEFS = [
+  { id:'d1', name:'Promoción de cohorte 2027 · 15 % en cuotas', type:'COHORT_PROMOTION', kind:'Porcentaje', value:'15 %', applies:'Cuotas 1 a 6 de la carrera', validity:'Del 01/11/2026 al 31/03/2027', since:'2026-11-01', until:'2027-03-31', cohorts:['Marzo 2027','Agosto 2027'], stack:'No se acumula con becas' },
+  { id:'d2', name:'Promoción de cohorte · 10 % en cuotas', type:'COHORT_PROMOTION', kind:'Porcentaje', value:'10 %', applies:'Cuotas 1 a 3 de la carrera', validity:'Del 01/06/2026 al 31/03/2027', since:'2026-06-01', until:'2027-03-31', stack:'Se acumula con becas hasta el 25 %' },
+  { id:'d3', name:'Ingreso de cohorte 2027 · matrícula bonificada', type:'COHORT_ENTRY', kind:'Monto fijo', value:'$ 45.000', applies:'Matrícula de ingreso', validity:'Del 01/11/2026 al 31/03/2027', since:'2026-11-01', until:'2027-03-31', careers:['Tecnicatura en Seguridad e Higiene','Tecnicatura en Análisis de Sistemas'], stack:'No se acumula con otros descuentos' },
+  { id:'d4', name:'Ingreso de cohorte 2027 · 20 % en primera cuota', type:'COHORT_ENTRY', kind:'Porcentaje', value:'20 %', applies:'Primera cuota', validity:'Del 04/01/2027 al 31/03/2027', since:'2027-01-04', until:'2027-03-31', careers:['Tecnicatura en Diseño Gráfico','Tecnicatura en Administración'], cohorts:['Marzo 2027','Agosto 2027'], stack:'No se acumula con becas' }
+];
+const defOf = id => DEFS.find(d => d.id === id);
+const CAREERS = ['Tecnicatura Superior en Enfermería','Tecnicatura en Seguridad e Higiene','Tecnicatura en Diseño Gráfico','Tecnicatura en Administración','Profesorado de Educación Inicial','Tecnicatura en Análisis de Sistemas','Tecnicatura en Gestión Pública'];
+const COHORTS = ['Marzo 2027','Agosto 2027','Marzo 2026','Agosto 2026'];
+const CHANNELS = {
+  ficha: { label:'Ficha del interesado', icon:'user', text:'Muestra la campaña en la ficha, junto a la carrera de interés.' },
+  oferta: { label:'Oferta académica', icon:'book', text:'Muestra el aviso en la carrera dentro de la oferta académica.' },
+  comunicacion: { label:'Comunicación', icon:'mail', text:'Incluye la campaña en los mensajes de seguimiento a interesados.' }
+};
+const CAMPAIGNS = [
+  { id:'c1', name:'Matrícula bonificada Marzo 2027', def:'d3', career:CAREERS[1], cohort:'Marzo 2027', from:'2026-11-01', to:'2027-02-28', status:'vigente', reached:412, active:311, applied:128, enrolled:58, channels:['ficha','oferta','comunicacion'] },
+  { id:'c2', name:'Promo Enfermería Marzo 2027', def:'d1', career:CAREERS[0], cohort:'Marzo 2027', from:'2026-11-15', to:'2027-03-15', status:'vigente', reached:538, active:402, applied:156, enrolled:71, channels:['ficha','oferta','comunicacion'] },
+  { id:'c3', name:'Ingreso anticipado Diseño Gráfico', def:'d4', career:CAREERS[2], cohort:null, from:'2027-01-04', to:'2027-02-28', status:'borrador', reached:0, active:0, applied:0, enrolled:0, channels:['ficha','comunicacion'] },
+  { id:'c4', name:'Promoción de invierno 2026', def:'d2', career:CAREERS[3], cohort:'Agosto 2026', from:'2026-06-01', to:'2026-08-31', status:'finalizada', reached:296, active:221, applied:103, enrolled:47, channels:['ficha','oferta'] },
+  { id:'c5', name:'Ingreso Marzo 2026 Seguridad e Higiene', def:'d3', career:CAREERS[1], cohort:'Marzo 2026', from:'2025-11-03', to:'2026-03-13', status:'finalizada', reached:351, active:263, applied:86, enrolled:39, channels:['ficha','oferta','comunicacion'] },
+  { id:'c6', name:'Promo Profesorado Educación Inicial', def:'d1', career:CAREERS[4], cohort:null, from:'2026-12-01', to:'2027-03-31', status:'vigente', reached:187, active:140, applied:42, enrolled:19, channels:['ficha','oferta'] },
+  { id:'c7', name:'Ingreso Análisis de Sistemas 2027', def:'d3', career:CAREERS[5], cohort:'Marzo 2027', from:'2027-01-10', to:'2027-03-10', status:'borrador', reached:0, active:0, applied:0, enrolled:0, channels:['oferta','comunicacion'] },
+  { id:'c8', name:'Promoción Gestión Pública 2027', def:'d2', career:CAREERS[6], cohort:null, from:'2026-12-10', to:'2027-03-31', status:'vigente', reached:129, active:97, applied:21, enrolled:9, channels:['ficha','oferta','comunicacion'] }
+];
+const STATUS = { borrador:['Borrador','neutral'], vigente:['Vigente','success'], finalizada:['Finalizada','accent'] };
+const LEADS = [
+  ['Lucía Fernández','lucia.fernandez@gmail.com','comunicacion',false,'12/12/2026'],
+  ['Matías Giménez','matias.gimenez92@hotmail.com','ficha',true,'03/12/2026'],
+  ['Camila Rodríguez','camirodriguez@gmail.com','oferta',false,'18/12/2026'],
+  ['Juan Cruz Paredes','jc.paredes@outlook.com','comunicacion',true,'28/11/2026'],
+  ['Agustina Benítez','agus.benitez@gmail.com','ficha',false,'15/12/2026'],
+  ['Nicolás Acosta','nacosta@yahoo.com.ar','oferta',false,'20/11/2026'],
+  ['Florencia Domínguez','flor.dominguez@gmail.com','comunicacion',false,'09/12/2026'],
+  ['Sebastián Molina','smolina@gmail.com','ficha',false,'19/12/2026'],
+  ['Rocío Villalba','rocio.villalba@gmail.com','comunicacion',true,'01/12/2026'],
+  ['Franco Medina','franco.medina@gmail.com','oferta',false,'17/12/2026']
+];
+
+const fmtDate = iso => iso.split('-').reverse().join('/');
+const pct = (a, b) => b ? (a / b * 100).toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' %' : '—';
+const pctNum = c => c.reached ? c.enrolled / c.reached * 100 : -1;
+const nf = n => n.toLocaleString('es-AR');
+const esc = s => String(s).replace(/[&<>"]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[m]));
+const scopeOf = c => c.cohort ? `${c.career}` : c.career;
+const pill = (tone, text, dot) => `<span class="pill tone-${tone}">${dot ? '<span class="mark"></span>' : ''}${esc(text)}</span>`;
+const typePill = d => pill(d.type === 'COHORT_PROMOTION' ? 'accent' : 'neutral', TYPES[d.type], false);
+const statusPill = s => pill(STATUS[s][1], STATUS[s][0], true);
+const infotip = (label, text) => `<button class="infotip" data-act="tip" aria-label="${esc(label)}" aria-expanded="false">${ic('info')}<span class="pop" role="note">${text}</span></button>`;
+
+const S = {
+  view:'list', data:'ok', formMode:'full', theme:'light',
+  seg:'all', q:'', sort:{ col:'from', dir:'desc' }, filters:{ status:[], type:[], career:[] }, pop:null, page:1,
+  detailId:'c2', tab:'resumen', stage:'todos', lq:'',
+  role:'manage', server:'ok', serverError:null, cal:null, funnelTable:false, form:null, showErrors:false, sheet:false, dialog:null, toast:null
+};
+const COLS = {
+  name:c => c.name.toLowerCase(), type:c => TYPES[defOf(c.def).type], career:c => c.career, from:c => c.from,
+  status:c => ({ vigente:0, borrador:1, finalizada:2 }[c.status]), reached:c => c.reached, enrolled:c => c.enrolled, conv:c => pctNum(c)
+};
+
+function visible() {
+  const q = S.q.trim().toLowerCase();
+  let rows = CAMPAIGNS.filter(c => (S.seg === 'all' || c.status === S.seg)
+    && (!q || (c.name + ' ' + c.career + ' ' + (c.cohort || '')).toLowerCase().includes(q))
+    && (!S.filters.status.length || S.filters.status.includes(c.status))
+    && (!S.filters.type.length || S.filters.type.includes(defOf(c.def).type))
+    && (!S.filters.career.length || S.filters.career.includes(c.career)));
+  const f = COLS[S.sort.col], k = S.sort.dir === 'asc' ? 1 : -1;
+  return rows.sort((a, b) => (f(a) > f(b) ? 1 : f(a) < f(b) ? -1 : 0) * k);
+}
+const countBy = st => CAMPAIGNS.filter(c => st === 'all' || c.status === st).length;
+const activeFilters = () => S.filters.status.length + S.filters.type.length + S.filters.career.length;
+
+function crumbs(items) {
+  return `<nav class="crumbs" aria-label="Migas">${items.map((it, i) => i === items.length - 1 ? `<span class="cur" aria-current="page">${esc(it[0])}</span>` : `<a href="${it[1]}">${esc(it[0])}</a>${ic('right')}`).join('')}</nav>`;
+}
+
+/* ---------- 1. LISTA ---------- */
+function colHead(id, label, o = {}) {
+  const on = S.sort.col === id, arrow = on ? (S.sort.dir === 'asc' ? 'up' : 'dn') : 'updown';
+  const filt = o.filter ? `<button data-act="pop" data-col="${o.filter}" class="${S.filters[o.filter].length ? 'on' : ''}" aria-label="Filtrar por ${esc(label.toLowerCase())}" aria-haspopup="true">${ic('filter')}</button>` : '';
+  return `<th class="${o.r ? 'r' : ''}" aria-sort="${on ? (S.sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}"><span class="th-in"><button data-act="sort" data-col="${id}" class="${on ? 'on' : ''}">${esc(label)}${ic(arrow)}</button>${filt}</span>${S.pop === o.filter && o.filter ? popover(o.filter) : ''}</th>`;
+}
+function popover(col) {
+  const opts = col === 'status' ? Object.keys(STATUS).map(k => [k, STATUS[k][0]])
+    : col === 'type' ? Object.keys(TYPES).map(k => [k, TYPES[k]]) : CAREERS.map(k => [k, k]);
+  const count = v => CAMPAIGNS.filter(c => col === 'status' ? c.status === v : col === 'type' ? defOf(c.def).type === v : c.career === v).length;
+  return `<div class="pop-col" role="group" aria-label="Filtro">${opts.map(([v, l]) => `<label class="chk"><input type="checkbox" data-act="filter" data-col="${col}" data-val="${esc(v)}" ${S.filters[col].includes(v) ? 'checked' : ''}><span>${esc(l)}</span><span class="n">${count(v)}</span></label>`).join('')}<div class="foot"><button class="link" data-act="clear-col" data-col="${col}">Limpiar</button><button class="link" data-act="pop-close">Listo</button></div></div>`;
+}
+function skeletonRows(n, cols) {
+  return Array.from({ length: n }, () => `<tr>${Array.from({ length: cols }, (_, i) => `<td><span class="skel" style="width:${i === 0 ? 70 : 40 + (i * 7) % 40}%"></span></td>`).join('')}</tr>`).join('');
+}
+function newBtn() {
+  if (S.role === 'manage') return `<button class="btn primary" data-act="go" data-to="new">${ic('plus')}Nueva campaña</button>`;
+  return `<span class="tipwrap"><button class="btn locked" aria-disabled="true" aria-describedby="new-locked" data-act="noop">${ic('lock')}Nueva campaña</button><span class="tiptext" role="tooltip" id="new-locked">Las campañas las gestiona Dirección.</span></span>`;
+}
+function viewNoAccess(manage) {
+  return `${crumbs([['CRM', '#lista'], ['Campañas']])}<div class="head"><div class="head-text"><h1>Campañas</h1></div></div><div class="card"><div class="state-box"><div class="state-icon">${ic('lock')}</div><h3>${manage ? 'No podés gestionar campañas' : 'No tenés acceso a las campañas'}</h3><p>${manage ? 'Tu rol puede ver las campañas pero no gestionarlas. Pedile a Dirección que cree o edite la campaña.' : 'Tu rol no tiene permiso para ver las campañas del CRM. Pedile acceso a Dirección.'}</p>${manage ? `<button class="btn" data-act="go" data-to="list">Volver a campañas</button>` : ''}</div></div>`;
+}
+function listBody() {
+  if (S.data === 'error') return `<div class="tbl-box"><div class="state-box"><div class="state-icon danger">${ic('alert')}</div><h3>No pudimos cargar las campañas</h3><p>Hubo un problema de conexión con el servidor. Probá de nuevo en unos segundos.</p><button class="btn" data-act="retry">${ic('retry')}Reintentar</button></div></div>`;
+  if (S.data === 'empty') return `<div class="tbl-box"><div class="state-box"><div class="state-icon">${ic('mega')}</div><h3>Todavía no hay campañas</h3><p>${S.role === 'manage' ? 'Una campaña difunde a los interesados una promoción de facturación y mide cuántos se inscriben. Creá la primera.' : 'Cuando Dirección cree campañas van a aparecer acá.'}</p>${S.role === 'manage' ? `<button class="btn primary" data-act="go" data-to="new">${ic('plus')}Nueva campaña</button>` : ''}</div></div>`;
+  const rows = S.data === 'loading' ? null : visible();
+  if (rows && !rows.length) return `<div class="tbl-box"><div class="state-box"><div class="state-icon">${ic('search')}</div><h3>Ninguna campaña coincide</h3><p>Probá con otra búsqueda o con otros filtros.</p><button class="btn" data-act="clear-all">Limpiar todos los filtros</button></div></div>`;
+  const head = `<thead><tr>${colHead('name', 'Campaña')}${colHead('type', 'Definición de facturación', { filter:'type' })}${colHead('career', 'Carrera / cohorte', { filter:'career' })}${colHead('from', 'Vigencia')}${colHead('status', 'Estado', { filter:'status' })}${colHead('reached', 'Alcanzados', { r:1 })}${colHead('enrolled', 'Inscriptos', { r:1 })}${colHead('conv', 'Conversión', { r:1 })}<th></th></tr></thead>`;
+  let body, mobile;
+  if (!rows) {
+    body = skeletonRows(6, 9);
+    mobile = Array.from({ length: 5 }, () => `<div class="mrow"><div class="mrow-body"><span class="skel" style="width:70%"></span><span class="skel" style="width:50%"></span><span class="skel" style="width:85%"></span></div></div>`).join('');
+  } else {
+    body = rows.map(c => { const d = defOf(c.def); return `<tr class="click" data-act="open" data-id="${c.id}"><td><a class="row-link" href="#detalle" data-act="open" data-id="${c.id}"><span class="stack"><span class="main">${esc(c.name)}</span></span></a></td>
+      <td><div class="stack"><span>${esc(d.name)}</span>${typePill(d)}</div></td>
+      <td><div class="stack"><span class="main" style="font-size:13px">${esc(c.career)}</span><span class="aux">${c.cohort ? 'Cohorte ' + esc(c.cohort) : 'Todas las cohortes'}</span></div></td>
+      <td class="num">${fmtDate(c.from)} al ${fmtDate(c.to)}</td><td>${statusPill(c.status)}</td>
+      <td class="r num">${c.status === 'borrador' ? '—' : nf(c.reached)}</td><td class="r num">${c.status === 'borrador' ? '—' : nf(c.enrolled)}</td>
+      <td class="r">${c.status === 'borrador' ? '—' : `<span class="conv num">${pct(c.enrolled, c.reached)}<span class="bar"><i style="width:${Math.min(100, pctNum(c) * 4)}%"></i></span></span>`}</td>
+      <td class="chev">${ic('right')}</td></tr>`; }).join('');
+    mobile = rows.map(c => { const d = defOf(c.def); return `<div class="mrow" data-act="open" data-id="${c.id}"><div class="mrow-body"><div class="mrow-top"><span class="main" style="font-weight:700;font-size:14px">${esc(c.name)}</span>${statusPill(c.status)}</div>
+      <div>${typePill(d)}</div><span class="aux" style="color:var(--ink-faint);font-size:12px">${esc(c.career)} · ${c.cohort ? 'Cohorte ' + esc(c.cohort) : 'Todas las cohortes'}</span>
+      <span class="aux num" style="color:var(--ink-faint);font-size:12px">${fmtDate(c.from)} al ${fmtDate(c.to)}</span>
+      ${c.status === 'borrador' ? '' : `<div class="mrow-stats num"><span><b>${nf(c.reached)}</b> alcanzados</span><span><b>${nf(c.enrolled)}</b> inscriptos</span><span><b>${pct(c.enrolled, c.reached)}</b></span></div>`}</div>${ic('right')}</div>`; }).join('');
+  }
+  const total = rows ? rows.length : 0;
+  return `<div class="tbl-box" aria-busy="${!rows}"><div class="tbl-scroll desk"><table><caption class="sr-only">Campañas</caption>${head}<tbody>${body}</tbody></table></div><div class="mlist">${mobile}</div>
+    <div class="tbl-foot"><span>${rows ? `Mostrando 1–${total} de ${total}` : 'Cargando…'}</span><div class="pager"><button class="btn sm" disabled>← Anterior</button><span class="num">Página 1 de 1</span><button class="btn sm" disabled>Siguiente →</button></div></div></div>`;
+}
+function viewList() {
+  const af = activeFilters();
+  const segs = [['all', 'Todas'], ['borrador', 'Borrador'], ['vigente', 'Vigentes'], ['finalizada', 'Finalizadas']];
+  const show = S.data === 'ok' || S.data === 'loading';
+  return `${crumbs([['CRM', '#lista'], ['Campañas']])}
+  <div class="head"><div class="head-text"><h1>Campañas</h1><p class="sub">Difundí una promoción de facturación a los interesados y medí cuántos se inscriben. ${infotip('Cómo funcionan las campañas', 'Una campaña apunta a una definición del catálogo de Facturación. El CRM la muestra a los interesados y cuenta las inscripciones. El descuento lo define y lo aplica Facturación.')}</p></div>
+  <div class="actions head-actions">${newBtn()}</div></div>
+  ${S.role === 'manage' ? '' : roNotice('las gestiona Dirección.')}
+  ${show ? `<div class="toolbar"><div class="seg" role="group" aria-label="Estado">${segs.map(([k, l]) => `<button data-act="seg" data-k="${k}" aria-pressed="${S.seg === k}">${l}<span class="cnt num">${countBy(k)}</span></button>`).join('')}</div></div>
+  <div class="toolbar"><div class="toolbar-left"><div class="search"><span class="sr-only">Buscar</span>${ic('search')}<input id="q" type="search" placeholder="Buscar por campaña o carrera" value="${esc(S.q)}" aria-label="Buscar por campaña o carrera"></div>
+  ${af ? `<div class="filter-summary only-desk">${af} ${af === 1 ? 'filtro activo' : 'filtros activos'} <button class="link" data-act="clear-all">Limpiar todos</button></div>` : ''}</div>
+  <button class="btn only-mobile" data-act="sheet">${ic('sliders')}Ordenar y filtrar${af ? ` (${af})` : ''}</button></div>` : ''}
+  ${listBody()}`;
+}
+
+/* ---------- 2. ALTA / EDICIÓN ---------- */
+function blankForm() { return { name:'', def:'', scopeType:'cohorte', career:'', cohort:'', from:'', to:'', channels:{ ficha:false, oferta:false, comunicacion:false } }; }
+function fullForm() { return { name:'Promo Diseño Gráfico Agosto 2027', def:'d1', scopeType:'cohorte', career:CAREERS[2], cohort:'Agosto 2027', from:'04/01/2027', to:'28/02/2027', channels:{ ficha:true, oferta:true, comunicacion:true } }; }
+function editForm() { const c = CAMPAIGNS[1]; return { name:c.name, def:c.def, scopeType:'cohorte', career:c.career, cohort:c.cohort, from:fmtDate(c.from), to:fmtDate(c.to), channels:{ ficha:true, oferta:true, comunicacion:true } }; }
+function errorForm() { return { name:'', def:'d3', scopeType:'carrera', career:CAREERS[0], cohort:'', from:'15/10/2026', to:'15/04/2027', channels:{ ficha:false, oferta:false, comunicacion:false } }; }
+function initForm() {
+  if (S.view === 'edit') S.form = editForm();
+  else S.form = S.formMode === 'blank' ? blankForm() : S.formMode === 'errors' ? errorForm() : fullForm();
+  S.showErrors = S.view === 'new' && S.formMode === 'errors';
+  S.serverError = null; S.cal = null;
+}
+const parseDate = s => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s.trim()); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+function validate(f) {
+  const e = {}, live = new Set(), d = defOf(f.def), from = parseDate(f.from), to = parseDate(f.to);
+  const add = (k, m, isLive) => { if (!e[k]) { e[k] = m; if (isLive) live.add(k); } };
+  if (!f.name.trim()) add('name', 'Ingresá un nombre para la campaña.');
+  if (!f.def) add('def', 'Elegí una definición del catálogo de Facturación.');
+  if (!f.career) add('career', 'Elegí la carrera.');
+  else if (d && d.careers && !d.careers.includes(f.career)) add('career', `Esta definición no aplica a la carrera elegida. Aplica a: ${d.careers.join(' y ')}.`, true);
+  if (f.scopeType === 'cohorte') {
+    if (!f.cohort) add('cohort', 'Elegí la cohorte.');
+    else if (d && d.cohorts && !d.cohorts.includes(f.cohort)) add('cohort', `Esta definición solo aplica a las cohortes ${d.cohorts.join(' y ')}.`, true);
+  }
+  if (!from) add('from', 'Ingresá la fecha de inicio (dd/mm/aaaa).');
+  else if (d && from < d.since) add('from', `El inicio no puede ser anterior al de la definición (${fmtDate(d.since)}).`, true);
+  else if (d && from > d.until) add('from', `El inicio no puede ser posterior al fin de la definición (${fmtDate(d.until)}).`, true);
+  if (!to) add('to', 'Ingresá la fecha de fin (dd/mm/aaaa).');
+  else if (from && to < from) add('to', 'La fecha de fin no puede ser anterior al inicio.', true);
+  else if (d && to > d.until) add('to', `El fin no puede ser posterior al de la definición (${fmtDate(d.until)}).`, true);
+  else if (d && to < d.since) add('to', `El fin no puede ser anterior al inicio de la definición (${fmtDate(d.since)}).`, true);
+  if (!Object.values(f.channels).some(Boolean)) add('channels', 'Elegí al menos un canal de difusión.');
+  e._live = live; return e;
+}
+const errCount = e => Object.keys(e).filter(k => k !== '_live').length;
+const fe = (e, k) => e[k] && (S.showErrors || e._live.has(k)) ? `<span class="err-msg" role="alert">${ic('alert')}${esc(e[k])}</span>` : '';
+const cls = (e, k, b) => `${b}${e[k] && (S.showErrors || e._live.has(k)) ? ' err' : ''}`;
+
+function serverNotice(c, f) {
+  if (!S.serverError) return '';
+  const d = defOf(f.def), from = f.from, to = f.to;
+  const msg = S.serverError === 'window'
+    ? `Las fechas quedan fuera de la ventana de la definición de Facturación (del ${fmtDate(d.since)} al ${fmtDate(d.until)}). Corregí el inicio o el fin y volvé a activar.`
+    : `La definición «${d.name}» ya no está disponible en Facturación: la dieron de baja o venció. Elegí otra definición del catálogo y volvé a activar. No perdiste lo que cargaste.`;
+  return `<div class="notice danger" role="alert">${ic('alert')}<span><b>No pudimos activar la campaña.</b> ${esc(msg)}</span></div>`;
+}
+function calendar(key, f) {
+  const d = defOf(f.def), cur = parseDate(f[key]), base = S.cal.y != null ? null : null;
+  const y = S.cal.y, m = S.cal.m, first = new Date(y, m, 1), offset = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+  const label = first.toLocaleDateString('es-AR', { month:'long', year:'numeric' });
+  const cells = Array.from({ length: offset }, () => '<span></span>').join('') + Array.from({ length: days }, (_, i) => {
+    const day = i + 1, iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`, out = d && (iso < d.since || iso > d.until);
+    return `<button type="button" class="cal-day ${iso === cur ? 'sel' : ''}" data-act="cal-day" data-v="${fmtDate(iso)}" ${out ? 'disabled' : ''} aria-pressed="${iso === cur}">${day}</button>`;
+  }).join('');
+  return `<div class="calpop ${key === 'to' ? 'r' : ''}" role="dialog" aria-label="Elegir fecha"><div class="cal-head"><button type="button" class="icon-btn sm" data-act="cal-nav" data-d="-1" aria-label="Mes anterior">${ic('back')}</button><span class="cal-label">${esc(label)}</span><button type="button" class="icon-btn sm" data-act="cal-nav" data-d="1" aria-label="Mes siguiente">${ic('right')}</button></div><div class="cal-grid" aria-hidden="true">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span class="cal-dow">${x}</span>`).join('')}</div><div class="cal-grid">${cells}</div>${d ? `<p class="help" style="margin-top:8px">Solo se pueden elegir días dentro de la ventana de la definición.</p>` : ''}</div>`;
+}
+function dateField(id, key, label, e, f, disabled) {
+  return `<div class="field"><label for="${id}">${label} <span class="req" aria-hidden="true">*</span></label><div class="date"><input id="${id}" class="${cls(e, key, 'input')}" data-f="${key}" data-render="1" value="${esc(f[key])}" placeholder="dd/mm/aaaa" inputmode="numeric" ${disabled ? 'disabled' : ''}><button type="button" class="cal-btn" data-act="cal" data-k="${key}" aria-label="Elegir fecha de ${key === 'from' ? 'inicio' : 'fin'}" aria-haspopup="dialog" ${disabled ? 'disabled' : ''}>${ic('cal')}</button>${S.cal && S.cal.k === key ? calendar(key, f) : ''}</div>${fe(e, key)}</div>`;
+}
+function viewForm() {
+  const edit = S.view === 'edit', f = S.form, e = validate(f), d = defOf(f.def), locked = edit;
+  const audience = f.career ? (f.scopeType === 'cohorte' && f.cohort ? 214 : 538) : null;
+  const title = edit ? 'Editar campaña' : 'Nueva campaña';
+  return `${crumbs([['CRM', '#lista'], ['Campañas', '#lista'], [title]])}
+  <div class="head"><div class="head-text"><h1>${title}</h1>${edit ? '' : '<p class="sub">Elegí una definición de Facturación y a quiénes se la mostrás.</p>'}</div></div>
+  ${edit ? `<div class="notice warning" role="note">${ic('lock')}<span>El alcance, la definición y la vigencia están bloqueados. Cambiarlos alteraría la métrica de conversión de una campaña que ya se está difundiendo.</span></div>` : ''}
+  ${serverNotice(null, f)}
+  <div class="form-grid"><div class="stack-col">
+  <section class="card" aria-labelledby="s1"><h2 id="s1">Datos de la campaña</h2>
+    <div class="field"><label for="f-name">Nombre <span class="req" aria-hidden="true">*</span></label><input id="f-name" class="${cls(e, 'name', 'input')}" data-f="name" value="${esc(f.name)}" placeholder="Ej.: Promo Enfermería Marzo 2027" maxlength="80">${fe(e, 'name')}<span class="help">Lo ven solo los equipos internos. Los interesados ven el nombre de la promoción.</span></div></section>
+  <section class="card" aria-labelledby="s2"><h2 id="s2">Definición de Facturación ${infotip('Quién define el descuento', 'Facturación define el catálogo de descuentos y lo aplica al inscribirse, según su propia regla. Acá solo elegís cuál difundir: el CRM no lo calcula ni lo otorga.')}</h2>
+    <div class="field"><label for="f-def">Definición <span class="req" aria-hidden="true">*</span></label><div class="sel-wrap"><select id="f-def" class="${cls(e, 'def', 'select')}" data-f="def" data-render="1" ${locked ? 'disabled' : ''}><option value="">Elegí una definición</option>${DEFS.map(x => `<option value="${x.id}" ${f.def === x.id ? 'selected' : ''}>${esc(TYPES[x.type])} · ${esc(x.name)}</option>`).join('')}</select>${ic('down')}</div>${fe(e, 'def')}</div>
+    ${d ? `<div class="readonly" aria-label="Condiciones de la definición, solo lectura"><div class="ro-head">${ic('lock')}Condiciones definidas en Facturación · solo lectura</div>
+      <dl class="kv" style="margin:0"><div><dt>Tipo</dt><dd>${typePill(d)}</dd></div><div><dt>${d.kind === 'Porcentaje' ? 'Porcentaje de descuento' : 'Monto de descuento'}</dt><dd class="big num">${esc(d.value)}</dd></div>
+      <div><dt>Se aplica sobre</dt><dd>${esc(d.applies)}</dd></div><div><dt>Ventana de la definición</dt><dd class="num">${esc(d.validity)}</dd></div><div><dt>Carreras</dt><dd>${d.careers ? esc(d.careers.join(', ')) : 'Todas'}</dd></div><div><dt>Cohortes</dt><dd>${d.cohorts ? esc(d.cohorts.join(', ')) : 'Todas'}</dd></div></dl>
+      <a class="link" href="#nueva" data-act="noop" style="display:inline-flex;gap:6px;align-items:center;text-decoration:none">${ic('ext')}<span style="text-decoration:underline">Ver la regla en Facturación</span></a></div>` : ''}
+  </section>
+  <section class="card" aria-labelledby="s3"><h2 id="s3">Alcance</h2>
+    <div class="radio-row" role="radiogroup" aria-label="Alcance"><label class="opt"><input type="radio" name="scope" data-f="scopeType" data-render="1" value="carrera" ${f.scopeType === 'carrera' ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><span class="t">Toda la carrera</span><br><span class="d">Interesados de cualquier cohorte de la carrera.</span></span></label>
+    <label class="opt"><input type="radio" name="scope" data-f="scopeType" data-render="1" value="cohorte" ${f.scopeType === 'cohorte' ? 'checked' : ''} ${locked ? 'disabled' : ''}><span><span class="t">Una cohorte</span><br><span class="d">Solo interesados de una cohorte puntual.</span></span></label></div>
+    <div class="two"><div class="field"><label for="f-career">Carrera <span class="req" aria-hidden="true">*</span></label><div class="sel-wrap"><select id="f-career" class="${cls(e, 'career', 'select')}" data-f="career" data-render="1" ${locked ? 'disabled' : ''}><option value="">Elegí una carrera</option>${CAREERS.map(c => `<option ${f.career === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>${ic('down')}</div>${fe(e, 'career')}</div>
+    ${f.scopeType === 'cohorte' ? `<div class="field"><label for="f-cohort">Cohorte <span class="req" aria-hidden="true">*</span></label><div class="sel-wrap"><select id="f-cohort" class="${cls(e, 'cohort', 'select')}" data-f="cohort" data-render="1" ${locked ? 'disabled' : ''}><option value="">Elegí una cohorte</option>${COHORTS.slice(0, 2).map(c => `<option ${f.cohort === c ? 'selected' : ''}>${c}</option>`).join('')}</select>${ic('down')}</div>${fe(e, 'cohort')}</div>` : ''}</div></section>
+  <section class="card" aria-labelledby="s4"><h2 id="s4">Vigencia de la campaña</h2>${locked ? '' : `<p class="desc">${d ? `Tiene que estar dentro de la ventana de la definición: ${esc(d.validity.toLowerCase())}.` : 'Elegí una definición para ver su ventana de vigencia.'}</p>`}
+    <div class="two">${dateField('f-from', 'from', 'Desde', e, f, locked)}${dateField('f-to', 'to', 'Hasta', e, f, locked)}</div></section>
+  <section class="card" aria-labelledby="s5"><h2 id="s5">Canales de difusión</h2><p class="desc">Dónde ven la campaña los interesados del alcance.</p>
+    <div class="stack-col" style="gap:8px" role="group" aria-label="Canales">${Object.entries(CHANNELS).map(([k, c]) => `<label class="opt"><input type="checkbox" data-f="ch:${k}" data-render="1" ${f.channels[k] ? 'checked' : ''}><span style="flex:1"><span class="t" style="display:inline-flex;gap:8px;align-items:center">${ic(c.icon)}${c.label}</span><br><span class="d">${c.text}</span></span></label>`).join('')}</div>${fe(e, 'channels')}</section>
+  </div>
+  <aside class="aside card" aria-label="Resumen"><h2>${ic('target')}Resumen ${infotip('Cómo se mide la conversión', 'Es inscriptos sobre alcanzados. Cuenta a los interesados de la campaña cuya inscripción se aprueba durante la vigencia.')}</h2>
+    <dl class="kv" style="grid-template-columns:1fr;margin:0"><div><dt>Interesados activos en el alcance</dt><dd class="big num">${audience === null ? '—' : nf(audience)}</dd></div>
+    <div><dt>Definición</dt><dd>${d ? esc(d.name) : '—'}</dd></div><div><dt>Descuento</dt><dd>${d ? esc(d.value) + ' · ' + esc(d.applies) : '—'}</dd></div>
+    <div><dt>Canales</dt><dd>${Object.keys(CHANNELS).filter(k => f.channels[k]).map(k => CHANNELS[k].label).join(', ') || '—'}</dd></div></dl></aside></div>
+  <div class="actionbar"><button class="btn" data-act="go" data-to="list">Cancelar</button><div class="grp">${edit ? '' : `<button class="btn" data-act="save-draft">Guardar borrador</button>`}<button class="btn primary" data-act="${edit ? 'save-edit' : 'save-activate'}">${edit ? 'Guardar cambios' : 'Guardar y activar'}</button></div></div>`;
+}
+
+/* ---------- 3. DETALLE ---------- */
+function channelRows(c) {
+  if (c.id === 'c2') return [['ficha', 421, 52], ['oferta', 304, 44], ['comunicacion', 447, 57]];
+  const sh = { ficha:[.78, .73], oferta:[.56, .62], comunicacion:[.83, .80] };
+  return c.channels.map(k => [k, Math.round(c.reached * sh[k][0]), Math.round(c.enrolled * sh[k][1])]);
+}
+const roNotice = what => `<div class="notice neutral" role="note">${ic('lock')}<span><b>Solo lectura.</b> Tu rol puede ver las campañas pero no gestionarlas: ${what}</span></div>`;
+function viewDetail() {
+  const c = CAMPAIGNS.find(x => x.id === S.detailId), d = defOf(c.def), st = c.status, manage = S.role === 'manage';
+  if (S.data === 'error') return `${crumbs([['CRM', '#lista'], ['Campañas', '#lista'], ['Campaña']])}<div class="card"><div class="state-box"><div class="state-icon danger">${ic('alert')}</div><h3>No pudimos cargar la campaña</h3><p>Hubo un problema de conexión con el servidor. Probá de nuevo en unos segundos.</p><button class="btn" data-act="retry">${ic('retry')}Reintentar</button></div></div>`;
+  if (S.data === 'loading') return `${crumbs([['CRM', '#lista'], ['Campañas', '#lista'], ['Cargando…']])}<div class="head-text"><span class="skel" style="height:32px;width:360px;max-width:80%"></span><span class="skel" style="width:260px;max-width:60%"></span></div><div class="stats" aria-busy="true"><div class="card"><span class="skel"></span><span class="skel" style="width:70%"></span></div></div><div class="card" aria-busy="true"><span class="skel"></span><span class="skel" style="width:80%"></span><span class="skel" style="width:60%"></span></div>`;
+  const actions = !manage ? '' : st === 'borrador' ? `<button class="btn" data-act="go" data-to="edit">${ic('pencil')}Editar</button><button class="btn primary" data-act="dlg" data-k="activate">${ic('play')}Activar campaña</button>`
+    : st === 'vigente' ? `<button class="btn" data-act="go" data-to="edit">${ic('pencil')}Editar</button>` : '';
+  const sub = `${TYPES[d.type]} · ${c.career} · ${c.cohort ? 'Cohorte ' + c.cohort : 'Todas las cohortes'}`;
+  return `${crumbs([['CRM', '#lista'], ['Campañas', '#lista'], [c.name]])}
+  <div class="head"><div class="head-text"><div class="title-row"><h1>${esc(c.name)}</h1>${statusPill(st)}</div><p class="sub">${esc(sub)}</p></div><div class="actions head-actions">${actions}</div></div>
+  ${manage ? '' : roNotice('las gestiona Dirección.')}
+  ${serverNotice(c, { def:c.def })}
+  ${st === 'finalizada' ? `<div class="notice neutral" role="note">${ic('lock')}<span>Esta campaña finalizó el ${fmtDate(c.to)}. Sus métricas quedan fijas.</span></div>` : ''}
+  <div class="tabs" role="tablist" aria-label="Secciones de la campaña"><button role="tab" id="tab-resumen" aria-controls="panel-resumen" tabindex="${S.tab === 'resumen' ? 0 : -1}" data-act="tab" data-k="resumen" aria-selected="${S.tab === 'resumen'}">Resumen</button><button role="tab" id="tab-interesados" aria-controls="panel-interesados" tabindex="${S.tab === 'interesados' ? 0 : -1}" data-act="tab" data-k="interesados" aria-selected="${S.tab === 'interesados'}">Interesados<span class="cnt num">${nf(c.reached)}</span></button></div>
+  <div role="tabpanel" id="panel-${S.tab}" aria-labelledby="tab-${S.tab}" tabindex="0" class="stack-col">${S.tab === 'resumen' ? detailSummary(c, d, manage) : detailLeads(c)}</div>`;
+}
+function detailSummary(c, d, manage) {
+  const draft = c.status === 'borrador';
+  const info = `<div class="two-col"><section class="card" aria-labelledby="dd"><h2 id="dd">Definición de Facturación</h2><dl class="kv" style="margin:0"><div style="grid-column:1/-1"><dt>Definición</dt><dd>${esc(d.name)}</dd></div><div><dt>Tipo</dt><dd>${typePill(d)}</dd></div><div><dt>${d.kind === 'Porcentaje' ? 'Porcentaje' : 'Monto'}</dt><dd class="big num">${esc(d.value)}</dd></div><div><dt>Se aplica sobre</dt><dd>${esc(d.applies)}</dd></div><div><dt>Ventana de la definición</dt><dd class="num">${esc(d.validity)}</dd></div></dl>
+    <a class="link" href="#detalle" data-act="noop" style="display:inline-flex;gap:6px;align-items:center;text-decoration:none">${ic('ext')}<span style="text-decoration:underline">Ver la regla en Facturación</span></a></section>
+    <section class="card" aria-labelledby="da"><h2 id="da">Alcance y difusión ${infotip('Cómo termina una campaña', 'La campaña finaliza sola al vencer su vigencia. No se finaliza a mano.')}</h2><dl class="kv" style="margin:0"><div><dt>Carrera</dt><dd>${esc(c.career)}</dd></div><div><dt>Cohorte</dt><dd>${c.cohort ? esc(c.cohort) : 'Todas'}</dd></div><div><dt>Vigencia</dt><dd class="num">${fmtDate(c.from)} al ${fmtDate(c.to)}</dd></div><div><dt>${c.status === 'vigente' ? 'Finaliza en' : 'Estado'}</dt><dd>${c.status === 'vigente' ? (c.id === 'c2' ? '84 días' : '71 días') : c.status === 'borrador' ? 'Sin activar' : 'Finalizó el ' + fmtDate(c.to)}</dd></div>
+    <div style="grid-column:1/-1"><dt>Canales</dt><dd class="chips" style="margin-top:6px">${c.channels.map(k => `<span class="chip">${ic(CHANNELS[k].icon)}${CHANNELS[k].label}</span>`).join('')}</dd></div></dl></section></div>`;
+  if (draft) return `${info}<div class="tbl-box"><div class="state-box"><div class="state-icon">${ic('send')}</div><h3>Todavía no se difundió</h3><p>${manage ? 'Cuando actives la campaña, los interesados del alcance la van a ver en los canales elegidos y vas a ver acá cuántos se inscriben.' : 'Cuando Dirección la active, vas a ver acá cuántos interesados alcanzó y cuántos se inscribieron.'}</p>${manage ? `<button class="btn primary" data-act="dlg" data-k="activate">${ic('play')}Activar campaña</button>` : ''}</div></div>`;
+  const steps = [['Alcanzados', c.reached], ['Inscriptos', c.enrolled]];
+  const funnel = S.funnelTable
+    ? `<div class="tbl-box"><div class="tbl-scroll"><table style="min-width:420px"><caption class="sr-only">Embudo de conversión</caption><thead><tr><th>Paso</th><th class="r">Interesados</th><th class="r">% de alcanzados</th></tr></thead><tbody>${steps.map(([l, v]) => `<tr><td><span class="main">${l}</span></td><td class="r num">${nf(v)}</td><td class="r num">${pct(v, c.reached)}</td></tr>`).join('')}</tbody></table></div><div class="tbl-foot"><span>Conversión</span><b class="num" style="color:var(--accent-ink)">${pct(c.enrolled, c.reached)}</b></div></div>`
+    : `<div class="card"><div class="funnel">${steps.map(([l, v], i) => `<div class="f-row"><span class="f-lbl">${l}</span><div class="f-track" role="img" aria-label="${l}: ${nf(v)}"><div class="f-bar ${i === 1 ? 'last' : ''} num" style="width:${Math.max(8, v / c.reached * 100)}%">${nf(v)}</div></div><span class="f-meta num">${pct(v, c.reached)} de alcanzados</span></div>`).join('')}</div><div class="funnel-foot"><span>Conversión: inscriptos sobre alcanzados</span><b class="num">${pct(c.enrolled, c.reached)}</b></div></div>`;
+  const rows = channelRows(c).map(([k, a, i]) => `<tr><td><span class="chan">${ic(CHANNELS[k].icon)}${CHANNELS[k].label}</span></td><td class="r num">${nf(a)}</td><td class="r num">${nf(i)}</td><td class="r"><span class="conv num">${pct(i, a)}<span class="bar"><i style="width:${Math.min(100, i / a * 400)}%"></i></span></span></td></tr>`).join('');
+  const mrows = channelRows(c).map(([k, a, i]) => `<div class="mrow" style="cursor:default"><div class="mrow-body"><span class="chan">${ic(CHANNELS[k].icon)}${CHANNELS[k].label}</span><div class="mrow-stats num"><span><b>${nf(a)}</b> alcanzados</span><span><b>${nf(i)}</b> inscriptos</span><span><b>${pct(i, a)}</b></span></div></div></div>`).join('');
+  return `${info}<section class="stack-col" style="gap:12px" aria-labelledby="fh"><div class="section-head"><h2 id="fh">Embudo de conversión ${infotip('Cómo se mide', 'Cuenta interesados únicos de la campaña. Un interesado que llegó por varios canales se cuenta una sola vez. Se inscribe cuando su inscripción queda aprobada.')}</h2><button class="link" data-act="funnel-table">${S.funnelTable ? 'Ver como gráfico' : 'Ver como tabla'}</button></div>${funnel}</section>
+  <section class="stack-col" style="gap:12px" aria-labelledby="ch"><div class="section-head"><h2 id="ch">Por canal</h2><span class="legend">Un interesado puede llegar por más de un canal: las filas no suman el total.</span></div>
+  <div class="tbl-box"><div class="tbl-scroll desk"><table style="min-width:520px"><caption class="sr-only">Conversión por canal</caption><thead><tr><th>Canal</th><th class="r">Alcanzados</th><th class="r">Inscriptos</th><th class="r">Conversión</th></tr></thead><tbody>${rows}</tbody></table></div><div class="mlist">${mrows}</div></div></section>`;
+}
+function detailLeads(c) {
+  if (c.status === 'borrador') return `<div class="tbl-box"><div class="state-box"><div class="state-icon">${ic('users')}</div><h3>Sin interesados todavía</h3><p>Los interesados aparecen acá cuando la campaña está vigente y los alcanza por algún canal.</p></div></div>`;
+  const q = S.lq.trim().toLowerCase();
+  const segs = [['todos', 'Todos', c.reached], ['inscripto', 'Inscriptos', c.enrolled], ['pendiente', 'Sin inscribir', c.reached - c.enrolled]];
+  const rows = LEADS.filter(l => (S.stage === 'todos' || (S.stage === 'inscripto') === l[3]) && (!q || (l[0] + l[1]).toLowerCase().includes(q)));
+  const enr = l => l[3] ? pill('success', 'Inscripto', true) : pill('neutral', 'Sin inscribir', true);
+  const trs = rows.map(l => `<tr class="click" data-act="noop"><td><div class="stack"><span class="main">${esc(l[0])}</span><span class="aux">${esc(l[1])}</span></div></td><td><span class="chan">${ic(CHANNELS[l[2]].icon)}${CHANNELS[l[2]].label}</span></td><td class="num">${l[4]}</td><td>${enr(l)}</td><td class="chev">${ic('right')}</td></tr>`).join('');
+  const mrows = rows.map(l => `<div class="mrow"><div class="mrow-body"><div class="mrow-top"><span class="main" style="font-weight:700;font-size:14px">${esc(l[0])}</span>${enr(l)}</div><span style="color:var(--ink-faint);font-size:12px">${esc(l[1])}</span><span style="color:var(--ink-soft);font-size:12px">${CHANNELS[l[2]].label} · Alcanzado el ${l[4]}</span></div>${ic('right')}</div>`).join('');
+  const all = S.stage === 'todos' && !q;
+  return `<div class="toolbar"><div class="seg three" role="group" aria-label="Inscripción">${segs.map(([k, l, n]) => `<button data-act="stage" data-k="${k}" aria-pressed="${S.stage === k}">${l}<span class="cnt num">${nf(n)}</span></button>`).join('')}</div></div>
+  <div class="toolbar"><div class="search">${ic('search')}<input id="lq" type="search" placeholder="Buscar por nombre o correo" value="${esc(S.lq)}" aria-label="Buscar por nombre o correo"></div></div>
+  ${rows.length ? `<div class="tbl-box"><div class="tbl-scroll desk"><table style="min-width:720px"><caption class="sr-only">Interesados de la campaña</caption><thead><tr><th><span class="th-in"><button>Interesado${ic('updown')}</button></span></th><th><span class="th-in"><button>Canal${ic('updown')}</button><button aria-label="Filtrar por canal">${ic('filter')}</button></span></th><th><span class="th-in"><button>Alcanzado el${ic('updown')}</button></span></th><th><span class="th-in"><button>Inscripción${ic('updown')}</button><button aria-label="Filtrar por inscripción">${ic('filter')}</button></span></th><th></th></tr></thead><tbody>${trs}</tbody></table></div><div class="mlist">${mrows}</div>
+  <div class="tbl-foot"><span>Mostrando 1–${rows.length} de ${nf(all ? c.reached : rows.length)}</span><div class="pager"><button class="btn sm" disabled>← Anterior</button><span class="num">Página 1 de ${all ? Math.ceil(c.reached / 10) : 1}</span><button class="btn sm" ${all ? '' : 'disabled'}>Siguiente →</button></div></div></div>`
+  : `<div class="tbl-box"><div class="state-box"><div class="state-icon">${ic('search')}</div><h3>Ningún interesado coincide</h3><p>Probá con otra búsqueda o con otra opción.</p><button class="btn" data-act="clear-leads">Limpiar filtros</button></div></div>`}`;
+}
+
+/* ---------- diálogos ---------- */
+function dialogHtml() {
+  const c = CAMPAIGNS.find(x => x.id === S.detailId);
+  if (S.dialog === 'activate') {
+    const form = S.view === 'new'; const name = form ? (S.form.name || 'la campaña') : c.name;
+    return `<div class="overlay" data-act="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">¿Activar la campaña?</h2><p><b>${esc(name)}</b> empieza a difundirse hoy a los interesados del alcance, en los canales elegidos.</p><div class="foot"><button class="btn" data-act="dlg-close">Cancelar</button><button class="btn primary" data-act="dlg-ok">Activar campaña</button></div></div></div>`;
+  }
+  if (S.sheet) return `<div class="overlay bottom" data-act="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">Ordenar y filtrar</h2>
+    <div class="field"><label for="m-sort">Ordenar por</label><div class="sel-wrap"><select id="m-sort" class="select" data-act="m-sort">${[['from', 'Vigencia'], ['name', 'Campaña'], ['status', 'Estado'], ['reached', 'Alcanzados'], ['enrolled', 'Inscriptos'], ['conv', 'Conversión']].map(([k, l]) => `<option value="${k}" ${S.sort.col === k ? 'selected' : ''}>${l}</option>`).join('')}</select>${ic('down')}</div></div>
+    ${[['status', 'Estado', Object.keys(STATUS).map(k => [k, STATUS[k][0]])], ['type', 'Definición', Object.keys(TYPES).map(k => [k, TYPES[k]])], ['career', 'Carrera', CAREERS.map(k => [k, k])]].map(([col, lab, opts]) => `<div class="field"><span class="lab">${lab}</span>${opts.map(([v, l]) => `<label class="chk"><input type="checkbox" data-act="filter" data-col="${col}" data-val="${esc(v)}" ${S.filters[col].includes(v) ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>`).join('')}
+    <div class="foot"><button class="btn" data-act="clear-all">Limpiar todos</button><button class="btn primary" data-act="sheet-close">Ver ${visible().length} campañas</button></div></div></div>`;
+  return '';
+}
+const toast = msg => { S.toast = msg; render(); clearTimeout(toast.t); toast.t = setTimeout(() => { S.toast = null; render(); }, 3500); };
+
+/* ---------- render y eventos ---------- */
+function componentsNote() {
+  const items = [
+    ['Estructura', '`PageContainer` con `Breadcrumb` (P37); alta y edición en pantalla completa con `StickyActionBar`.'],
+    ['Lista', '`DataTable` con `ColumnFilter`, `TableToolbar` y `Paginador`; segmentado relleno con contadores; `StatusPill` (success, accent, neutral).'],
+    ['Detalle', '`Tabs` variant="line" (Resumen / Interesados) con tabpanel; embudo con `ProgressBar` por paso y «Ver como tabla»; `DataTable` por canal.'],
+    ['Formulario', '`FormField`, `Input`, `Select`, `RadioGroup`, `Checkbox`; `DatePicker` real con `min` y `max` iguales a la ventana de la definición y `FieldError` para el error en línea.'],
+    ['Avisos', '`Notice` (bloqueo de edición, error del servidor); `ReadOnlyNotice` para Administrativo; `InfoTip` para las aclaraciones.'],
+    ['Estados', '`EmptyState`, `LoadErrorState`, `Skeleton`, `toast`; confirmación de activar en diálogo.']
+  ];
+  return `<section class="notes" aria-label="Componentes a usar"><h2>Componentes a usar (nota del mockup)</h2><dl>${items.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v).replace(/`([^`]+)`/g, '<code>$1</code>')}</dd>`).join('')}</dl></section>`;
+}
+function render() {
+  const app = document.getElementById('app'), focusId = document.activeElement && document.activeElement.id, pos = document.activeElement && document.activeElement.selectionStart;
+  const v = S.view;
+  app.innerHTML = S.role === 'none' ? viewNoAccess(false) : (S.role === 'read' && (v === 'new' || v === 'edit')) ? viewNoAccess(true) : v === 'list' ? viewList() : (v === 'new' || v === 'edit') ? viewForm() : viewDetail();
+  if (S.role !== 'none') app.insertAdjacentHTML('beforeend', componentsNote());
+  document.getElementById('layer').innerHTML = dialogHtml() + (S.toast ? `<div class="toast" role="status">${ic('check')}${esc(S.toast)}</div>` : '');
+  document.querySelectorAll('[data-ic]').forEach(el => el.innerHTML = ic(el.dataset.ic));
+  document.querySelector('.burger').innerHTML = ic('menu');
+  document.getElementById('theme-btn').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon');
+  document.getElementById('m-view').value = ({ list:'list', new:'new', edit:'edit', detail:S.detailId === 'c3' ? 'detail-draft' : S.detailId === 'c4' ? 'detail-done' : 'detail' })[v];
+  document.getElementById('m-data').value = S.data; document.getElementById('m-form').value = S.formMode; document.getElementById('m-theme').value = S.theme; document.getElementById('m-role').value = S.role; document.getElementById('m-server').value = S.server;
+  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); if (pos != null && el.setSelectionRange && el.type !== 'search') try { el.setSelectionRange(pos, pos); } catch (_) {} else if (el.type === 'search') el.setSelectionRange(el.value.length, el.value.length); } }
+}
+function go(to) {
+  S.pop = null; S.dialog = null; S.sheet = false;
+  if (to === 'list') { S.view = 'list'; }
+  else if (to === 'new') { S.view = 'new'; initForm(); }
+  else if (to === 'edit') { S.view = 'edit'; initForm(); }
+  else { S.view = 'detail'; S.tab = 'resumen'; S.stage = 'todos'; S.lq = ''; }
+  window.scrollTo(0, 0); render();
+}
+function setTheme(t) { S.theme = t; document.documentElement.setAttribute('data-theme', t); render(); }
+
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-act]'), insidePop = ev.target.closest('.pop-col');
+  if (S.cal && !ev.target.closest('.calpop') && !(t && t.dataset.act === 'cal')) { S.cal = null; if (!t) { render(); return; } }
+  if (S.pop && !insidePop && !(t && t.dataset.act === 'pop')) { S.pop = null; if (!t) { render(); return; } }
+  document.querySelectorAll('.infotip[aria-expanded="true"]').forEach(b => { if (!t || t !== b) b.setAttribute('aria-expanded', 'false'); });
+  if (!t) return;
+  const a = t.dataset.act;
+  if (a === 'overlay') { if (ev.target === t) { S.dialog = null; S.sheet = false; render(); } return; }
+  if (a === 'tip') { t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); return; }
+  if (a === 'noop') { ev.preventDefault(); return; }
+  if (a === 'filter') return;
+  ev.preventDefault && a !== 'filter' && t.tagName === 'A' && ev.preventDefault();
+  if (a === 'sort') { const c = t.dataset.col; S.sort = { col:c, dir:S.sort.col === c && S.sort.dir === 'asc' ? 'desc' : 'asc' }; }
+  else if (a === 'pop') S.pop = S.pop === t.dataset.col ? null : t.dataset.col;
+  else if (a === 'pop-close') S.pop = null;
+  else if (a === 'clear-col') S.filters[t.dataset.col] = [];
+  else if (a === 'clear-all') { S.filters = { status:[], type:[], career:[] }; S.q = ''; S.seg = 'all'; }
+  else if (a === 'seg') S.seg = t.dataset.k;
+  else if (a === 'stage') S.stage = t.dataset.k;
+  else if (a === 'tab') S.tab = t.dataset.k;
+  else if (a === 'funnel-table') S.funnelTable = !S.funnelTable;
+  else if (a === 'cal') { const k = t.dataset.k; if (S.cal && S.cal.k === k) S.cal = null; else { const iso = parseDate(S.form[k]) || (defOf(S.form.def) ? defOf(S.form.def).since : '2026-12-21'); S.cal = { k, y:+iso.slice(0, 4), m:+iso.slice(5, 7) - 1 }; } }
+  else if (a === 'cal-nav') { const n = new Date(S.cal.y, S.cal.m + (+t.dataset.d), 1); S.cal.y = n.getFullYear(); S.cal.m = n.getMonth(); }
+  else if (a === 'cal-day') { S.form[S.cal.k] = t.dataset.v; S.cal = null; S.serverError = null; }
+  else if (a === 'clear-leads') { S.stage = 'todos'; S.lq = ''; }
+  else if (a === 'sheet') S.sheet = true;
+  else if (a === 'sheet-close') S.sheet = false;
+  else if (a === 'retry') S.data = 'ok';
+  else if (a === 'open') { S.detailId = t.dataset.id; go('detail'); return; }
+  else if (a === 'go') { go(t.dataset.to); return; }
+  else if (a === 'dlg') S.dialog = t.dataset.k;
+  else if (a === 'dlg-close') S.dialog = null;
+  else if (a === 'dlg-ok') {
+    const wasNew = S.view === 'new', c = CAMPAIGNS.find(x => x.id === S.detailId);
+    const probe = wasNew ? S.form : { def:c.def, from:fmtDate(c.from), to:fmtDate(c.to) };
+    S.dialog = null;
+    if (S.server !== 'ok') { S.serverError = S.server; window.scrollTo(0, 0); render(); return; }
+    S.serverError = null;
+    if (wasNew) { go('list'); toast('Campaña activada. Ya se está difundiendo.'); return; }
+    c.status = 'vigente'; toast('Campaña activada. Ya se está difundiendo.'); return;
+  }
+  else if (a === 'save-draft') { S.showErrors = true; if (errCount(validate(S.form))) { render(); const el = document.querySelector('.err'); el && el.focus(); return; } go('list'); toast('Borrador guardado.'); return; }
+  else if (a === 'save-activate') { S.showErrors = true; S.serverError = null; if (errCount(validate(S.form))) { render(); const el = document.querySelector('.err'); el && el.focus(); return; } S.dialog = 'activate'; }
+  else if (a === 'save-edit') { S.showErrors = true; if (errCount(validate(S.form))) { render(); return; } go('list'); toast('Cambios guardados.'); return; }
+  render();
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.act === 'filter') { const l = S.filters[t.dataset.col], v = t.dataset.val; S.filters[t.dataset.col] = t.checked ? [...l, v] : l.filter(x => x !== v); render(); return; }
+  if (t.dataset.act === 'm-sort') { S.sort = { col:t.value, dir:t.value === 'from' || t.value === 'reached' || t.value === 'enrolled' || t.value === 'conv' ? 'desc' : 'asc' }; render(); return; }
+  const f = t.dataset.f;
+  if (f) {
+    S.serverError = null;
+    if (f.startsWith('ch:')) S.form.channels[f.slice(3)] = t.checked; else S.form[f] = t.value;
+    if (t.dataset.render) render();
+  }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'q') { S.q = t.value; render(); return; }
+  if (t.id === 'lq') { S.lq = t.value; render(); return; }
+  if (t.dataset.f && t.type === 'text') S.form[t.dataset.f] = t.value;
+});
+document.addEventListener('keydown', ev => {
+  if (ev.target.getAttribute && ev.target.getAttribute('role') === 'tab' && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) { const ks = ['resumen', 'interesados'], i = ks.indexOf(S.tab); S.tab = ev.key === 'Home' ? ks[0] : ev.key === 'End' ? ks[1] : ks[(i + (ev.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length]; ev.preventDefault(); render(); document.getElementById('tab-' + S.tab).focus(); return; } if (ev.key === 'Escape') { if (S.dialog || S.sheet || S.pop || S.cal) { S.dialog = null; S.sheet = false; S.pop = null; S.cal = null; render(); } } });
+
+document.getElementById('m-view').addEventListener('change', e => {
+  const v = e.target.value;
+  if (v === 'list') go('list'); else if (v === 'new') go('new'); else if (v === 'edit') { S.detailId = 'c2'; go('edit'); }
+  else { S.detailId = v === 'detail' ? 'c2' : v === 'detail-draft' ? 'c3' : 'c4'; go('detail'); }
+});
+document.getElementById('m-data').addEventListener('change', e => { S.data = e.target.value; render(); });
+document.getElementById('m-form').addEventListener('change', e => { S.formMode = e.target.value; if (S.view === 'new') initForm(); render(); });
+document.getElementById('m-role').addEventListener('change', e => { S.role = e.target.value; render(); });
+document.getElementById('m-server').addEventListener('change', e => { S.server = e.target.value; });
+document.getElementById('m-theme').addEventListener('change', e => setTheme(e.target.value));
+document.getElementById('theme-btn').addEventListener('click', () => setTheme(S.theme === 'dark' ? 'light' : 'dark'));
+
+const hashRoutes = { lista:'list', nueva:'new', detalle:'detail' };
+window.addEventListener('hashchange', () => { const r = hashRoutes[location.hash.slice(1)]; if (r) go(r); });
+const root = document.documentElement.getAttribute('data-theme');
+S.theme = root === 'dark' || root === 'light' ? root : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+document.documentElement.setAttribute('data-theme', S.theme);
+render();
+</script>
+</body>
+</html>
