@@ -754,6 +754,35 @@ tbody tr[data-dlg]:hover{background:var(--row-hover)}
 @media (max-width:768px){.help-d{display:none}.help-m{display:grid}}
 .dialog .help-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--r-control);background:none;color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .dialog .help-row:hover{background:var(--row-hover)}
+.pp-head{margin-bottom:12px}
+.pp-head p{margin:0 0 6px;font-size:13px;color:var(--ink-soft)}
+.pp-body{display:grid;grid-template-columns:16rem 1fr;gap:16px}
+.pp-side{display:flex;flex-direction:column;gap:8px}
+.pp-side label,.pp-foot label{display:flex;align-items:center;gap:8px;font-size:13px}
+.pp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto}
+.pp-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:var(--r-control);background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.pp-row:hover{background:var(--row-hover)}
+.pp-row[aria-current=step]{background:var(--accent-soft)}
+.pp-row b{flex:1;font-weight:600}
+.pp-row small{font-size:12px;color:var(--ink-faint)}
+.pp-n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);font-size:12px;font-weight:600}
+.pp-n.ok{border-color:transparent;background:var(--success-bg);color:var(--success)}
+.pp-card{display:flex;flex-direction:column;gap:12px}
+.pp-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:16px}
+.pp-card p{margin:0}
+.pp-card .pp-step{font-size:12px;color:var(--ink-faint)}
+.pp-card .pp-why{font-size:13px;color:var(--ink-soft)}
+.pp-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pp-nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.pp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.pp-foot span{font-size:12px;color:var(--ink-faint)}
+.pp-dots{display:none;justify-content:center;gap:4px;margin-top:12px}
+.pp-dots i{width:6px;height:6px;border-radius:50%;background:var(--border)}
+.pp-dots i.on{background:var(--accent)}
+@media (max-width:768px){.pp-body{grid-template-columns:1fr}.pp-side{display:none}.pp-dots{display:flex}}
+.yearbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.yearbar .yv{font-weight:700;padding:0 12px;display:inline-grid;place-items:center;font-family:'Sora',system-ui,sans-serif}
+.yearbar .seg button{width:36px;justify-content:center;padding:0}
 </style>
 </head>
 <body>
@@ -1442,7 +1471,20 @@ function openDialog(html, returnSel) { S.dialog = dlgHtml(html); S.returnSel = r
 function closeDialog() { S.dialog = null; S.mf = null; S.formName = null; S.focusSel = S.returnSel; rerender(); }
 
 const stageOpts = (arr) => arr.map((a) => [a, a]);
+const HOLIDAYS = [['2026-01-01', 'Año Nuevo'], ['2026-02-16', 'Carnaval'], ['2026-02-17', 'Carnaval'], ['2026-03-24', 'Día Nacional de la Memoria por la Verdad y la Justicia'], ['2026-04-02', 'Día del Veterano y de los Caídos en la Guerra de Malvinas'], ['2026-04-03', 'Viernes Santo'], ['2026-05-01', 'Día del Trabajador'], ['2026-05-25', 'Día de la Revolución de Mayo'], ['2026-06-15', 'Paso a la Inmortalidad del General Güemes'], ['2026-06-20', 'Paso a la Inmortalidad del General Belgrano'], ['2026-07-09', 'Día de la Independencia'], ['2026-08-17', 'Paso a la Inmortalidad del General San Martín'], ['2026-10-12', 'Día del Respeto a la Diversidad Cultural'], ['2026-11-23', 'Día de la Soberanía Nacional'], ['2026-12-08', 'Inmaculada Concepción de María'], ['2026-12-25', 'Navidad']].map((h, i) => ({ id: i + 1, date: h[0], name: h[1], kind: 'Nacional' }));
+const holidaysOf = (y) => HOLIDAYS.filter((h) => h.date.startsWith(String(y)));
+const holOf = (id) => HOLIDAYS.find((x) => x.id === +id);
 const FORMS = {
+  newholiday: { title: 'Agregar feriado', submit: 'Agregar feriado', fields: (d) => [
+    { k: 'date', label: 'Fecha', type: 'date', any: true, def: d || '', check: (v) => (!v ? 'Elegí una fecha.' : HOLIDAYS.some((h) => h.date === v) ? 'Ya hay un feriado cargado ese día.' : '') },
+    { k: 'name', label: 'Nombre', req: 'Ingresá el nombre.' }, { k: 'kind', label: 'Tipo', type: 'select', options: [['Nacional', 'Nacional'], ['Provincial', 'Provincial'], ['Institucional', 'Institucional']] }],
+    done: (F) => { HOLIDAYS.push({ id: HOLIDAYS.length + 1, date: F.date, name: F.name.trim(), kind: F.kind }); HOLIDAYS.sort((a, b) => a.date.localeCompare(b.date)); S.cal = { y: +F.date.slice(0, 4), m: +F.date.slice(5, 7) - 1 }; return `Agregaste «${F.name.trim()}» al calendario.`; } },
+  editholiday: { title: 'Editar feriado', submit: 'Guardar cambios', fields: (id) => { const h = holOf(id); return [
+    { k: 'date', label: 'Fecha', type: 'date', any: true, def: h.date, check: (v) => (!v ? 'Elegí una fecha.' : HOLIDAYS.some((x) => x.date === v && x.id !== h.id) ? 'Ya hay un feriado cargado ese día.' : '') },
+    { k: 'name', label: 'Nombre', def: h.name, req: 'Ingresá el nombre.' }, { k: 'kind', label: 'Tipo', type: 'select', def: h.kind, options: [['Nacional', 'Nacional'], ['Provincial', 'Provincial'], ['Institucional', 'Institucional']] }]; },
+    done: (F, id) => { const h = holOf(id); Object.assign(h, { date: F.date, name: F.name.trim(), kind: F.kind }); HOLIDAYS.sort((a, b) => a.date.localeCompare(b.date)); return 'Guardaste los cambios del feriado.'; } },
+  delholiday: { title: 'Eliminar feriado', desc: (id) => `Vas a eliminar «${holOf(id).name}» del ${fmtDate(holOf(id).date)}. Los períodos ya creados no cambian.`, submit: 'Eliminar feriado', danger: true, fields: () => [],
+    done: (F, id) => { const h = holOf(id); HOLIDAYS.splice(HOLIDAYS.indexOf(h), 1); return `Eliminaste «${h.name}».`; } },
   newstudent: { title: 'Nuevo alumno', submit: 'Crear alumno', fields: () => [
     { k: 'last', label: 'Apellido', req: 'Ingresá el apellido.' }, { k: 'first', label: 'Nombre', req: 'Ingresá el nombre.' },
     { k: 'dni', label: 'DNI', hint: 'Solo números, sin puntos.', check: (v) => (/^\d{7,8}$/.test(v) ? '' : 'El DNI tiene 7 u 8 números.') },
@@ -1500,16 +1542,16 @@ function fieldHtml(f) {
   if (f.type === 'select') return `<div class="field">${lab}<select class="sel" id="${id}" data-f="${f.k}"${bad(f.k)}>${f.placeholder ? `<option value="">${f.placeholder}</option>` : ''}${f.options.map((o) => `<option value="${esc(o[0])}" ${S.form[f.k] === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${fieldErr(f.k)}</div>`;
   if (f.type === 'textarea') return `<div class="field">${lab}<textarea id="${id}" rows="3" data-f="${f.k}"${bad(f.k)}>${fv(f.k)}</textarea>${fieldErr(f.k)}</div>`;
   if (f.type === 'checks') return `<fieldset class="fset"><legend>${f.label}</legend>${f.options.length ? f.options.map((o) => `<label class="opt"><input type="checkbox" data-fc="${f.k}" value="${esc(o[0])}" ${(S.form[f.k] || []).includes(o[0]) ? 'checked' : ''}${bad(f.k)}><span>${o[1]}</span></label>`).join('') : `<div class="muted">${f.empty}</div>`}${fieldErr(f.k)}</fieldset>`;
-  return `<div class="field">${lab}<input type="${f.type || 'text'}" id="${id}" data-f="${f.k}" value="${fv(f.k)}" ${f.type === 'date' ? `min="${TODAY}"` : ''}${bad(f.k)}>${hint}${fieldErr(f.k)}</div>`;
+  return `<div class="field">${lab}<input type="${f.type || 'text'}" id="${id}" data-f="${f.k}" value="${fv(f.k)}" ${f.type === 'date' && !f.any ? `min="${TODAY}"` : ''}${bad(f.k)}>${hint}${fieldErr(f.k)}</div>`;
 }
 function buildForm() {
   const F = FORMS[S.formName]; const fs = F.fields(S.formCtx);
   const none = fs.length === 1 && fs[0].type === 'checks' && !fs[0].options.length;
-  return `<h2 id="dlg-title">${F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
+  return `<h2 id="dlg-title">${F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${typeof F.desc === 'function' ? F.desc(S.formCtx) : F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
 }
 function openForm(name, ctx, returnSel) {
   S.formName = name; S.formCtx = ctx; S.form = { err: null };
-  FORMS[name].fields(ctx).forEach((f) => { S.form[f.k] = f.type === 'checks' ? [] : f.type === 'select' && !f.placeholder ? f.options[0][0] : ''; });
+  FORMS[name].fields(ctx).forEach((f) => { S.form[f.k] = f.def !== undefined ? f.def : f.type === 'checks' ? [] : f.type === 'select' && !f.placeholder ? f.options[0][0] : ''; });
   openDialog(buildForm(), returnSel);
 }
 function validateForm() {
@@ -1947,6 +1989,13 @@ function handleBase(el) {
     case 'mnav': S.mnav = !S.mnav; key('[data-act=mnav]'); return rerender();
 case 'help-dialog': return openDialog(HELP_DIALOG(), '[data-act=help-dialog]');
 case 'help-manual': S.dialog = null; S.mnav = false; return toast(HELP_TOAST);
+case 'pp-open': S.openMenu = null; S.mnav = false; return ppOpen();
+case 'pp-pick': ppState().i = +el.dataset.v; return ppRefresh(`[data-act=pp-pick][data-v="${el.dataset.v}"]`);
+case 'pp-step': { const steps = ppSteps(); ppState().i = ppIndex(steps) + +el.dataset.v; return ppRefresh(`[data-act=pp-step][data-v="${el.dataset.v}"]`); }
+case 'pp-mine': ppState().mine = !ppState().mine; ppState().i = null; return ppRefresh('[data-act=pp-mine]');
+case 'pp-dismiss': ppState().dismissed = !ppState().dismissed; return ppRefresh('[data-act=pp-dismiss]');
+case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.v; return rerender();
+
     case 'later': S.termsHidden = true; return rerender();
     case 'accept-terms': S.termsAccepted = true; rerender(); return toast('Aceptaste los términos actualizados.');
     case 'reset': return location.reload();
@@ -2020,7 +2069,7 @@ const NAV = [
     ['Balance', [['Balance financiero', '#financiero']]]] },
   { id: 'ofe', label: 'Oferta y calendario', sections: [
     ['Qué se dicta', [['Ciclos y comisiones', '#oferta-academica'], ['Carreras y materias', '#gestion-academica'], ['Esquemas de evaluación', '#esquemas-de-evaluacion']]],
-    ['Calendario', [['Períodos', '#periodos']]]] },
+    ['Calendario', [['Períodos', '#periodos'], ['Feriados', '#feriados']]]] },
   { id: 'tit', label: 'Títulos', sections: [
     ['Constancias', [['Constancias', '#constancias'], ['Constancia por excepción de deuda', '#constancias-por-excepcion']]],
     ['Egresos', [['Egresos', '#egresos'], ['Plantilla de certificados', '#plantilla-de-certificados'], ['Firmantes', '#firmantes']]]] },
@@ -2054,10 +2103,65 @@ function navGroupHtml(G, g, route, cur) {
   return `<div class="nav-wrap"><button class="nav-item ${on ? 'active' : ''}" data-menu="${G.id}" aria-haspopup="menu" aria-expanded="${S.openMenu === G.id}" ${on ? 'aria-current="true"' : ''}>${G.label}${ic('chevron-down')}</button>
         <div class="menu ${cls} ${S.openMenu === G.id ? 'open' : ''}" role="menu" aria-label="${G.label}">${body}</div></div>`;
 }
+const PP_STEPS = [
+  { id: 'team', title: 'Armá tu equipo', summary: 'Creá a tu Administrativo (y a un Subdirector si querés).', reason: 'El Director solo puede crear Administrativos y Subdirectores. Los docentes y preceptores los da de alta el Administrativo, y casi todo lo que sigue es pantalla suya.', stage: 'Equipo', roles: ['director'], go: 'Personal', slug: 'personal' },
+  { id: 'holidays', title: 'Feriados del año', summary: 'Cargá los feriados antes de crear el período.', reason: 'Sin al menos 5 feriados del año actual o futuro no se puede crear el período, y los ciclos los piden hasta dentro de dos años.', stage: 'Calendario', roles: ['director', 'administrativo', 'subdirector'], go: 'Feriados', slug: 'feriados', after: ['team'] },
+  { id: 'subjects', title: 'Materias aprobadas', summary: 'Creá las materias y pedí su aprobación.', reason: 'Solo una materia aprobada (activa) puede tener comisiones. La aprobación la da el Director.', stage: 'Oferta', roles: ['administrativo', 'subdirector'], note: 'La aprueba el Director', go: 'Carreras y materias', slug: 'gestion-academica' },
+  { id: 'program', title: 'Carrera', summary: 'Creá la carrera que vas a dictar.', reason: 'Al crearla nace con un plan de estudios inicial ya activo. Todo lo demás cuelga de la carrera.', stage: 'Oferta', roles: ['director', 'administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica' },
+  { id: 'plan', title: 'Materias en el plan', summary: 'Agregá las materias al plan; a las de 1.er año ponéles año curricular 1.', reason: 'Las comisiones solo admiten materias del plan vigente, y la cohorte no se abre sin comisiones de 1.er año.', stage: 'Oferta', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['subjects', 'program'] },
+  { id: 'people', title: 'Docentes y preceptores', summary: 'Dá de alta al personal docente y a por lo menos un preceptor.', reason: 'La cohorte pide un preceptor responsable desde que se crea, y un ciclo no se envía si hay comisiones sin docente titular.', stage: 'Equipo', roles: ['administrativo', 'subdirector'], go: 'Personal', slug: 'personal', after: ['team'] },
+  { id: 'term', title: 'Período lectivo', summary: 'Creá el período del año.', reason: 'Exige los feriados cargados. Es la base de la cohorte y del ciclo.', stage: 'Calendario', roles: ['preceptor', 'director', 'administrativo', 'subdirector'], go: 'Períodos', slug: 'periodos', after: ['holidays'] },
+  { id: 'rooms', title: 'Aulas', summary: 'Cargá las aulas. Los turnos ya vienen cargados.', reason: 'Cada comisión de 1.er año necesita horario y aula para poder abrir la cohorte.', stage: 'Oferta', roles: ['preceptor', 'director', 'administrativo'], go: 'Aulas', slug: 'aulas', after: ['team'] },
+  { id: 'cohort', title: 'Cohorte', summary: 'Creá la cohorte con su preceptor responsable.', reason: 'Necesita carrera, período y al menos un preceptor responsable. Con facturación activa se crea desde una plantilla de facturación.', stage: 'Apertura', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['program', 'term', 'people'] },
+  { id: 'cycle', title: 'Ciclo y comisiones', summary: 'Armá el ciclo con sus comisiones, horarios y aulas, y enviarlo.', reason: 'Pide período activo, feriados y materias del plan. Un solo ciclo vivo por carrera y período.', stage: 'Oferta', roles: ['preceptor'], go: 'Ciclos y comisiones', slug: 'oferta-academica', after: ['term', 'plan', 'rooms'] },
+  { id: 'approve', title: 'Aprobar el ciclo', summary: 'Revisá y aprobá la oferta.', reason: 'Controla choques de aula y de docente. Hasta que se aprueba, la cohorte no puede abrirse.', stage: 'Apertura', roles: ['director'], go: 'Aprobaciones', slug: 'aprobaciones', after: ['cycle'] },
+  { id: 'eval', title: 'Evaluación de cada comisión', summary: 'El docente envía el esquema de evaluación y el Director lo aprueba.', reason: 'Sin evaluación aprobada en cada comisión de 1.er año no se puede abrir la cohorte.', stage: 'Apertura', roles: ['director'], note: 'La envía el docente', go: 'Aprobaciones', slug: 'aprobaciones', after: ['approve'] },
+  { id: 'prec', title: 'Preceptor en cada comisión', summary: 'Asigná un preceptor a cada comisión.', reason: 'La cohorte no se abre mientras haya comisiones sin preceptor.', stage: 'Apertura', roles: ['director', 'administrativo'], go: 'Cobertura de preceptores', slug: 'preceptores', after: ['cycle'] },
+  { id: 'open', title: 'Abrir la cohorte', summary: 'Revisá el checklist «Para abrir» y abrila.', reason: 'Con la cohorte abierta se habilita la inscripción desde la fecha de admisión.', stage: 'Apertura', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['cohort', 'approve', 'eval', 'prec'] },
+  { id: 'import', title: 'Importar datos históricos', summary: 'Solo si tu instituto ya venía funcionando: traé personas, carreras, notas y asistencias desde planillas.', reason: 'Es un camino aparte y exige la facturación apagada. No carga feriados ni da acceso a las cuentas, y después igual hay que abrir cohortes nuevas.', stage: 'Opcional', roles: ['director'], optional: true, go: 'Importar datos', slug: 'importacion-inicial' }
+];
+const PP_ROLE = 'director';
+const PP_ROLE_LABELS = { director: 'Director', administrativo: 'Administrativo', subdirector: 'Subdirector', preceptor: 'Preceptor' };
+const PP_LINKS = ['personal', 'feriados', 'gestion-academica', 'periodos', 'aprobaciones', 'preceptores', 'importacion-inicial'];
+const PP_DONE = ['team', 'holidays', 'subjects', 'program', 'plan', 'people'];
+const ppState = () => (S.pp = S.pp || { i: null, mine: true, dismissed: false });
+const ppSteps = () => PP_STEPS.filter((s) => !ppState().mine || s.roles.includes(PP_ROLE));
+const ppProgress = () => { const required = PP_STEPS.filter((s) => !s.optional); const done = required.filter((s) => PP_DONE.includes(s.id)).length; return { done, total: required.length, percent: Math.round((done / required.length) * 100) }; };
+const ppIndex = (steps) => { const first = steps.findIndex((s) => !s.optional && !PP_DONE.includes(s.id)); return Math.min(ppState().i ?? Math.max(0, first), steps.length - 1); };
+const ppRow = (s, n, current) => `<li><button type="button" class="pp-row" data-act="pp-pick" data-v="${n}"${current ? ' aria-current="step"' : ''}><span class="pp-n ${PP_DONE.includes(s.id) ? 'ok' : ''}" aria-hidden="true">${PP_DONE.includes(s.id) ? ic('check') : n + 1}</span><b>${s.title}</b><small>${s.stage}</small></button></li>`;
+function ppGo(step) {
+  const linked = step.roles.includes(PP_ROLE) && PP_LINKS.includes(step.slug);
+  if (linked) return `<button type="button" class="btn primary" data-act="pp-go" data-v="${step.slug}">Ir a esta pantalla · ${step.go}</button>`;
+  const owners = step.roles.map((r) => PP_ROLE_LABELS[r]).join(', ');
+  const why = step.roles.includes(PP_ROLE) ? 'Esta pantalla no está incluida en el prototipo.' : `Lo hace ${owners}. Pedíselo a esa persona.`;
+  return `<button type="button" class="btn" disabled>${step.go}</button><span class="muted">${why}</span>`;
+}
+function ppCard(step, position, total) {
+  const done = PP_DONE.includes(step.id);
+  const missing = done ? [] : (step.after || []).filter((id) => !PP_DONE.includes(id)).map((id) => PP_STEPS.find((o) => o.id === id).title);
+  const state = done ? pill('success', 'Hecho') : pill('warning', 'Pendiente');
+  const optional = step.optional ? pill('neutral', 'Opcional') : '';
+  const note = step.note ? `<p class="pp-why">${step.note}.</p>` : '';
+  const before = missing.length && step.roles.includes(PP_ROLE) ? `<span class="muted">Antes conviene terminar: ${missing.join(', ')}</span>` : '';
+  return `<section class="pp-card" aria-labelledby="pp-step-title"><p class="pp-step">Paso ${position} de ${total} · ${step.stage}</p><h3 id="pp-step-title">${step.title}${state}${optional}</h3><p>${step.summary}</p><p class="pp-why">${step.reason}</p>${note}<div class="pp-go">${ppGo(step)}${before}</div></section>`;
+}
+function ppDialogHtml() {
+  const steps = ppSteps(); const index = ppIndex(steps); const progress = ppProgress();
+  const rows = steps.map((s, n) => ppRow(s, n, n === index)).join('');
+  const dots = steps.map((s, n) => `<i class="${n === index ? 'on' : ''}"></i>`).join('');
+  const mine = `<label><input type="checkbox" data-act="pp-mine"${ppState().mine ? ' checked' : ''}>Solo mis pasos</label>`;
+  const head = `<h2 id="dlg-title">Primeros pasos</h2><div class="pp-head"><p>${progress.percent}% listo · ${progress.done} de ${progress.total} pasos hechos</p><div class="meter" role="progressbar" aria-label="Avance de la configuración inicial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><i style="width:${progress.percent}%"></i></div></div>`;
+  const body = `<div class="pp-body"><div class="pp-side">${mine}<ol class="pp-list">${rows}</ol></div>${ppCard(steps[index], index + 1, steps.length)}</div><div class="pp-dots" aria-hidden="true">${dots}</div>`;
+  const nav = `<div class="pp-nav"><button type="button" class="btn" data-act="pp-step" data-v="-1"${index === 0 ? ' disabled' : ''}>Anterior</button><button type="button" class="btn" data-act="pp-step" data-v="1"${index === steps.length - 1 ? ' disabled' : ''}>Siguiente</button></div>`;
+  const foot = `<div class="pp-foot"><label><input type="checkbox" data-act="pp-dismiss"${ppState().dismissed ? ' checked' : ''}>No mostrar al iniciar sesión</label><span>Lo volvés a abrir desde Ayuda › Primeros pasos</span></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
+  return `<div class="overlay" data-act="closedlg"><div class="dialog dlgwide" role="dialog" aria-modal="true" aria-labelledby="dlg-title">${head}${body}${nav}${foot}</div></div>`;
+}
+function ppOpen() { S.pp = { i: null, mine: true, dismissed: ppState().dismissed }; S.dialog = ppDialogHtml(); S.returnSel = '[data-menu=help]'; S.dialogFresh = true; rerender(); }
+function ppRefresh(sel) { S.dialog = ppDialogHtml(); S.focusSel = sel; rerender(); }
 const helpNav = () => `<div class="nav-wrap help-d"><button class="icon-btn" data-menu="help" aria-label="Ayuda" aria-haspopup="menu" aria-expanded="${S.openMenu === 'help'}">${ic('circle-help')}</button>
-        <div class="menu right ${S.openMenu === 'help' ? 'open' : ''}" role="menu" aria-label="Ayuda"><button type="button" role="menuitem" data-act="help-manual">Manual de ayuda</button></div></div>
+        <div class="menu right ${S.openMenu === 'help' ? 'open' : ''}" role="menu" aria-label="Ayuda"><button type="button" role="menuitem" data-act="pp-open">Primeros pasos</button><button type="button" role="menuitem" data-act="help-manual">Manual de ayuda</button></div></div>
       <button class="icon-btn help-m" data-act="help-dialog" aria-label="Ayuda" aria-haspopup="dialog">${ic('circle-help')}</button>`;
-const HELP_DIALOG = () => `<h2 id="dlg-title">Ayuda</h2><div style="margin-top:8px"><button type="button" class="help-row" data-act="help-manual">Manual de ayuda</button></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
+const HELP_DIALOG = () => `<h2 id="dlg-title">Ayuda</h2><div style="margin-top:8px"><button type="button" class="help-row" data-act="pp-open">Primeros pasos</button><button type="button" class="help-row" data-act="help-manual">Manual de ayuda</button></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
 const HELP_TOAST = 'El manual de ayuda se abre en /ayuda. En el prototipo no está incluido.';
 
 function shell(route, page) {
@@ -2099,7 +2203,7 @@ function shell(route, page) {
       <a href="#importacion-inicial-vacio">Importación sin historial</a><a href="#importacion-2">Importación fallida</a><a href="#whatsapp-activo">WhatsApp encendido</a><a href="#whatsapp-error">WhatsApp con error</a>
       <a href="#alumno-7">Alumno bloqueado por deuda</a><a href="#factura-7">Facturación con deuda</a><a href="#bloqueo-por-deuda-carga">Bloqueo por deuda cargando</a><a href="#firmantes-vacio">Firmantes sin cargar</a>
       <a href="#comunicaciones-vacio">Comunicaciones vacías</a><a href="#invitaciones-vacio">Invitaciones vacías</a><a href="#egresos-vacio">Egresos vacíos</a><a href="#emision-mensual-error">Emisión mensual con error</a><a href="#medios-de-pago-sin-permiso">Medios de pago sin permiso</a>
-      <div class="dgroup"><b>Pantallas nuevas</b><a href="#reportes">Reportes</a><a href="#reportes-matriz-de-estados">Matriz de estados</a><a href="#reportes-matriz-de-estados-sin-exportacion">Matriz sin permiso de exportar</a><a href="#reportes-matriz-de-estados-exportacion-error">Matriz con error al exportar</a><a href="#reportes-matriz-de-estados-carga">Matriz cargando</a><a href="#reportes-matriz-de-estados-error">Matriz con error</a><a href="#reportes-sin-permiso">Reportes sin permiso</a><a href="#crm-contactos">Contactos</a><a href="#crm-contactos-carga">Contactos cargando</a><a href="#crm-contactos-vacio">Contactos vacíos</a><a href="#crm-contactos-error">Contactos con error</a><a href="#crm-contactos-sin-permiso">Contactos sin acceso</a><a href="#anios-lectivos">Años lectivos</a><a href="#anios-lectivos-sin-modulo">Años lectivos con facturación apagada</a><a href="#anios-lectivos-error">Años lectivos con error</a><a href="#financiero">Financiero</a><a href="#financiero-vacio">Financiero sin datos</a><a href="#financiero-sin-modulo">Financiero con facturación apagada</a><a href="#financiero-deudores-error">Deudores con error</a><a href="#financiero-deudores-vacio">Deudores vacío</a><a href="#carrera-nueva">Nueva carrera (no existe aún en la UI real: el API ya lo permite)</a><a href="#materia-nueva">Nueva materia (no existe aún en la UI real: el API ya lo permite)</a><a href="#periodo-nuevo">Nuevo período</a><a href="#periodo-nuevo-sin-feriados">Nuevo período sin feriados del año</a><a href="#periodo-editar-1">Editar período</a><a href="#oferta-c1">Detalle de oferta con plan, versiones y correlativas</a><a href="#ciclo-12">Revisión de ciclo</a><a href="#ciclo-12-error">Revisión de ciclo con comisiones incompletas</a><a href="#aprobaciones-materias">Aprobaciones de materias</a><a href="#aprobaciones-reclamos">Aprobaciones de reclamos</a><a href="#aprobaciones-notas">Notas por publicar</a><a href="#nota-de-credito-7-1">Nota de crédito</a><a href="#reembolso-7">Reembolso</a><a href="#cargar-comprobante-7">Cargar comprobante</a><a href="#otorgar-descuento-7">Otorgar descuento</a><a href="#descuento-1">Detalle de descuento</a><a href="#precio-1">Detalle de precio</a><a href="#precio-1-nueva-version">Nueva versión de precio</a><a href="#emision-borradores">Borradores de emisión</a><a href="#recordatorios-mails-simulados">Mails simulados</a><a href="#bloqueo-por-deuda-espejo">Bloqueo por deuda con facturación sin activar</a><a href="#medios-de-pago-sin-plataforma">Medios sin Mercado Pago habilitado</a><a href="#medios-de-pago-conflicto">Medios con conflicto de edición</a><a href="#importacion-inicial-facturacion-activa">Importación con facturación encendida</a><a href="#importacion-1-deshacer">Deshacer importación</a><a href="#backups-sin-configurar">Backups sin configurar</a><p class="mini"><b>Reglas a confirmar:</b> cronograma de Años lectivos, aviso de anticipación por rol, topes de la matriz, copy de bloqueo con deuda en espejo.</p></div><button class="linkbtn" data-act="reset">Reiniciar datos de demo</button></div></details></main>
+      <div class="dgroup"><b>Pantallas nuevas</b><a href="#reportes">Reportes</a><a href="#reportes-matriz-de-estados">Matriz de estados</a><a href="#reportes-matriz-de-estados-sin-exportacion">Matriz sin permiso de exportar</a><a href="#reportes-matriz-de-estados-exportacion-error">Matriz con error al exportar</a><a href="#reportes-matriz-de-estados-carga">Matriz cargando</a><a href="#reportes-matriz-de-estados-error">Matriz con error</a><a href="#reportes-sin-permiso">Reportes sin permiso</a><a href="#crm-contactos">Contactos</a><a href="#crm-contactos-carga">Contactos cargando</a><a href="#crm-contactos-vacio">Contactos vacíos</a><a href="#crm-contactos-error">Contactos con error</a><a href="#crm-contactos-sin-permiso">Contactos sin acceso</a><a href="#feriados">Feriados</a><a href="#feriados-2027">Feriados de 2027 sin cargar</a><a href="#anios-lectivos">Años lectivos</a><a href="#anios-lectivos-sin-modulo">Años lectivos con facturación apagada</a><a href="#anios-lectivos-error">Años lectivos con error</a><a href="#financiero">Financiero</a><a href="#financiero-vacio">Financiero sin datos</a><a href="#financiero-sin-modulo">Financiero con facturación apagada</a><a href="#financiero-deudores-error">Deudores con error</a><a href="#financiero-deudores-vacio">Deudores vacío</a><a href="#carrera-nueva">Nueva carrera (no existe aún en la UI real: el API ya lo permite)</a><a href="#materia-nueva">Nueva materia (no existe aún en la UI real: el API ya lo permite)</a><a href="#periodo-nuevo">Nuevo período</a><a href="#periodo-nuevo-sin-feriados">Nuevo período sin feriados del año</a><a href="#periodo-editar-1">Editar período</a><a href="#oferta-c1">Detalle de oferta con plan, versiones y correlativas</a><a href="#ciclo-12">Revisión de ciclo</a><a href="#ciclo-12-error">Revisión de ciclo con comisiones incompletas</a><a href="#aprobaciones-materias">Aprobaciones de materias</a><a href="#aprobaciones-reclamos">Aprobaciones de reclamos</a><a href="#aprobaciones-notas">Notas por publicar</a><a href="#nota-de-credito-7-1">Nota de crédito</a><a href="#reembolso-7">Reembolso</a><a href="#cargar-comprobante-7">Cargar comprobante</a><a href="#otorgar-descuento-7">Otorgar descuento</a><a href="#descuento-1">Detalle de descuento</a><a href="#precio-1">Detalle de precio</a><a href="#precio-1-nueva-version">Nueva versión de precio</a><a href="#emision-borradores">Borradores de emisión</a><a href="#recordatorios-mails-simulados">Mails simulados</a><a href="#bloqueo-por-deuda-espejo">Bloqueo por deuda con facturación sin activar</a><a href="#medios-de-pago-sin-plataforma">Medios sin Mercado Pago habilitado</a><a href="#medios-de-pago-conflicto">Medios con conflicto de edición</a><a href="#importacion-inicial-facturacion-activa">Importación con facturación encendida</a><a href="#importacion-1-deshacer">Deshacer importación</a><a href="#backups-sin-configurar">Backups sin configurar</a><p class="mini"><b>Reglas a confirmar:</b> cronograma de Años lectivos, aviso de anticipación por rol, topes de la matriz, copy de bloqueo con deuda en espejo.</p></div><button class="linkbtn" data-act="reset">Reiniciar datos de demo</button></div></details></main>
   ${S.dialog ? S.dialog : ''}
   ${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}`;
 }
@@ -2671,6 +2775,12 @@ FORMS.assignpre = { title: 'Asignar preceptor', submit: 'Guardar', fields: () =>
   done: (F, id) => { const c = COMMISSIONS.find((x) => x.id === +id); c.pre = F.pre; return `${F.pre} atiende ahora ${c.name}.`; } };
 
 const DIRHANDLERS = {
+  newholiday: () => openForm('newholiday', '', '[data-act=newholiday]'),
+  editholiday: (el, v, id) => openForm('editholiday', id, `[data-pop="rm-hol-${id}"]`),
+  delholiday: (el, v, id) => openForm('delholiday', id, `[data-pop="rm-hol-${id}"]`),
+  'cal-day': (el, v) => { const h = HOLIDAYS.find((x) => x.date === v); if (h) return openForm('editholiday', h.id, `[data-act=cal-day][data-v="${v}"]`); return openForm('newholiday', v, `[data-act=cal-day][data-v="${v}"]`); },
+  year: (el, v) => { S.cal.y += +v; S.cal.m = +v > 0 ? 0 : 11; S.page.holidays = 1; S.focusSel = `[data-act=year][data-v="${v}"]`; return rerender(); },
+  month: (el, v) => { S.cal.m += +v; if (S.cal.m < 0) { S.cal.m = 11; S.cal.y--; } if (S.cal.m > 11) { S.cal.m = 0; S.cal.y++; } S.focusSel = `[data-act=month][data-v="${v}"]`; return rerender(); },
   toast: (el, v) => { rerender(); return toast(v); },
   detail: (el, v) => { const d = DETAILS[v]; if (!d) return; return openDialog(`<h2 id="dlg-title">${d.title}</h2>${d.sub ? `<p class="muted" style="margin:0">${d.sub}</p>` : ''}${kvd(d.kv)}<div class="foot"><button class="btn" data-act="closedlg">Cerrar</button>${d.foot || ''}</div>`, `[data-act=detail][data-v="${v}"]`); },
   'tram-ok': (el, v, id) => { const t = TRAMITES.find((x) => x.id === +id); t.status = 'approved'; t.resolved = TODAY; S.dialog = null; logAudit(t.kind === 'egresos' ? 'Egreso aprobado' : t.kind === 'facturacion' ? 'Aprobación de operación de facturación' : 'Trámite aprobado', 'Aprobaciones', t.title, false); S.focusSel = '#main'; rerender(); return toast(`Aprobaste «${t.title}». Le avisamos a ${t.by}.`); },
@@ -3606,7 +3716,37 @@ function handle(el) {
   if (DIRHANDLERS[a]) { if (a !== 'tf' && a !== 'tfclear') S.pop = null; S.openMenu = null; return DIRHANDLERS[a](el, el.dataset.v, el.dataset.id); }
   return handleBase(el);
 }
+function calendarGrid(y, m, events) {
+  const first = new Date(y, m, 1); const lead = (first.getDay() + 6) % 7; const days = new Date(y, m + 1, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < lead; i++) cells.push('<div class="cal-cell out" aria-hidden="true"></div>');
+  for (let d = 1; d <= days; d++) {
+    const iso = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`; const ev = events.find((e) => e.date === iso);
+    cells.push(`<button class="cal-cell ${ev ? 'hol' : ''} ${iso === TODAY ? 'today' : ''}" data-act="cal-day" data-v="${iso}" aria-label="${d} de ${MONTHS[m]}${ev ? ': ' + esc(ev.name) : ''}${iso === TODAY ? ', hoy' : ''}"><span class="dn">${d}</span>${ev ? `<span class="ev hol">${esc(ev.name.length > 26 ? ev.name.slice(0, 24) + '…' : ev.name)}</span>` : ''}</button>`);
+  }
+  return `<div class="cal-grid" role="group" aria-label="${cap(MONTHS[m])} ${y}">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((x) => `<div class="cal-dow">${x}</div>`).join('')}${cells.join('')}</div>`;
+}
+
+function vHolidays() {
+  if (!S.cal) S.cal = { y: 2026, m: 11 };
+  const { y, m } = S.cal; const list = holidaysOf(y); const nextMissing = !holidaysOf(y + 1).length;
+  const rows = list.map((h) => ({ ...h, dow: cap(DOWS[new Date(h.date + 'T12:00:00').getDay()]) }));
+  return pageHeader({ title: 'Feriados', desc: 'Los feriados del año bloquean clases y evaluaciones, y son requisito para crear períodos y cohortes.', action: `<button class="btn primary" data-act="newholiday">${ic('plus')}Agregar feriado</button>` })
+    + (!list.length ? notice('warning', `Faltan cargar los feriados de ${y}`, 'Hasta que estén cargados no se pueden crear períodos ni cohortes de ese año.', { cta: '<button class="btn sm" data-act="newholiday">Cargar el primero</button>' }) : (nextMissing && y === 2026 ? notice('warning', 'Faltan los feriados de 2027', 'Cargalos antes de crear períodos y cohortes del año que viene. <button class="linkbtn" data-act="year" data-v="1">Ir a 2027</button>', { compact: true }) : ''))
+    + `<div class="yearbar"><div class="seg" role="group" aria-label="Año"><button data-act="year" data-v="-1" aria-label="Año anterior">${ic('chevron-left')}</button><span class="yv">${y}</span><button data-act="year" data-v="1" aria-label="Año siguiente">${ic('chevron-right')}</button></div><span class="muted">${list.length} ${list.length === 1 ? 'feriado' : 'feriados'} en ${y}</span></div>`
+    + `<section class="card card-pad"><div class="cal-head"><button class="btn icononly" data-act="month" data-v="-1" aria-label="Mes anterior">${ic('chevron-left')}</button><h2>${cap(MONTHS[m])} ${y}</h2><button class="btn icononly" data-act="month" data-v="1" aria-label="Mes siguiente">${ic('chevron-right')}</button><span class="sp"></span><span class="sub">Tocá un día para cargar un feriado o editar el que ya está.</span></div>${calendarGrid(y, m, list)}</section>`
+    + `<h2 class="section-title">Feriados de ${y}</h2>` + dtable({ id: 'holidays', label: 'Feriados de ' + y, rows, ph: 'Buscar feriado', search: (h) => h.name, sort: { k: 'fecha', dir: 'asc' }, emptyHtml: emptyInitial('calendar', `Todavía no hay feriados de ${y}`, 'Cargalos con «Agregar feriado».'), cols: [
+      { h: 'Fecha', type: 'date', v: (h) => h.date, cell: (h) => `<b>${fmtDate(h.date)}</b>` },
+      { h: 'Feriado', type: 'text', v: (h) => h.name, cell: (h) => esc(h.name) },
+      { h: 'Día', type: 'category', v: (h) => h.dow, order: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], cell: (h) => h.dow },
+      { h: 'Tipo', type: 'category', v: (h) => h.kind, cell: (h) => pill('neutral', h.kind) },
+      { sr: 'Acciones', type: 'action', cell: (h) => rowMenu('hol-' + h.id, `Más acciones de ${h.name}`, [{ act: 'editholiday', id: h.id, label: 'Editar' }, { act: 'delholiday', id: h.id, label: 'Eliminar', danger: true }]) }
+    ] });
+}
+
+
 const ROUTES = {
+  feriados: vHolidays,
   alumnos: vPadron, 'alumnos-en-riesgo': vRisk, personal: vStaff, preceptores: vCoverage, invitaciones: vWaves,
   'listas-de-espera': vWaitlist, 'reuniones-informativas': vMeetings, comunicaciones: vBroadcasts,
   'crm-resumen': vCrmSummary, 'crm-tablero': vBoard, 'crm-interesados': vLeads, 'crm-mis-tareas': vTasks, 'crm-presupuesto': vBudget,
@@ -3628,6 +3768,7 @@ function render() {
   if ((m = STATE_RE.exec(raw)) && (ROUTES[m[1]] || m[1] === 'whatsapp-activo')) { route = m[1]; state = m[2]; }
   if (raw === 'whatsapp-activo') { route = 'whatsapp-activo'; }
   S.emptyMode = state === 'vacio';
+  if (raw === 'feriados-2027') { S.cal = { y: 2027, m: 0 }; location.replace('#feriados'); return; }
   if (!render.same && raw !== render.last && /^alumno-/.test(raw)) S.tab.alumno = 'datos';
   render.last = raw;
   let page; let pre = null;

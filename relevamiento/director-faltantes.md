@@ -162,7 +162,7 @@ Prototipo `vBackups` (`prototipos/director/index.html:2366-2395`): historial con
 | Crear **ciclo** + comisiones, enviarlo a aprobación | **Preceptor** (ruta); permiso también del Administrativo pero **sin ruta** | `…/routes.jsx:48` (`nuevo-ciclo`, `roles: ['preceptor']`); `FE/features/academic-structure/pages/PreceptorOfertaAcademica.jsx:138` (`basePath !== '/director'` oculta el botón); `AcademicOfferingCycleController.java:84,107,114` |
 | **Aprobar/rechazar ciclo** | **Director** (`review_offering_cycle`) | `…/routes.jsx:29-30`; `AcademicOfferingCycleController.java:121,128` |
 | Períodos, ventanas de inscripción | Preceptor, Administrativo, **Director** | `…/routes.jsx:49-51`; `TermController.java:65-116` |
-| **Feriados** | Solo Administrativo (+Subdirector); el Director no tiene ruta | `…/routes.jsx:40`; `HolidayController.java:45-60` |
+| **Feriados** | Administrativo, Subdirector y, desde E62 (DC-89, app#2633), el Director; ya está en el prototipo del Director (`#feriados`) | `…/routes.jsx:40`; `HolidayController.java:45-60` |
 | Activar/desactivar carrera, publicar en catálogo | Administrativo (permisos "sensibles") | `ProgramController.java:60,67,81` |
 | Aulas, rangos de turnos, cohortes, preceptores responsables | Preceptor/Administrativo según permiso | `ClassroomController.java:55`; `ShiftRangeController.java:35`; `ProgramCohortController.java:43-62` |
 

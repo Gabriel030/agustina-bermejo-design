@@ -29,7 +29,7 @@ Estado al 2026-12-15, comparando `prototipos/director/index.html` con los 15 pun
 | Oferta académica: planes, versiones y correlativas | Diálogo de nueva versión con su validación | versión programada con vigencia | `#oferta-c1` | estado |
 | Oferta académica: planes, versiones y correlativas | Esquema aprobado con aviso | DR5 | `#aprobaciones-evaluacion` | estado |
 | Oferta académica: planes, versiones y correlativas | Esquema rechazado con motivo | DR5 | `#aprobaciones-evaluacion` | estado |
-| Períodos, feriados y años lectivos | Carga de feriados del año por Administración | luego se reintenta el alta | `#feriados` | estado |
+| Períodos, feriados y años lectivos | Carga de feriados del año por el Director o Administración | luego se reintenta el alta | `#feriados` | estado |
 | Períodos, feriados y años lectivos | Aviso de período creado | con ventana de inscripción | `#periodos` | estado |
 | Períodos, feriados y años lectivos | Alerta visible en Períodos cuando faltan feriados del próximo año | aviso anticipado | `#periodos` | estado |
 | Períodos, feriados y años lectivos | Valores definitivos del cronograma | a confirmar con el dueño | `#anios-lectivos` | regla a confirmar con el dueño |

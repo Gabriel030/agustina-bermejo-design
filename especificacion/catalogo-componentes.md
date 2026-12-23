@@ -8,7 +8,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 ## Resumen
 
-- Entradas: 61. Existen: 48. Parciales: 1. NO EXISTE (hay que crearlos): 12.
+- Entradas: 62. Existen: 49. Parciales: 1. NO EXISTE (hay que crearlos): 12.
 
 | componente | estado | archivo | clases del prototipo |
 |---|---|---|---|
@@ -48,6 +48,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 | TopHeader + MobileMenu (encabezado movil) | EXISTE | `frontend/src/components/TopHeader.jsx` | `.hamb` |
 | HelpMenu («?» de Ayuda en la barra desktop) | EXISTE | `frontend/src/components/TopNav.jsx` | `.help-d` `.help-d .icon-btn` `.help-d .menu` |
 | MobileHelpButton («?» de Ayuda en el encabezado móvil) | EXISTE | `frontend/src/components/MobileHelpButton.jsx` | `.help-m` |
+| PrimerosPasosDialog (diálogo «Primeros pasos») | EXISTE | `frontend/src/features/onboarding/components/PrimerosPasosDialog.jsx` | `.pp-body` `.pp-card` `.pp-row` `.pp-nav` `.pp-foot` |
 | ApprovalsShortcut (atajo a Aprobaciones) | EXISTE | `frontend/src/components/ApprovalsShortcut.jsx` | `.appr-btn` `.appr-btn .n` |
 | RoleShell / main (contenedor de pantalla) | EXISTE | `frontend/src/layouts/RoleShell.jsx` | `.wrap` `main.page` `#main` |
 | PageContainer + PageTitle (encabezado de pantalla) | EXISTE | `frontend/src/components/PageContainer.jsx` | `.ph` `.ph h1` `.ph .desc` `.ph .act` |
@@ -135,6 +136,10 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 - **HelpMenu («?» de Ayuda en la barra desktop)**: Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
 - **MobileHelpButton («?» de Ayuda en el encabezado móvil)**: Prototipo: .icon-btn 40x40; real 44x44.
 - **MobileHelpButton («?» de Ayuda en el encabezado móvil)**: Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+- **PrimerosPasosDialog (diálogo «Primeros pasos»)**: Prototipo: datos fijos de ejemplo (6 de 14 pasos hechos); en la app el hecho o pendiente sale de GET /onboarding/setup-status.
+- **PrimerosPasosDialog (diálogo «Primeros pasos»)**: Prototipo: no se abre solo al entrar; se abre desde Ayuda › Primeros pasos.
+- **PrimerosPasosDialog (diálogo «Primeros pasos»)**: Prototipo: «Aulas» y otras pantallas que el prototipo del rol no tiene dejan el botón deshabilitado con «Esta pantalla no está incluida en el prototipo.»
+- **PrimerosPasosDialog (diálogo «Primeros pasos»)**: Prototipo: «No mostrar al iniciar sesión» solo cambia el estado en memoria.
 - **ApprovalsShortcut (atajo a Aprobaciones)**: Prototipo: icono clipboard-check y texto «Aprobaciones» desde 1340px; real: icono Inbox sin texto (el contador en texto está pendiente en el app).
 - **ApprovalsShortcut (atajo a Aprobaciones)**: Prototipo móvil: el atajo queda a la derecha (P19); real TopHeader: lo pone a la izquierda junto al logo.
 - **RoleShell / main (contenedor de pantalla)**: Prototipo .wrap: max-width 1248 padding 16 (12 en <=768) y scroll de body; .page padding-top 20 pb 48 -> real: contenedor max 1248 via PageContainer, main px-4 py-5/6.
@@ -1305,7 +1310,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 - **Archivo**: `frontend/src/components/TopNav.jsx`
 - **Clase(s) equivalente(s) en el prototipo**: `.help-d`, `.help-d .icon-btn`, `.help-d .menu`
-- **Notas**: Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30). El UserMenu sigue teniendo la fila «Ayuda».
+- **Notas**: Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30); la fila «Primeros pasos» la suma #2639 (origin/develop 6545cb62). El UserMenu sigue teniendo la fila «Ayuda».
 
 **Props relevantes**
 
@@ -1320,7 +1325,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 **Medidas**
 
 - **trigger**: TopNavMenu chevron={false}: min-h-11 min-w-11 (44px) px-0, icono CircleHelp h-5 w-5 (20px), texto sr-only «Ayuda»
-- **panel**: align end; una fila MENU_ROW «Manual de ayuda» -> /ayuda
+- **panel**: align end; filas MENU_ROW: «Primeros pasos» (solo director, administrativo, subdirector y preceptor; abre el diálogo, no navega) y «Manual de ayuda» -> /ayuda
 
 **Comportamiento**
 
@@ -1359,7 +1364,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 **Medidas**
 
 - **trigger**: Button outline size icon h-11 w-11 (44px), icono CircleHelp 17px
-- **dialog**: Dialog con titulo «Ayuda» y una fila DRAWER_ROW «Manual de ayuda» -> /ayuda
+- **dialog**: Dialog con titulo «Ayuda» y filas DRAWER_ROW: «Primeros pasos» (mismos roles que el menu de escritorio; cierra este dialogo y abre el de Primeros pasos) y «Manual de ayuda» -> /ayuda
 
 **Comportamiento**
 
@@ -1376,6 +1381,55 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 - Prototipo: .icon-btn 40x40; real 44x44.
 - Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada).
+
+### PrimerosPasosDialog (diálogo «Primeros pasos») — EXISTE
+
+- **Archivo**: `frontend/src/features/onboarding/components/PrimerosPasosDialog.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.pp-body`, `.pp-card`, `.pp-row`, `.pp-nav`, `.pp-foot`
+- **Notas**: Agregado por Gabriel030/agustina-bermejo-app#2639 (origin/develop 6545cb62). El Director carga Feriados desde #2633, por eso el paso «Feriados del año» lo comparten director, administrativo y subdirector.
+
+**Props relevantes**
+
+- **open**: boolean
+- **onOpenChange**: (open: boolean) => void
+
+**Tokens usados**
+
+- `bg-accent-soft (paso actual)`
+- `bg-success-bg / text-success-ink (paso hecho)`
+- `text-ink-faint`
+- `border-border`
+
+**Medidas**
+
+- **dialog**: DialogContent max-h-[90vh] overflow-y-auto sm:max-w-3xl (768px)
+- **layout**: md: grid 16rem + 1fr; lista lateral con «Solo mis pasos» y max-h-80; < md: la lista se reemplaza por puntos (size-1.5) y se avanza con Anterior / Siguiente
+- **row**: Button ghost min-h-11 w-full px-2 text-size-13; círculo numerado size-6 (24px) rounded-full; paso hecho con check sobre bg-success-bg
+- **card**: StepCard: «Paso N de M · etapa», titulo font-heading text-size-16 con StatusPill Hecho / Pendiente / Opcional, resumen 14px, motivo 13px ink-soft, boton «Ir a esta pantalla · <pantalla>»
+- **progress**: ProgressBar sin valor visible + texto «N% listo · X de Y pasos hechos»
+
+**Comportamiento**
+
+- **apertura**: automática una vez por sesión (sessionStorage) para director, administrativo y subdirector si falta algún paso y no marcaron «No mostrar al iniciar sesión»; el preceptor lo abre solo a pedido
+- **paso inicial**: primer paso obligatorio pendiente de la lista visible
+- **ir a la pantalla**: cierra el diálogo y navega a /<rol>/<slug>; si el rol no tiene esa pantalla, el botón queda deshabilitado con «Lo hace <rol>. Pedíselo a esa persona.»
+- **previos**: si faltan pasos previos, «Antes conviene terminar: …»
+- **persistencia**: «No mostrar al iniciar sesión» guarda user_ui_state por usuario
+- **reapertura**: Ayuda › Primeros pasos; también el aviso «Abrir Primeros pasos» en el Inicio mientras el avance sea menor a 100
+
+**Uso mínimo**
+
+```jsx
+// lo monta PrimerosPasosProvider; se abre solo o desde Ayuda › Primeros pasos
+<PrimerosPasosDialog open={isOpen} onOpenChange={setIsOpen} />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Prototipo: datos fijos de ejemplo (6 de 14 pasos hechos); en la app el hecho o pendiente sale de GET /onboarding/setup-status.
+- Prototipo: no se abre solo al entrar; se abre desde Ayuda › Primeros pasos.
+- Prototipo: «Aulas» y otras pantallas que el prototipo del rol no tiene dejan el botón deshabilitado con «Esta pantalla no está incluida en el prototipo.»
+- Prototipo: «No mostrar al iniciar sesión» solo cambia el estado en memoria.
 
 ### ApprovalsShortcut (atajo a Aprobaciones) — EXISTE
 

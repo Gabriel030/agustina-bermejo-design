@@ -672,6 +672,32 @@ a.chip{text-decoration:none}
   .tabs-nav .menu.mega,.tabs-nav .menu.mega.two{max-width:none;width:auto;display:none;grid-template-columns:1fr}
   .tabs-nav .menu.mega.open,.tabs-nav .menu.mega.two.open{display:block}
 }
+.pp-head{margin-bottom:12px}
+.pp-head p{margin:0 0 6px;font-size:13px;color:var(--ink-soft)}
+.pp-body{display:grid;grid-template-columns:16rem 1fr;gap:16px}
+.pp-side{display:flex;flex-direction:column;gap:8px}
+.pp-side label,.pp-foot label{display:flex;align-items:center;gap:8px;font-size:13px}
+.pp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:320px;overflow-y:auto}
+.pp-row{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:var(--r-control);background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.pp-row:hover{background:var(--row-hover)}
+.pp-row[aria-current=step]{background:var(--accent-soft)}
+.pp-row b{flex:1;font-weight:600}
+.pp-row small{font-size:12px;color:var(--ink-faint)}
+.pp-n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--border);font-size:12px;font-weight:600}
+.pp-n.ok{border-color:transparent;background:var(--success-bg);color:var(--success)}
+.pp-card{display:flex;flex-direction:column;gap:12px}
+.pp-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:16px}
+.pp-card p{margin:0}
+.pp-card .pp-step{font-size:12px;color:var(--ink-faint)}
+.pp-card .pp-why{font-size:13px;color:var(--ink-soft)}
+.pp-go{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pp-nav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.pp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.pp-foot span{font-size:12px;color:var(--ink-faint)}
+.pp-dots{display:none;justify-content:center;gap:4px;margin-top:12px}
+.pp-dots i{width:6px;height:6px;border-radius:50%;background:var(--border)}
+.pp-dots i.on{background:var(--accent)}
+@media (max-width:768px){.pp-body{grid-template-columns:1fr}.pp-side{display:none}.pp-dots{display:flex}}
 </style>
 </head>
 <body>
@@ -1535,10 +1561,65 @@ function navGroupHtml(G, g, route, cur) {
   return `<div class="nav-wrap"><button class="nav-item ${on ? 'active' : ''}" data-menu="${G.id}" aria-haspopup="menu" aria-expanded="${S.openMenu === G.id}" ${on ? 'aria-current="true"' : ''}>${G.label}${ic('chevron-down')}</button>
         <div class="menu ${cls} ${S.openMenu === G.id ? 'open' : ''}" role="menu" aria-label="${G.label}">${body}</div></div>`;
 }
+const PP_STEPS = [
+  { id: 'team', title: 'Armá tu equipo', summary: 'Creá a tu Administrativo (y a un Subdirector si querés).', reason: 'El Director solo puede crear Administrativos y Subdirectores. Los docentes y preceptores los da de alta el Administrativo, y casi todo lo que sigue es pantalla suya.', stage: 'Equipo', roles: ['director'], go: 'Personal', slug: 'personal' },
+  { id: 'holidays', title: 'Feriados del año', summary: 'Cargá los feriados antes de crear el período.', reason: 'Sin al menos 5 feriados del año actual o futuro no se puede crear el período, y los ciclos los piden hasta dentro de dos años.', stage: 'Calendario', roles: ['director', 'administrativo', 'subdirector'], go: 'Feriados', slug: 'feriados', after: ['team'] },
+  { id: 'subjects', title: 'Materias aprobadas', summary: 'Creá las materias y pedí su aprobación.', reason: 'Solo una materia aprobada (activa) puede tener comisiones. La aprobación la da el Director.', stage: 'Oferta', roles: ['administrativo', 'subdirector'], note: 'La aprueba el Director', go: 'Carreras y materias', slug: 'gestion-academica' },
+  { id: 'program', title: 'Carrera', summary: 'Creá la carrera que vas a dictar.', reason: 'Al crearla nace con un plan de estudios inicial ya activo. Todo lo demás cuelga de la carrera.', stage: 'Oferta', roles: ['director', 'administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica' },
+  { id: 'plan', title: 'Materias en el plan', summary: 'Agregá las materias al plan; a las de 1.er año ponéles año curricular 1.', reason: 'Las comisiones solo admiten materias del plan vigente, y la cohorte no se abre sin comisiones de 1.er año.', stage: 'Oferta', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['subjects', 'program'] },
+  { id: 'people', title: 'Docentes y preceptores', summary: 'Dá de alta al personal docente y a por lo menos un preceptor.', reason: 'La cohorte pide un preceptor responsable desde que se crea, y un ciclo no se envía si hay comisiones sin docente titular.', stage: 'Equipo', roles: ['administrativo', 'subdirector'], go: 'Personal', slug: 'personal', after: ['team'] },
+  { id: 'term', title: 'Período lectivo', summary: 'Creá el período del año.', reason: 'Exige los feriados cargados. Es la base de la cohorte y del ciclo.', stage: 'Calendario', roles: ['preceptor', 'director', 'administrativo', 'subdirector'], go: 'Períodos', slug: 'periodos', after: ['holidays'] },
+  { id: 'rooms', title: 'Aulas', summary: 'Cargá las aulas. Los turnos ya vienen cargados.', reason: 'Cada comisión de 1.er año necesita horario y aula para poder abrir la cohorte.', stage: 'Oferta', roles: ['preceptor', 'director', 'administrativo'], go: 'Aulas', slug: 'aulas', after: ['team'] },
+  { id: 'cohort', title: 'Cohorte', summary: 'Creá la cohorte con su preceptor responsable.', reason: 'Necesita carrera, período y al menos un preceptor responsable. Con facturación activa se crea desde una plantilla de facturación.', stage: 'Apertura', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['program', 'term', 'people'] },
+  { id: 'cycle', title: 'Ciclo y comisiones', summary: 'Armá el ciclo con sus comisiones, horarios y aulas, y enviarlo.', reason: 'Pide período activo, feriados y materias del plan. Un solo ciclo vivo por carrera y período.', stage: 'Oferta', roles: ['preceptor'], go: 'Ciclos y comisiones', slug: 'oferta-academica', after: ['term', 'plan', 'rooms'] },
+  { id: 'approve', title: 'Aprobar el ciclo', summary: 'Revisá y aprobá la oferta.', reason: 'Controla choques de aula y de docente. Hasta que se aprueba, la cohorte no puede abrirse.', stage: 'Apertura', roles: ['director'], go: 'Aprobaciones', slug: 'aprobaciones', after: ['cycle'] },
+  { id: 'eval', title: 'Evaluación de cada comisión', summary: 'El docente envía el esquema de evaluación y el Director lo aprueba.', reason: 'Sin evaluación aprobada en cada comisión de 1.er año no se puede abrir la cohorte.', stage: 'Apertura', roles: ['director'], note: 'La envía el docente', go: 'Aprobaciones', slug: 'aprobaciones', after: ['approve'] },
+  { id: 'prec', title: 'Preceptor en cada comisión', summary: 'Asigná un preceptor a cada comisión.', reason: 'La cohorte no se abre mientras haya comisiones sin preceptor.', stage: 'Apertura', roles: ['director', 'administrativo'], go: 'Cobertura de preceptores', slug: 'preceptores', after: ['cycle'] },
+  { id: 'open', title: 'Abrir la cohorte', summary: 'Revisá el checklist «Para abrir» y abrila.', reason: 'Con la cohorte abierta se habilita la inscripción desde la fecha de admisión.', stage: 'Apertura', roles: ['administrativo', 'subdirector'], go: 'Carreras y materias', slug: 'gestion-academica', after: ['cohort', 'approve', 'eval', 'prec'] },
+  { id: 'import', title: 'Importar datos históricos', summary: 'Solo si tu instituto ya venía funcionando: traé personas, carreras, notas y asistencias desde planillas.', reason: 'Es un camino aparte y exige la facturación apagada. No carga feriados ni da acceso a las cuentas, y después igual hay que abrir cohortes nuevas.', stage: 'Opcional', roles: ['director'], optional: true, go: 'Importar datos', slug: 'importacion-inicial' }
+];
+const PP_ROLE = 'preceptor';
+const PP_ROLE_LABELS = { director: 'Director', administrativo: 'Administrativo', subdirector: 'Subdirector', preceptor: 'Preceptor' };
+const PP_LINKS = ['periodos'];
+const PP_DONE = ['team', 'holidays', 'subjects', 'program', 'plan', 'people'];
+const ppState = () => (S.pp = S.pp || { i: null, mine: true, dismissed: false });
+const ppSteps = () => PP_STEPS.filter((s) => !ppState().mine || s.roles.includes(PP_ROLE));
+const ppProgress = () => { const required = PP_STEPS.filter((s) => !s.optional); const done = required.filter((s) => PP_DONE.includes(s.id)).length; return { done, total: required.length, percent: Math.round((done / required.length) * 100) }; };
+const ppIndex = (steps) => { const first = steps.findIndex((s) => !s.optional && !PP_DONE.includes(s.id)); return Math.min(ppState().i ?? Math.max(0, first), steps.length - 1); };
+const ppRow = (s, n, current) => `<li><button type="button" class="pp-row" data-act="pp-pick" data-v="${n}"${current ? ' aria-current="step"' : ''}><span class="pp-n ${PP_DONE.includes(s.id) ? 'ok' : ''}" aria-hidden="true">${PP_DONE.includes(s.id) ? ic('check') : n + 1}</span><b>${s.title}</b><small>${s.stage}</small></button></li>`;
+function ppGo(step) {
+  const linked = step.roles.includes(PP_ROLE) && PP_LINKS.includes(step.slug);
+  if (linked) return `<button type="button" class="btn primary" data-act="pp-go" data-v="${step.slug}">Ir a esta pantalla · ${step.go}</button>`;
+  const owners = step.roles.map((r) => PP_ROLE_LABELS[r]).join(', ');
+  const why = step.roles.includes(PP_ROLE) ? 'Esta pantalla no está incluida en el prototipo.' : `Lo hace ${owners}. Pedíselo a esa persona.`;
+  return `<button type="button" class="btn" disabled>${step.go}</button><span class="muted">${why}</span>`;
+}
+function ppCard(step, position, total) {
+  const done = PP_DONE.includes(step.id);
+  const missing = done ? [] : (step.after || []).filter((id) => !PP_DONE.includes(id)).map((id) => PP_STEPS.find((o) => o.id === id).title);
+  const state = done ? pill('success', 'Hecho') : pill('warning', 'Pendiente');
+  const optional = step.optional ? pill('neutral', 'Opcional') : '';
+  const note = step.note ? `<p class="pp-why">${step.note}.</p>` : '';
+  const before = missing.length && step.roles.includes(PP_ROLE) ? `<span class="muted">Antes conviene terminar: ${missing.join(', ')}</span>` : '';
+  return `<section class="pp-card" aria-labelledby="pp-step-title"><p class="pp-step">Paso ${position} de ${total} · ${step.stage}</p><h3 id="pp-step-title">${step.title}${state}${optional}</h3><p>${step.summary}</p><p class="pp-why">${step.reason}</p>${note}<div class="pp-go">${ppGo(step)}${before}</div></section>`;
+}
+function ppDialogHtml() {
+  const steps = ppSteps(); const index = ppIndex(steps); const progress = ppProgress();
+  const rows = steps.map((s, n) => ppRow(s, n, n === index)).join('');
+  const dots = steps.map((s, n) => `<i class="${n === index ? 'on' : ''}"></i>`).join('');
+  const mine = `<label><input type="checkbox" data-act="pp-mine"${ppState().mine ? ' checked' : ''}>Solo mis pasos</label>`;
+  const head = `<h2 id="dlg-title">Primeros pasos</h2><div class="pp-head"><p>${progress.percent}% listo · ${progress.done} de ${progress.total} pasos hechos</p><div class="meter" role="progressbar" aria-label="Avance de la configuración inicial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress.percent}"><i style="width:${progress.percent}%"></i></div></div>`;
+  const body = `<div class="pp-body"><div class="pp-side">${mine}<ol class="pp-list">${rows}</ol></div>${ppCard(steps[index], index + 1, steps.length)}</div><div class="pp-dots" aria-hidden="true">${dots}</div>`;
+  const nav = `<div class="pp-nav"><button type="button" class="btn" data-act="pp-step" data-v="-1"${index === 0 ? ' disabled' : ''}>Anterior</button><button type="button" class="btn" data-act="pp-step" data-v="1"${index === steps.length - 1 ? ' disabled' : ''}>Siguiente</button></div>`;
+  const foot = `<div class="pp-foot"><label><input type="checkbox" data-act="pp-dismiss"${ppState().dismissed ? ' checked' : ''}>No mostrar al iniciar sesión</label><span>Lo volvés a abrir desde Ayuda › Primeros pasos</span></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
+  return `<div class="overlay" data-act="closedlg"><div class="dialog dlgwide" role="dialog" aria-modal="true" aria-labelledby="dlg-title">${head}${body}${nav}${foot}</div></div>`;
+}
+function ppOpen() { S.pp = { i: null, mine: true, dismissed: ppState().dismissed }; S.dialog = ppDialogHtml(); S.returnSel = '[data-menu=help]'; S.dialogFresh = true; rerender(); }
+function ppRefresh(sel) { S.dialog = ppDialogHtml(); S.focusSel = sel; rerender(); }
 const helpNav = () => `<div class="nav-wrap help-d"><button class="icon-btn" data-menu="help" aria-label="Ayuda" aria-haspopup="menu" aria-expanded="${S.openMenu === 'help'}">${ic('circle-help')}</button>
-        <div class="menu right ${S.openMenu === 'help' ? 'open' : ''}" role="menu" aria-label="Ayuda"><button type="button" role="menuitem" data-act="help-manual">Manual de ayuda</button></div></div>
+        <div class="menu right ${S.openMenu === 'help' ? 'open' : ''}" role="menu" aria-label="Ayuda"><button type="button" role="menuitem" data-act="pp-open">Primeros pasos</button><button type="button" role="menuitem" data-act="help-manual">Manual de ayuda</button></div></div>
       <button class="icon-btn help-m" data-act="help-dialog" aria-label="Ayuda" aria-haspopup="dialog">${ic('circle-help')}</button>`;
-const HELP_DIALOG = () => `<h2 id="dlg-title">Ayuda</h2><div style="margin-top:8px"><button type="button" class="help-row" data-act="help-manual">Manual de ayuda</button></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
+const HELP_DIALOG = () => `<h2 id="dlg-title">Ayuda</h2><div style="margin-top:8px"><button type="button" class="help-row" data-act="pp-open">Primeros pasos</button><button type="button" class="help-row" data-act="help-manual">Manual de ayuda</button></div><div class="foot"><button type="button" class="btn" data-act="closedlg">Cerrar</button></div>`;
 const HELP_TOAST = 'El manual de ayuda se abre en /ayuda. En el prototipo no está incluido.';
 
 function shell(route, page) {
@@ -1750,6 +1831,13 @@ function handle(el) {
     case 'mnav': S.mnav = !S.mnav; key('[data-act=mnav]'); return rerender();
 case 'help-dialog': return openDialog(HELP_DIALOG(), '[data-act=help-dialog]');
 case 'help-manual': S.dialog = null; S.mnav = false; return toast(HELP_TOAST);
+case 'pp-open': S.openMenu = null; S.mnav = false; return ppOpen();
+case 'pp-pick': ppState().i = +el.dataset.v; return ppRefresh(`[data-act=pp-pick][data-v="${el.dataset.v}"]`);
+case 'pp-step': { const steps = ppSteps(); ppState().i = ppIndex(steps) + +el.dataset.v; return ppRefresh(`[data-act=pp-step][data-v="${el.dataset.v}"]`); }
+case 'pp-mine': ppState().mine = !ppState().mine; ppState().i = null; return ppRefresh('[data-act=pp-mine]');
+case 'pp-dismiss': ppState().dismissed = !ppState().dismissed; return ppRefresh('[data-act=pp-dismiss]');
+case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.v; return rerender();
+
     case 'later': S.termsHidden = true; return rerender();
     case 'accept-terms': S.termsAccepted = true; rerender(); return toast('Aceptaste los términos actualizados.');
     case 'reset': return location.reload();
