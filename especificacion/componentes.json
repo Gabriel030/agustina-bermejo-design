@@ -1171,7 +1171,7 @@
    ],
    "measures": {
     "trigger": "TopNavMenu chevron={false}: min-h-11 min-w-11 (44px) px-0, icono CircleHelp h-5 w-5 (20px), texto sr-only «Ayuda»",
-    "panel": "align end; una fila MENU_ROW «Manual de ayuda» -> /ayuda"
+    "panel": "align end; filas MENU_ROW: «Primeros pasos» (solo director, administrativo, subdirector y preceptor; abre el diálogo, no navega) y «Manual de ayuda» -> /ayuda"
    },
    "behavior": {
     "visibilidad": "solo roles con canReadHelp: docente, preceptor, administrativo, subdirector, director, platform_admin (no alumno)",
@@ -1181,7 +1181,7 @@
     "Prototipo: el trigger es .icon-btn 40x40 con borde; real: boton de TopNavMenu 44x44 sin borde.",
     "Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada)."
    ],
-   "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30). El UserMenu sigue teniendo la fila «Ayuda».",
+   "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30); la fila «Primeros pasos» la suma #2639 (origin/develop 6545cb62). El UserMenu sigue teniendo la fila «Ayuda».",
    "exists": true,
    "variants": {
    },
@@ -1208,7 +1208,7 @@
    ],
    "measures": {
     "trigger": "Button outline size icon h-11 w-11 (44px), icono CircleHelp 17px",
-    "dialog": "Dialog con titulo «Ayuda» y una fila DRAWER_ROW «Manual de ayuda» -> /ayuda"
+    "dialog": "Dialog con titulo «Ayuda» y filas DRAWER_ROW: «Primeros pasos» (mismos roles que el menu de escritorio; cierra este dialogo y abre el de Primeros pasos) y «Manual de ayuda» -> /ayuda"
    },
    "behavior": {
     "visibilidad": "solo roles con canReadHelp (no alumno)",
@@ -1219,6 +1219,57 @@
     "Prototipo: «Manual de ayuda» muestra un aviso (la pantalla /ayuda no está prototipada)."
    ],
    "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 y movido a la derecha por #2624 (verificado en origin/develop 6f512f30). El drawer móvil conserva la fila «Manual de ayuda» al pie.",
+   "exists": true,
+   "variants": {
+   },
+   "sizes": {
+   },
+   "status": "EXISTE"
+  },
+  {
+   "id": "primeros-pasos-dialog",
+   "name": "PrimerosPasosDialog (diálogo «Primeros pasos»)",
+   "file": "frontend/src/features/onboarding/components/PrimerosPasosDialog.jsx",
+   "protoSelectors": [
+    ".pp-body",
+    ".pp-card",
+    ".pp-row",
+    ".pp-nav",
+    ".pp-foot"
+   ],
+   "props": {
+    "open": "boolean",
+    "onOpenChange": "(open: boolean) => void"
+   },
+   "example": "// lo monta PrimerosPasosProvider; se abre solo o desde Ayuda › Primeros pasos\n<PrimerosPasosDialog open={isOpen} onOpenChange={setIsOpen} />",
+   "tokens": [
+    "bg-accent-soft (paso actual)",
+    "bg-success-bg / text-success-ink (paso hecho)",
+    "text-ink-faint",
+    "border-border"
+   ],
+   "measures": {
+    "dialog": "DialogContent max-h-[90vh] overflow-y-auto sm:max-w-3xl (768px)",
+    "layout": "md: grid 16rem + 1fr; lista lateral con «Solo mis pasos» y max-h-80; < md: la lista se reemplaza por puntos (size-1.5) y se avanza con Anterior / Siguiente",
+    "row": "Button ghost min-h-11 w-full px-2 text-size-13; círculo numerado size-6 (24px) rounded-full; paso hecho con check sobre bg-success-bg",
+    "card": "StepCard: «Paso N de M · etapa», titulo font-heading text-size-16 con StatusPill Hecho / Pendiente / Opcional, resumen 14px, motivo 13px ink-soft, boton «Ir a esta pantalla · <pantalla>»",
+    "progress": "ProgressBar sin valor visible + texto «N% listo · X de Y pasos hechos»"
+   },
+   "behavior": {
+    "apertura": "automática una vez por sesión (sessionStorage) para director, administrativo y subdirector si falta algún paso y no marcaron «No mostrar al iniciar sesión»; el preceptor lo abre solo a pedido",
+    "paso inicial": "primer paso obligatorio pendiente de la lista visible",
+    "ir a la pantalla": "cierra el diálogo y navega a /<rol>/<slug>; si el rol no tiene esa pantalla, el botón queda deshabilitado con «Lo hace <rol>. Pedíselo a esa persona.»",
+    "previos": "si faltan pasos previos, «Antes conviene terminar: …»",
+    "persistencia": "«No mostrar al iniciar sesión» guarda user_ui_state por usuario",
+    "reapertura": "Ayuda › Primeros pasos; también el aviso «Abrir Primeros pasos» en el Inicio mientras el avance sea menor a 100"
+   },
+   "deviationsPrototype": [
+    "Prototipo: datos fijos de ejemplo (6 de 14 pasos hechos); en la app el hecho o pendiente sale de GET /onboarding/setup-status.",
+    "Prototipo: no se abre solo al entrar; se abre desde Ayuda › Primeros pasos.",
+    "Prototipo: «Aulas» y otras pantallas que el prototipo del rol no tiene dejan el botón deshabilitado con «Esta pantalla no está incluida en el prototipo.»",
+    "Prototipo: «No mostrar al iniciar sesión» solo cambia el estado en memoria."
+   ],
+   "notes": "Agregado por Gabriel030/agustina-bermejo-app#2639 (origin/develop 6545cb62). El Director carga Feriados desde #2633, por eso el paso «Feriados del año» lo comparten director, administrativo y subdirector.",
    "exists": true,
    "variants": {
    },

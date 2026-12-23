@@ -194,5 +194,12 @@
   "bytes": 184897,
   "nodes1280": 187,
   "off": 5
+ },
+ {
+  "route": "feriados",
+  "file": "feriados.spec.json",
+  "bytes": 391167,
+  "nodes1280": 344,
+  "off": 11
  }
 ]

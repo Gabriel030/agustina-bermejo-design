@@ -119,6 +119,7 @@
       "inicio"
     ],
     "extra": [
+      "feriados",
       "reportes",
       "reportes-matriz-de-estados",
       "crm-contactos",

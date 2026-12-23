@@ -382,7 +382,7 @@
   "viewport": 1280,
   "items": 125,
   "instances": 187,
-  "noComponent": 12
+  "noComponent": 11
  },
  {
   "route": "inicio",
@@ -390,5 +390,19 @@
   "items": 106,
   "instances": 164,
   "noComponent": 12
+ },
+ {
+  "route": "feriados",
+  "viewport": 1280,
+  "items": 118,
+  "instances": 344,
+  "noComponent": 11
+ },
+ {
+  "route": "feriados",
+  "viewport": 390,
+  "items": 97,
+  "instances": 332,
+  "noComponent": 9
  }
 ]

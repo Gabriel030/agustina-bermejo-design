@@ -6,8 +6,6 @@ El `.dc.html` es el fuente de un lienzo de Claude Design: no se ve igual abierto
 
 | Archivo | Pantalla | Issue | Estado | Artifact |
 |---|---|---|---|---|
-| [e62-modal-primeros-pasos.html](e62-modal-primeros-pasos.html) | E62 · Modal Primeros pasos | [#2526](https://github.com/Gabriel030/agustina-bermejo-app/issues/2526) | Sin implementar (contrato y backend en develop) | [ver](https://claude.ai/artifact/ShPVjWrLC2voyMA9DvuGxM) |
-| [e62-mapa-menu-por-tareas.html](e62-mapa-menu-por-tareas.html) | E62 · Menú por tareas | [#2526](https://github.com/Gabriel030/agustina-bermejo-app/issues/2526) | En obra (PR #2621) | [ver](https://claude.ai/artifact/5vtqHLyxPBj8ssGN1YsyMF) |
 | [e61-alta-instituto-admin-feriados.html](e61-alta-instituto-admin-feriados.html) | E61-B · Alta de instituto, rol ADMIN y feriados | [#2525](https://github.com/Gabriel030/agustina-bermejo-app/issues/2525) | En obra (PR #2593) | [ver](https://claude.ai/artifact/3MjvJxkzynQPVLbzPmdv2u) |
 | [e67-feedback.dc.html](e67-feedback.dc.html) | E67 · Feedback desde cualquier pantalla | [#2541](https://github.com/Gabriel030/agustina-bermejo-app/issues/2541) | Sin implementar (lienzo de Claude Design) | [ver](https://claude.ai/artifact/Wh3e4pvjWhBsJwgCxxhhxZ) |
 | [e68-backoffice-plataforma.html](e68-backoffice-plataforma.html) | E68 · Backoffice de plataforma | [#2542](https://github.com/Gabriel030/agustina-bermejo-app/issues/2542) | En obra | [ver](https://claude.ai/artifact/QKLN7qT8H6gKXb2HxLme9n) |
