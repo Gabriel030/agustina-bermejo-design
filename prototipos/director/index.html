@@ -1619,7 +1619,7 @@ const cfgChanged = (id) => Object.keys(S.cfg[id].draft).filter((k) => JSON.strin
 const cfgFmt = (id, k, v) => { const f = CFG[id].fields[k]; if (f && f.fmt) return f.fmt(v); if (v === true || v === false) return onoff(v); if (Array.isArray(v)) return v.length ? v.join(', ') : 'Ninguno'; return String(v); };
 function cfgInvalid(id) {
   const out = [];
-  Object.entries(CFG[id].fields).forEach(([k, f]) => { const v = S.cfg[id].draft[k]; if (f.min !== undefined && (v === '' || isNaN(v) || v < f.min || v > f.max)) out.push(k); if (f.minLen && String(v).length < f.minLen) out.push(k); });
+  Object.entries(CFG[id].fields).forEach(([k, f]) => { const v = S.cfg[id].draft[k]; if (f.skip && f.skip(S.cfg[id].draft)) return; if (f.min !== undefined && (v === '' || isNaN(v) || v < f.min || v > f.max)) out.push(k); if (f.minLen && String(v).length < f.minLen) out.push(k); });
   return out;
 }
 function cfgBar(id) {
@@ -1633,9 +1633,9 @@ function patchBar(id) {
   const tmp = document.createElement('div'); tmp.innerHTML = cfgBar(id); el.replaceWith(tmp.firstElementChild);
 }
 const stepper = (n) => `<div class="stepper" aria-label="Paso ${n} de 2"><span class="s ${n === 1 ? 'on' : ''}"><b>1</b>Cambios</span><span class="ln"></span><span class="s ${n === 2 ? 'on' : ''}"><b>2</b>Confirmar</span></div>`;
-function numRow({ id, k, icon, title, help, unit, min, max, desc }) {
-  const v = cfgV(id, k); const ch = String(v) !== String(S.cfg[id].orig[k]); const bad = v === '' || isNaN(v) || v < min || v > max;
-  return `<div class="srow"><span class="ico">${ic(icon)}</span><div class="tx"><div class="tt"><label for="n-${id}-${k}">${title}</label>${help ? infotip('p-n-' + id + k, help) : ''}</div>${desc ? `<div class="dd">${desc}</div>` : ''}</div><div class="ctl"><div class="num"><input type="number" id="n-${id}-${k}" data-cfg="${id}|${k}|num" value="${v}" min="${min}" max="${max}" inputmode="numeric" class="${ch ? 'chg' : ''}" ${bad ? `aria-invalid="true" aria-describedby="h-${id}-${k}"` : `aria-describedby="h-${id}-${k}"`}><span>${unit}</span></div><div class="hint" id="h-${id}-${k}">${bad ? `<span class="warnink">Entre ${min} y ${max}.</span>` : `Entre ${min} y ${max} · Hoy: ${S.cfg[id].orig[k]}`}</div></div></div>`;
+function numRow({ id, k, icon, title, help, unit, min, max, desc, disabled }) {
+  const v = cfgV(id, k); const ch = String(v) !== String(S.cfg[id].orig[k]); const bad = !disabled && (v === '' || isNaN(v) || v < min || v > max);
+  return `<div class="srow"><span class="ico">${ic(icon)}</span><div class="tx"><div class="tt"><label for="n-${id}-${k}">${title}</label>${help ? infotip('p-n-' + id + k, help) : ''}</div>${desc ? `<div class="dd">${desc}</div>` : ''}</div><div class="ctl"><div class="num"><input type="number" id="n-${id}-${k}" data-cfg="${id}|${k}|num" value="${v}" min="${min}" max="${max}" inputmode="numeric" class="${ch ? 'chg' : ''}" ${disabled ? 'disabled' : ''} ${bad ? `aria-invalid="true" aria-describedby="h-${id}-${k}"` : `aria-describedby="h-${id}-${k}"`}><span>${unit}</span></div><div class="hint" id="h-${id}-${k}">${bad ? `<span class="warnink">Entre ${min} y ${max}.</span>` : `Entre ${min} y ${max} · Hoy: ${S.cfg[id].orig[k]}`}</div></div></div>`;
 }
 function swRow({ id, k, icon, title, help, desc, disabled, why }) {
   const v = cfgV(id, k); const ch = v !== S.cfg[id].orig[k];
@@ -3423,11 +3423,20 @@ function vContacts(state) {
 }
 
 const AL_MONTHS = MONTHS.map(cap);
-const AL_DEF = { gc: { mats: '2', m1: 'Marzo', m2: 'Agosto', ante: 2, aper: 'Diciembre', venc: 10, pausa: false, bMat: true, bMes: true, bCert: true, solo: false }, pe: { mats: '1', m1: 'Marzo', m2: 'Agosto', ante: 1, aper: 'Enero', venc: 15, pausa: true, bMat: true, bMes: false, bCert: true, solo: false }, pi: { mats: '2', m1: 'Marzo', m2: 'Agosto', ante: 2, aper: 'Diciembre', venc: 10, pausa: false, bMat: true, bMes: true, bCert: false, solo: true }, pp: { mats: '1', m1: 'Febrero', m2: 'Agosto', ante: 1, aper: 'Enero', venc: 10, pausa: false, bMat: true, bMes: true, bCert: true, solo: true } };
+const AL_DEF = { gc: { mats: '2', m1: 'Marzo', m2: 'Agosto', ante: 2, aper: 'Diciembre', venc: 10, pausa: false, bMat: true, bMes: true, bCert: true, solo: false, pa: true, paPct: 12, paFecha: '2027-02-28' }, pe: { mats: '1', m1: 'Marzo', m2: 'Agosto', ante: 1, aper: 'Enero', venc: 15, pausa: true, bMat: true, bMes: false, bCert: true, solo: false, pa: false, paPct: 10, paFecha: '2027-02-28' }, pi: { mats: '2', m1: 'Marzo', m2: 'Agosto', ante: 2, aper: 'Diciembre', venc: 10, pausa: false, bMat: true, bMes: true, bCert: false, solo: true, pa: true, paPct: 15, paFecha: '2027-02-28' }, pp: { mats: '1', m1: 'Febrero', m2: 'Agosto', ante: 1, aper: 'Enero', venc: 10, pausa: false, bMat: true, bMes: true, bCert: true, solo: true, pa: true, paPct: 12, paFecha: '2027-02-28' } };
 function aniosInit(ck) {
   cfgInit('al_' + ck, { initial: { ...AL_DEF[ck] }, action: 'Cambio de años lectivos', entity: 'Años lectivos', sensitive: true,
-    fields: { mats: { label: 'Matrículas por año', fmt: (v) => `${v} por año` }, m1: { label: 'Mes de la matrícula' }, m2: { label: 'Mes de la segunda matrícula' }, ante: { label: 'Meses de anticipación a la inscripción', min: 0, max: 12, fmt: (v) => `${v} ${+v === 1 ? 'mes' : 'meses'}` }, aper: { label: 'Apertura de la matrícula anticipada' }, venc: { label: 'Días de vencimiento fuera de ventana', min: 1, max: 60, fmt: (v) => `${v} días` }, pausa: { label: 'Alumnos en pausa pagan' }, bMat: { label: 'Bloquea inscripción a materias' }, bMes: { label: 'Bloquea inscripción a mesas' }, bCert: { label: 'Bloquea pedido de certificados' }, solo: { label: 'Quienes solo rinden finales pagan matrícula' } },
-    impact: (d) => (d.bMat !== AL_DEF[ck].bMat || d.bMes !== AL_DEF[ck].bMes || d.bCert !== AL_DEF[ck].bCert ? notice('warning', 'Efecto de este cambio', 'Cambia qué puede hacer un alumno con matrícula impaga en esta carrera.', { compact: true }) : '') });
+    fields: { mats: { label: 'Matrículas por año', fmt: (v) => `${v} por año` }, m1: { label: 'Mes de la matrícula' }, m2: { label: 'Mes de la segunda matrícula' }, ante: { label: 'Meses de anticipación a la inscripción', min: 0, max: 12, fmt: (v) => `${v} ${+v === 1 ? 'mes' : 'meses'}` }, aper: { label: 'Apertura de la matrícula anticipada' }, venc: { label: 'Días de vencimiento fuera de ventana', min: 1, max: 60, fmt: (v) => `${v} días` }, pausa: { label: 'Alumnos en pausa pagan' }, bMat: { label: 'Bloquea inscripción a materias' }, bMes: { label: 'Bloquea inscripción a mesas' }, bCert: { label: 'Bloquea pedido de certificados' }, solo: { label: 'Quienes solo rinden finales pagan matrícula' }, pa: { label: 'Pago anual' }, paFecha: { label: 'Fecha límite de pedido del pago anual', fmt: (v) => (v ? fmtDate(v) : '—'), minLen: 1, skip: (d) => !d.pa }, paPct: { label: 'Descuento del pago anual', min: 1, max: 100, fmt: (v) => `${v} %`, skip: (d) => !d.pa } },
+    impact: (d) => [d.bMat !== AL_DEF[ck].bMat || d.bMes !== AL_DEF[ck].bMes || d.bCert !== AL_DEF[ck].bCert ? notice('warning', 'Efecto de este cambio', 'Cambia qué puede hacer un alumno con matrícula impaga en esta carrera.', { compact: true }) : '', d.pa !== AL_DEF[ck].pa || d.paPct !== AL_DEF[ck].paPct ? notice('info', 'Pago anual', d.pa ? `Se cierra la definición actual y rige la nueva con ${d.paPct} % y términos en versión nueva. Los pedidos ya aceptados se respetan.` : 'El pago anual deja de ofrecerse a los alumnos. Los pedidos ya aceptados se respetan.', { compact: true }) : ''].join('') });
+}
+const PA_LIST = 185000, PA_FEES = 10;
+function paExample(pct) {
+  const p = Number(pct) || 0; const list = PA_LIST * PA_FEES; const disc = list * (1 - p / 100); const save = list - disc;
+  return `<section class="card card-pad" id="pa-ex" style="margin-top:16px"><h2 style="margin-bottom:4px">Cómo queda un ejemplo</h2><p class="muted" style="margin:0 0 12px">Cuota de lista de ${money(PA_LIST)} por ${PA_FEES} cuotas.</p><div class="grid kpis3" aria-live="polite">${statCard({ icon: 'receipt', label: 'Cuotas de lista', value: money(list), caption: 'En el año' })}${statCard({ icon: 'wallet', label: `Pago anual con ${p} %`, value: money(disc), caption: 'Un solo pago' })}${statCard({ icon: 'trend', label: 'Ahorro del alumno', value: money(save), caption: `${money(save / PA_FEES)} por cuota` })}</div></section>`;
+}
+function dateRow({ id, k, icon, title, desc, disabled }) {
+  const v = cfgV(id, k); const ch = v !== S.cfg[id].orig[k]; const bad = !disabled && !v;
+  return `<div class="srow"><span class="ico">${ic(icon)}</span><div class="tx"><div class="tt"><label for="n-${id}-${k}">${title}</label></div>${desc ? `<div class="dd">${desc}</div>` : ''}</div><div class="ctl"><input type="date" id="n-${id}-${k}" data-cfg="${id}|${k}|txt" value="${v}" class="${ch ? 'chg' : ''}" ${disabled ? 'disabled' : ''} ${bad ? `aria-invalid="true" aria-describedby="h-${id}-${k}"` : ''}>${bad ? `<div class="hint" id="h-${id}-${k}"><span class="warnink">Elegí una fecha con formato dd/mm/aaaa.</span></div>` : ''}</div></div>`;
 }
 function vAnios(state) {
   const head = pageHeader({ crumbs: [['Financiero', '#financiero'], ['Años lectivos']], title: 'Años lectivos', desc: 'Cómo se cobra la matrícula de cada carrera y qué bloquea si no se paga.' });
@@ -3435,7 +3444,7 @@ function vAnios(state) {
   const g = stateGate(state, head, 'los años lectivos', 'anios-lectivos'); if (g) return g;
   const ck = U('al.career', 'gc'); aniosInit(ck); const id = 'al_' + ck; const d = (k) => cfgV(id, k);
   const swr = (k, icon, title, desc) => swRow({ id, k, icon, title, desc });
-  const hitos = [[`Se genera la matrícula anticipada`, `${d('aper')}, ${d('ante')} ${+d('ante') === 1 ? 'mes' : 'meses'} antes de abrir la inscripción`], ['Emisión regular de cuotas', 'Entre el 1 y el 5 de cada mes'], ['Se abre la inscripción', 'Según la ventana del período (Períodos)'], ['Vence la matrícula', `${d('m1')}${d('mats') === '2' ? ` y ${d('m2')}` : ''}; fuera de ventana vence a los ${d('venc')} días`], ['Se anula sola la matrícula anticipada impaga', 'Al vencer la ventana de matrícula']];
+  const hitos = [[`Se genera la matrícula anticipada`, `${d('aper')}, ${d('ante')} ${+d('ante') === 1 ? 'mes' : 'meses'} antes de abrir la inscripción`], ['Emisión regular de cuotas', 'Entre el 1 y el 5 de cada mes'], ['Se abre la inscripción', 'Según la ventana del período (Períodos)'], ['Vence la matrícula', `${d('m1')}${d('mats') === '2' ? ` y ${d('m2')}` : ''}; fuera de ventana vence a los ${d('venc')} días`], ['Se anula sola la matrícula anticipada impaga', 'Al vencer la ventana de matrícula']].concat(d('pa') ? [['Último día para pedir el pago anual', fmtDate(d('paFecha'))]] : []);
   return head + segEl('Carrera', 'al.career', CAREER_KEYS.map((k) => [k, CAREERS[k].short]), ck) + stepper(1)
     + `<section class="card sectcard"><div class="sgroup"><h2>Matrícula</h2>
       ${selRow({ id, k: 'mats', icon: 'receipt', title: 'Matrículas por año', options: ['1', '2'], desc: 'Una o dos matrículas en el año lectivo.' })}
@@ -3448,7 +3457,13 @@ function vAnios(state) {
       ${swr('pausa', 'users', 'Alumnos en pausa pagan', 'Si un alumno en pausa debe pagar matrícula.')}
       ${swr('solo', 'file', 'Quienes solo rinden finales pagan matrícula', 'Alumnos que solo se anotan a mesas.')}</div>
       <div class="sgroup"><h2>Qué se bloquea con matrícula impaga</h2>
-      ${swr('bMat', 'lock', 'Inscripción a materias')}${swr('bMes', 'lock', 'Inscripción a mesas')}${swr('bCert', 'lock', 'Pedido de certificados')}</div></section>
+      ${swr('bMat', 'lock', 'Inscripción a materias')}${swr('bMes', 'lock', 'Inscripción a mesas')}${swr('bCert', 'lock', 'Pedido de certificados')}</div>
+      <div class="sgroup"><h2>Pago anual ${infotip('p-pa', 'Quién lo recibe: alumnos que lo piden antes de la fecha límite y aceptan los términos. No se ofrece a quien tiene beca vigente ni deuda vencida. Si cambia el porcentaje o la fecha, se publica una versión nueva de los términos.')}</h2>
+      ${swr('pa', 'wallet', 'Pago anual', 'El alumno paga todo el año en un solo pago y recibe un descuento.')}
+      ${dateRow({ id, k: 'paFecha', icon: 'calendar', title: 'Fecha límite de pedido', desc: 'Hasta ese día inclusive pueden pedirlo.', disabled: !d('pa') })}
+      ${numRow({ id, k: 'paPct', icon: 'receipt', title: 'Descuento', unit: '%', min: 1, max: 100, desc: 'Sobre el total de las cuotas del año.', disabled: !d('pa') })}
+      ${d('pa') ? '' : `<p class="mini" role="status">Desactivado: los alumnos no ven la opción. Los pedidos ya aceptados se respetan.</p>`}</div></section>
+    ${d('pa') ? paExample(d('paPct')) : ''}
     <section class="card card-pad" style="margin-top:16px"><h2 style="margin-bottom:8px">Cronograma ${infotip('p-cron', 'Se calcula con los valores de arriba. Las fechas exactas dependen del período. Regla a confirmar con el equipo técnico.')}</h2><ol class="steps">${hitos.map((h) => `<li><b>${h[0]}</b> · <span class="muted">${h[1]}</span></li>`).join('')}</ol></section>` + cfgBar(id);
 }
 
@@ -3889,7 +3904,7 @@ document.addEventListener('input', (e) => {
     if (type !== 'num' && type !== 'txt') return;
     const v = type === 'num' ? (t.value === '' ? '' : Number(t.value)) : t.value;
     S.cfg[id].draft[k] = v;
-    if (type === 'num') { const f = CFG[id].fields[k]; const bad = v === '' || isNaN(v) || v < f.min || v > f.max; t.classList.toggle('chg', String(v) !== String(S.cfg[id].orig[k])); if (bad) t.setAttribute('aria-invalid', 'true'); else t.removeAttribute('aria-invalid'); const h = document.getElementById(`h-${id}-${k}`); if (h) h.innerHTML = bad ? `<span class="warnink">Entre ${f.min} y ${f.max}.</span>` : `Entre ${f.min} y ${f.max} · Hoy: ${S.cfg[id].orig[k]}`; if (id === 'wa') { const c = document.getElementById('cap-v'); if (c) c.textContent = v; } }
+    if (type === 'num') { const f = CFG[id].fields[k]; const bad = v === '' || isNaN(v) || v < f.min || v > f.max; t.classList.toggle('chg', String(v) !== String(S.cfg[id].orig[k])); if (bad) t.setAttribute('aria-invalid', 'true'); else t.removeAttribute('aria-invalid'); const h = document.getElementById(`h-${id}-${k}`); if (h) h.innerHTML = bad ? `<span class="warnink">Entre ${f.min} y ${f.max}.</span>` : `Entre ${f.min} y ${f.max} · Hoy: ${S.cfg[id].orig[k]}`; if (id === 'wa') { const c = document.getElementById('cap-v'); if (c) c.textContent = v; } if (k === 'paPct') { const x = document.getElementById('pa-ex'); if (x && !bad) { const tmp = document.createElement('div'); tmp.innerHTML = paExample(v); x.replaceWith(tmp.firstElementChild); } } }
     else if (id.startsWith('tpl-')) { const p = document.getElementById('tpl-prev'); if (p) { const tmp = document.createElement('div'); tmp.innerHTML = tplPreview(id); p.replaceWith(tmp.firstElementChild); } }
     patchBar(id); return;
   }
