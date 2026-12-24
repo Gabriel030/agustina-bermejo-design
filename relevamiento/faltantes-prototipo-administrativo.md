@@ -46,3 +46,7 @@ El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero es
 - Cursada › Seguimiento: Reportes (`reportes`) y Retención por cohorte (`analitica/retencion-por-cohorte`); por eso Cursada queda con 4 pantallas y se ve plano (en el app son 6, con secciones)
 - Oferta y calendario › Qué se dicta: Aulas (`aulas`)
 - El prototipo conserva la pantalla Bloqueo por deuda (`#bloqueo-deuda`), que no está en el menú del Administrativo del app: queda fuera del menú y solo se llega por enlace.
+
+## Ajustes de contraste E61 (PR app #2880)
+
+Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.

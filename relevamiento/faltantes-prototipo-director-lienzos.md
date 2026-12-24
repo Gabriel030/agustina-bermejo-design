@@ -70,3 +70,10 @@ El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero es
 - Cursada › Seguimiento: Retención por cohorte (`analitica/retencion-por-cohorte`) y Riesgo combinado (`analitica/riesgo-combinado`)
 - Oferta y calendario: Aulas (`aulas`) y Turnos de cursada (`turnos`); por eso el grupo queda con 4 pantallas y se ve plano, sin subtítulos (en el app son 6, con secciones)
 - Instituto › Ajustes: Configuración de asistencia (`configuracion-de-asistencia`)
+
+## Ajustes de contraste E61 (PR app #2880)
+
+- Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/director/calendario`.
+- Ajustes del instituto, tarjeta «Logos» (BrandingCard): título «Logos», «(opcional)» en el logo oscuro, botón «Quitar» con texto solo en el slot opcional con archivo, diálogo de confirmación «¿Quitar logo para fondo oscuro?», estado de carga y «Reintentar». El prototipo de `#ajustes-del-instituto` no tiene esta tarjeta.
+- Detalle de instituto en plataforma: aviso «El instituto está sin conexión» («Los cambios quedan pendientes y se aplican cuando vuelva»). El rol Plataforma no tiene prototipo.
+- Textos «Director» pasados a «ADMIN» en el prototipo: Primeros pasos, habilitaciones por deuda. Sin dibujar: firmantes de informes en solo lectura, canal de avisos sin WhatsApp, pagador espejo.

@@ -38,3 +38,7 @@ El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero es
 
 - Ingreso › Interesados (CRM): Contactos (`crm/contactos`)
 - Oferta y calendario › Qué se dicta: Aulas (`aulas`)
+
+## Ajustes de contraste E61 (PR app #2880)
+
+Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.

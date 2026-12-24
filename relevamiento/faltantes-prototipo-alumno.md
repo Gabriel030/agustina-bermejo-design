@@ -71,3 +71,7 @@ Estado al 2026-12-14: todas las ramas de esta lista quedaron dibujadas en `proto
 ## No incluido en esta ronda
 
 Reglas A14, A15, A21 y A22 de `reglas-y-condicionales.md` (programa activo, comisión abierta, horario superpuesto, cambio de comisión) y las de mesas de examen A26 a A29: no figuraban en esta lista y no se dibujaron.
+
+## Ajustes de contraste E61 (PR app #2880)
+
+Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.
