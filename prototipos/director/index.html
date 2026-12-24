@@ -545,6 +545,16 @@ a.chip{text-decoration:none}
 .cols .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
 .cols .c i{width:100%;max-width:48px;background:var(--accent);border-radius:4px 4px 0 0}
 .cols .c span{font-size:12px;color:var(--ink-soft)}
+.cols.stk .c .stack{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:48px;flex:1}
+.cols.stk .c .stack i,.cols.pair .c .stack i{width:100%;max-width:none;border-radius:0}
+.cols .stack i.paid{background:var(--accent)}
+.cols .stack i.issued{background:var(--accent-soft,var(--neutral-bg))}
+.cols .stack i.proj{background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 3px,transparent 3px,transparent 6px)}
+.cols .stack.side{display:flex;flex-direction:row;align-items:flex-end;gap:2px;max-width:64px;flex:1}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--ink-soft);margin:8px 0}
+.legend .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--accent)}
+.legend .lg.issued{background:var(--accent-soft,var(--neutral-bg))}
+.legend .lg.proj{background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 2px,transparent 2px,transparent 4px)}
 .board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:start}
 .col{padding:12px;display:flex;flex-direction:column;gap:8px}
 .colh{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -3460,6 +3470,8 @@ const FIN_ONTIME = [78, 80, 79, 85, 83, 84, 86, 82, 85, 87, 83, 86, 84];
 const FIN_DEBT = [[412000, 238000, 151000, 96000], [405000, 249000, 140000, 91000]];
 function finScale(offer, type, cur) { const fo = offer === 'all' ? 1 : 0.1 + (offer.charCodeAt(1) % 4) * 0.09; const ft = type === 'all' ? 1 : type === 'Cuota mensual' ? 0.78 : type === 'Matrícula' ? 0.14 : type === 'Pago anual anticipado' ? 0.06 : 0.02; return fo * ft * (cur === 'USD' ? 0.0011 : 1); }
 function vFinance(state) {
+  const pro = typeof state === 'string' && state.indexOf('proyeccion') === 0;
+  if (pro) { state = state.replace(/^proyeccion-?/, '') || null; if (S.finProHash !== location.hash) { S.finProHash = location.hash; S.tab.fin = 'pro'; } }
   const mSel = U('fin.m', 'Dic 2026'); const cur = U('fin.cur', 'ARS'); const per = U('fin.per', '12'); const typ = U('fin.type', 'all'); const off = U('fin.off', 'all');
   const head = pageHeader({ title: 'Financiero', desc: 'Cobranza y emisión de todas las ofertas.' });
   if (state === 'sin-modulo') return head + `<div class="card">${emptyDenied('El módulo de facturación está apagado', 'El tablero financiero existe solo con facturación encendida. Lo habilita el dueño de la plataforma.')}</div>`;
@@ -3492,11 +3504,62 @@ function vFinance(state) {
   const p8 = panel('fp-sur', 'Recargos por mora', 'Notas de débito por recargo', 'Notas de débito emitidas y anuladas, su monto, las emitidas tarde y el monto anulado.', S.asTable['fp-sur'] ? dtable({ id: 'tb-fp-sur', label: 'Recargos', flat: true, rows: [['Emitidas', sc(ndb * 11), surch], ['Anuladas', sc(36), 224000], ['Emitidas tarde', sc(12), 61000]], emptyHtml: '', cols: [{ h: 'Concepto', type: 'text', v: (r) => r[0], cell: (r) => esc(r[0]) }, { h: 'Cantidad', type: 'number', v: (r) => r[1], cell: (r) => r[1] }, { h: 'Monto', type: 'number', v: (r) => r[2], cell: (r) => f$(r[2]) }] }) : barList([['Emitidas', sc(ndb * 11)], ['Anuladas', sc(36)], ['Emitidas tarde', sc(12)]]), `<div class="mini" style="margin-top:8px">Monto emitido ${f$(surch)} · anulado ${f$(224000)}.</div>`);
   const unavailable = U('fin.unavail', false) ? panel('fp-na', 'Cobertura de becas', '', '', `<div class="muted">Disponible cuando esté configurada la cobertura de becas.</div>`) : '';
   const tab = tabOf('fin', 'cob');
-  const body = tab === 'cob' ? p1 + p2 + p3 + p4 : p5 + p6 + p7 + p8 + unavailable;
+  const body = tab === 'pro' ? finProjection(empty_, f$, fsc, cur) : tab === 'cob' ? p1 + p2 + p3 + p4 : p5 + p6 + p7 + p8 + unavailable;
   const dd = state === 'deudores-error' || state === 'deudores-vacio' || state === 'deudores-carga';
-  return head + controls + widenNote + `<h2 class="section-title">Del mes</h2>` + kpiMes + `<h2 class="section-title">Hoy</h2>` + kpiHoy + tabsCard('fin', [['cob', 'Cobranza'], ['emi', 'Emisión']], tab, body)
+  return head + controls + widenNote + `<h2 class="section-title">Del mes</h2>` + kpiMes + `<h2 class="section-title">Hoy</h2>` + kpiHoy + tabsCard('fin', [['cob', 'Cobranza'], ['emi', 'Emisión'], ['pro', 'Proyección']], tab, body)
     + `<div style="margin-top:20px">${finDebtors(state)}</div>`
     + `<p class="mini" style="margin-top:16px">${aBtn('#anios-lectivos', 'Configurar el cobro de los años lectivos por carrera', 'ghost')}</p>`;
+}
+const FIN_PROJ_MONTHS = ['Dic (parcial)', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'];
+const FIN_PROJ_PAID = [31500000, 2100000, 400000, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+const FIN_PROJ_ISSUED = [16700000, 40800000, 7900000, 1200000, 0, 0, 0, 0, 0, 0, 0, 0];
+const FIN_PROJ_BASE = [0, 5200000, 36400000, 47000000, 47000000, 47000000, 46500000, 46500000, 46000000, 45800000, 45500000, 45500000];
+const FIN_SNAPS = [['Nov 2026', 1, 521000000, 498400000], ['Oct 2026', 1, 509000000, 515200000], ['Sep 2026', 1, 498000000, 471900000]];
+const FIN_RANK_W = (o) => 1 + (o.id.charCodeAt(1) % 5);
+const finPct = (v) => Number(String(v).replace(',', '.'));
+function finProjAssump() { return { mora: U('fin.mora', '0'), drop: U('fin.drop', '0'), inc: U('fin.inc', 'si') }; }
+function finProjScenario(a) { const inc = a.inc === 'no' ? ', sin aumentos programados' : ''; return (finPct(a.mora) === 0 && finPct(a.drop) === 0) ? `Techo, sin mora ni bajas${inc}` : `Mora ${String(a.mora).replace('.', ',')} % y bajas ${String(a.drop).replace('.', ',')} % por mes${inc}`; }
+function finProjection(empty_, f$, fsc, cur) {
+  const a = finProjAssump(); const mora = finPct(a.mora) / 100; const drop = finPct(a.drop) / 100;
+  const ceiling = mora === 0 && drop === 0;
+  const offers = OFFER.filter((o) => o.status === 'Aprobado'); const totalW = offers.reduce((t, o) => t + FIN_RANK_W(o), 0);
+  const picked = U('fin.rk.offer', null); const pickedOffer = offers.find((o) => o.id === picked) || null;
+  const share = pickedOffer ? FIN_RANK_W(pickedOffer) / totalW : 1;
+  const projected = FIN_PROJ_BASE.map((v, i) => (i === 0 ? 0 : v * (a.inc === 'no' || i < 3 ? 1 : 1.08) * (1 - mora) * Math.pow(1 - drop, i - 1)));
+  const sum = (arr) => arr.reduce((t, v) => t + v, 0);
+  const tPaid = sum(FIN_PROJ_PAID) * share; const tIss = sum(FIN_PROJ_ISSUED) * share; const tPro = sum(projected) * share; const tAll = tPaid + tIss + tPro;
+  const fm = (n) => (empty_ ? '—' : f$(n));
+  const head = `<div class="between" style="margin-top:4px;flex-wrap:wrap;gap:12px"><p class="mini" style="margin:0">${ic('calendar')} Corte al 24/12/2026 · Diciembre de 2026 todavía está en curso · Escenario: ${esc(finProjScenario(a))}</p><div class="row-actions"><button class="btn" data-act="fin-assump">${ic('filter')}Supuestos</button><button class="btn primary" data-act="fin-snap" ${empty_ ? 'disabled' : ''}>${ic('file')}Guardar foto del mes</button></div></div>`;
+  const cards = `<div class="grid kpis" style="margin-top:16px">${statCard({ icon: 'check', label: 'Cobrado', value: fm(tPaid), help: 'Pagos imputados en el período' })}${statCard({ icon: 'receipt', label: 'Emitido por cobrar', value: fm(tIss), help: 'Facturas emitidas sin pagar, por vencimiento' })}${statCard({ icon: 'trend', label: 'Proyectado', value: fm(tPro), help: 'Cuotas que faltan emitir, según el plan de cada alumno' })}${statCard({ icon: 'wallet', label: 'Total a 12 meses', value: fm(tAll), help: 'Cobrado, emitido y proyectado; sin los posibles' })}</div>`;
+  const ceil = ceiling ? `<div style="margin-top:16px">${notice('info', 'Es un techo.', 'Con mora y bajas en 0 % se supone que todos pagan a tiempo y nadie se da de baja. Ajustá los supuestos para ver un escenario más prudente.')}</div>` : '';
+  const viewing = pickedOffer ? `<div style="margin-top:16px"><button class="chip" data-act="fin-rk-clear" aria-label="Viendo: ${esc(pickedOffer.name)}. Volver al total">Viendo: ${esc(pickedOffer.name)}${ic('x')} Volver al total</button></div>` : '';
+  const stackMax = Math.max(1, ...FIN_PROJ_MONTHS.map((m, i) => FIN_PROJ_PAID[i] + FIN_PROJ_ISSUED[i] + projected[i]));
+  const seg = (v, cls) => (v > 0 ? `<i class="${cls}" style="height:${Math.max(2, Math.round(v / stackMax * 140))}px"></i>` : '');
+  const chart = S.asTable['fp-proj']
+    ? dtable({ id: 'tb-fp-proj', label: 'Ingresos por mes', flat: true, rows: FIN_PROJ_MONTHS.map((m, i) => [m, FIN_PROJ_PAID[i] * share, FIN_PROJ_ISSUED[i] * share, projected[i] * share]), emptyHtml: '', cols: [{ h: 'Mes', type: 'text', v: (r) => r[0], cell: (r) => esc(r[0]) }, { h: 'Cobrado', type: 'number', v: (r) => r[1], cell: (r) => f$(r[1]) }, { h: 'Emitido por cobrar', type: 'number', v: (r) => r[2], cell: (r) => f$(r[2]) }, { h: 'Proyectado', type: 'number', v: (r) => r[3], cell: (r) => f$(r[3]) }] })
+    : `<div class="legend" aria-hidden="true"><span><i class="lg paid"></i>Cobrado</span><span><i class="lg issued"></i>Emitido por cobrar</span><span><i class="lg proj"></i>Proyectado</span></div><div class="cols stk" role="img" aria-label="Ingresos por mes${pickedOffer ? ' de ' + esc(pickedOffer.name) : ''}: cobrado, emitido por cobrar y proyectado">${FIN_PROJ_MONTHS.map((m, i) => `<div class="c"><div class="stack">${seg(projected[i], 'proj')}${seg(FIN_PROJ_ISSUED[i], 'issued')}${seg(FIN_PROJ_PAID[i], 'paid')}</div><span>${m}</span></div>`).join('')}</div>`;
+  const chartCard_ = `<section class="card card-pad" style="margin-top:16px"><div class="between"><div><h2>Proyección de ingresos</h2><div class="sub">En base caja y en pesos nominales, sin ajustar por inflación: cada ingreso cuenta en el mes en que se cobra</div></div><button class="btn ghost sm" data-act="astable" data-v="fp-proj" aria-pressed="${!!S.asTable['fp-proj']}">${ic(S.asTable['fp-proj'] ? 'kanban' : 'table')}${S.asTable['fp-proj'] ? 'Ver como gráfico' : 'Ver como tabla'}</button></div>${empty_ ? emptyInner('wallet', 'Todavía no hay datos para proyectar', 'Cuando haya cuotas emitidas o alumnos activos con plan de cuotas, la proyección aparece acá.') : chart}</section>`;
+  const rk = U('fin.rk', 'Carreras'); const ofType = offers.filter((o) => o.kind === rk);
+  const rankRows = ofType.map((o) => ({ o, amount: sum(projected) * FIN_RANK_W(o) / totalW, pct: Math.round(FIN_RANK_W(o) / totalW * 1000) / 10 }));
+  const rankTable = empty_ ? emptyInner('wallet', 'Todavía no hay ofertas con datos', 'Cuando haya alumnos activos con plan de cuotas, el ranking aparece acá.') : dtable({ id: 'fp-rank', label: 'Qué más aporta', flat: true, rows: rankRows, ph: rk === 'Carreras' ? 'Buscar carrera' : 'Buscar curso', search: (r) => r.o.name, sort: { k: 'proyectado-12-m', dir: 'desc' }, emptyHtml: emptyInitial('search', 'Sin resultados', 'Probá con otro nombre.'), cols: [
+    { h: 'Oferta', type: 'text', v: (r) => r.o.name, cell: (r) => `<button class="linkbtn" data-act="fin-rk-pick" data-v="${esc(r.o.id)}">${esc(r.o.name)}</button>` },
+    { h: 'Proyectado 12 m', type: 'number', v: (r) => r.amount, cell: (r) => f$(r.amount) },
+    { h: '% del total', type: 'number', v: (r) => r.pct, cell: (r) => `${String(r.pct).replace('.', ',')} %` }] });
+  const rankCard = `<section class="card card-pad" style="margin-top:16px"><h2>Qué más aporta</h2>${empty_ ? '' : segmented('Tipo de oferta', 'fin.rk', [['Carreras', 'Carreras', offers.filter((o) => o.kind === 'Carreras').length], ['Cursos', 'Cursos', offers.filter((o) => o.kind === 'Cursos').length]], rk)}${rankTable}${empty_ ? '' : '<p class="mini" style="margin-top:8px">Tocá una fila para ver su proyección mensual en el gráfico de arriba.</p>'}</section>`;
+  const poss = [['Solicitudes sin pagar', 9800000], ['Otras etapas', 2400000]]; const pm = poss[0][1];
+  const possBars = poss.map((r) => `<div class="hbar"><span>${r[0]}</span><div class="tr" aria-hidden="true"><i style="width:${Math.round(r[1] / pm / 1.25 * 100)}%"></i></div><b>${f$(r[1])}</b></div>`).join('');
+  const possCard = `<section class="card card-pad" style="margin-top:16px"><div class="between"><div><h2>Posibles ${infotip('p-fp-poss', 'Gente que todavía no pagó la matrícula: solicitudes sin matrícula paga. Importe = cuota × personas de cada etapa, si todos se concretaran.')} ${pill('warning', 'No suman al forecast')}</h2><div class="sub">Importe por etapa si todos se concretaran</div></div></div>${empty_ ? emptyInner('users', 'Todavía no hay posibles', 'Cuando haya solicitudes sin matrícula paga, aparecen acá.') : possBars}</section>`;
+  const histRows = FIN_SNAPS.map((r) => ({ m: r[0], closed: r[1], exp: r[2], col: r[3], pct: (r[3] - r[2]) / r[2] * 100 }));
+  const mean = histRows.reduce((t, r) => t + Math.abs(r.pct), 0) / histRows.length;
+  const hmax = Math.max(...histRows.map((r) => Math.max(r.exp, r.col)));
+  const histChart = `<div class="legend" aria-hidden="true"><span><i class="lg issued"></i>Proyectado (foto del mes anterior)</span><span><i class="lg paid"></i>Cobrado</span></div><div class="cols pair" role="img" aria-label="Proyectado contra cobrado por mes">${histRows.slice().reverse().map((r) => `<div class="c"><div class="stack side"><i class="issued" style="height:${Math.round(r.exp / hmax * 140)}px"></i><i class="paid" style="height:${Math.round(r.col / hmax * 140)}px"></i></div><span>${r.m.slice(0, 3)}</span></div>`).join('')}</div>`;
+  const histTable = dtable({ id: 'fp-hist', label: 'Historial: proyectado contra cobrado', flat: true, rows: histRows, emptyHtml: '', cols: [
+    { h: 'Mes', type: 'text', v: (r) => r.m, cell: (r) => `<b>Foto de ${esc(r.m)}</b><div class="sub">${r.closed === 1 ? '1 mes cerrado' : r.closed + ' meses cerrados'}</div>` },
+    { h: 'Proyectado', type: 'number', v: (r) => r.exp, cell: (r) => f$(r.exp) },
+    { h: 'Cobrado', type: 'number', v: (r) => r.col, cell: (r) => f$(r.col) },
+    { h: 'Desvío', type: 'number', v: (r) => r.pct, cell: (r) => `${ic(r.pct < 0 ? 'arrow-down' : 'arrow-up')} ${Math.abs(r.pct).toFixed(1).replace('.', ',')} %` }] });
+  const histCard = `<section class="card card-pad" style="margin-top:16px" aria-label="Historial: proyectado contra cobrado"><div class="between"><div><h2>Historial: proyectado contra cobrado ${pill('neutral', 'Desvío medio ' + mean.toFixed(1).replace('.', ',') + ' %')}</h2><div class="sub">Una foto por mes, para ver cuánto se desvió cada proyección</div></div></div>${empty_ ? emptyInner('file', 'Todavía no hay fotos con meses cerrados', 'Guardá la foto del mes: cuando el mes cierre, acá ves cuánto se desvió la proyección.') : histChart + histTable}</section>`;
+  return head + cards + ceil + viewing + chartCard_ + rankCard + possCard + histCard;
 }
 function finDebtors(state) {
   const title = `<h2 class="section-title" id="financiero-deudores">Alumnos con deuda vencida · todas las monedas</h2>`;
@@ -3511,6 +3574,17 @@ function finDebtors(state) {
     { h: 'Vencida hace', type: 'number', v: (r) => r.days, cell: (r) => `${r.days} días` }
   ] });
 }
+FORMS.finassump = { title: 'Supuestos de la proyección', desc: () => 'Solo cambian lo proyectado: lo cobrado y lo emitido quedan igual.', submit: 'Aplicar', fields: () => { const a = finProjAssump(); const chk = (v) => (String(v).trim() === '' ? 'Ingresá un porcentaje.' : (!/^\d{1,3}([.,]\d{1,2})?$/.test(String(v).trim()) || finPct(String(v).trim()) > 100) ? 'Tiene que ser un número entre 0 y 100.' : ''); return [
+  { k: 'mora', label: 'Mora (%)', def: a.mora, hint: 'Parte de lo proyectado que no se cobra a tiempo.', check: chk },
+  { k: 'drop', label: 'Bajas por mes (%)', def: a.drop, hint: 'Se acumulan mes a mes desde el primer mes proyectado.', check: chk },
+  { k: 'inc', label: 'Incluir aumentos programados', type: 'select', def: a.inc, options: [['si', 'Sí'], ['no', 'No']] }]; },
+  done: (F) => { S.ui['fin.mora'] = F.mora.trim(); S.ui['fin.drop'] = F.drop.trim(); S.ui['fin.inc'] = F.inc; return `Aplicaste el escenario: ${finProjScenario(finProjAssump())}.`; } };
+Object.assign(DIRHANDLERS, {
+  'fin-assump': () => openForm('finassump', null, '[data-act=fin-assump]'),
+  'fin-snap': () => toast(`Foto del mes guardada: Dic 2026, escenario ${finProjScenario(finProjAssump())}`),
+  'fin-rk-pick': (el, v) => { S.ui['fin.rk.offer'] = v; S.focusSel = '#main'; return rerender(); },
+  'fin-rk-clear': () => { S.ui['fin.rk.offer'] = null; S.focusSel = '#main'; return rerender(); }
+});
 Object.assign(DIRHANDLERS, { 'fin-clear': (el, v) => { S.ui['fin.' + v] = 'all'; S.focusSel = '#main'; return rerender(); } });
 
 const CUOTA_OF = (sid, cid) => installments(stById(sid)).find((c) => c.id === +cid);
@@ -3708,6 +3782,7 @@ const DIR_ROUTES = {
   'periodo-nuevo': () => vPeriodNew(), 'periodo-nuevo-sin-feriados': () => vPeriodNew('sin-feriados'),
   'emision-borradores': vDrafts, 'recordatorios-mails-simulados': vMails,
   'financiero-deudores': (s) => vFinance(s ? 'deudores-' + s : null),
+  'financiero-proyeccion': (s) => vFinance(s ? 'proyeccion-' + s : 'proyeccion'),
   backups: (s) => (['sin-configurar', 'atencion', 'sin-noticias'].includes(s) ? vBackups(null, s) : vBackups(s, null))
 };
 
