@@ -143,6 +143,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Configurar el pago anual del año lectivo | Director cambia activación o descuento (pide motivo, de 10 caracteres) o solo la fecha límite | Se cierra la definición vigente y rige la nueva con términos en versión nueva; si cambia solo la fecha, se versiona la configuración | Descuento fuera de 1 a 100 o fecha vacía bloquean Revisar cambios | Sí: corrige y reintenta | Bloque Pago anual de Configurar cobro (en el prototipo, Años lectivos) | PR app #2855 (`AnnualUpfrontSettingsSection`, `annualUpfrontConfiguration.js`) | sí: `#anios-lectivos` |
 
 ---
 
