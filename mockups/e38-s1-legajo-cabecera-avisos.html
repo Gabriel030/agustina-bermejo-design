@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mockup E38 S1 — Cabecera del legajo con avisos</title><meta name="claude:search" content="Cabecera del legajo del alumno con avisos de documentación pendiente, deuda vencida e inscripciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--bg1:oklch(94.8% .007 265);--surface:#fff;--table-head:oklch(95.8% .006 258);--border:oklch(83.5% .016 265);--ink:oklch(20.6% .024 274);--ink-soft:oklch(42.8% .034 270);--ink-faint:oklch(49.2% .033 270);--accent:oklch(41.8% .071 211);--accent-soft:oklch(92.4% .028 205);--on-accent:#fff;--accent-ink:oklch(37.2% .062 210);--success-bg:oklch(95.2% .022 160);--success-ink:oklch(38.8% .08 160);--success:oklch(49.6% .108 158);--warning-bg:oklch(95.8% .038 85);--warning-ink:oklch(43.4% .096 68);--warning:oklch(50.8% .108 65);--danger:oklch(52.2% .174 30);--danger-bg:oklch(93.9% .025 27);--danger-ink:oklch(47% .158 30);--neutral-bg:oklch(91.8% .01 261);--neutral-ink:oklch(41.3% .032 271);--row-hover:oklch(96.5% .006 258);--overlay:oklch(23.3% .024 274/.45);--sh:0 8px 24px -8px oklch(23% .024 274/.18);--r-sm:.375rem;--r-md:.5rem;--r-lg:.75rem;--r-dialog:1rem}
+:root[data-theme=dark]{--bg1:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--table-head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--ink-soft:oklch(78.7% .023 272);--ink-faint:oklch(67.1% .029 272);--accent:oklch(75.8% .094 204);--accent-soft:oklch(28.5% .038 204);--on-accent:oklch(19.2% .015 272);--accent-ink:oklch(82.9% .076 203);--success:oklch(76.1% .135 157);--success-bg:oklch(28.3% .045 154);--success-ink:var(--success);--warning:oklch(79.4% .134 81);--warning-bg:oklch(29.1% .041 85);--warning-ink:var(--warning);--danger:oklch(74% .126 28);--danger-bg:oklch(27% .046 27);--danger-ink:var(--danger);--neutral-bg:oklch(28.6% .023 271);--neutral-ink:oklch(78.7% .023 272);--row-hover:oklch(26% .02 270);--sh:0 8px 24px -8px rgb(0 0 0/.5)}
+*{box-sizing:border-box}body{margin:0;background:oklch(from var(--bg1) l c h);color:var(--ink);font:14px/1.45 'Manrope',system-ui,sans-serif}
+.h{font-family:'Sora',system-ui,sans-serif}
+.mockbar{position:sticky;top:0;z-index:50;background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.mockbar b{font-family:'Sora';font-size:14px}.grp{display:flex;align-items:center;gap:6px}.grp>span{font-size:12px;color:var(--ink-faint)}
+.grp select{font:inherit;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:var(--r-md);padding:5px 8px}
+.seg{display:inline-flex;background:var(--neutral-bg);border-radius:var(--r-md);padding:2px;gap:2px}
+.seg button{font:inherit;font-size:13px;font-weight:600;border:0;background:none;color:var(--neutral-ink);padding:4px 10px;border-radius:calc(var(--r-md) - 2px);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.stage{padding:16px;display:flex;justify-content:center}
+.frame{container-type:inline-size;background:var(--bg1);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;position:relative;min-height:560px}
+.notes{max-width:1280px;margin:0 auto;padding:0 16px 40px;display:grid;gap:16px}
+.notes section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px 20px}
+.notes h2{font-family:'Sora';font-size:16px;margin:0 0 8px}.notes h3{font-size:14px;margin:12px 0 4px}.notes p,.notes li{color:var(--ink-soft);margin:4px 0}.notes ul{padding-left:18px;margin:4px 0}
+.notes table{border-collapse:collapse;width:100%;font-size:13px}.notes th,.notes td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}.notes th{background:var(--table-head)}
+code{font-size:12px;background:var(--neutral-bg);padding:1px 5px;border-radius:4px}
+.top{display:flex;align-items:center;gap:12px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border)}
+.logo{width:32px;height:32px;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font:700 13px 'Sora'}
+.top .sp{flex:1}.top .rl{font-size:12px;color:var(--ink-faint)}.av{width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:12px}
+.topnav{display:flex;gap:4px;margin-left:12px}.topnav span{padding:6px 10px;border-radius:var(--r-md);color:var(--ink-soft);font-weight:600}.topnav span.on{background:var(--accent-soft);color:var(--accent-ink)}
+.burger{display:none}
+.page{padding:24px;display:flex;flex-direction:column;gap:16px}
+.crumb{display:flex;gap:6px;align-items:center;color:var(--ink-faint);font-size:13px;flex-wrap:wrap}
+.title{font:700 24px 'Sora';margin:0}.sub{color:var(--ink-soft);margin:2px 0 0}
+.head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.btn{font:inherit;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:0 14px;height:40px;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--accent);color:var(--on-accent);border-color:color-mix(in oklch,var(--accent) 78%,black)}.btn.sm{height:32px;padding:0 10px;font-size:13px}
+.btn.d{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.success{background:var(--success-bg);color:var(--success-ink)}.pill.warning{background:var(--warning-bg);color:var(--warning-ink)}.pill.danger{background:var(--danger-bg);color:var(--danger-ink)}.pill.accent{background:var(--accent-soft);color:var(--accent-ink)}.pill.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}
+.notice{display:flex;gap:10px;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);align-items:flex-start}
+.notice b{display:block}.notice.warning{background:var(--warning-bg);color:var(--warning-ink);border-color:color-mix(in oklch,var(--warning) 40%,transparent)}.notice.success{background:var(--success-bg);color:var(--success-ink);border-color:color-mix(in oklch,var(--success) 40%,transparent)}.notice.accent{background:var(--accent-soft);color:var(--accent-ink)}.notice.neutral{background:var(--neutral-bg);color:var(--neutral-ink)}.notice.danger{background:var(--danger-bg);color:var(--danger-ink)}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:48px 16px}.empty .bx{width:48px;height:48px;border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}.empty h3{margin:6px 0 0;font:700 16px 'Sora'}.empty p{margin:0;color:var(--ink-soft)}
+.skel{border-radius:var(--r-md);background:linear-gradient(90deg,var(--neutral-bg),var(--table-head),var(--neutral-bg));background-size:200% 100%;animation:sh 1.4s infinite;height:44px}@keyframes sh{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skel,.spin{animation:none}}
+.spin{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.search{display:flex;align-items:center;gap:8px;background:#fff;color:#222;border:1px solid var(--border);border-radius:var(--r-md);padding:0 10px;height:40px;width:min(33%,320px);min-width:220px}.search input{border:0;outline:0;font:inherit;background:none;color:inherit;width:100%}
+:root[data-theme=dark] .search{background:var(--surface);color:var(--ink)}
+.tbl{padding:0 16px;overflow:hidden}.tbl table{width:100%;border-collapse:collapse}.tbl th{background:var(--table-head);text-align:left;font-size:13px;color:var(--ink-soft);padding:10px 12px;white-space:nowrap}.tbl th:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}.tbl th:last-child{border-radius:0 var(--r-md) var(--r-md) 0}
+.tbl td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}.tbl tr:last-child td{border-bottom:0}.tbl tbody tr:hover{background:var(--row-hover)}
+.foot{padding:12px 16px;color:var(--ink-faint);font-size:13px;border-top:1px solid var(--border);display:flex;justify-content:space-between}
+.cards{display:none}.cardrow{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}.cardrow:last-child{border-bottom:0}
+.toast{position:absolute;right:16px;bottom:16px;max-width:360px;display:flex;gap:10px;align-items:flex-start;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-left:4px solid var(--success);border-radius:var(--r-md);box-shadow:var(--sh);padding:12px 14px;z-index:5}
+.toast.warning{border-left-color:var(--warning)}.toast.error{border-left-color:var(--danger)}
+.ic{flex:none}.mut{color:var(--ink-faint)}.soft{color:var(--ink-soft)}.num{font-variant-numeric:tabular-nums}
+.tip{display:inline-grid;place-items:center;width:20px;height:20px;color:var(--ink-faint);cursor:help}
+.ov{position:absolute;inset:0;background:var(--overlay);z-index:4;display:flex;justify-content:flex-end}.ov.c{justify-content:center;align-items:center}
+.sheet{background:var(--surface);width:min(440px,100%);height:100%;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--sh)}
+.dlg{background:var(--surface);width:min(460px,calc(100% - 24px));border-radius:var(--r-dialog);padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+label.l{font:700 14px 'Sora';display:block;margin-bottom:6px}.inp,textarea.inp,select.inp{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:8px 10px}textarea.inp{min-height:84px;resize:vertical}
+.cnt{text-align:right;font-size:12px;color:var(--ink-faint)}.err{color:var(--danger-ink);font-size:13px;margin-top:4px}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@container (max-width:760px){.topnav,.top .rl{display:none}.burger{display:grid}.page{padding:16px 12px}.title{font-size:20px}.tbl.dt{display:none}.cards{display:block}.search{width:100%}.top{padding:10px 12px}.sheet{width:100%}}
+@container (max-width:760px){.btn.tap{height:44px}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}.tabs span{padding:10px 14px;font-weight:600;color:var(--ink-soft);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs span.on{color:var(--accent);border-color:var(--accent)}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;background:var(--surface)}.radio[aria-checked=true]{border-color:var(--accent);background:var(--accent-soft)}
+.radio .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex:none;margin-top:2px;display:grid;place-items:center}.radio[aria-checked=true] .dot{border-color:var(--accent)}.radio[aria-checked=true] .dot:after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}
+@container (max-width:760px){.grid2{grid-template-columns:1fr}}
+.inp[aria-invalid=true]{border-color:var(--danger)}.opt{font-weight:400;color:var(--ink-faint);font-size:12px;margin-left:4px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.dl{display:grid;grid-template-columns:200px 1fr;gap:8px 16px;margin:0}.dl dt{color:var(--ink-faint)}.dl dd{margin:0;font-weight:600}
+@container (max-width:760px){.dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}
+.ct{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:6px 0}.diff{background:var(--warning-bg);border-radius:var(--r-sm);padding:2px 6px}
+.btn.d{color:var(--on-accent)}
+.search{background:var(--surface);color:var(--ink)}
+.seg button[aria-pressed=true]{box-shadow:none;outline:1px solid var(--border)}
+@container (max-width:760px){.inp,select.inp{min-height:44px}}
+.notice div b{display:inline}.notice div>b:first-child{display:block}
+</style></head><body><div class="mockbar" id="bar"></div><div class="stage"><div class="frame" id="frame"></div></div><div class="notes"><section><h2>Qué resuelve (E38 S1, issue #1948, solo lectura y sin migración)</h2><ul>
+<li><b>Franja de avisos debajo del título del legajo</b>, antes de las solapas: lo que el personal necesita saber al abrir la ficha sin recorrer las solapas.</li>
+<li><b>Documentación pendiente</b> (CA-1): cuántos faltan y cuáles, con enlace a la solapa donde se cargan. Sin avisos no se muestra ninguna franja (nada de «todo en orden»).</li>
+<li><b>Deuda vencida</b> (CA-2, CA-4): cantidad de cuotas, importe con el formateador de dinero, antigüedad de la más vieja y enlace al estado de cuenta. Solo la ven los roles con acceso a finanzas; las cuotas sin vencer no cuentan; con facturación apagada no aparece nada. El Preceptor ve la documentación y no la deuda (CA-23), y su legajo no tiene solapa Financiero. Con facturación apagada la solapa Financiero sigue para Dirección, Subdirector y Administrativo (por «Paga por fuera»); solo desaparece el aviso de deuda.</li>
+<li><b>Inscripciones</b> (CA-3): todas las del alumno con carrera, cohorte y estado; una fila por inscripción con carrera, cohorte, estado y «Actual» con texto; son informativas, sin enlace. Solo se muestra cuando hay más de una.</li>
+<li>Estados: cargando, error con «Reintentar», error solo de la deuda (el legajo carga y un aviso neutro lo dice, para que nadie crea que el alumno no debe nada) y sin acceso. Los avisos son <code>Notice</code> con <code>role=status</code>. «Ver documentación» y «Ver estado de cuenta» cambian la solapa activa (<code>setActiveTab</code>; el estado de cuenta ya acepta <code>?view=financiero</code>). El Subdirector: confirmar si hereda la ruta <code>alumnos/:id</code>.</li></ul></section>
+<section><h2>Componentes reales</h2><ul><li><code>PageContainer</code> (título + descripción), <code>Breadcrumb</code>, <code>Notice</code> (warning y danger con enlace), <code>StatusPill</code>, <code>Card</code>, <code>Tabs</code> (line), <code>Skeleton</code>, <code>LoadErrorState</code>, <code>EmptyState</code>; el importe va con el formateador de <code>Money</code>.</li></ul></section>
+<section><h2>Decisiones para Gabriel</h2><ul><li>¿El enlace «Ver documentación» lleva a «Datos personales» (donde hoy se cargan los tres documentos)? Cuando llegue S3 pasaría a una solapa «Documentación» propia.</li><li>¿Las inscripciones en la cabecera deberían enlazar al legajo de cada una? El mockup las muestra solo informativas.</li></ul></section>
+</div><script>const IC={check:'M20 6 9 17l-5-5',mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z|m22 7-10 5L2 7',send:'m22 2-7 20-4-9-9-4Z|M22 2 11 13',alert:'m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3|M12 9v4|M12 17h.01',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2|M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',chev:'m9 18 6-6-6-6',dl:'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4|m7 10 5 5 5-5|M12 15V3',lock:'M5 11h14v10H5z|M7 11V7a5 5 0 0 1 10 0v4',search:'m21 21-4.3-4.3|M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16z',x:'M18 6 6 18|m6 6 12 12',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M12 6v6l4 2',pen:'M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z',ban:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|m4.9 4.9 14.2 14.2',hist:'M3 12a9 9 0 1 0 3-6.7L3 8|M3 3v5h5|M12 7v5l4 2',info:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z|M12 16v-4|M12 8h.01',book:'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z|M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z',menu:'M4 6h16|M4 12h16|M4 18h16',bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9|M10.3 21a1.94 1.94 0 0 0 3.4 0',loader:'M21 12a9 9 0 1 1-6.2-8.56',up:'m18 15-6-6-6 6'};
+const ic=(n,s=16)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n].split('|').map(d=>`<path d="${d}"/>`).join('')}</svg>`;
+const pill=(t,x,i)=>`<span class="pill ${t}">${i?ic(i,12):''}${x}</span>`;
+const tip=t=>`<span class="tip" title="${t}" tabindex="0" role="img" aria-label="${t}">${ic('info',16)}</span>`;
+const notice=(t,title,body,i)=>`<div class="notice ${t}" role="${t==='danger'?'alert':'status'}">${i?ic(i,18):''}<div>${title?`<b>${title}</b>`:''}${body}</div></div>`;
+const empty=(i,t,d,a='')=>`<div class="empty"><div class="bx">${ic(i,22)}</div><h3>${t}</h3><p>${d}</p>${a}</div>`;
+const skel=n=>`<div style="display:flex;flex-direction:column;gap:12px;padding:16px" aria-busy="true"><span style="position:absolute;left:-9999px">Cargando</span>${Array.from({length:n},()=>'<div class="skel"></div>').join('')}</div>`;
+const toast=t=>t?`<div class="toast ${t.tone||''}" role="status">${ic(t.tone==='error'?'alert':t.tone==='warning'?'clock':'check',18)}<div>${t.text}</div></div>`:'';
+function topbar(role,mobile){return `<div class="top"><span class="burger" style="display:none">${ic('menu',22)}</span><div class="logo">AB</div><nav class="topnav"><span>Inicio</span><span>Personas</span><span class="on">${mobile||'Admisión'}</span><span>Académico</span></nav><div class="sp"></div><span class="rl">${role}</span><span class="mut">${ic('bell',20)}</span><div class="av">${role[0]}${role[1]||''}</div></div>`}
+function boot(opts){const S=Object.assign({theme:'light',vp:1280},opts.init);const bar=document.getElementById('bar'),fr=document.getElementById('frame');
+ window.claude?.hot?.snapshot?.(()=>S);
+ function draw(){document.documentElement.dataset.theme=S.theme;const w=S.vp;fr.style.width=w+'px';const sc=Math.min(1,(innerWidth-32)/w);fr.style.zoom=sc;fr.innerHTML=opts.render(S);
+  bar.innerHTML=`<b>${opts.title}</b>`+opts.controls.map(c=>`<div class="grp"><span>${c.label}</span>${c.seg?`<div class="seg" role="group" aria-label="${c.label}">${c.opts.map(([v,l])=>`<button data-k="${c.key}" data-v="${v}" aria-pressed="${String(S[c.key])===String(v)}">${l}</button>`).join('')}</div>`:`<select data-sel="${c.key}" aria-label="${c.label}">${c.opts.map(([v,l])=>`<option value="${v}" ${S[c.key]===v?'selected':''}>${l}</option>`).join('')}</select>`}</div>`).join('')}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const v=b.dataset.v;S[b.dataset.k]=isNaN(v)?v:Number(v);opts.onSet?.(S,b.dataset.k);draw();return}const a=e.target.closest('[data-act]');if(a){opts.act(S,a.dataset.act,a.dataset,draw)}});
+ document.addEventListener('change',e=>{const s=e.target.closest('[data-sel]');if(s){S[s.dataset.sel]=s.value;opts.onSet?.(S,s.dataset.sel);draw()}});
+ addEventListener('resize',draw);
+ const h=window.claude?.hot;if(h?.ready)h.ready(d=>{Object.assign(S,d||{});draw()});else draw();}
+Object.assign(IC,{file:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z|M14 2v6h6|M9 15h6|M9 11h6',card:'M2 5h20v14H2z|M2 10h20',grad:'m22 10-10-5L2 10l10 5z|M6 12v5c3 2 9 2 12 0v-5',arrow:'M5 12h14|m12 5 7 7-7 7'});
+const money=n=>'$ '+n.toLocaleString('es-AR',{minimumFractionDigits:2});
+const ENR=[['Tecnicatura en Administración','Cohorte 2025','success','Activa',1],['Diplomatura en Marketing Digital','Cohorte 2024','neutral','Egresó',0],['Curso de Excel avanzado','Cohorte 2023','warning','Baja',0]];
+const st=x=>x.replace('role="alert"','role="status"');
+const link=(l,i)=>`<button class="btn sm tap" style="margin-top:8px" data-act="go">${l}${ic('arrow',14)}</button>`;
+function avisos(S){const R=S.role,s=S.state,fin=R!=='preceptor'&&s!=='billingoff';
+ const doc=['all','docsonly','billingoff','preceptor','one'].includes(s);
+ const debt=['all','debtonly'].includes(s)&&fin;
+ const out=[];
+ if(doc)out.push(st(notice('warning','Documentación pendiente',`Faltan <b>${s==='one'?'1 de 3':'2 de 3'}</b> documentos: ${s==='one'?'DNI dorso':'DNI dorso y Analítico secundario'}.<div>${link('Ver documentación')}</div>`,'file')));
+ if(debt)out.push(st(notice('danger',`Deuda vencida ${tip('Solo cuentan las cuotas vencidas; las que todavía no vencieron no suman.')}`,`<b>3 cuotas vencidas</b> por <b class="num">${money(184500)}</b> · la más antigua hace 47 días.<div>${link('Ver estado de cuenta')}</div>`,'alert')));
+ if(s==='debterror'&&fin)out.push(st(notice('neutral','No pudimos cargar la deuda','El resto del legajo está completo, pero no sabemos si el alumno tiene cuotas vencidas.<div><button class="btn sm tap" style="margin-top:8px">Reintentar</button></div>','alert')));
+ return out.join('')}
+function enrollments(S){return `<div style="display:flex;flex-direction:column;gap:2px"><b class="h" style="font-size:14px;margin-bottom:6px">Inscripciones (${ENR.length})</b>${ENR.map(e=>`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--border)" ${e[4]?'aria-current="true"':''}><span style="flex:1;min-width:200px"><b>${e[0]}</b> <span class="soft">· ${e[1]}</span></span>${e[4]?'<span class="soft" style="font-size:13px">Actual</span>':''}${pill(e[2]==='success'?'success':e[2],e[3])}</div>`).join('')}</div>`}
+function render(S){const R=S.role,st=S.state;
+ const role={admin:'Administrativo',director:'Director',subdirector:'Subdirector',preceptor:'Preceptor',docente:'Docente'}[R];
+ const crumbs=`<div class="crumb">Personas ${ic('chev',12)} Alumnos ${ic('chev',12)} <span class="soft">Fernández, Lucía</span></div>`;
+ if(R==='docente')return topbar(role,'Alumnos')+`<div class="page">${crumbs}${empty('lock','No tenés acceso a este legajo','')}</div>`;
+ const tabs=`<div class="tabs" role="tablist">${[['Datos personales',1],['Académico',0],['Evaluación',0],['Plan de estudio',0],...(R==='preceptor'?[]:[['Financiero',0]])].map(([x,on])=>`<span role="tab" aria-selected="${!!on}" tabindex="${on?0:-1}" class="${on?'on':''}">${x}</span>`).join('')}</div>`;
+ const title=st==='loading'?`<div class="skel" style="width:260px;height:32px"></div>`:`<h1 class="title">Fernández, Lucía</h1>`;
+ const sub=st==='loading'?'':`<p class="sub" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">DNI 34.512.908 ${pill('success','Activo')}</p>`;
+ const head=`<div class="head"><div>${title}${sub}</div>${st==='loading'||st==='loaderror'?'':'<button class="btn p tap">Inscribir</button>'}</div>`;
+ let av='';
+ if(st==='loading')av=`<div class="card">${skel(2)}</div>`;
+ else if(st==='loaderror')av=`<div class="card">${empty('alert','No pudimos cargar el legajo','Revisá tu conexión y probá de nuevo.','<button class="btn p tap" style="margin-top:8px">Reintentar</button>')}</div>`;
+ else{const a=avisos(S);const m=['all','docsonly','debtonly','billingoff','preceptor','multi','debterror'].includes(st)?enrollments(S):'';
+  av=(a||m)?`<section aria-label="Avisos del legajo" style="display:flex;flex-direction:column;gap:10px">${a}${m?`<div class="card" style="padding:12px 16px">${m}</div>`:''}</section>`:'';}
+ const body=st==='loading'||st==='loaderror'?'':`<div class="card" style="padding:0 20px 20px">${tabs}<div style="padding-top:16px" class="soft">Contenido de la solapa Datos personales (pantalla existente, sin cambios).</div></div>`;
+ const t=st==='clean'?'':'';
+ return topbar(role,'Alumnos')+`<div class="page">${crumbs}${head}${av}${body}</div>`}
+boot({title:'E38 S1 — Cabecera del legajo con avisos',init:{state:'all',role:'admin'},render,
+ controls:[{key:'theme',label:'Tema',seg:1,opts:[['light','Claro'],['dark','Oscuro']]},{key:'vp',label:'Ancho',seg:1,opts:[[1280,'1280'],[390,'390']]},{key:'role',label:'Rol',opts:[['admin','Administrativo'],['director','Director'],['subdirector','Subdirector (a confirmar la ruta)'],['preceptor','Preceptor (sin finanzas)'],['docente','Docente (sin acceso)']]},{key:'state',label:'Estado',opts:[['all','Documentos, deuda e inscripciones'],['docsonly','Solo documentación pendiente'],['one','Falta un documento'],['debtonly','Solo deuda vencida'],['multi','Solo varias inscripciones'],['clean','Sin avisos (CA-1)'],['billingoff','Facturación apagada: sin aviso de deuda (CA-4)'],['debterror','Falló solo la deuda'],['preceptor','Preceptor: documentación, sin deuda (CA-23)'],['loading','Cargando'],['loaderror','Error al cargar']]}],
+ onSet:(S,k)=>{if(k==='role'&&S.role==='preceptor'&&S.state==='all')S.state='preceptor'},
+ act:(S,a,d,draw)=>{}});
+</script></body></html>
