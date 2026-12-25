@@ -1,9 +1,9 @@
 [
  {
-  "route": "financiero",
-  "file": "financiero.spec.json",
-  "bytes": 363018,
-  "nodes1280": 404,
-  "off": 9
+  "route": "inicio",
+  "file": "inicio.spec.json",
+  "bytes": 187437,
+  "nodes1280": 189,
+  "off": 5
  }
 ]

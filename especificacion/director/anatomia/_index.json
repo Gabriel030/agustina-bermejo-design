@@ -1,58 +1,16 @@
 [
  {
-  "route": "financiero-proyeccion",
+  "route": "inicio",
   "viewport": 1280,
-  "items": 255,
-  "instances": 442,
-  "noComponent": 23
- },
- {
-  "route": "financiero-proyeccion",
-  "viewport": 390,
-  "items": 209,
-  "instances": 399,
-  "noComponent": 22
- },
- {
-  "route": "financiero-proyeccion-vacio",
-  "viewport": 1280,
-  "items": 166,
-  "instances": 287,
+  "items": 127,
+  "instances": 189,
   "noComponent": 12
  },
  {
-  "route": "financiero-proyeccion-vacio",
+  "route": "inicio",
   "viewport": 390,
-  "items": 139,
-  "instances": 268,
-  "noComponent": 11
- },
- {
-  "route": "financiero-proyeccion-error",
-  "viewport": 1280,
-  "items": 53,
-  "instances": 62,
-  "noComponent": 8
- },
- {
-  "route": "financiero-proyeccion-error",
-  "viewport": 390,
-  "items": 36,
-  "instances": 39,
-  "noComponent": 8
- },
- {
-  "route": "financiero",
-  "viewport": 1280,
-  "items": 197,
-  "instances": 404,
-  "noComponent": 35
- },
- {
-  "route": "financiero",
-  "viewport": 390,
-  "items": 176,
-  "instances": 385,
-  "noComponent": 37
+  "items": 108,
+  "instances": 166,
+  "noComponent": 12
  }
 ]

@@ -60,7 +60,12 @@
       "pedido-p3",
       "mesa-m1",
       "mesa-m4",
-      "mesa-m5"
+      "mesa-m5",
+      "novedades",
+      "novedades-vacio",
+      "novedades-error",
+      "novedades-aviso",
+      "novedades-aviso-varias"
     ]
   },
   "preceptor": {
@@ -83,7 +88,12 @@
       "crm-resumen",
       "mesas",
       "periodos",
-      "perfil"
+      "perfil",
+      "novedades",
+      "novedades-vacio",
+      "novedades-error",
+      "novedades-aviso",
+      "novedades-aviso-varias"
     ],
     "exclude": "^(alumno-(?!1$|7$|12$|33$|38$)\\d+|interesado-(?!1$|11$|15$)\\d+|mesa-(?![1236]$)\\d+|oferta-(?!c1$|c5$|k1$).+)$"
   },
@@ -111,7 +121,12 @@
       "verificacion-2",
       "cierre-3",
       "feriados-2027",
-      "periodo-5"
+      "periodo-5",
+      "novedades",
+      "novedades-vacio",
+      "novedades-error",
+      "novedades-aviso",
+      "novedades-aviso-varias"
     ]
   },
   "director": {
@@ -153,8 +168,13 @@
       "backups-atencion",
       "importacion-inicial",
       "importacion-1-deshacer",
-      "ajustes-del-instituto"
+      "ajustes-del-instituto",
+      "novedades",
+      "novedades-vacio",
+      "novedades-error",
+      "novedades-aviso",
+      "novedades-aviso-varias"
     ]
   },
-  "subdirector": {"seed":["inicio"],"extra":["alumnos-error", "alumnos-carga", "alumno-7", "alumno-12", "solicitudes-ingreso-vacio", "solicitudes-ingreso-error", "listas-espera-sin-permiso", "crm-tablero-sin-permiso", "crm-contactos-vacio", "crm-contactos-error", "crm-contactos-carga", "mesas-vacio", "solicitudes-asistencia-error", "feriados-2027", "periodo-5", "reportes-carga", "reportes-error", "reportes-sin-permiso", "reportes-matriz", "reportes-matriz-sin-exportacion", "reportes-matriz-error", "facturacion-carga", "facturacion-error", "cuenta-7", "cuenta-14", "nota-de-credito-14-1400", "reembolso-14", "reembolso-7", "cargar-comprobante-7", "otorgar-descuento-7", "emision-mensual-en-curso", "emision-mensual-fallida", "corrida-31", "corrida-29", "corridas-carga", "financiero-vacio", "aprobaciones-vacio", "pedido-2", "pedido-3", "aprobaciones-notas", "aprobaciones-notas-carga", "aprobaciones-notas-error", "aprobaciones-notas-vacio", "aprobaciones-notas-sin-permiso", "verificacion-2", "verificacion-3", "egresos-vacio", "roles-y-permisos", "roles-y-permisos-carga", "roles-y-permisos-error", "roles-y-permisos-sin-permiso", "roles-y-permisos-sin-guardar", "roles-y-permisos-vacio", "preceptores", "bloqueo-deuda", "constancias-excepcion", "ajustes-instituto", "auditoria", "cierre-3"]}
+  "subdirector": {"seed":["inicio"],"extra":["alumnos-error", "alumnos-carga", "alumno-7", "alumno-12", "solicitudes-ingreso-vacio", "solicitudes-ingreso-error", "listas-espera-sin-permiso", "crm-tablero-sin-permiso", "crm-contactos-vacio", "crm-contactos-error", "crm-contactos-carga", "mesas-vacio", "solicitudes-asistencia-error", "feriados-2027", "periodo-5", "reportes-carga", "reportes-error", "reportes-sin-permiso", "reportes-matriz", "reportes-matriz-sin-exportacion", "reportes-matriz-error", "facturacion-carga", "facturacion-error", "cuenta-7", "cuenta-14", "nota-de-credito-14-1400", "reembolso-14", "reembolso-7", "cargar-comprobante-7", "otorgar-descuento-7", "emision-mensual-en-curso", "emision-mensual-fallida", "corrida-31", "corrida-29", "corridas-carga", "financiero-vacio", "aprobaciones-vacio", "pedido-2", "pedido-3", "aprobaciones-notas", "aprobaciones-notas-carga", "aprobaciones-notas-error", "aprobaciones-notas-vacio", "aprobaciones-notas-sin-permiso", "verificacion-2", "verificacion-3", "egresos-vacio", "roles-y-permisos", "roles-y-permisos-carga", "roles-y-permisos-error", "roles-y-permisos-sin-permiso", "roles-y-permisos-sin-guardar", "roles-y-permisos-vacio", "preceptores", "bloqueo-deuda", "constancias-excepcion", "ajustes-instituto", "auditoria", "cierre-3","novedades", "novedades-vacio", "novedades-error", "novedades-aviso", "novedades-aviso-varias"]}
 }
