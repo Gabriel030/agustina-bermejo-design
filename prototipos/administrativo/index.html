@@ -783,6 +783,49 @@ code.tag{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(
 .pp-dots i{width:6px;height:6px;border-radius:50%;background:var(--border)}
 .pp-dots i.on{background:var(--accent)}
 @media (max-width:768px){.pp-body{grid-template-columns:1fr}.pp-side{display:none}.pp-dots{display:flex}}
+.pill.highlight{background:var(--highlight-bg);color:var(--highlight-ink)}
+.nv-av{position:relative}
+.nv-dot{position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:var(--highlight);border:2px solid var(--surface)}
+.menu a .pill{margin-left:auto}
+.nv-mob{display:none}
+.nv-mic{position:relative;display:inline-flex}
+.nv-mic .nv-dot{top:-3px;right:-4px}
+.nv-card{margin-bottom:16px;overflow:hidden}
+.nv-card ul,.nv-body ul{list-style:none;margin:0;padding:0}
+.nv-vh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.nv-vh h2{font-size:16px;font-weight:700;margin:0}
+.nv-vh time{font-size:13px;color:var(--ink-faint)}
+.nv-item{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid var(--border)}
+.nv-item:first-child{border-top:0}
+.nv-item h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:0}
+.nv-item p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.nv-compact{padding-left:0;padding-right:0}
+.nv-link{display:inline-flex;align-items:center;gap:4px;width:fit-content;min-height:32px;font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+.nv-link:hover{text-decoration:underline}
+.nv-link svg.i{width:16px;height:16px}
+.nv-pager{border:1px solid var(--border);border-radius:var(--r-card)}
+.nv-version{text-align:center;font-size:12px;color:var(--ink-soft);padding:8px 16px 16px;margin:0}
+.nv-version a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;text-decoration:underline;text-underline-offset:2px}
+.nv-version a:hover{text-decoration:none}
+.nv-head{display:flex;align-items:flex-start;gap:12px}
+.nv-head h2{margin:0}
+.nv-head p{margin:2px 0 0}
+.nv-ic{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink)}
+.nv-body{max-height:50vh;overflow:auto;margin-top:8px}
+.nv-gh{margin:12px 0 0;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--ink-faint)}
+.nv-more{margin:0;padding:10px 0;font-size:13.5px;color:var(--ink-soft)}
+.nv-foot{align-items:center;flex-wrap:wrap}
+.nv-foot small{margin-right:auto;font-size:12px;color:var(--ink-faint)}
+.nv-dialog{max-width:520px}
+@media (max-width:768px){.nv-mob{display:flex}}
+@media (max-width:768px){
+  .overlay.nv-sheet{align-items:end;padding:0}
+  .nv-dialog{max-width:none;max-height:90vh;border-radius:var(--r-dialog) var(--r-dialog) 0 0;display:flex;flex-direction:column}
+  .nv-dialog .nv-body{flex:1;min-height:0;max-height:none}
+  .nv-foot{flex-direction:column-reverse;align-items:stretch}
+  .nv-foot small{margin:0;text-align:center}
+  .nv-foot .btn,.nv-link{min-height:44px}
+}
 </style>
 </head>
 <body>
@@ -2811,6 +2854,7 @@ function shell(route, page) {
     <div class="tabs-nav ${S.mnav ? 'open' : ''}" id="tabs-nav">
       <a class="nav-item ${route === 'inicio' ? 'active' : ''}" href="#inicio"${cur(route === 'inicio')}>Inicio</a>
       ${GROUPS.map((G) => navGroupHtml(G, g, route, cur)).join('')}
+      ${NV.mobileRow()}
     </div>
     <div class="nav-right">
       <a class="icon-btn appr-btn" href="#aprobaciones" aria-label="Aprobaciones${returned ? `, ${returned} ${returned === 1 ? 'pendiente' : 'pendientes'}` : ''}"${cur(/^(aprobaciones|pedido-)/.test(route))}>${ic('clipboard-check')}<span class="t">Aprobaciones</span>${returned ? `<span class="n">${returned}</span>` : ''}</a>
@@ -2824,8 +2868,8 @@ function shell(route, page) {
           ${pending ? '' : '<div style="padding:10px;color:var(--ink-soft)">No tenés notificaciones pendientes.</div>'}
         </div></div>
       ${helpNav()}
-      <div class="nav-wrap"><button class="user-btn" data-menu="user" aria-label="Menú de usuario" aria-haspopup="menu" aria-expanded="${S.openMenu === 'user'}"><span class="avatar">AD</span><span class="un">Administrativo Demo</span>${ic('chevron-down')}</button>
-        <div class="menu right ${S.openMenu === 'user' ? 'open' : ''}" role="menu"><a role="menuitem" href="#perfil">${ic('user')}Mi perfil</a><div class="sep"></div><a role="menuitem" href="#inicio">${ic('logout')}Cerrar sesión</a></div></div>
+      <div class="nav-wrap"><button class="user-btn" data-menu="user" aria-label="Menú de usuario${NV.hint()}" aria-haspopup="menu" aria-expanded="${S.openMenu === 'user'}"><span class="avatar nv-av">AD${NV.dot()}</span><span class="un">Administrativo Demo</span>${ic('chevron-down')}</button>
+        <div class="menu right ${S.openMenu === 'user' ? 'open' : ''}" role="menu"><a role="menuitem" href="#perfil">${ic('user')}Mi perfil</a>${NV.menuRow()}<div class="sep"></div><a role="menuitem" href="#inicio">${ic('logout')}Cerrar sesión</a></div></div>
     </div>
   </nav>
   ${route === 'inicio' && !S.termsHidden && !S.termsAccepted ? `
@@ -2834,6 +2878,7 @@ function shell(route, page) {
     <div class="acts"><button class="btn primary" data-act="accept-terms">Aceptar</button><button class="btn" data-act="later">Más tarde</button></div></div>` : ''}
   <main class="page" id="main" tabindex="-1">${page}
     <details class="demo"><summary>Estados de demo (solo prototipo)</summary><div>
+      ${NV.demoLinks()}
       <a href="#facturacion-carga">Facturación cargando</a><a href="#facturacion-error">Facturación con error</a><a href="#aprobaciones-vacio">Aprobaciones vacías</a><a href="#corridas-carga">Corridas cargando</a><a href="#egresos-vacio">Egresos vacíos</a><a href="#alumnos-error">Padrón con error</a>
       <a href="#ajustes-instituto">Ajustes del instituto (sin permiso)</a><a href="#crm-tablero-sin-permiso">Tablero sin permiso</a>
       <a href="#alumno-7">Alumno bloqueado por deuda</a><a href="#cuenta-7">Cuenta de un alumno bloqueado</a><a href="#alumno-12">Alumno libre por inasistencias</a>
@@ -2858,6 +2903,7 @@ function render() {
   let page;
   const G = state && GATES[route];
   if (G && state) page = gate(state, pageHeader({ title: G[0], desc: G[1] }), { what: G[2], route, icon: G[3], title: G[4], body: G[5] });
+  else if (NV.is(raw)) { route = 'novedades'; if (raw.startsWith('novedades-aviso')) { if (!render.same) S.dialog = NV.gateDialog(raw.endsWith('varias')); route = 'inicio'; page = vInicio(); } else page = NV.view(raw); }
   else if (route === 'inicio') page = vInicio();
   else if (route === 'alumnos') page = vPadron(state);
   else if ((m = /^alumno-(\d+)$/.exec(route))) page = vStudent(m[1]);
@@ -2940,7 +2986,7 @@ const rerender = () => { render.same = true; render(); };
 function toast(msg) { S.toast = msg; rerender(); clearTimeout(toast.t); toast.t = setTimeout(() => { S.toast = null; rerender(); }, 3200); }
 const dlgHtml = (html) => `<div class="overlay" data-act="closedlg"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">${html}</div></div>`;
 function openDialog(html, returnSel) { S.dialog = dlgHtml(html); S.returnSel = returnSel; S.dialogFresh = true; rerender(); }
-function closeDialog() { S.dialog = null; S.mf = null; S.formName = null; S.focusSel = S.returnSel; rerender(); }
+function closeDialog() { NV.onClose(); S.dialog = null; S.mf = null; S.formName = null; S.focusSel = S.returnSel; rerender(); }
 
 const stageOpts = (arr) => arr.map((a) => [a, a]);
 const FORMS = {
@@ -3080,6 +3126,7 @@ case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.
     case 'retry': location.hash = v; return;
     case 'astable': S.asTable[v] = !S.asTable[v]; key(`[data-act=astable][data-v="${v}"]`); return rerender();
     case 'psearch': return openPeopleSearch();
+    case 'nv-filter': case 'nv-clear': case 'nv-page': case 'nv-retry': case 'nv-manual': case 'nv-ok': case 'nv-all': return NV.act(el);
     case 'closedlg': return closeDialog();
     case 'newstudent': return openForm('newstudent', null, '[data-act=newstudent]');
     case 'newlead': return openForm('newlead', null, '[data-act=newlead]');
@@ -3436,7 +3483,134 @@ document.addEventListener('submit', (e) => {
   S.dialog = null; S.formName = null; S.focusSel = ret && ret.startsWith('[data-pop') ? null : ret;
   const msg = F.done(f, ctx); rerender(); toast(msg);
 });
+Object.entries({
+  sparkles: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+  'chevron-left': '<path d="m15 18-6-6 6-6"/>'
+}).forEach(([name, path]) => { if (!ICONS[name]) ICONS[name] = path; });
+
+const NV_DOCENTE = false;
+const NV_ROLE = 'administrativo';
+const NV_PAGE_SIZE = 10;
+const NV_ALL_ROLES = ['director', 'subdirector', 'administrativo', 'preceptor', 'docente'];
+const NV_STAFF_FINANCE = ['director', 'subdirector', 'administrativo'];
+const NV_MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const NV_RELEASES = [
+  { n: 55, date: '2026-12-22', notes: [
+    { type: 'new', title: 'Proyección de ingresos', body: 'Mirá cuánto se espera cobrar en los próximos meses y compará lo proyectado con lo que realmente se cobró.', roles: ['director', 'administrativo'], manual: true },
+    { type: 'new', title: 'Ingreso con huella', body: 'Entrá a la app con la huella o el rostro de tu celular, sin escribir la contraseña.', roles: NV_ALL_ROLES, manual: true },
+    { type: 'new', title: 'Calendario del Docente', body: 'Tus clases, mesas de examen y plazos juntos en un solo calendario.', roles: ['docente'], manual: true },
+    { type: 'fix', title: 'Cuotas con beca y promoción', body: 'Se corrigió el importe de las cuotas que tenían una beca y una promoción al mismo tiempo.', roles: NV_STAFF_FINANCE, manual: false }] },
+  { n: 54, date: '2026-12-21', notes: [
+    { type: 'new', title: 'Foto de perfil', body: 'Ahora podés subir tu foto desde «Mi perfil» y se ve en la barra superior.', roles: NV_ALL_ROLES, manual: true },
+    { type: 'new', title: 'Contraseña temporal', body: 'El Director puede generar una contraseña temporal para una persona del personal que no puede ingresar.', roles: ['director'], manual: true }] },
+  { n: 53, date: '2026-12-21', notes: [
+    { type: 'new', title: 'Anular cuotas por lote', body: 'Seleccioná varias cuotas y anulalas juntas, indicando un solo motivo.', roles: NV_STAFF_FINANCE, manual: true },
+    { type: 'fix', title: 'Listado de cobranza', body: 'La lista ya no repite alumnos que tienen más de una carrera.', roles: NV_STAFF_FINANCE, manual: false }] },
+  { n: 52, date: '2026-12-19', notes: [
+    { type: 'fix', title: 'Correos del sistema', body: 'Los avisos por correo vuelven a llegar de forma confiable.', roles: NV_ALL_ROLES, manual: false }] },
+  { n: 51, date: '2026-12-18', notes: [{ type: 'new', title: 'Buscador de personas', body: 'Buscá a un alumno por nombre, DNI o legajo desde cualquier pantalla.', roles: NV_ALL_ROLES, manual: true }] },
+  { n: 50, date: '2026-12-17', notes: [{ type: 'fix', title: 'Fechas de mesas de examen', body: 'Las mesas ya no aparecen un día antes en el listado.', roles: NV_ALL_ROLES, manual: false }] },
+  { n: 49, date: '2026-12-16', notes: [{ type: 'new', title: 'Filtros por columna', body: 'Ordená y filtrá las tablas desde el encabezado de cada columna.', roles: NV_ALL_ROLES, manual: true }] },
+  { n: 48, date: '2026-12-15', notes: [{ type: 'fix', title: 'Asistencia de clases dobles', body: 'Las clases de dos horas cuentan una sola vez en el resumen.', roles: NV_ALL_ROLES, manual: false }] },
+  { n: 47, date: '2026-12-14', notes: [{ type: 'new', title: 'Modo oscuro', body: 'Elegí el tema oscuro desde la barra superior.', roles: NV_ALL_ROLES, manual: true }] },
+  { n: 46, date: '2026-12-11', notes: [{ type: 'fix', title: 'Constancias en PDF', body: 'Las constancias se descargan con el nombre completo del alumno.', roles: NV_ALL_ROLES, manual: false }] },
+  { n: 45, date: '2026-12-10', notes: [{ type: 'new', title: 'Avisos de vencimiento', body: 'Te avisamos cuando se acerca el cierre de una inscripción.', roles: NV_ALL_ROLES, manual: true }] },
+  { n: 44, date: '2026-12-09', notes: [{ type: 'fix', title: 'Importación de alumnos', body: 'La revisión previa marca las filas con DNI repetido.', roles: NV_ALL_ROLES, manual: false }] }
+];
+const NV = {
+  filter: 'all', page: 1, lastSeen: 54, newSet: null, fresh: true,
+  roleLabel: cap(NV_ROLE),
+  visible() { return NV_RELEASES.map((r) => ({ ...r, notes: r.notes.filter((x) => x.roles.includes(NV_ROLE)) })).filter((r) => r.notes.length); },
+  unseen(last) { return this.visible().filter((r) => r.n > last); },
+  hasUnseen() { return this.unseen(this.lastSeen).length > 0; },
+  longDate(iso) { const [y, m, d] = iso.split('-').map(Number); return `${d} de ${NV_MONTHS[m - 1]} de ${y}`; },
+  is(raw) { return /^novedades(-(carga|vacio|error|sin-filtro|aviso|aviso-varias))?$/.test(raw); },
+  dot() { return this.hasUnseen() ? '<span class="nv-dot" aria-hidden="true"></span>' : ''; },
+  hint() { return this.hasUnseen() ? ', hay novedades sin ver' : ''; },
+  menuRow() { return `<a role="menuitem" href="#novedades">${ic('sparkles')}Novedades${this.hasUnseen() ? pill('highlight', 'Nueva') : ''}</a>`; },
+  mobileRow() { const on = /^#novedades/.test(location.hash); return `<a class="nav-item nv-mob${on ? ' active' : ''}" href="#novedades"${on ? ' aria-current="page"' : ''}><span class="nv-mic">${ic('sparkles')}${this.dot()}</span>Novedades${this.hasUnseen() ? pill('highlight', 'Nueva') : ''}</a>`; },
+  versionLabel() { return '<p class="nv-version"><a href="#novedades">Versión 55 · 22/12/2026<span class="sr-only">, ver novedades</span></a></p>'; },
+  demoLinks() { return '<div class="dgroup"><b>Novedades de versión</b><a href="#novedades">Novedades</a><a href="#novedades-carga">Novedades cargando</a><a href="#novedades-vacio">Novedades sin versiones</a><a href="#novedades-error">Novedades con error</a><a href="#novedades-sin-filtro">Novedades: filtro sin resultados</a><a href="#novedades-aviso">Aviso al ingresar (una versión)</a><a href="#novedades-aviso-varias">Aviso al ingresar (varias versiones)</a></div>'; },
+  itemHtml(note, compact) {
+    const t = note.type === 'fix' ? ['success', 'Arreglado', 'wrench'] : ['accent', 'Nuevo', 'sparkles'];
+    const link = note.manual ? `<a class="nv-link" href="#novedades" data-act="nv-manual">Ver en el manual${ic('chevron-right')}</a>` : '';
+    return `<li class="nv-item${compact ? ' nv-compact' : ''}"><h3>${pill(t[0], t[1], t[2])}${esc(note.title)}</h3><p>${esc(note.body)}</p>${link}</li>`;
+  },
+  counts(rs) { const all = rs.flatMap((r) => r.notes); return { all: all.length, new: all.filter((x) => x.type === 'new').length, fix: all.filter((x) => x.type === 'fix').length }; },
+  segHtml(c) {
+    const items = [['all', 'Todas'], ['new', 'Nuevo'], ['fix', 'Arreglado']];
+    return `<div class="seg-wrap" style="margin-bottom:16px"><div class="seg" role="group" aria-label="Tipo de novedad">${items.map(([k, l]) => `<button class="${this.filter === k ? 'active' : ''}" aria-pressed="${this.filter === k}" data-act="nv-filter" data-v="${k}">${l}<span class="cnt">${c[k]}</span></button>`).join('')}</div></div>`;
+  },
+  emptyCard(icon, title, body, cta, tone) { return `<div class="card"><div class="empty"><div class="ic ${tone || ''}">${ic(icon)}</div><div class="et">${title}</div><div class="eb">${body}</div>${cta || ''}</div></div>`; },
+  releaseCard(r, isNew) {
+    return `<section class="card nv-card" aria-label="Versión ${r.n}"><div class="nv-vh"><h2>Versión ${r.n}</h2><time datetime="${r.date}">${this.longDate(r.date)}</time>${isNew ? pill('highlight', 'Nueva') : ''}</div><ul>${r.notes.map((x) => this.itemHtml(x)).join('')}</ul></section>`;
+  },
+  pagerHtml(page, pages, total) {
+    const from = total ? (page - 1) * NV_PAGE_SIZE + 1 : 0; const to = Math.min(total, page * NV_PAGE_SIZE);
+    const nav = total > NV_PAGE_SIZE ? `<span class="sp"></span><span class="ps">Página ${page} de ${pages}</span><button class="btn sm" data-act="nv-page" data-v="${page - 1}" ${page <= 1 ? 'disabled' : ''} aria-label="Página anterior${page <= 1 ? ' (ya estás en la primera)' : ''}">${ic('chevron-left')}</button><button class="btn sm" data-act="nv-page" data-v="${page + 1}" ${page >= pages ? 'disabled' : ''} aria-label="Página siguiente${page >= pages ? ' (ya estás en la última)' : ''}">${ic('chevron-right')}</button>` : '';
+    return `<div class="pager nv-pager"><span>Mostrando versiones ${from}–${to} de ${total}</span>${nav}</div>`;
+  },
+  view(raw) {
+    const state = (/^novedades-(carga|vacio|error)$/.exec(raw) || [])[1] || null;
+    const head = pageHeader({ title: 'Novedades', desc: 'Lo que cambió en el sistema, versión por versión.' });
+    const aviso = `<div class="notice info compact">${ic('info')}<div><div class="nb">Ves solo las novedades que aplican a tu rol (${this.roleLabel}).</div></div></div>`;
+    if (state === 'carga') {
+      clearTimeout(skTimer); skTimer = setTimeout(() => { if (location.hash === '#novedades-carga') location.hash = 'novedades'; }, 2200);
+      return head + aviso + `<div class="card" role="status" aria-label="Cargando"><div style="padding:16px;display:grid;gap:14px">${[1, 2, 3].map(() => '<div style="display:flex;gap:12px"><div class="sk" style="width:36px;height:36px"></div><div style="flex:1;display:grid;gap:8px"><div class="sk" style="height:14px;width:50%"></div><div class="sk" style="height:12px;width:80%"></div></div></div>').join('')}</div></div>`;
+    }
+    if (state === 'error') return head + aviso + this.emptyCard('alert', 'No pudimos cargar las novedades', 'Revisá tu conexión e intentá de nuevo.', `<button class="btn" data-act="nv-retry">${ic('refresh')}Reintentar</button>`, 'danger');
+    if (state === 'vacio') return head + aviso + this.emptyCard('sparkles', 'Todavía no hay novedades', 'Cuando el sistema se actualice, vas a ver acá qué cambió.');
+    if (raw === 'novedades-sin-filtro') { this.filter = 'fix'; this.page = 1; }
+    if (this.fresh) { this.newSet = new Set(this.unseen(this.lastSeen).map((r) => r.n)); this.fresh = false; }
+    const visible = this.visible(); const c = this.counts(visible);
+    const filtered = this.filter === 'all' ? visible : visible.map((r) => ({ ...r, notes: r.notes.filter((x) => x.type === this.filter) })).filter((r) => r.notes.length);
+    const total = filtered.length; const pages = Math.max(1, Math.ceil(total / NV_PAGE_SIZE)); this.page = Math.min(Math.max(1, this.page), pages);
+    const current = filtered.slice((this.page - 1) * NV_PAGE_SIZE, this.page * NV_PAGE_SIZE);
+    const body = current.length ? current.map((r) => this.releaseCard(r, this.newSet.has(r.n))).join('') : this.emptyCard('sparkles', 'No hay novedades de este tipo', 'Probá con otro filtro.', '<button class="btn" data-act="nv-clear">Limpiar filtro</button>');
+    this.lastSeen = visible[0].n;
+    return head + aviso + this.segHtml(c) + body + this.pagerHtml(this.page, pages, total);
+  },
+  digest(last) {
+    const unseen = this.unseen(last); let remaining = 4; const groups = [];
+    unseen.slice(0, 3).forEach((r) => { const notes = r.notes.slice(0, remaining); remaining -= notes.length; if (notes.length) groups.push({ ...r, notes }); });
+    const hidden = unseen.reduce((s, r) => s + r.notes.length, 0) - groups.reduce((s, g) => s + g.notes.length, 0);
+    return { groups, hidden, count: unseen.length, single: unseen.length === 1 };
+  },
+  gateInner(multi) {
+    const d = this.digest(multi ? 51 : 54);
+    const title = d.single ? 'Hay una versión nueva' : 'Hay novedades desde tu última visita';
+    const sub = d.single ? `Versión ${d.groups[0].n} · ${this.longDate(d.groups[0].date)}` : `Hay ${d.count} versiones nuevas desde tu última visita.`;
+    const groups = d.groups.map((g) => `${d.single ? '' : `<p class="nv-gh">Versión ${g.n} · ${this.longDate(g.date)}</p>`}<ul>${g.notes.map((x) => this.itemHtml(x, true)).join('')}</ul>`).join('');
+    const more = d.hidden > 0 ? `<p class="nv-more">Y ${d.hidden} ${d.hidden === 1 ? 'novedad' : 'novedades'} más en «Novedades».</p>` : '';
+    return `<div class="nv-head"><span class="nv-ic">${ic('sparkles')}</span><div><h2 id="dlg-title">${title}</h2><p class="muted">${sub}</p></div></div><div class="nv-body">${groups}${more}</div><div class="foot nv-foot"><small>No te lo volvemos a mostrar.</small><button type="button" class="btn" data-act="nv-all">Ver todas las novedades</button><button type="button" class="btn primary" data-act="nv-ok">Entendido</button></div>`;
+  },
+  gateDialog(multi) {
+    if (NV_DOCENTE) return { type: 'nv-gate', multi };
+    return `<div class="overlay nv-sheet" data-act="closedlg"><div class="dialog nv-dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">${this.gateInner(multi)}</div></div>`;
+  },
+  isGate() { return !!S.dialog && (NV_DOCENTE ? S.dialog.type === 'nv-gate' : String(S.dialog).includes('nv-dialog')); },
+  onClose() { if (this.isGate()) { this.lastSeen = 55; this.fresh = true; } },
+  boot() {
+    if (!location.hash) { S.dialog = this.gateDialog(false); S.dialogFresh = true; }
+  },
+  act(el) {
+    const a = el.dataset.act; const v = el.dataset.v;
+    if (a === 'nv-filter') { this.filter = v; this.page = 1; return rerender(); }
+    if (a === 'nv-clear') { this.filter = 'all'; this.page = 1; return rerender(); }
+    if (a === 'nv-page') { this.page = +v; return rerender(); }
+    if (a === 'nv-retry') { location.hash = 'novedades'; return; }
+    if (a === 'nv-manual') return toast('El manual de ayuda se abre en /ayuda. En el prototipo no está incluido.');
+    if (a === 'nv-ok') { this.onClose(); S.dialog = null; S.focusSel = '[data-menu=user]'; return rerender(); }
+    if (a === 'nv-all') { this.onClose(); S.dialog = null; location.hash = 'novedades'; return; }
+  }
+};
 window.addEventListener('hashchange', () => { S.openMenu = null; S.pop = null; S.dialog = null; S.mf = null; S.mnav = false; render.nav = true; render(); });
+NV.boot();
 render();
 
 </script>

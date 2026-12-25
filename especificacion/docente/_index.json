@@ -2,274 +2,50 @@
  {
   "route": "inicio",
   "file": "inicio.spec.json",
-  "bytes": 120952,
-  "nodes1280": 122,
+  "bytes": 122163,
+  "nodes1280": 123,
   "off": 3
- },
- {
-  "route": "comisiones",
-  "file": "comisiones.spec.json",
-  "bytes": 160818,
-  "nodes1280": 162,
-  "off": 11
- },
- {
-  "route": "asistencia",
-  "file": "asistencia.spec.json",
-  "bytes": 44681,
-  "nodes1280": 43,
-  "off": 3
- },
- {
-  "route": "mesas",
-  "file": "mesas.spec.json",
-  "bytes": 133943,
-  "nodes1280": 138,
-  "off": 11
- },
- {
-  "route": "calendario",
-  "file": "calendario.spec.json",
-  "bytes": 273790,
-  "nodes1280": 173,
-  "off": 9
  },
  {
   "route": "perfil",
   "file": "perfil.spec.json",
-  "bytes": 47018,
-  "nodes1280": 45,
+  "bytes": 51191,
+  "nodes1280": 49,
   "off": 3
  },
  {
-  "route": "comision-dm04",
-  "file": "comision-dm04.spec.json",
-  "bytes": 77701,
-  "nodes1280": 74,
-  "off": 4
- },
- {
-  "route": "asistencia-dm01",
-  "file": "asistencia-dm01.spec.json",
-  "bytes": 398248,
-  "nodes1280": 383,
+  "route": "novedades",
+  "file": "novedades.spec.json",
+  "bytes": 157160,
+  "nodes1280": 161,
   "off": 9
  },
  {
-  "route": "mesa-m1",
-  "file": "mesa-m1.spec.json",
-  "bytes": 157692,
-  "nodes1280": 153,
-  "off": 7
- },
- {
-  "route": "notas-dm01",
-  "file": "notas-dm01.spec.json",
-  "bytes": 332288,
-  "nodes1280": 311,
-  "off": 11
- },
- {
-  "route": "inicio-al-dia",
-  "file": "inicio-al-dia.spec.json",
-  "bytes": 111918,
-  "nodes1280": 113,
-  "off": 3
- },
- {
-  "route": "comisiones-vacio",
-  "file": "comisiones-vacio.spec.json",
-  "bytes": 38569,
-  "nodes1280": 37,
-  "off": 3
- },
- {
-  "route": "comisiones-carga",
-  "file": "comisiones-carga.spec.json",
-  "bytes": 34826,
-  "nodes1280": 35,
-  "off": 3
- },
- {
-  "route": "comisiones-error",
-  "file": "comisiones-error.spec.json",
-  "bytes": 38959,
-  "nodes1280": 38,
-  "off": 3
- },
- {
-  "route": "asistencia-ev05",
-  "file": "asistencia-ev05.spec.json",
-  "bytes": 43087,
-  "nodes1280": 42,
-  "off": 3
- },
- {
-  "route": "asistencia-dm01-20261209",
-  "file": "asistencia-dm01-20261209.spec.json",
-  "bytes": 377409,
-  "nodes1280": 354,
-  "off": 7
- },
- {
-  "route": "notas-dm07",
-  "file": "notas-dm07.spec.json",
-  "bytes": 42691,
+  "route": "novedades-vacio",
+  "file": "novedades-vacio.spec.json",
+  "bytes": 43621,
   "nodes1280": 43,
   "off": 3
  },
  {
-  "route": "notas-dm04",
-  "file": "notas-dm04.spec.json",
-  "bytes": 321744,
-  "nodes1280": 296,
-  "off": 11
- },
- {
-  "route": "pedidos-vacio",
-  "file": "pedidos-vacio.spec.json",
-  "bytes": 41350,
-  "nodes1280": 41,
+  "route": "novedades-error",
+  "file": "novedades-error.spec.json",
+  "bytes": 45685,
+  "nodes1280": 45,
   "off": 3
  },
  {
-  "route": "mesas-vacio",
-  "file": "mesas-vacio.spec.json",
-  "bytes": 36303,
-  "nodes1280": 36,
+  "route": "novedades-aviso",
+  "file": "novedades-aviso.spec.json",
+  "bytes": 145871,
+  "nodes1280": 148,
   "off": 3
  },
  {
-  "route": "mesas-carga",
-  "file": "mesas-carga.spec.json",
-  "bytes": 34573,
-  "nodes1280": 35,
-  "off": 3
- },
- {
-  "route": "mesas-error",
-  "file": "mesas-error.spec.json",
-  "bytes": 38876,
-  "nodes1280": 38,
-  "off": 3
- },
- {
-  "route": "mesa-m5",
-  "file": "mesa-m5.spec.json",
-  "bytes": 41479,
-  "nodes1280": 41,
-  "off": 3
- },
- {
-  "route": "comision-dm09",
-  "file": "comision-dm09.spec.json",
-  "bytes": 77402,
-  "nodes1280": 74,
-  "off": 4
- },
- {
-  "route": "comision-dm01",
-  "file": "comision-dm01.spec.json",
-  "bytes": 77660,
-  "nodes1280": 74,
-  "off": 4
- },
- {
-  "route": "comision-ev05",
-  "file": "comision-ev05.spec.json",
-  "bytes": 73675,
-  "nodes1280": 70,
-  "off": 4
- },
- {
-  "route": "comision-ev02",
-  "file": "comision-ev02.spec.json",
-  "bytes": 77612,
-  "nodes1280": 74,
-  "off": 4
- },
- {
-  "route": "comision-dm07",
-  "file": "comision-dm07.spec.json",
-  "bytes": 77803,
-  "nodes1280": 74,
-  "off": 4
- },
- {
-  "route": "pedidos",
-  "file": "pedidos.spec.json",
-  "bytes": 118897,
-  "nodes1280": 125,
-  "off": 11
- },
- {
-  "route": "mesa-m4",
-  "file": "mesa-m4.spec.json",
-  "bytes": 167916,
-  "nodes1280": 160,
-  "off": 7
- },
- {
-  "route": "mesa-m2",
-  "file": "mesa-m2.spec.json",
-  "bytes": 127908,
-  "nodes1280": 128,
-  "off": 7
- },
- {
-  "route": "mesa-m3",
-  "file": "mesa-m3.spec.json",
-  "bytes": 110099,
-  "nodes1280": 113,
-  "off": 7
- },
- {
-  "route": "asistencia-dm01-20261214",
-  "file": "asistencia-dm01-20261214.spec.json",
-  "bytes": 398266,
-  "nodes1280": 383,
-  "off": 9
- },
- {
-  "route": "notas-dm09",
-  "file": "notas-dm09.spec.json",
-  "bytes": 333102,
-  "nodes1280": 321,
-  "off": 11
- },
- {
-  "route": "asistencia-ev02",
-  "file": "asistencia-ev02.spec.json",
-  "bytes": 386837,
-  "nodes1280": 363,
-  "off": 7
- },
- {
-  "route": "asistencia-dm07",
-  "file": "asistencia-dm07.spec.json",
-  "bytes": 304432,
-  "nodes1280": 285,
-  "off": 7
- },
- {
-  "route": "pedido-p1",
-  "file": "pedido-p1.spec.json",
-  "bytes": 64712,
-  "nodes1280": 62,
-  "off": 3
- },
- {
-  "route": "pedido-p2",
-  "file": "pedido-p2.spec.json",
-  "bytes": 60653,
-  "nodes1280": 59,
-  "off": 3
- },
- {
-  "route": "pedido-p3",
-  "file": "pedido-p3.spec.json",
-  "bytes": 60712,
-  "nodes1280": 59,
+  "route": "novedades-aviso-varias",
+  "file": "novedades-aviso-varias.spec.json",
+  "bytes": 160196,
+  "nodes1280": 163,
   "off": 3
  }
 ]
