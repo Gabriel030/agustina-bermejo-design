@@ -852,5 +852,187 @@
   "items": 67,
   "instances": 84,
   "noComponent": 6
+ },
+ {
+  "route": "ingreso",
+  "viewport": 1280,
+  "items": 15,
+  "instances": 17,
+  "noComponent": 0
+ },
+ {
+  "route": "ingreso",
+  "viewport": 390,
+  "items": 15,
+  "instances": 17,
+  "noComponent": 0
+ },
+ {
+  "route": "ingreso-google",
+  "viewport": 1280,
+  "items": 17,
+  "instances": 19,
+  "noComponent": 1
+ },
+ {
+  "route": "ingreso-google",
+  "viewport": 390,
+  "items": 17,
+  "instances": 19,
+  "noComponent": 1
+ },
+ {
+  "route": "registro",
+  "viewport": 1280,
+  "items": 20,
+  "instances": 32,
+  "noComponent": 1
+ },
+ {
+  "route": "registro",
+  "viewport": 390,
+  "items": 21,
+  "instances": 32,
+  "noComponent": 1
+ },
+ {
+  "route": "registro-menor",
+  "viewport": 1280,
+  "items": 25,
+  "instances": 41,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-menor",
+  "viewport": 390,
+  "items": 26,
+  "instances": 41,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-error",
+  "viewport": 1280,
+  "items": 27,
+  "instances": 42,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-error",
+  "viewport": 390,
+  "items": 28,
+  "instances": 42,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-catalogo",
+  "viewport": 1280,
+  "items": 9,
+  "instances": 12,
+  "noComponent": 0
+ },
+ {
+  "route": "registro-catalogo",
+  "viewport": 390,
+  "items": 9,
+  "instances": 12,
+  "noComponent": 0
+ },
+ {
+  "route": "registro-google",
+  "viewport": 1280,
+  "items": 23,
+  "instances": 23,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-google",
+  "viewport": 390,
+  "items": 23,
+  "instances": 23,
+  "noComponent": 2
+ },
+ {
+  "route": "registro-google-menor",
+  "viewport": 1280,
+  "items": 28,
+  "instances": 32,
+  "noComponent": 3
+ },
+ {
+  "route": "registro-google-menor",
+  "viewport": 390,
+  "items": 28,
+  "instances": 32,
+  "noComponent": 3
+ },
+ {
+  "route": "registro-google-vencido",
+  "viewport": 1280,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 0
+ },
+ {
+  "route": "registro-google-vencido",
+  "viewport": 390,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 0
+ },
+ {
+  "route": "responsable-espera",
+  "viewport": 1280,
+  "items": 11,
+  "instances": 11,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-espera",
+  "viewport": 390,
+  "items": 11,
+  "instances": 11,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-reenviado",
+  "viewport": 1280,
+  "items": 12,
+  "instances": 12,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-reenviado",
+  "viewport": 390,
+  "items": 12,
+  "instances": 12,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-ok",
+  "viewport": 1280,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-ok",
+  "viewport": 390,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-error",
+  "viewport": 1280,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 2
+ },
+ {
+  "route": "responsable-error",
+  "viewport": 390,
+  "items": 10,
+  "instances": 10,
+  "noComponent": 2
  }
 ]

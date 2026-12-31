@@ -2,6 +2,15 @@ export const ROL = { id: 'alumno', nombre: 'Alumno' };
 
 export const USECASES = [
   {
+    id: 'ingreso-registro', rol: 'alumno', titulo: 'Ingreso y registro',
+    descripcion: 'Entrar, crear la cuenta por email o con Google y, si es menor, la confirmación del responsable.',
+    actores: ['Alumno', 'Responsable del menor'],
+    rutas: [/^ingreso/, /^registro/, /^responsable-/],
+    flujo: 'ingreso-registro',
+    reglas: [],
+    vecinos: ['terminos', 'oferta-academica']
+  },
+  {
     id: 'pagar-cuota', rol: 'alumno', titulo: 'Pagar una cuota',
     descripcion: 'Elegir cómo pagar una cuota o la matrícula (tarjeta o transferencia), pagar con tarjeta o subir el comprobante, y ver el resultado.',
     actores: ['Alumno'],

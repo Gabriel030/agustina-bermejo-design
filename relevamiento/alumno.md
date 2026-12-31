@@ -28,3 +28,9 @@ Limitación: base reducida; los estados con muchas filas, errores o carga no se 
 - Sub-pantallas del alumno y estados con datos reales/errores/carga.
 - Modo oscuro y mobile.
 - "Oferta académica" (`/catalogo`).
+
+## Ingreso y registro (agregado al prototipo)
+
+- Rutas `#ingreso`, `#registro*` y `#responsable-*`: alta por email y confirmación del responsable, según la app actual.
+- Propuesta sin implementar: `#ingreso-google` y `#registro-google*`. Hoy el alta con Google crea la cuenta sin fecha de nacimiento, responsable ni aceptación.
+- A confirmar: abrir el enlace del correo ya registra la confirmación del responsable, y ni el correo ni la página enlazan los términos ni la privacidad.

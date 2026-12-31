@@ -7,6 +7,33 @@ const X = (from, to, label, o = {}) => ({ from, to, label, ...o });
 
 export const FLOWS = [
   {
+    id: 'ingreso-registro', title: 'Ingreso y registro',
+    intro: 'Alta por email (implementada) y con Google (propuesta). Un menor no puede usar el sistema hasta que su responsable confirma.',
+    nodes: [
+      SC('ingreso', 0, 1, 'ingreso', 'Ingreso'),
+      D('como', 1, 1, '¿Cómo se registra?'),
+      SC('email', 2, 0, 'registro', 'Registro por email'),
+      SC('gaviso', 2, 2, 'ingreso-google', 'Google sin cuenta (propuesta)'),
+      SC('gform', 3, 2, 'registro-google', 'Completá tu cuenta (propuesta)'),
+      D('edad', 4, 1, '¿Es menor de 18?'),
+      SC('menor', 5, 0, 'registro-menor', 'Datos del responsable'),
+      SC('espera', 6, 0, 'responsable-espera', 'Menor esperando'),
+      SC('confirma', 7, 0, 'responsable-ok', 'El responsable abre el enlace'),
+      SC('catalogo', 8, 1, 'registro-catalogo', 'Catálogo (cuenta nueva)'),
+      SC('gmenor', 6, 2, 'registro-google-menor', 'Google · datos del responsable'),
+      SC('invalido', 8, 0, 'responsable-error', 'Enlace inválido'),
+      SC('mismo', 5, 3, 'registro-error', 'Error: mismo correo'),
+      SC('vencido', 4, 3, 'registro-google-vencido', 'Google venció (propuesta)'),
+      E('fin', 9, 1, 'Cuenta lista')
+    ],
+    edges: [
+      X('ingreso', 'como', 'Sin cuenta'), X('como', 'email', 'Email', { s: ['t', 'l'] }), X('como', 'gaviso', 'Google', { s: ['b', 'l'] }),
+      X('gaviso', 'gform', 'Continuar'), X('email', 'edad', ''), X('gform', 'edad', ''),
+      X('edad', 'menor', 'Sí, por email', { s: ['t', 'l'] }), X('edad', 'gmenor', 'Sí, con Google', { s: ['b', 'l'] }), X('edad', 'catalogo', 'No: Crear cuenta'), X('menor', 'espera', 'Crear cuenta'), X('gmenor', 'espera', 'Crear cuenta', { s: ['t', 'b'] }), X('espera', 'invalido', 'Enlace roto', { s: ['t', 't'] }), X('espera', 'confirma', 'Correo'),
+      X('confirma', 'catalogo', 'Vuelve a ingresar'), X('catalogo', 'fin', ''), X('menor', 'mismo', 'Mismo correo', { s: ['b', 't'] }), X('gform', 'vencido', 'Venció', { s: ['b', 'l'] })
+    ]
+  },
+  {
     id: 'pagar-cuota', title: 'Pagar una cuota',
     intro: 'Desde Pagos hasta que la cuota queda en revisión. Rombos azules = decisiones; ámbar punteado = estado no dibujado en el prototipo; violeta punteado = regla a confirmar con el dueño; naranja punteado = bucle de reintento. Reglas A2-A10 de relevamiento/reglas-y-condicionales.md.',
     nodes: [

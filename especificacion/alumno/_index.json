@@ -425,5 +425,96 @@
   "bytes": 94306,
   "nodes1280": 93,
   "off": 8
+ },
+ {
+  "route": "ingreso",
+  "file": "ingreso.spec.json",
+  "bytes": 19968,
+  "nodes1280": 17,
+  "off": 0
+ },
+ {
+  "route": "ingreso-google",
+  "file": "ingreso-google.spec.json",
+  "bytes": 22960,
+  "nodes1280": 19,
+  "off": 0
+ },
+ {
+  "route": "registro",
+  "file": "registro.spec.json",
+  "bytes": 36068,
+  "nodes1280": 32,
+  "off": 3
+ },
+ {
+  "route": "registro-menor",
+  "file": "registro-menor.spec.json",
+  "bytes": 46674,
+  "nodes1280": 41,
+  "off": 3
+ },
+ {
+  "route": "registro-error",
+  "file": "registro-error.spec.json",
+  "bytes": 47956,
+  "nodes1280": 42,
+  "off": 3
+ },
+ {
+  "route": "registro-catalogo",
+  "file": "registro-catalogo.spec.json",
+  "bytes": 13058,
+  "nodes1280": 12,
+  "off": 0
+ },
+ {
+  "route": "registro-google",
+  "file": "registro-google.spec.json",
+  "bytes": 24557,
+  "nodes1280": 23,
+  "off": 3
+ },
+ {
+  "route": "registro-google-menor",
+  "file": "registro-google-menor.spec.json",
+  "bytes": 35130,
+  "nodes1280": 32,
+  "off": 3
+ },
+ {
+  "route": "registro-google-vencido",
+  "file": "registro-google-vencido.spec.json",
+  "bytes": 12025,
+  "nodes1280": 10,
+  "off": 0
+ },
+ {
+  "route": "responsable-espera",
+  "file": "responsable-espera.spec.json",
+  "bytes": 12988,
+  "nodes1280": 11,
+  "off": 1
+ },
+ {
+  "route": "responsable-reenviado",
+  "file": "responsable-reenviado.spec.json",
+  "bytes": 14024,
+  "nodes1280": 12,
+  "off": 1
+ },
+ {
+  "route": "responsable-ok",
+  "file": "responsable-ok.spec.json",
+  "bytes": 10147,
+  "nodes1280": 10,
+  "off": 1
+ },
+ {
+  "route": "responsable-error",
+  "file": "responsable-error.spec.json",
+  "bytes": 10323,
+  "nodes1280": 10,
+  "off": 1
  }
 ]

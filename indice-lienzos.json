@@ -1477,6 +1477,22 @@
    "pendientes": 2,
    "estado": "con ramas pendientes",
    "fecha": "2026-12-16T12:58:37.024Z"
+  },
+  {
+   "rol": "alumno",
+   "caso": "ingreso-registro",
+   "titulo": "Ingreso y registro",
+   "descripcion": "Entrar, crear la cuenta por email o con Google y, si es menor, la confirmación del responsable.",
+   "slug": "5369d4de-c91e-4f4f-b634-3007b4ff042b",
+   "url": "https://claude.ai/artifact/BJR1yGr1gfhj4DFPyMTo4v",
+   "version": "1798681497-43a5",
+   "pantallas": 13,
+   "componentes": 0,
+   "archivos": 145,
+   "bytes": 892813,
+   "pendientes": 0,
+   "estado": "completo",
+   "fecha": "2026-12-31T01:45:05.887Z"
   }
  ]
 }
