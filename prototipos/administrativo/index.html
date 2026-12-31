@@ -3245,10 +3245,15 @@ Object.assign(FORMS, {
     done: (F) => { OFFER.push({ id: 'c' + (academicOffers('Carreras').length + 1), kind: 'Carreras', name: F.name.trim(), dur: F.dur, status: 'Borrador', cycles: [] }); S.tab.academic = 'careers'; return `Creaste la carrera «${F.name.trim()}» en borrador.`; } },
   newcourse: { title: 'Nuevo curso', desc: () => 'Queda en borrador hasta que lo apruebe Dirección.', submit: 'Crear curso', fields: () => [{ k: 'name', label: 'Nombre', req: 'Ingresá el nombre.' }, { k: 'dur', label: 'Duración', type: 'select', options: [['2 meses', '2 meses'], ['3 meses', '3 meses'], ['4 meses', '4 meses']] }],
     done: (F) => { OFFER.push({ id: 'k' + (academicOffers('Cursos').length + 1), kind: 'Cursos', name: F.name.trim(), dur: F.dur, status: 'Borrador', cycles: [] }); S.tab.academic = 'courses'; return `Creaste el curso «${F.name.trim()}» en borrador.`; } },
-  newcohort: { title: 'Nueva cohorte', submit: 'Crear cohorte', fields: () => [
-    { k: 'career', label: 'Carrera', type: 'select', options: CAREER_KEYS.map((k) => [k, CAREERS[k].name]) }, { k: 'name', label: 'Nombre de la cohorte', def: '2027-2C', req: 'Ingresá el nombre.' },
-    { k: 'from', label: 'Inicio', type: 'date', any: true, check: missingHolidays }],
-    done: (F) => { COHORTS.push([F.name.trim(), CAREERS[F.career].short, F.career, F.from, 'open']); return `Creaste la cohorte ${F.name.trim()}.`; } },
+  newcohort: { title: 'Nueva cohorte de ingreso', submit: 'Crear cohorte', fields: () => [
+    { k: 'career', label: 'Carrera', type: 'select', options: CAREER_KEYS.map((k) => [k, CAREERS[k].name]) },
+    { k: 'term', label: 'Ciclo lectivo', type: 'select', options: [['2027', '2027'], ['2028', '2028']] },
+    { k: 'intake', label: 'Semestre de ingreso', type: 'select', options: [['1', '1er semestre'], ['2', '2do semestre']] },
+    { k: 'admissionFrom', label: 'Inicio de admisión', type: 'date', any: true, req: 'Indicá el inicio de admisión.' },
+    { k: 'admissionTo', label: 'Fin de admisión', type: 'date', any: true, check: (v) => (!v ? 'Indicá el fin de admisión.' : v < S.form.admissionFrom ? 'No puede ser anterior al inicio de admisión.' : '') },
+    { k: 'from', label: 'Inicio de cursada', type: 'date', any: true, check: (v) => (v && v < S.form.admissionFrom ? 'No puede ser anterior al inicio de admisión.' : missingHolidays(v)) },
+    { k: 'responsible', label: 'Responsable (opcional)', type: 'select', hint: 'Hace falta para abrir la cohorte.', options: [['', 'Sin asignar'], ['pp', 'Paula Preceptora']] }],
+    done: (F) => { const code = `${F.term}-${F.intake}C`; COHORTS.push([code, CAREERS[F.career].short, F.career, F.from, 'open']); return `Creaste la cohorte ${code}.`; } },
   newsubject: { title: 'Nueva materia', submit: 'Crear materia', fields: () => [
     { k: 'name', label: 'Nombre', req: 'Ingresá el nombre.' }, { k: 'code', label: 'Código', hint: 'Por ejemplo MAT-210.', check: (v) => (/^MAT-\d{3}$/.test(v) ? '' : 'Usá el formato MAT-123.') },
     { k: 'career', label: 'Carrera', type: 'select', options: CAREER_KEYS.map((k) => [k, CAREERS[k].name]) }, { k: 'kind', label: 'Tipo', type: 'select', options: [['Teórica', 'Teórica'], ['Taller', 'Taller'], ['Práctica', 'Práctica']] },
