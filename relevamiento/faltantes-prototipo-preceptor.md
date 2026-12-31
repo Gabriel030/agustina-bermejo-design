@@ -47,5 +47,4 @@ Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de
 
 Pantallas del app sin dibujar en el prototipo de este rol:
 
-- Planilla del curso (`oferta-academica/cursos/:cursoId`)
-- Campañas (`crm/campanias`, alta y detalle)
+- Campañas (`crm/campanias`): la ruta admite Preceptor, pero el permiso `crm.read_campaign` no viene de base para ese rol; sin prototipo

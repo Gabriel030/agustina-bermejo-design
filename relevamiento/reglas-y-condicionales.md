@@ -248,3 +248,21 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | Hay lista de espera | Avisa cuántas personas esperan el lugar que se libera |
 | Rechazar | Motivo para el alumno obligatorio (hasta 500 caracteres) |
 | Historial | Confirmada, Rechazada o Cancelada por el alumno, paginado |
+
+## Planilla del curso (app develop `1530dfe3b`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permisos de edición de cursos | Aviso de solo lectura, sin «Editar», publicación ni módulos |
+| Editando | Se bloquean las demás acciones hasta terminar o salir |
+| Aplicar | Paso previo con tabla de valores actuales y nuevos |
+| Preceptor | Ve «Iniciar alta de ciclo» |
+
+## Campañas (app develop `1530dfe3b`, ruta `crm/campanias`)
+
+| Condición | Resultado |
+|---|---|
+| Sin `crm.read_campaign` | Sin acceso |
+| Sin `crm.manage_campaign` (de base solo Director lo tiene) | Solo lectura, sin crear ni activar |
+| Borrador | Se puede activar, con confirmación |
+| Vencida la vigencia | Finaliza sola |

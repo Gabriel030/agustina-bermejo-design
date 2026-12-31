@@ -49,4 +49,3 @@ Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de
 
 Pantallas del app sin dibujar en el prototipo de este rol:
 
-- Campañas (`crm/campanias`, alta y detalle)
