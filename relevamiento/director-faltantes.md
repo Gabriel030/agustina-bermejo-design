@@ -397,10 +397,8 @@ Reglas a confirmar (sin evidencia, marcadas en el panel de demo): cronograma de 
 
 La ficha `personal/:id` sigue sin prototipo. En la app, la sección «Comisiones» reemplaza el cartel «Disponible en la Épica 10»:
 
-- Dos listas, «Vigentes» y «Anteriores», de filas con borde y separador (mismo patrón que «Acciones» en la ficha).
-- Cada fila: nombre de la comisión, cohorte o curso; debajo, tipo · contexto · código; a la derecha, pill neutra «Docente» o «Preceptor».
-- Sin ninguna comisión: estado vacío «Sin comisiones».
-- Una de las dos listas vacía: texto breve («No tiene comisiones vigentes.» / «No tiene comisiones anteriores.»).
-- Carga: skeleton. Error: estado de error con «Reintentar».
+- Mismo patrón que «Mis comisiones» del docente: pestañas en línea «En curso» e «Historial» con contador y `DataTable`.
+- Columnas «Comisión» (título en negrita; debajo, código y rol) y «Tipo».
+- Sin comisiones en una pestaña: estado vacío de la tabla. Carga: skeleton de la tabla. Error: «Reintentar».
 - La ven quienes ya pueden abrir el legajo (`identity.read_staff`).
 - Ubicación: después de «Domicilio» y antes de «Acciones».
