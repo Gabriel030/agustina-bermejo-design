@@ -392,3 +392,14 @@ Prototipo: `prototipos/director/index.html`. Cada faltante dibujado con su ruta 
 Quitado por inventado: "Hacer backup ahora" y el estado "en curso", los 5 campos inventados de Ajustes, el alta de ciclo del Director, la configuración de backups.
 
 Reglas a confirmar (sin evidencia, marcadas en el panel de demo): cronograma de Años lectivos, aviso de anticipación, topes de la matriz, copy del bloqueo con facturación en espejo.
+
+## Legajo de personal: sección «Comisiones» (app, PR Gabriel030/agustina-bermejo-app#3188)
+
+La ficha `personal/:id` sigue sin prototipo. En la app, la sección «Comisiones» reemplaza el cartel «Disponible en la Épica 10»:
+
+- Dos listas, «Vigentes» y «Anteriores», de filas con borde y separador (mismo patrón que «Acciones» en la ficha).
+- Cada fila: nombre de la comisión, cohorte o curso; debajo, tipo · contexto · código; a la derecha, pill neutra «Docente» o «Preceptor».
+- Sin ninguna comisión: estado vacío «Sin comisiones».
+- Una de las dos listas vacía: texto breve («No tiene comisiones vigentes.» / «No tiene comisiones anteriores.»).
+- Carga: skeleton. Error: estado de error con «Reintentar».
+- La ven quienes ya pueden abrir el legajo (`identity.read_staff`).
