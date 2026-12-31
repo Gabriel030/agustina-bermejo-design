@@ -93,11 +93,11 @@ export const USECASES = [
   },
   {
     id: 'oferta-planes', rol: 'director', titulo: 'Oferta académica: planes, versiones y correlativas',
-    descripcion: 'Carreras y cursos, y el detalle de una carrera con ciclos, plan de estudios (materias y correlativas), versiones, años lectivos y cohortes; esquemas de evaluación que pasan por aprobación.',
+    descripcion: 'Carreras y cursos, y el detalle de una carrera con ciclos, plan de estudios (materias y correlativas), versiones, años lectivos y cohortes; esquemas de evaluación que pasan por aprobación. La ficha avisa si el precio de un curso o carrera espera su aprobación.',
     actores: ['Director', 'Preceptor (inicia el ciclo)'],
     rutas: [/^oferta/, /^esquemas/],
     flujo: 'oferta-planes',
-    reglas: ['DR5', 'DR9'],
+    reglas: ['DR5', 'DR9', 'AD20'],
     vecinos: ['crear-carrera', 'periodos-feriados', 'aprobaciones-tramites']
   },
   {

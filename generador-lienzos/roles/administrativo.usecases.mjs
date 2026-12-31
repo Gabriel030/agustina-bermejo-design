@@ -57,11 +57,11 @@ export const USECASES = [
   },
   {
     id: 'oferta-academica', rol: 'administrativo', titulo: 'Oferta académica: carreras, materias y ciclos',
-    descripcion: 'Banco de materias, carreras, cursos y ciclos; alta de materia, carrera, curso y cohorte; ciclos en borrador que aprueba Dirección y comisiones de cada materia.',
+    descripcion: 'Banco de materias, carreras, cursos y ciclos; alta de materia, carrera, curso y cohorte; ciclos en borrador que aprueba Dirección y comisiones de cada materia. El precio de un curso o carrera nuevos espera la aprobación del Director y rige desde la fecha elegida.',
     actores: ['Administrativo', 'Dirección (aprueba el ciclo)'],
     rutas: ['gestion-academica', 'gestion-academica-carreras', 'gestion-academica-cursos', 'gestion-academica-ciclos', 'gestion-academica-crear', 'gestion-academica-materia-nueva', 'gestion-academica-materia-error', 'gestion-academica-carrera-nueva', 'gestion-academica-cohorte-nueva', 'materia-1', 'oferta-c1', 'oferta-c1-ciclo', 'oferta-k1'],
     flujo: 'oferta-academica',
-    reglas: ['AD16', 'AD17'],
+    reglas: ['AD16', 'AD17', 'AD20'],
     vecinos: ['periodos-feriados', 'personal-preceptores', 'mesas-examen']
   },
   {
