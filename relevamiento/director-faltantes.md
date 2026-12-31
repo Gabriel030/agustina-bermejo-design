@@ -403,3 +403,4 @@ La ficha `personal/:id` sigue sin prototipo. En la app, la sección «Comisiones
 - Una de las dos listas vacía: texto breve («No tiene comisiones vigentes.» / «No tiene comisiones anteriores.»).
 - Carga: skeleton. Error: estado de error con «Reintentar».
 - La ven quienes ya pueden abrir el legajo (`identity.read_staff`).
+- Ubicación: después de «Domicilio» y antes de «Acciones».
