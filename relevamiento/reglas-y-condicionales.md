@@ -237,3 +237,14 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 - **Umbral de deuda para el bloqueo:** configurable; se expresa como cantidad de cuotas impagas.
 - **Subdirector:** sí se prototipa.
 - **Director:** el prototipo está incompleto. Faltan los reportes financieros que ve el Director, la parte de backups (con muchas configuraciones), la creación de carreras y la creación de materias. Esos flujos pueden ser flujos puntuales de ciertos roles.
+
+## Bajas de curso (app develop `1530dfe3b`, ruta `inscripciones/bajas-de-curso`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permiso `enrollment.read_course_enrollments` | No se ve la pantalla |
+| Sin permiso `enrollment.withdraw_enrollment` | Ve los pedidos, sin Confirmar ni Rechazar, con el aviso de que confirmarlos requiere el permiso |
+| Confirmar | Fecha opcional (por defecto hoy, dentro del rango de la inscripción), motivo y la palabra `BAJA` |
+| Hay lista de espera | Avisa cuántas personas esperan el lugar que se libera |
+| Rechazar | Motivo para el alumno obligatorio (hasta 500 caracteres) |
+| Historial | Confirmada, Rechazada o Cancelada por el alumno, paginado |

@@ -81,6 +81,8 @@ export const SCREENS = [
 
   S('espera', 'listas-de-espera', 'Listas de espera', 'inscripciones', 'Alumnos en espera con "Ofrecer cupo"'),
   S('espera-ofrecida', 'listas-de-espera', 'Listas de espera · cupo ofrecido', 'inscripciones', 'Se ofreció el cupo: aviso al alumno', { pre: [ACT('offer', 1)] }),
+  S('bajas-curso', 'bajas-de-curso', 'Bajas de curso', 'inscripciones', 'Pedidos de baja de curso pendientes: confirmar o rechazar'),
+  S('bajas-curso-confirmar', 'bajas-de-curso', 'Bajas de curso · confirmar', 'inscripciones', 'Diálogo con fecha opcional, motivo y la palabra BAJA', { pre: ['[data-act=drop-ok][data-id="1"]'] }),
   S('reuniones', 'reuniones-informativas', 'Reuniones informativas · próximas', 'inscripciones', 'Próximas reuniones con Cancelar'),
   S('reuniones-realizadas', 'reuniones-informativas', 'Reuniones informativas · realizadas', 'inscripciones', 'Segmentado Realizadas', { pre: [UI('meet.seg', 'done')] }),
   S('reunion-nueva', 'reuniones-informativas', 'Reuniones informativas · diálogo Nueva reunión', 'inscripciones', 'Programar una reunión', { pre: ['[data-act=newmeet]'] }),
@@ -297,7 +299,7 @@ export const MANUAL_DEST = {};
 
 export const AUTO_AREAS = [
   [/^(alumnos?|personal|preceptores|invitaciones|comunicaciones)/, 'personas'],
-  [/^(listas-de-espera|reuniones|solicitudes-de-asistencia)/, 'inscripciones'],
+  [/^(listas-de-espera|bajas-de-curso|reuniones|solicitudes-de-asistencia)/, 'inscripciones'],
   [/^(crm|interesado)/, 'crm'],
   [/^aprobaciones/, 'aprobaciones'],
   [/^(oferta|gestion|periodo|anios|esquemas|mesas?|cierres|reportes|carrera|materia)/, 'academico'],

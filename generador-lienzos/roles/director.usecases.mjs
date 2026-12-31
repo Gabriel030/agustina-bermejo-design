@@ -165,9 +165,9 @@ export const USECASES = [
   },
   {
     id: 'alumnos-asistencia', rol: 'director', titulo: 'Alumnos, asistencia, mesas y cierres',
-    descripcion: 'Padrón y ficha de alumnos, alumnos en riesgo, solicitudes de asistencia, listas de espera y reuniones informativas, mesas de examen y cierre de comisión.',
+    descripcion: 'Padrón y ficha de alumnos, alumnos en riesgo, solicitudes de asistencia, listas de espera, bajas de curso y reuniones informativas, mesas de examen y cierre de comisión.',
     actores: ['Director', 'Preceptor', 'Docente'],
-    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/],
+    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^bajas-curso/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/],
     flujo: 'alumnos-asistencia',
     reglas: ['DR3'],
     vecinos: ['bloqueo-deuda', 'aprobaciones-tramites', 'titulaciones']

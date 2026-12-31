@@ -57,9 +57,9 @@ export const USECASES = [
   },
   {
     id: 'listas-reuniones', rol: 'preceptor', titulo: 'Listas de espera y reuniones informativas',
-    descripcion: 'Ofrecer el cupo liberado a quien espera, y programar, consultar y cancelar las reuniones informativas que ve el alumnado.',
+    descripcion: 'Ofrecer el cupo liberado a quien espera, resolver los pedidos de baja de curso, y programar, consultar y cancelar las reuniones informativas que ve el alumnado.',
     actores: ['Preceptor', 'Alumno o interesado (recibe el aviso)'],
-    rutas: [/^espera/, /^reuniones/, /^reunion-/],
+    rutas: [/^espera/, /^bajas-curso/, /^reuniones/, /^reunion-/],
     flujo: 'listas-reuniones',
     reglas: ['P8'],
     vecinos: ['solicitudes-ingreso', 'crm-embudo']
