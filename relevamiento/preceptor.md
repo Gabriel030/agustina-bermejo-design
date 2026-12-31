@@ -27,3 +27,15 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
+
+## Comisión asignada: asistencia sin docente y avisos (31-dic-2026)
+
+Mockup aprobado: https://claude.ai/artifact/MuytVWms63qv9vsj87BCgp. Se entra desde Oferta académica, pantalla de inscriptos de la comisión.
+
+| Caso de uso | Ruta del app | Reglas |
+|---|---|---|
+| Tomar asistencia | `oferta-academica/ciclos/:cycleId/comisiones/:sectionId/asistencia` | Solo en comisiones o cohortes asignadas, y con el docente ausente o justificado (o sin docente). Si el docente ya la cargó, solo lectura. Queda registrado quién la tomó |
+| Registrar al docente | misma pantalla | Botón «Guardar docente», separado de «Guardar asistencia» |
+| Marcar varios alumnos | misma pantalla | Filas seleccionables con acciones en la barra inferior; al desplegar una fila, Presente, Tarde o Ausente |
+| Publicar un aviso | `.../avisos/nuevo` | Solo en comisiones asignadas |
+| Editar o eliminar un aviso | `.../avisos/:avisoId/editar` | Solo los propios; los del docente son de lectura y muestran «Publicó: …» |
