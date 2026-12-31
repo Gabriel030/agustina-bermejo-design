@@ -199,11 +199,13 @@ main{max-width:1248px;margin:24px auto 0;display:flex;flex-direction:column;gap:
 h1{font-size:28px;letter-spacing:-.02em;line-height:1.25}
 .desc{color:var(--ink-soft)}
 .notice{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--neutral-bg);color:var(--ink-soft);font-size:13px}
-.seg{display:flex;width:fit-content;max-width:100%;gap:2px;padding:4px;background:var(--neutral-bg);border-radius:var(--r-seg)}
-.seg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:32px;padding:0 12px;border-radius:var(--r-seg-indicator);font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap}
-.seg b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:12px}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
-.seg button[aria-pressed=true] b{background:color-mix(in oklch,var(--on-accent) 20%,transparent);color:var(--on-accent)}
+.seg{position:relative;display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:2px;padding:4px;background:var(--neutral-bg);border-radius:var(--r-seg)}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-seg-indicator);font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:color var(--dur-base) var(--ease-out)}
+.seg b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=false]:hover{background:var(--row-hover)}
+.seg button[aria-pressed=true]{color:var(--seg-active-fg)}
+.seg button[aria-pressed=true] b{background:color-mix(in oklch,var(--on-accent) 20%,transparent);color:var(--seg-active-fg)}
+.ind{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:var(--r-seg-indicator);background:var(--seg-indicator-bg);box-shadow:var(--seg-indicator-shadow);transition:transform var(--dur-base) var(--ease-out),width var(--dur-base) var(--ease-out),height var(--dur-base) var(--ease-out)}
 .search{position:relative;width:33%;min-width:224px;max-width:320px}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-faint);pointer-events:none}
 .search input{width:100%;height:32px;padding:0 10px 0 36px;border:1px solid var(--border);border-radius:var(--r-control);background:var(--surface);font-size:14px}
@@ -228,31 +230,43 @@ h1{font-size:28px;letter-spacing:-.02em;line-height:1.25}
 .hl{background:var(--highlight-bg);color:var(--highlight-ink)}
 .manual{display:inline-flex;align-items:center;gap:4px;width:fit-content;min-height:32px;color:var(--accent-ink);font-size:13.5px;font-weight:600;text-decoration:none}
 mark{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:4px}
-.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 24px;text-align:center}
-.tile{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-card);background:var(--neutral-bg);color:var(--ink-soft);margin-bottom:4px}
-.tile.i{background:var(--accent-soft);color:var(--accent-ink)}.tile.e{background:var(--danger-bg);color:var(--ink)}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px 24px;text-align:center}
+.tile{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-card);margin-bottom:4px}
+.tile.initial{background:var(--accent-soft);color:var(--accent-ink)}.tile.filtered{background:var(--neutral-bg);color:var(--ink-soft)}.tile.error{background:var(--danger-bg);color:var(--ink)}
 .tile svg{width:24px;height:24px}
-.empty strong{font-family:'Sora Variable',Sora,system-ui,sans-serif;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.empty strong{font-family:'Sora Variable',Sora,system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .empty p{font-size:13.5px;color:var(--ink-faint);max-width:380px}
-.btn{border:1px solid var(--border);border-radius:var(--r-control);padding:0 12px;min-height:32px;font-size:12.5px;font-weight:600;background:var(--surface);margin-top:8px}
-.btn:disabled{color:var(--disabled-fg);cursor:default}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;border-top:1px solid var(--border);padding:12px 16px;font-size:12.5px;color:var(--ink-faint)}
-.pager div{display:flex;align-items:center;gap:12px}.pager .btn{margin:0;color:var(--ink)}.pager .btn:disabled{color:var(--disabled-fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);border-radius:var(--r-control);padding:0 10px;height:32px;font-size:14px;font-weight:500;background:var(--control-bg);white-space:nowrap}
+.btn.default{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.btn.default:hover{background:color-mix(in oklch,var(--accent) 80%,transparent)}
+.btn:disabled{color:var(--disabled-fg);background:var(--disabled-bg);cursor:default}
+.empty .btn{margin-top:8px}
+.pager{display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid var(--border);padding:12px 16px;font-size:12.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.pager div{display:flex;align-items:center;justify-content:center;gap:12px}
+.pager .btn{height:28px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pager .btn:disabled{color:var(--disabled-fg)}
+.summary{font-size:12.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.summary:empty{display:none}
 .list{display:flex;flex-direction:column;gap:24px}
 .sk{height:14px;border-radius:var(--r-sm);background:var(--neutral-bg)}
 .prop{max-width:1248px;margin:32px auto 0;padding:16px;border:1px dashed var(--border);border-radius:var(--r-card);font-size:13px;color:var(--ink-soft)}
 .prop ul{padding-left:18px}
+@container (min-width:640px){.pager{flex-direction:row;justify-content:space-between}}
+@container (max-width:767px){.empty .btn,.pager .btn{height:auto;min-height:44px}}
 @container (min-width:700px) and (max-width:1099px){.nav{display:none}.menu{display:grid}}
 @container (max-width:699px){
  .nav{display:none}.menu{display:grid}
  h1{font-size:24px}
  .icon,.av{width:44px;height:44px}
+ }
+@container (max-width:639px){
  .seg{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr)}
- .seg button{min-height:44px;gap:6px;padding:0 8px}
+ .seg button{justify-content:center;gap:6px;padding:0 8px}
+ .seg button span{white-space:normal}
+}
+@container (max-width:699px){
  .search{width:100%;max-width:none}.search input{height:44px;font-size:16px}
- .btn{min-height:44px}
  .manual{min-height:44px}
- .pager{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -286,7 +300,7 @@ mark{background:var(--accent-soft);color:var(--accent);font-weight:700;border-ra
       <div class="seg" role="group" aria-label="Tipo de novedad" id="seg"></div>
       <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="q" placeholder="Buscar en las novedades…" aria-label="Buscar en las novedades"></div>
     </div>
-    <p class="sr" role="status" id="live"></p>
+    <p class="summary" role="status" id="live"></p>
     <div class="list" id="out"></div>
   </main>
   <aside class="prop" aria-label="Propuesta para aprobar (no es parte de la pantalla)">
@@ -295,7 +309,8 @@ mark{background:var(--accent-soft);color:var(--accent);font-weight:700;border-ra
       <li><b>Qué arranca abierto:</b> las versiones marcadas «Nueva» (sin ver). Si ya viste todas, solo la más reciente. El resto, colapsado.</li>
       <li><b>Al buscar:</b> se filtra por título y texto de cada fila, en todas las versiones (no solo la página actual), sin distinguir mayúsculas ni acentos. Las versiones con coincidencias se muestran abiertas, con la cantidad y el texto resaltado; las demás se ocultan.</li>
       <li><b>Al borrar la búsqueda:</b> cada versión vuelve a como estaba antes de buscar.</li>
-      <li><b>Filtro y buscador</b> se combinan; los contadores de «Todas / Nuevo / Arreglado» cuentan sobre lo buscado. La paginación (10 versiones) se aplica al resultado.</li>
+      <li><b>Filtro y buscador</b> se combinan; los contadores de «Todas / Nuevo / Arreglado» son fijos, sobre el total.</li>
+      <li><b>Paginación:</b> 10 versiones, solo sin búsqueda. Buscando se muestran todas las versiones con coincidencias, con el resumen arriba.</li>
     </ul>
   </aside>
 </div>
@@ -333,29 +348,37 @@ function mark(s,q){
 const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
 const NEW=ico('<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>');
 const FIX=ico('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3z"/>');
-const empty=(cls,icon,title,desc,btn)=>`<div class="card empty"><div class="tile ${cls}">${ico(icon)}</div><strong>${title}</strong><p>${desc}</p>${btn?`<button type="button" class="btn" id="act">${btn}</button>`:''}</div>`;
+const empty=(v,icon,title,desc,btn)=>`<div class="card empty"${v==='error'?' role="alert"':''}><div class="tile ${v}">${ico(icon)}</div><strong>${title}</strong>${desc?`<p>${desc}</p>`:''}${btn?`<button type="button" class="btn${v==='error'?' default':''}" id="act">${btn}</button>`:''}</div>`;
+const FILTERS=[['all','Todas'],['new','Nuevo'],['fix','Arreglado']];
+const ALL=R.flatMap(e=>e.n);
+$('#seg').innerHTML='<span class="ind" aria-hidden="true"></span>'+FILTERS.map(([id,l])=>`<button type="button" data-type="${id}"><span>${l}</span><b>${ALL.filter(n=>id==='all'||n.t===id).length}</b></button>`).join('');
+function syncSeg(){
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===type));
+ const a=$('#seg [aria-pressed=true]');
+ Object.assign($('#seg .ind').style,{transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`,width:a.offsetWidth+'px',height:a.offsetHeight+'px'});
+}
+new ResizeObserver(syncSeg).observe($('#seg'));
 function render(){
  const raw=$('#q').value.trim(),q=fold(raw),out=$('#out');
  $('#tools').hidden=st!=='ok';$('#live').textContent='';
  if(st==='loading'){out.innerHTML='<div class="card" aria-busy="true" style="padding:16px;display:flex;flex-direction:column;gap:16px"><span class="sr">Cargando novedades</span>'+[40,90,75].map(w=>`<div class="sk" style="width:${w}%"></div>`).join('')+'</div>';return}
- if(st==='error'){out.innerHTML=empty('e','<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>','No pudimos cargar las novedades','Revisá tu conexión y volvé a probar.','Reintentar');return}
- if(st==='none'){out.innerHTML=empty('i','<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>','Todavía no hay novedades','Cuando el sistema se actualice, vas a ver acá qué cambió.');return}
+ if(st==='error'){out.innerHTML=empty('error','<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>','No pudimos cargar las novedades','Es un problema de conexión o del servidor. Podés reintentar en un momento.','Reintentar');return}
+ if(st==='none'){out.innerHTML=empty('initial','<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>','Todavía no hay novedades','Cuando el sistema se actualice, vas a ver acá qué cambió.');return}
  const found=R.map(e=>({...e,n:e.n.filter(n=>!q||fold(n.title).includes(q)||fold(n.body).includes(q))}));
- const all=found.flatMap(e=>e.n);
- $('#seg').innerHTML=[['all','Todas',all.length],['new','Nuevo',all.filter(n=>n.t==='new').length],['fix','Arreglado',all.filter(n=>n.t==='fix').length]].map(([id,l,c])=>`<button type="button" data-type="${id}" aria-pressed="${type===id}">${l} <b>${c}</b></button>`).join('');
+ syncSeg();
  const list=found.map(e=>({...e,n:e.n.filter(n=>type==='all'||n.t===type)})).filter(e=>e.n.length);
  if(!list.length){
   const both=q&&type!=='all';
-  out.innerHTML=empty('','<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M13.5 8.5l-5 5M8.5 8.5l5 5"/>',q?`No encontramos novedades con «${esc(raw)}»`:'No hay novedades de este tipo',both?'Probá con otra palabra o quitá el filtro de tipo.':q?'Probá con otra palabra.':'Probá con otro filtro.',both?'Limpiar filtros':q?'Limpiar búsqueda':'Limpiar filtro');
+  out.innerHTML=empty('filtered','<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M13.5 8.5l-5 5M8.5 8.5l5 5"/>',q?`No encontramos novedades con «${esc(raw)}»`:'No hay novedades de este tipo',both?'Probá con otra palabra o quitá el filtro de tipo.':q?'Probá con otra palabra.':'Probá con otro filtro.',both?'Limpiar filtros':q?'Limpiar búsqueda':'Limpiar filtro');
   $('#live').textContent='Sin resultados';return}
- const pages=Math.ceil(list.length/10);page=Math.min(page,pages);
  const total=list.reduce((a,e)=>a+e.n.length,0);
- if(q)$('#live').textContent=`${total} coincidencias en ${list.length} versiones`;
- const items=list.slice((page-1)*10,page*10).map(e=>{
+ if(q)$('#live').textContent=`${total} ${total===1?'coincidencia':'coincidencias'} en ${list.length} ${list.length===1?'versión':'versiones'}`;
+ const pages=q?1:Math.ceil(list.length/10);page=Math.min(page,pages);
+ const items=(q?list:list.slice((page-1)*10,page*10)).map(e=>{
   const o=q?(searchOpen[e.r]??true):open[e.r],c=e.n.length,w=q?(c===1?'coincidencia':'coincidencias'):(c===1?'cambio':'cambios');
   return `<section class="card rel" aria-label="Versión ${e.r}"><h2><button type="button" class="head" data-r="${e.r}" aria-expanded="${!!o}" aria-controls="v${e.r}"><span class="meta">Versión ${e.r}<span class="date">${e.d}</span>${e.isNew?'<span class="pill hl">Nueva</span>':''}<span class="count">· ${c} ${w}</span></span>${ico('<path d="m6 9 6 6 6-6"/>').replace('<svg','<svg class="chev"')}</button></h2><ul id="v${e.r}" ${o?'':'hidden'}>${e.n.map(n=>`<li class="note"><h3><span class="pill ${n.t==='new'?'accent':'success'}">${n.t==='new'?NEW+'Nuevo':FIX+'Arreglado'}</span><span>${mark(n.title,q)}</span></h3><p>${mark(n.body,q)}</p>${n.m?'<a class="manual" href="#" onclick="return false">Ver en el manual ›</a>':''}</li>`).join('')}</ul></section>`}).join('');
  const from=(page-1)*10+1,to=Math.min(page*10,list.length);
- out.innerHTML=items+`<div class="pager"><p>Mostrando versiones ${from}–${to} de ${list.length}</p>${pages>1?`<div><button type="button" class="btn" data-pg="-1" ${page===1?'disabled':''}>Anterior</button><span>Página ${page} de ${pages}</span><button type="button" class="btn" data-pg="1" ${page===pages?'disabled':''}>Siguiente</button></div>`:''}</div>`;
+ out.innerHTML=items+(q?'':`<div class="pager"><p role="status">Mostrando versiones ${from}–${to} de ${list.length}</p>${pages>1?`<div><button type="button" class="btn" data-pg="-1" ${page===1?'disabled':''}>← Anterior</button><span>Página ${page} de ${pages}</span><button type="button" class="btn" data-pg="1" ${page===pages?'disabled':''}>Siguiente →</button></div>`:''}</div>`);
 }
 function reset(){page=1;searchOpen={}}
 $('#q').addEventListener('input',()=>{reset();render()});
