@@ -27,3 +27,6 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
+
+## Abrir comisión de un curso
+En la ficha del curso, «Abrir comisión» lo ven Preceptoría y Dirección (Director y Subdirector) y entra al alta con el curso precargado: Modalidad y Cupo (precargados del curso, propios de la comisión), Inicio y Último día de cursada, Apertura y Cierre de inscripción; docente, aula y horario por módulo; Preceptores en el resumen (solo quien puede asignarlos) y «Enviar a aprobación». El circuito de aprobación no cambia. Sin precio.
