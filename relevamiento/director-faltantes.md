@@ -395,7 +395,7 @@ Reglas a confirmar (sin evidencia, marcadas en el panel de demo): cronograma de 
 
 ## Legajo de personal: sección «Comisiones» (app, PR Gabriel030/agustina-bermejo-app#3188)
 
-La ficha `personal/:id` sigue sin prototipo. En la app, la sección «Comisiones» reemplaza el cartel «Disponible en la Épica 10»:
+La ficha está prototipada en el rol administrativo (`#personal-N`). En la app, la sección «Comisiones» reemplaza el cartel «Disponible en la Épica 10»:
 
 - Mismo patrón que «Mis comisiones» del docente: pestañas en línea «En curso» e «Historial» con contador y `DataTable`.
 - Columnas «Comisión» (título en negrita; debajo, código y rol) y «Tipo».

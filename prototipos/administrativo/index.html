@@ -2197,12 +2197,29 @@ function vStaffMember(id) {
   return pageHeader({ crumbs: [['Personal', '#personal'], [p.name]], title: p.name, desc: `<span class="inl">${p.state === 'on' ? pill('success', 'Activo', 'check') : pill('neutral', 'Baja')}<span>${p.role} · desde ${fmtDate(p.since)}</span></span>`, action: act })
     + (p.state === 'off' ? notice('info', '', `Baja registrada el ${fmtDate(p.left)} · ${esc(p.reason)}.`, { compact: true }) : '')
     + `<section class="card card-pad"><h2 class="mb8">Datos</h2><div class="kv"><div class="k">DNI</div><div class="mono">${p.dni}</div><div class="k">Correo</div><div>${esc(p.email)}</div><div class="k">Rol</div><div>${p.role}</div></div></section>`
-    + (p.role === 'Docente' ? `<h2 class="section-title">Comisiones asignadas</h2>` + dtable({ id: 'staffcomm-' + p.id, label: 'Comisiones asignadas', rows: comms, ph: 'Buscar comisión', search: (c) => c.name, emptyHtml: emptyInitial('book', 'No tiene comisiones asignadas', 'Usá «Asignar comisión» para sumarle una.'), cols: [
-      { h: 'Comisión', type: 'text', v: (c) => c.name, cell: (c) => `<b>${esc(c.name)}</b>` },
-      { h: 'Día', type: 'category', v: (c) => c.day, order: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'], cell: (c) => c.day },
-      { h: 'Horario', type: 'number', v: (c) => c.from, cell: (c) => `${c.from} a ${c.to} h` },
-      { h: 'Alumnos', type: 'number', v: (c) => c.students, cell: (c) => c.students }
-    ] }) : '');
+    + (p.role === 'Administrativo' ? '' : staffSections(p, comms));
+}
+
+const PAST_SECTIONS = {
+  Docente: [{ name: 'Pedagogía · Comisión A', code: 'PED-2025-A', role: 'Docente', kind: 'Comisión' }],
+  Preceptor: [{ name: 'Gestión Cultural · Ingreso 2024', code: '', role: 'Preceptor', kind: 'Cohorte' }]
+};
+
+function staffSections(p, comms) {
+  const person = p.name.split(', ').reverse().join(' ');
+  const current = p.role === 'Docente'
+    ? comms.map((c) => ({ name: c.name, code: '', role: 'Docente', kind: 'Comisión' }))
+    : COVERAGE.filter((c) => c.preceptor === person).map((c) => ({ name: c.name, code: '', role: 'Preceptor', kind: c.kind === 'Curso' ? 'Curso' : 'Comisión' }));
+  const past = PAST_SECTIONS[p.role] || [];
+  const group = 'staffcomm' + p.id;
+  const tab = S.tab[group] || 'current';
+  const isHistory = tab === 'history';
+  return `<h2 class="section-title">Comisiones</h2>`
+    + tabs(group, [['current', 'En curso', current.length], ['history', 'Historial', past.length]], tab)
+    + panel(group, tab, dtable({ id: group + '-' + tab, label: isHistory ? 'Historial de comisiones' : 'Comisiones en curso', rows: isHistory ? past : current, emptyHtml: emptyInitial('book', isHistory ? 'Todavía no hay comisiones en el historial' : 'No tiene comisiones en curso', ''), cols: [
+      { h: 'Comisión', type: 'text', v: (c) => c.name, cell: (c) => `<b>${esc(c.name)}</b><div class="sub">${[c.code, c.role].filter(Boolean).join(' · ')}</div>` },
+      { h: 'Tipo', type: 'category', v: (c) => c.kind, cell: (c) => c.kind }
+    ] }));
 }
 
 function vPreceptors() {
