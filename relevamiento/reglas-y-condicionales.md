@@ -84,6 +84,7 @@ Convenciones:
 | D11 | Confirmar cierre de comisión | ¿Todas las notas publicadas? | TEACHER_CONFIRMED | PUBLISHED_GRADES_INCOMPLETE / ALREADY_CONFIRMED / ALREADY_CLOSED | No | Cierre | `B/evaluation/.../ClosureStatus`; ver "cierres" | parcial: no hay ruta de cierre en el prototipo docente |
 | D12 | Vencimiento del plazo de cierre | Más de 14 días desde el fin del período | Cierre automático si hay notas cargadas; escalamiento y recordatorios | Dentro de la gracia: espera | No | Notificaciones | `TermEndGracePolicy.GRACE_DAYS = 14`, `CommissionClosureAutoCloser`, jobs 08:30 y 09:00 | no |
 | D13 | Mesa de examen | ¿Mesa tomada (fecha pasada)? ¿Alumno libre por inasistencias? | Carga notas finales | EXAM_BOARD_NOT_YET_TAKEN / FINAL_EXAM_BLOCKED_BY_ABSENCES **[msg]** | No | Mesa | mensajes en `domainErrorMessages.js` | sí: `#mesas`, `#mesa-mN` |
+| D14 | Enviar ahora un aviso programado | ¿Sigue programado, el docente dicta la comisión y el grupo tiene alumnos hoy? | Confirma «¿Enviar ahora?» con la cantidad de alumnos y lo envía | Sin alumnos: no se puede enviar («Editá el aviso y elegí otro grupo»). Ya enviado: ANNOUNCEMENT_ALREADY_SENT («Este aviso ya se envió.») | No | Detalle de comisión, pestaña Avisos; al editar un programado, «Cuándo: Ahora» guarda y pide la misma confirmación | app PR #3201: `PublishAnnouncementTransaction`, `SendNowDialog` | no: el prototipo no tiene la pestaña Avisos |
 
 ### Casos de bloqueo (docente)
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
