@@ -969,6 +969,55 @@
    "status": "EXISTE"
   },
   {
+   "id": "date-picker",
+   "name": "DatePicker",
+   "file": "frontend/src/components/DatePicker.jsx",
+   "protoSelectors": [
+    ".field input[type=date]"
+   ],
+   "props": {
+    "value": "yyyy-MM-dd o vacío",
+    "onChange": "onChange(value) con la misma cadena yyyy-MM-dd",
+    "min": "yyyy-MM-dd; días anteriores quedan no disponibles",
+    "max": "yyyy-MM-dd; días posteriores quedan no disponibles",
+    "disabled": "bool",
+    "id": "string",
+    "placeholder": "por defecto dd/mm/aaaa",
+    "aria-invalid": "lo pone el formulario",
+    "aria-describedby": "lo pone el formulario (FieldError)"
+   },
+   "example": "<DatePicker id=\"cash-payment-date\" value={paidOn} max={today} onChange={setPaidOn} />",
+   "tokens": [
+    "--accent",
+    "--accent-soft",
+    "--row-hover",
+    "--disabled-bg",
+    "--disabled-fg",
+    "--sh-popover",
+    "--focus-ring"
+   ],
+   "measures": {
+    "day": "40px de alto (44px con pointer: coarse)",
+    "field": "min-h-10 w-36 (44px con pointer: coarse)",
+    "popover": "w-80 en escritorio"
+   },
+   "behavior": {
+    "typing": "escribir dd/mm/aaaa; se valida al salir del campo (fecha inexistente, fuera de rango)",
+    "calendar": "Popover en escritorio y Sheet inferior en móvil; Hoy y Borrar abajo",
+    "keyboard": "flechas ±1 y ±7 días, Re Pág/Av Pág mes, Inicio/Fin semana, Enter elige, Escape cierra",
+    "unavailable": "días fuera de min/max enfocables, aria-disabled y «no disponible» en el nombre",
+    "range": "dos DatePicker; el «hasta» toma min del «desde»"
+   },
+   "notes": "Reemplaza al input type=date nativo (P14, P49). La grilla de mes es MonthDayGrid, compartida con Feriados. Un guard del app prohíbe type=date en archivos nuevos. En billing lo usan CashPaymentDialog, ReminderConfirmStep, ReversalDialog, CompleteRefundDialog, DiscountDefinitionFormPage (4 campos) y NewPriceVersionPage.",
+   "deviationsPrototype": [
+    "Los prototipos usan input[type=date] nativo en .field; la app real usa DatePicker (campo dd/mm/aaaa + calendario). Los prototipos no tienen todavía el calendario."
+   ],
+   "exists": true,
+   "variants": {},
+   "sizes": {},
+   "status": "EXISTE"
+  },
+  {
    "id": "textarea",
    "name": "Textarea",
    "file": "frontend/src/components/ui/textarea.jsx",
@@ -1106,7 +1155,7 @@
     "hover": "bg-neutral-bg + texto ink",
     "focus": "outline 2px --focus-ring offset 2",
     "mobile": "<1024px (lg): la barra se OCULTA (hidden lg:flex) y se muestra TopHeader + MobileMenu (drawer). Prototipo colapsa a <=768px.",
-   "grupos": "Menú por tareas (app#2621, roleMenu.js MENU_GROUPS): Inicio + Personas, Ingreso, Cursada, Cobranza, Oferta y calendario, Títulos, Instituto; cada rol ve su subconjunto en ese orden. Grupo con 5 o más pantallas visibles: panel con subtítulos por sección; con 2 a 4: lista plana sin subtítulos; con 1: enlace suelto con el nombre de la pantalla."
+    "grupos": "Menú por tareas (app#2621, roleMenu.js MENU_GROUPS): Inicio + Personas, Ingreso, Cursada, Cobranza, Oferta y calendario, Títulos, Instituto; cada rol ve su subconjunto en ese orden. Grupo con 5 o más pantallas visibles: panel con subtítulos por sección; con 2 a 4: lista plana sin subtítulos; con 1: enlace suelto con el nombre de la pantalla."
    },
    "deviationsPrototype": [
     "Prototipo .topnav: alto fijo 56, items 13px sin min-height; real: min-h-11 por item, barra min-h-14.",
@@ -1183,10 +1232,8 @@
    ],
    "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 (verificado en origin/develop 6f512f30); la fila «Primeros pasos» la suma #2639 (origin/develop 6545cb62). El UserMenu sigue teniendo la fila «Ayuda».",
    "exists": true,
-   "variants": {
-   },
-   "sizes": {
-   },
+   "variants": {},
+   "sizes": {},
    "status": "EXISTE"
   },
   {
@@ -1220,10 +1267,8 @@
    ],
    "notes": "Agregado por Gabriel030/agustina-bermejo-app#2596 y movido a la derecha por #2624 (verificado en origin/develop 6f512f30). El drawer móvil conserva la fila «Manual de ayuda» al pie.",
    "exists": true,
-   "variants": {
-   },
-   "sizes": {
-   },
+   "variants": {},
+   "sizes": {},
    "status": "EXISTE"
   },
   {
@@ -1271,10 +1316,8 @@
    ],
    "notes": "Agregado por Gabriel030/agustina-bermejo-app#2639 (origin/develop 6545cb62). El Director carga Feriados desde #2633, por eso el paso «Feriados del año» lo comparten director, administrativo y subdirector.",
    "exists": true,
-   "variants": {
-   },
-   "sizes": {
-   },
+   "variants": {},
+   "sizes": {},
    "status": "EXISTE"
   },
   {
@@ -1310,10 +1353,8 @@
    ],
    "notes": "Pasado también a administrativo y subdirector por Gabriel030/agustina-bermejo-app#2621 (verificado en origin/develop 6f512f30).",
    "exists": true,
-   "variants": {
-   },
-   "sizes": {
-   },
+   "variants": {},
+   "sizes": {},
    "status": "EXISTE"
   },
   {
