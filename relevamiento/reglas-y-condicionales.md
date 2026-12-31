@@ -143,6 +143,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Precio inicial de un curso o carrera | ¿Quien lo carga necesita aprobación? (no la necesitan Director ni Subdirector, ni la facturación sin modo completo) | Se elige «Rige desde» (posterior a hoy) y queda pendiente: no se publica en el catálogo ni acepta inscripciones hasta que el Director apruebe | Sin aprobación: vigente desde hoy | **Sí**: rechazado o vencido → se carga de nuevo (curso: «Editar»; carrera: «Precios»). Con la propuesta pendiente el precio del curso queda bloqueado y el resto se edita | Alta: resumen de lo que se envía. Ficha: «Precio pendiente» / «Sin precio aprobado» / «Precio aprobado sin vigencia» | R D-218; app #3128 y #3213 | no |
 
 ---
 
