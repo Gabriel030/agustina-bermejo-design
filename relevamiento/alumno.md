@@ -38,3 +38,17 @@ Limitación: base reducida; los estados con muchas filas, errores o carga no se 
 ## Pagar cuota (app PR de #3129)
 
 Una sola pantalla con pasos según el medio (D-271). Transferencia: Medio · Transferir · Comprobante · Seguimiento. Tarjeta: Medio · Pago · Confirmación. El medio se elige en la pantalla, ya no en un diálogo. Con un comprobante en revisión o rechazado abre en Seguimiento. El retorno de Mercado Pago dice lo que informó Mercado Pago y no afirma que la cuota esté pagada.
+
+## Cuenta corriente (app PR de #2816)
+
+Una sola pantalla en `pagos` (D-187), sin columna de saldo corrido (D-200 queda parcial):
+
+- Pestañas Cuenta y Mis descuentos. Arriba, las tarjetas de matrícula de ingreso, pago anual y matrícula del año siguiente.
+- Resumen: total impago, vencido, en revisión, saldo a favor y «Mis notas de crédito».
+- Buscador, selector de carrera o curso, filtros Todas, Pendientes, Vencidas y Pagadas.
+- Tabla: primero lo impago (de lo más vencido a lo más nuevo), después lo pagado. La nota de débito va como sub-fila bajo su cuota.
+- «Pagar» habilitado solo en la factura más vencida; las demás dicen cuál va primero. Con comprobante en revisión, «Ver estado»; rechazado, «Volver a enviar» y el motivo.
+- La fila despliega el detalle. Las direcciones del detalle por inscripción redirigen a la cuenta filtrada.
+
+Desvío: el prototipo del alumno, sus especificaciones y lienzos siguen mostrando la lista y el detalle anteriores (`pagos`, `cuota-*`); falta regenerarlos.
+
