@@ -256,6 +256,14 @@
  },
  {
   "role": "preceptor",
+  "slug": "inscripciones/bajas-de-curso",
+  "label": "Bajas de curso",
+  "hidden": false,
+  "finalPath": "/preceptor/inscripciones/bajas-de-curso",
+  "h1": "Bajas de curso"
+ },
+ {
+  "role": "preceptor",
   "slug": "crm/resumen",
   "label": "Resumen",
   "hidden": false,
@@ -529,6 +537,14 @@
   "skeletons": 0,
   "notFound": false,
   "errors": []
+ },
+ {
+  "role": "administrativo",
+  "slug": "inscripciones/bajas-de-curso",
+  "label": "Bajas de curso",
+  "hidden": false,
+  "finalPath": "/administrativo/inscripciones/bajas-de-curso",
+  "h1": "Bajas de curso"
  },
  {
   "role": "administrativo",
@@ -1109,6 +1125,14 @@
   "skeletons": 0,
   "notFound": false,
   "errors": []
+ },
+ {
+  "role": "director",
+  "slug": "inscripciones/bajas-de-curso",
+  "label": "Bajas de curso",
+  "hidden": false,
+  "finalPath": "/director/inscripciones/bajas-de-curso",
+  "h1": "Bajas de curso"
  },
  {
   "role": "director",

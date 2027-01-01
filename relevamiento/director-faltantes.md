@@ -175,6 +175,7 @@ Prototipo `vBackups` (`prototipos/director/index.html:2366-2395`): historial con
 - Paso 2: **Créditos requeridos** (obligatorio, entero ≥ 0), **Cuota mensual** (obligatoria, > 0), **Matrícula** (obligatoria, > 0), **Horas requeridas** (opcional, entero ≥ 0), **Perfil del egresado** (texto), **Requisitos de admisión** (texto). Moneda fija ARS (`:161-162`).
 - Al crear navega a `/administrativo/gestion-academica/carreras/:id` (`:169`). Guard de cambios sin guardar (`:282`). Error de guardado inline.
 - Detalle de carrera (pestañas **Plan de estudios / Versiones / Años lectivos / Cohortes**, `CarreraDetalle.jsx:474-477`): materias del plan con correlativas, quitar/volver a agregar; acciones "Desactivar carrera" y "Retirar del catálogo" (`:630,640`); plan vacío tiene estado propio (`:568`).
+- **Cohortes con facturación apagada** (app, E7): «Nueva cohorte» abre un panel lateral con Ciclo lectivo, Semestre de ingreso, fechas de admisión y cursada y Responsable opcional, sin datos de dinero; sin ciclos cargados ofrece «Ir a ciclos lectivos»; el conflicto «ya existe» y los errores por campo se muestran dentro del panel. Con facturación completa el mismo panel rotula el selector «Cobro» y suma el descuento de ingreso. En modo espejo no hay alta. El acceso «Nueva cohorte» del inicio de Gestión académica sigue apareciendo solo con facturación completa.
 - **Versiones del plan**: crear versión (Nombre obligatorio, **Inicio de vigencia** obligatorio, "Copiar de"; nace como borrador), activar, vencer (`components/plan-versions/CreatePlanVersionDialog.jsx:23-24,53-78`; `CurriculumPlanController.java:85-93`). **Títulos intermedios** del plan: alta/edición/baja (`CurriculumPlanIntermediateTitleController.java:41-64`, permiso que tiene Director y **Subdirector**, no Administrativo — `MIG/V571…sql:39`).
 
 ### 5.3 Materia — wizard de 4 pasos
@@ -392,3 +393,13 @@ Prototipo: `prototipos/director/index.html`. Cada faltante dibujado con su ruta 
 Quitado por inventado: "Hacer backup ahora" y el estado "en curso", los 5 campos inventados de Ajustes, el alta de ciclo del Director, la configuración de backups.
 
 Reglas a confirmar (sin evidencia, marcadas en el panel de demo): cronograma de Años lectivos, aviso de anticipación, topes de la matriz, copy del bloqueo con facturación en espejo.
+
+## Legajo de personal: sección «Comisiones» (app, PR Gabriel030/agustina-bermejo-app#3188)
+
+La ficha está prototipada en el rol administrativo (`#personal-N`). En la app, la sección «Comisiones» reemplaza el cartel «Disponible en la Épica 10»:
+
+- Mismo patrón que «Mis comisiones» del docente: pestañas en línea «En curso» e «Historial» con contador y `DataTable`.
+- Columnas «Comisión» (título en negrita; debajo, código y rol) y «Tipo».
+- Sin comisiones en una pestaña: estado vacío de la tabla. Carga: skeleton de la tabla. Error: «Reintentar».
+- La ven quienes ya pueden abrir el legajo (`identity.read_staff`).
+- Ubicación: después de «Domicilio» y antes de «Acciones».

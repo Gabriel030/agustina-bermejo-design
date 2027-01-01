@@ -57,9 +57,9 @@ export const USECASES = [
   },
   {
     id: 'listas-reuniones', rol: 'preceptor', titulo: 'Listas de espera y reuniones informativas',
-    descripcion: 'Ofrecer el cupo liberado a quien espera, y programar, consultar y cancelar las reuniones informativas que ve el alumnado.',
+    descripcion: 'Ofrecer el cupo liberado a quien espera, resolver los pedidos de baja de curso, y programar, consultar y cancelar las reuniones informativas que ve el alumnado.',
     actores: ['Preceptor', 'Alumno o interesado (recibe el aviso)'],
-    rutas: [/^espera/, /^reuniones/, /^reunion-/],
+    rutas: [/^espera/, /^bajas-curso/, /^reuniones/, /^reunion-/],
     flujo: 'listas-reuniones',
     reglas: ['P8'],
     vecinos: ['solicitudes-ingreso', 'crm-embudo']
@@ -110,5 +110,9 @@ export const USECASES = [
     vecinos: ['ciclos-oferta', 'mesas-examen']
   }
 ];
+
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"preceptor","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Preceptor: solo lectura de datos, temario y publicación; botones «Iniciar alta de ciclo», Inscriptos y Programa.","actores":["Preceptor"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]}
+);
 
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));

@@ -56,6 +56,8 @@ Convenciones:
 
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
 |---|---|---|
+| Inscribirse a un curso | No hay comisiones con inscripción abierta | Explicación y vuelta al curso |
+| Inscribirse a un curso (con varias comisiones abiertas) | Falta elegir la comisión | Selector «Comisión» (inicio, modalidad, lugares libres o lista de espera); con una sola abierta no se pide nada. Vale para el alumno (paso «Tus datos») y para el personal (Inscribir alumno, antes de los módulos) |
 | Inscribirse a materias | Matrícula del período impaga | Aviso con botón "Pagar matrícula" (lleva a la selección de pago) |
 | Inscribirse a materias o a un final | Cuotas vencidas por encima del umbral (por defecto 0, solo en modo FULL) | Mensaje: pagar en Pagos o pedir habilitación a Administración. No hay botón directo en la pantalla de inscripción. |
 | Pagar con tarjeta | Pasarela no habilitada (`mpEnabled` falso) | Pill "Próximamente" y la transferencia con comprobante |
@@ -84,6 +86,7 @@ Convenciones:
 | D11 | Confirmar cierre de comisión | ¿Todas las notas publicadas? | TEACHER_CONFIRMED | PUBLISHED_GRADES_INCOMPLETE / ALREADY_CONFIRMED / ALREADY_CLOSED | No | Cierre | `B/evaluation/.../ClosureStatus`; ver "cierres" | parcial: no hay ruta de cierre en el prototipo docente |
 | D12 | Vencimiento del plazo de cierre | Más de 14 días desde el fin del período | Cierre automático si hay notas cargadas; escalamiento y recordatorios | Dentro de la gracia: espera | No | Notificaciones | `TermEndGracePolicy.GRACE_DAYS = 14`, `CommissionClosureAutoCloser`, jobs 08:30 y 09:00 | no |
 | D13 | Mesa de examen | ¿Mesa tomada (fecha pasada)? ¿Alumno libre por inasistencias? | Carga notas finales | EXAM_BOARD_NOT_YET_TAKEN / FINAL_EXAM_BLOCKED_BY_ABSENCES **[msg]** | No | Mesa | mensajes en `domainErrorMessages.js` | sí: `#mesas`, `#mesa-mN` |
+| D14 | Enviar ahora un aviso programado | ¿Sigue programado, el docente dicta la comisión y el grupo tiene alumnos hoy? | Confirma «¿Enviar ahora?» con la cantidad de alumnos y lo envía | Sin alumnos: no se puede enviar («Editá el aviso y elegí otro grupo»). Ya enviado: ANNOUNCEMENT_ALREADY_SENT («Este aviso ya se envió.») | No | Detalle de comisión, pestaña Avisos; al editar un programado, «Cuándo: Ahora» guarda y pide la misma confirmación | app PR #3201: `PublishAnnouncementTransaction`, `SendNowDialog` | no: el prototipo no tiene la pestaña Avisos |
 
 ### Casos de bloqueo (docente)
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
@@ -133,6 +136,7 @@ Convenciones:
 | AD7 | Revisar comprobante | Decisión | Aprueba (total, parcial, aplicado a deuda) | Rechaza (REVIEWER_REJECTION / TRANSFER_DATE_MISMATCH); sospecha de POSSIBLE_DUPLICATE_BANK_TRANSFER | Sí (el alumno reenvía) | Verificación | `B/billing/payment/policy/DuplicateBankTransferPolicy`; `BankTransferReceiptRejectionCode` | sí: `#egresos-por-verificar`, `#verificacion-<id>` |
 | AD8 | Nota de crédito | ¿Quién la pide? | Director: se emite directa | Administrativo: va a Aprobaciones (CREDIT_NOTE_DIRECTOR_APPROVAL_REQUIRED); no vence | Sí: si se rechaza, se imputa el saldo a favor en el acto | Aprobaciones | R D-216, D-253, D-313 | sí: `#aprobaciones`, `#pedido-<id>` |
 | AD9 | Reembolso | Sin deuda vencida; mismo medio que el original | Reembolsa | REFUND_BLOCKED_BY_OVERDUE_DEBT | No | Cuenta | `RefundWithoutOverdueDebtPolicy`, `RefundSameMethodAsOriginalPolicy` | no |
+| AD9b | Reembolso: «Marcar como hecho» (Administrativo, Subdirector y Director con permiso de completar) | Parte aprobada; fecha no futura ni anterior al pedido y referencia obligatoria. El método lo decide el sistema y es de solo lectura | Mismo método del pago original: «Se registra con el mismo método del pago original.» | Pagado por pasarela y pasarela apagada: transferencia, «La pasarela no está disponible: se registra como transferencia.» (D-257) | Si la disponibilidad cambia con el diálogo abierto, queda abierto y actualiza el método | Diálogo "Marcar como hecho"; «Cambió la disponibilidad de la pasarela. Revisá el método antes de registrar.» | `RefundSameMethodAsOriginalPolicy`, `CompleteRefundDialog.jsx` | no |
 | AD10 | Bloqueo por deuda – habilitación | Alumno existe y no tiene habilitación activa; período no terminado | Registra (Director) o queda como **pedido** (no Director) | DEBT_BLOCK_EXCEPTION_ALREADY_ACTIVE / TERM_ALREADY_ENDED | Sí: pedido → aprobación | Toast "Pedido enviado al Director" o "Habilitación registrada" | `B/billing/debtblock/service/DebtBlockExceptionManager.java:62-98`; `F/features/.../DebtBlockExceptionsSection.jsx:73,179` | parcial: `#bloqueo-deuda` |
 | AD11 | Revocar habilitación | ¿La otorgó Director o Subdirector? | Solo ellos pueden revocarla | Si no, puede revocar | No | Toast | `DebtBlockExceptionManager.java:92` (DEBT_BLOCK_EXCEPTION_GRANTED_BY_DIRECTOR) | no |
 | AD12 | Constancia por excepción | Motivo de 20..1000, una abierta por inscripción, existe deuda, no decide la propia | Se aprueba con vigencia configurable (queda APPROVED hasta `validUntil`) | CERTIFICATE_EXCEPTION_ALREADY_OPEN / NO_DEBT_TO_EXCEPT / OWN_EXCEPTION_DECISION | Sí: se consume una vez; vence | Constancias por excepción | `B/graduation/.../CertificateExceptionRequester.java:29-106`, `CertificateExceptionDecider`, `CertificateExceptionExpirer` | sí: `#constancias-excepcion` |
@@ -143,6 +147,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Precio inicial de un curso o carrera | ¿Quien lo carga necesita aprobación? (no la necesitan Director ni Subdirector, ni la facturación sin modo completo) | Se elige «Rige desde» (posterior a hoy) y queda pendiente: no se publica en el catálogo ni acepta inscripciones hasta que el Director apruebe | Sin aprobación: vigente desde hoy | **Sí**: rechazado o vencido → se carga de nuevo (curso: «Editar»; carrera: «Precios»). Con la propuesta pendiente el precio del curso queda bloqueado y el resto se edita | Alta: resumen de lo que se envía. Ficha: «Precio pendiente» / «Sin precio aprobado» / «Precio aprobado sin vigencia» | R D-218; app #3128 y #3213 | no |
 
 ---
 
@@ -237,3 +242,32 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 - **Umbral de deuda para el bloqueo:** configurable; se expresa como cantidad de cuotas impagas.
 - **Subdirector:** sí se prototipa.
 - **Director:** el prototipo está incompleto. Faltan los reportes financieros que ve el Director, la parte de backups (con muchas configuraciones), la creación de carreras y la creación de materias. Esos flujos pueden ser flujos puntuales de ciertos roles.
+
+## Bajas de curso (app develop `1530dfe3b`, ruta `inscripciones/bajas-de-curso`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permiso `enrollment.read_course_enrollments` | No se ve la pantalla |
+| Sin permiso `enrollment.withdraw_enrollment` | Ve los pedidos, sin Confirmar ni Rechazar, con el aviso de que confirmarlos requiere el permiso |
+| Confirmar | Fecha opcional (por defecto hoy, dentro del rango de la inscripción), motivo y la palabra `BAJA` |
+| Hay lista de espera | Avisa cuántas personas esperan el lugar que se libera |
+| Rechazar | Motivo para el alumno obligatorio (hasta 500 caracteres) |
+| Historial | Confirmada, Rechazada o Cancelada por el alumno, paginado |
+
+## Planilla del curso (app develop `1530dfe3b`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permisos de edición de cursos | Aviso de solo lectura, sin «Editar», publicación ni módulos |
+| Editando | Se bloquean las demás acciones hasta terminar o salir |
+| Aplicar | Paso previo con tabla de valores actuales y nuevos |
+| Preceptor | Ve «Iniciar alta de ciclo» |
+
+## Campañas (app develop `1530dfe3b`, ruta `crm/campanias`)
+
+| Condición | Resultado |
+|---|---|
+| Sin `crm.read_campaign` | Sin acceso |
+| Sin `crm.manage_campaign` (de base solo Director lo tiene) | Solo lectura, sin crear ni activar |
+| Borrador | Se puede activar, con confirmación |
+| Vencida la vigencia | Finaliza sola |

@@ -7,6 +7,7 @@ Estado al 2026-12-15, comparando `prototipos/preceptor/index.html` con los 18 pu
 | Caso | Faltante | Regla | Ruta o pantalla de origen | Tipo |
 |---|---|---|---|---|
 | Inicio del preceptor | Estado "Todo al día" con todos los pendientes resueltos | derivado | `#inicio` | estado |
+| Inscribir alumno a un curso | Selector de comisión del curso cuando hay más de una abierta (también administrativo, subdirector y director) | regla «Inscribirse a un curso» | `/alumnos/:id/inscribir`, pestaña Curso | pantalla (el prototipo no dibuja la inscripción a cursos) |
 | Padrón de alumnos | Alumno sin deuda con "Inscribir a materias" habilitado tras el pago de Administración | P7 | `#alumno-N` | estado |
 | Baja y reactivación | Baja rechazada por el sistema (CANNOT_WITHDRAW, WITHDRAWAL_DATE_OUT_OF_ALLOWED_RANGE) | P6 | diálogo Dar de baja | estado |
 | Baja y reactivación | Reactivación bloqueada por deuda (OUTSTANDING_DEBT_BLOCKS_REENROLLMENT, STUDENT_NOT_WITHDRAWN) | P7 | `#alumno-38` | estado |
@@ -42,3 +43,9 @@ El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero es
 ## Ajustes de contraste E61 (PR app #2880)
 
 Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.
+
+## Pendiente tras la puesta al día del 31-dic (app #3181, develop `1530dfe3b`)
+
+Pantallas del app sin dibujar en el prototipo de este rol:
+
+- Campañas (`crm/campanias`): la ruta admite Preceptor, pero el permiso `crm.read_campaign` no viene de base para ese rol; sin prototipo

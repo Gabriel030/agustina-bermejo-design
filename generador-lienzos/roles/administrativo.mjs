@@ -73,6 +73,8 @@ export const SCREENS = [
   S('solicitudes-ingreso-aprobada', 'solicitudes-ingreso', 'Solicitudes de ingreso · aprobada', 'inscripciones', 'Se aprobó una solicitud: toast y pasa al historial', { pre: ['[data-act=adm-ok][data-id="1"]'] }),
   S('listas-espera', 'listas-espera', 'Listas de espera', 'inscripciones', 'Alumnos en espera con "Ofrecer cupo"'),
   S('listas-espera-ofrecida', 'listas-espera', 'Listas de espera · cupo ofrecido', 'inscripciones', 'Se ofreció el cupo: aviso al alumno', { pre: ['[data-act=offer][data-id="1"]'] }),
+  S('bajas-curso', 'bajas-de-curso', 'Bajas de curso', 'inscripciones', 'Pedidos de baja de curso pendientes: confirmar o rechazar'),
+  S('bajas-curso-confirmar', 'bajas-de-curso', 'Bajas de curso · confirmar', 'inscripciones', 'Diálogo con fecha opcional, motivo y la palabra BAJA', { pre: ['[data-act=drop-ok][data-id="1"]'] }),
   S('solicitudes-asistencia', 'solicitudes-asistencia', 'Solicitudes de asistencia · pendientes', 'inscripciones', 'Justificaciones y correcciones por resolver'),
   S('solicitudes-asistencia-resueltas', 'solicitudes-asistencia', 'Solicitudes de asistencia · resueltas', 'inscripciones', 'Segmentado Resueltas', { pre: [UI('asist.seg', 'res')] }),
   S('solicitudes-asistencia-rechazar', 'solicitudes-asistencia', 'Solicitudes de asistencia · diálogo Rechazar', 'inscripciones', 'Rechazo con motivo', { pre: ['[data-act=asist-no][data-id="1"]'] }),

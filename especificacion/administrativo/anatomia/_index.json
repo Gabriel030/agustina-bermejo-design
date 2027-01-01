@@ -96,5 +96,19 @@
   "items": 126,
   "instances": 197,
   "noComponent": 18
+ },
+ {
+  "route": "personal-1",
+  "viewport": 1280,
+  "items": 95,
+  "instances": 108,
+  "noComponent": 18
+ },
+ {
+  "route": "personal-1",
+  "viewport": 390,
+  "items": 70,
+  "instances": 81,
+  "noComponent": 14
  }
 ]

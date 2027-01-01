@@ -39,9 +39,9 @@ export const USECASES = [
   },
   {
     id: 'solicitudes-inscripciones', rol: 'administrativo', titulo: 'Solicitudes, listas de espera y alumnos en riesgo',
-    descripcion: 'Solicitudes de ingreso (aprobar o rechazar con motivo), listas de espera con oferta de cupo, solicitudes de asistencia con adjunto y alumnos que superaron o están cerca del máximo de inasistencias.',
+    descripcion: 'Solicitudes de ingreso (aprobar o rechazar con motivo), listas de espera con oferta de cupo, pedidos de baja de curso, solicitudes de asistencia con adjunto y alumnos que superaron o están cerca del máximo de inasistencias.',
     actores: ['Administrativo'],
-    rutas: ['solicitudes-ingreso', 'solicitudes-ingreso-hist', 'solicitudes-ingreso-rechazar', 'solicitudes-ingreso-aprobada', 'listas-espera', 'listas-espera-ofrecida', 'solicitudes-asistencia', 'solicitudes-asistencia-resueltas', 'solicitudes-asistencia-rechazar', 'solicitudes-asistencia-adjunto', 'en-riesgo', 'en-riesgo-superaron', 'en-riesgo-vacio'],
+    rutas: ['solicitudes-ingreso', 'solicitudes-ingreso-hist', 'solicitudes-ingreso-rechazar', 'solicitudes-ingreso-aprobada', 'listas-espera', 'listas-espera-ofrecida', 'bajas-curso', 'bajas-curso-confirmar', 'solicitudes-asistencia', 'solicitudes-asistencia-resueltas', 'solicitudes-asistencia-rechazar', 'solicitudes-asistencia-adjunto', 'en-riesgo', 'en-riesgo-superaron', 'en-riesgo-vacio'],
     flujo: 'solicitudes-inscripciones',
     reglas: [],
     vecinos: ['padron-alumnos', 'cierres-comision', 'inicio-perfil']
@@ -57,11 +57,11 @@ export const USECASES = [
   },
   {
     id: 'oferta-academica', rol: 'administrativo', titulo: 'Oferta académica: carreras, materias y ciclos',
-    descripcion: 'Banco de materias, carreras, cursos y ciclos; alta de materia, carrera, curso y cohorte; ciclos en borrador que aprueba Dirección y comisiones de cada materia.',
+    descripcion: 'Banco de materias, carreras, cursos y ciclos; alta de materia, carrera, curso y cohorte; ciclos en borrador que aprueba Dirección y comisiones de cada materia. El precio de un curso o carrera nuevos espera la aprobación del Director y rige desde la fecha elegida.',
     actores: ['Administrativo', 'Dirección (aprueba el ciclo)'],
     rutas: ['gestion-academica', 'gestion-academica-carreras', 'gestion-academica-cursos', 'gestion-academica-ciclos', 'gestion-academica-crear', 'gestion-academica-materia-nueva', 'gestion-academica-materia-error', 'gestion-academica-carrera-nueva', 'gestion-academica-cohorte-nueva', 'materia-1', 'oferta-c1', 'oferta-c1-ciclo', 'oferta-k1'],
     flujo: 'oferta-academica',
-    reglas: ['AD16', 'AD17'],
+    reglas: ['AD16', 'AD17', 'AD20'],
     vecinos: ['periodos-feriados', 'personal-preceptores', 'mesas-examen']
   },
   {
@@ -164,5 +164,10 @@ export const USECASES = [
     vecinos: ['aprobaciones-credito', 'comunicaciones-invitaciones']
   }
 ];
+
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"administrativo","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Administrativo: Editar, Revisar cambios, Aplicar cambios, Agregar módulo, Programa, Publicar en catálogo / Retirar del catálogo, Activar / Desactivar, Inscriptos.","actores":["Administrativo"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]},
+  {"id":"campanias","rol":"administrativo","titulo":"Campañas del CRM","descripcion":"Difusión de una definición de facturación a interesados. Administrativo: listado y detalle en solo lectura, sin «Nueva campaña» ni «Activar campaña».","actores":["Administrativo"],"rutas":[/^campani/],"reglas":[],"vecinos":[]}
+);
 
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));

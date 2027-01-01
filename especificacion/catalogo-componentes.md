@@ -8,7 +8,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 
 ## Resumen
 
-- Entradas: 62. Existen: 49. Parciales: 1. NO EXISTE (hay que crearlos): 12.
+- Entradas: 63. Existen: 50. Parciales: 1. NO EXISTE (hay que crearlos): 12.
 
 | componente | estado | archivo | clases del prototipo |
 |---|---|---|---|
@@ -40,6 +40,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 | Dialog | EXISTE | `frontend/src/components/ui/dialog.jsx` | `.overlay` `.dialog` |
 | ConfirmActionDialog | EXISTE | `frontend/src/components/ConfirmActionDialog.jsx` |  |
 | Input | EXISTE | `frontend/src/components/ui/input.jsx` | `input[type=text]` `input[type=search]` `input:not([type=radio]):not([type=checkbox]):not([type=file])` `.field input` |
+| DatePicker | EXISTE | `frontend/src/components/DatePicker.jsx` | `.field input[type=date]` |
 | Textarea | EXISTE | `frontend/src/components/ui/textarea.jsx` |  |
 | Select (radix) / NativeSelect | EXISTE | `frontend/src/components/ui/select.jsx` | `select.sel` `select` |
 | Label | EXISTE | `frontend/src/components/ui/label.jsx` | `label.f` `.field label` |
@@ -125,6 +126,7 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 - **InfoTip**: Prototipo .infotip 24x24 con icono 16 --ink-faint, popover 280px -> real 20x20 con icono 14, popover 256px.
 - **Dialog**: Prototipo .dialog: max-width 460, padding 24, titulo 18px/700, footer sin fondo ni borde -> real: 384px, padding 16, titulo 16px/500, footer con borde y fondo muted/50, boton cerrar X.
 - **Input**: Prototipo input/select: 36px alto -> real 32px (h-8). Texto 16px en movil por defecto.
+- **DatePicker**: Los prototipos usan input[type=date] nativo en .field; la app real usa DatePicker (campo dd/mm/aaaa + calendario). Los prototipos no tienen todavía el calendario.
 - **Label**: Prototipo label.f: 12px/700 ink-soft, margin 14/6 -> real: 14px/500 color heredado.
 - **TopNav (barra superior desktop)**: Prototipo .topnav: alto fijo 56, items 13px sin min-height; real: min-h-11 por item, barra min-h-14.
 - **TopNav (barra superior desktop)**: Prototipo .avatar 32 radius 8: coincide; prototipo .logo 36 radius --r-control(8) -> real radio rounded-card (12).
@@ -1138,6 +1140,58 @@ Convenciones: las medidas en Tailwind usan 1 unidad = 4px (`h-8` = 32px, `px-2.5
 **Desvíos del prototipo respecto del componente real**
 
 - Prototipo input/select: 36px alto -> real 32px (h-8). Texto 16px en movil por defecto.
+
+### DatePicker — EXISTE
+
+- **Archivo**: `frontend/src/components/DatePicker.jsx`
+- **Clase(s) equivalente(s) en el prototipo**: `.field input[type=date]`
+- **Notas**: Reemplaza al input type=date nativo (P14, P49). La grilla de mes es MonthDayGrid, compartida con Feriados. Un guard del app prohíbe type=date en archivos nuevos. En billing lo usan CashPaymentDialog, ReminderConfirmStep, ReversalDialog, CompleteRefundDialog, DiscountDefinitionFormPage (4 campos) y NewPriceVersionPage.
+
+**Props relevantes**
+
+- **value**: yyyy-MM-dd o vacío
+- **onChange**: onChange(value) con la misma cadena yyyy-MM-dd
+- **min**: yyyy-MM-dd; días anteriores quedan no disponibles
+- **max**: yyyy-MM-dd; días posteriores quedan no disponibles
+- **disabled**: bool
+- **id**: string
+- **placeholder**: por defecto dd/mm/aaaa
+- **aria-invalid**: lo pone el formulario
+- **aria-describedby**: lo pone el formulario (FieldError)
+
+**Tokens usados**
+
+- `--accent`
+- `--accent-soft`
+- `--row-hover`
+- `--disabled-bg`
+- `--disabled-fg`
+- `--sh-popover`
+- `--focus-ring`
+
+**Medidas**
+
+- **day**: 40px de alto (44px con pointer: coarse)
+- **field**: min-h-10 w-36 (44px con pointer: coarse)
+- **popover**: w-80 en escritorio
+
+**Comportamiento**
+
+- **typing**: escribir dd/mm/aaaa; se valida al salir del campo (fecha inexistente, fuera de rango)
+- **calendar**: Popover en escritorio y Sheet inferior en móvil; Hoy y Borrar abajo
+- **keyboard**: flechas ±1 y ±7 días, Re Pág/Av Pág mes, Inicio/Fin semana, Enter elige, Escape cierra
+- **unavailable**: días fuera de min/max enfocables, aria-disabled y «no disponible» en el nombre
+- **range**: dos DatePicker; el «hasta» toma min del «desde»
+
+**Uso mínimo**
+
+```jsx
+<DatePicker id="cash-payment-date" value={paidOn} max={today} onChange={setPaidOn} />
+```
+
+**Desvíos del prototipo respecto del componente real**
+
+- Los prototipos usan input[type=date] nativo en .field; la app real usa DatePicker (campo dd/mm/aaaa + calendario). Los prototipos no tienen todavía el calendario.
 
 ### Textarea — EXISTE
 

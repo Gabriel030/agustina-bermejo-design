@@ -47,5 +47,12 @@
   "bytes": 208854,
   "nodes1280": 217,
   "off": 5
+ },
+ {
+  "route": "personal-1",
+  "file": "personal-1.spec.json",
+  "bytes": 100567,
+  "nodes1280": 108,
+  "off": 8
  }
 ]
