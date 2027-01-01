@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cohortes sin facturación · boceto</title>
+<style>
+:root{--bg:oklch(94.8% .007 265);--surface:oklch(100% 0 0);--head:oklch(95.8% .006 258);--border:oklch(83.5% .016 265);--ink:oklch(20.6% .024 274);--soft:oklch(42.8% .034 270);--faint:oklch(49.2% .033 270);--accent:oklch(41.8% .071 211);--asoft:oklch(92.4% .028 205);--onaccent:#fff;--ok:oklch(38.8% .08 160);--okbg:oklch(95.2% .022 160);--warn:oklch(43.4% .096 68);--wbg:oklch(95.8% .038 85);--danger:oklch(47% .158 30);--dbg:oklch(93.9% .025 27);--neutral:oklch(91.8% .01 261);--overlay:oklch(23.3% .024 274/.45)}
+:root[data-theme=dark]{--bg:oklch(19.2% .015 272);--surface:oklch(23.2% .02 272);--head:oklch(27% .023 270);--border:oklch(32.6% .026 270);--ink:oklch(94.9% .008 271);--soft:oklch(78.7% .023 272);--faint:oklch(67.1% .029 272);--accent:oklch(75.8% .094 204);--asoft:oklch(28.5% .038 204);--onaccent:oklch(19.2% .015 272);--ok:oklch(76.1% .135 157);--okbg:oklch(28.3% .045 154);--warn:oklch(79.4% .134 81);--wbg:oklch(29.1% .041 85);--danger:oklch(74% .126 28);--dbg:oklch(27% .046 27);--neutral:oklch(28.6% .023 271);--overlay:oklch(8% .01 272/.6)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;gap:2px;background:var(--neutral);border-radius:8px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--onaccent)}
+.why{max-width:1280px;margin:12px auto 0;padding:0 16px;font-size:13px;color:var(--soft)}
+.frame{container-type:inline-size;position:relative;margin:12px auto 24px;width:calc(100% - 24px);max-width:1280px;border:1px solid var(--border);border-radius:12px;background:var(--bg);overflow:hidden;min-height:620px}
+.top{display:flex;gap:16px;align-items:center;height:56px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);font-weight:700}
+.top span{font-weight:500;font-size:13px;color:var(--faint)}
+.page{padding:24px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:28px;margin:0}
+h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0}
+h3{font-size:14px;margin:0}
+p{margin:0}
+.crumb,.meta{font-size:12px;color:var(--faint)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:600;color:var(--soft);border-bottom:3px solid transparent;white-space:nowrap}
+.tab.on{border-color:var(--accent);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:13px;white-space:nowrap}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn:disabled{background:var(--neutral);border-color:var(--border);color:var(--faint);cursor:not-allowed}
+.link{border:0;background:none;padding:0;font-weight:700;color:var(--accent);text-decoration:underline;font-size:13px}
+.pill{display:inline-flex;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:var(--neutral);color:var(--soft);white-space:nowrap}
+.pill.warn{background:var(--wbg);color:var(--warn)}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.acc{background:var(--asoft);color:var(--accent)}
+.notice{border-radius:10px;padding:12px 14px;font-size:13px;background:var(--neutral);color:var(--ink)}
+.notice.warn{background:var(--wbg)}.notice.danger{background:var(--dbg)}
+.facts{display:flex;gap:6px 24px;flex-wrap:wrap;font-size:13px}.facts b{color:var(--soft);font-weight:600}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;font-size:13px}
+.empty{text-align:center;align-items:center;padding:40px 16px}
+.overlay{position:absolute;inset:0;background:var(--overlay);display:flex;justify-content:flex-end}
+.sheet{width:min(440px,100%);background:var(--surface);display:flex;flex-direction:column;border-left:1px solid var(--border)}
+.sheet header{padding:18px 20px;border-bottom:1px solid var(--border)}
+.sheet .body{padding:20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.sheet footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+input,select{height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface);padding:0 10px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);width:100%}
+.bad input{border-color:var(--danger)}
+.err{color:var(--danger);text-transform:none;letter-spacing:0;font-weight:600}
+.hint{text-transform:none;letter-spacing:0;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px}
+th{background:var(--head);text-align:left;font-size:12px;color:var(--soft);padding:10px 12px}
+td{padding:12px;border-top:1px solid var(--border)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:600;color:var(--faint)}
+.steps i{font-style:normal;display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:var(--neutral);margin-right:6px}
+.steps .on{color:var(--ink)}.steps .on i{background:var(--accent);color:var(--onaccent)}
+.sk{height:14px;border-radius:6px;background:var(--neutral)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+@container (max-width:700px){.page{padding:14px}h1{font-size:24px}.check,.grid,.two{grid-template-columns:1fr}.top{padding:0 14px}.top span{display:none}}
+</style>
+</head>
+<body>
+<div class="ctl">
+  <strong>Boceto, datos ficticios</strong>
+  <span class="seg" id="screens"></span>
+  <span class="seg"><button data-w="1280" aria-pressed="true">1280</button><button data-w="390" aria-pressed="false">390</button></span>
+  <span class="seg"><button id="theme">Claro / oscuro</button></span>
+</div>
+<p class="why" id="why"></p>
+<div class="frame" id="frame"></div>
+<script>
+const top_ = role => `<div class="top">Gestión académica <span>${role}</span></div>`;
+const head = (tabs, on) => `<div><div class="crumb">Gestión académica › Carreras › Tecnicatura en Gestión</div><h1>Tecnicatura en Gestión</h1></div>
+<div class="tabs">${tabs.map(t=>`<div class="tab ${t===on?'on':''}">${t}</div>`).join('')}</div>`;
+const off = ['Plan de estudios','Versiones','Cohortes'];
+const on = ['Plan de estudios','Versiones','Años lectivos','Cohortes'];
+const sectionHead = (btn=true) => `<div class="row between"><h2>Cohortes de ingreso</h2>${btn?'<button class="btn pri">+ Nueva cohorte</button>':''}</div>`;
+const cohort = ({title, dates, pill, extra='', actions='', foot=''}) => `<div class="card">
+<div class="row between"><div><div class="row"><h3>${title}</h3>${pill}${extra}</div><div class="meta">${dates}</div></div><div class="row">${actions}</div></div>${foot}</div>`;
+const facts = (resp) => `<p class="facts"><span><b>Responsable</b> ${resp}</span><span><b>Plan</b> Plan 2024</span></p>`;
+const d27 = 'Admisión 01/02 al 31/03/2027 · Cursada desde 05/04/2027';
+const d27b = 'Admisión 01/06 al 31/07/2027 · Cursada desde 02/08/2027';
+const prep = `<div class="notice warn"><div class="row between"><strong>Para abrir · 3 de 5</strong><span class="meta">«Abrir» se habilita sola al completar todo.</span></div>
+<div class="check" style="margin-top:8px"><span>✓ Plan de estudios</span><span>✓ Comisiones de primer año</span><span>✓ Preceptores en comisiones</span><span>⚠ Responsable <button class="link">Completar</button></span><span>⚠ Feriados cargados</span></div></div>`;
+const listOff = () => `${sectionHead()}
+${cohort({title:'Ingreso 1er semestre 2027',dates:d27,pill:'<span class="pill ok">Abierta</span>',actions:'<button class="btn">Dar de baja</button>',foot:facts('Laura Prueba')})}
+${cohort({title:'Ingreso 2do semestre 2027',dates:d27b,pill:'<span class="pill warn">Incompleta</span>',actions:'<button class="btn">Dar de baja</button><button class="btn pri" disabled>Abrir</button>',foot:facts('—')+prep})}`;
+
+const sheet = (error) => `<div class="overlay"><div class="sheet" role="dialog" aria-label="Nueva cohorte">
+<header><h3>Nueva cohorte de ingreso</h3><div class="meta">Tecnicatura en Gestión</div></header>
+<div class="body">
+${error?'<div class="notice danger" role="alert"><strong>Ya existe una cohorte de 1er semestre en el ciclo 2027.</strong><br>Cambiá el semestre o el ciclo lectivo.</div>':''}
+<div class="two"><label>Ciclo lectivo<select><option>2027</option><option>2028</option></select></label><label>Semestre de ingreso<select><option>1er semestre</option><option>2do semestre</option></select></label></div>
+<div class="two"><label>Inicio de admisión<input type="date" value="2027-02-01"></label><label class="${error?'bad':''}">Fin de admisión<input type="date" value="${error?'2027-01-15':'2027-03-31'}">${error?'<span class="err">No puede ser anterior al inicio.</span>':''}</label></div>
+<label>Inicio de cursada<input type="date" value="2027-04-05"></label>
+<label>Responsable <span class="hint">Opcional. Hace falta para abrir la cohorte.</span><select><option>Sin asignar</option><option>Laura Prueba</option></select></label>
+</div>
+<footer><button class="btn">Cancelar</button><button class="btn pri">Crear cohorte</button></footer>
+</div></div>`;
+
+const pendingPill = '<span class="pill warn">Sin cobro configurado</span>';
+const screens = {
+ 'Apagada: lista': {why:'Facturación apagada (como hoy en producción). Aparece el botón «Nueva cohorte» y no hay nada de dinero en toda la pantalla.',
+   html:()=>top_('Dirección')+`<div class="page">${head(off,'Cohortes')}${listOff()}</div>`},
+ 'Apagada: alta': {why:'El alta pasa de ventana chica a panel lateral. Pide solo datos académicos; el responsable deja de ser obligatorio para crear.',
+   html:()=>top_('Dirección')+`<div class="page">${head(off,'Cohortes')}${listOff()}</div>${sheet(false)}`},
+ 'Alta con error': {why:'Los errores se muestran en el campo que falla y los datos cargados no se pierden.',
+   html:()=>top_('Dirección')+`<div class="page">${head(off,'Cohortes')}${listOff()}</div>${sheet(true)}`},
+ 'Encendida: cohortes': {why:'Se encendió la facturación (lo hace la plataforma). Las cohortes anteriores siguen igual para lo académico, marcadas «Sin cobro configurado»: no se les factura nada hasta configurarlo.',
+   html:()=>top_('Dirección')+`<div class="page">${head(on,'Cohortes')}${sectionHead()}
+   ${cohort({title:'Ingreso 1er semestre 2027',dates:d27,pill:'<span class="pill ok">Abierta</span>',extra:pendingPill,actions:'<button class="btn">Dar de baja</button>',foot:facts('Laura Prueba')+'<div class="notice warn">No se emiten cuotas ni matrículas a sus 34 inscriptos. <button class="link">Configurar cobro del ciclo 2027</button></div>'})}
+   ${cohort({title:'Ingreso 2do semestre 2027',dates:d27b,pill:'<span class="pill warn">Incompleta</span>',extra:pendingPill,actions:'<button class="btn">Dar de baja</button><button class="btn pri" disabled>Abrir</button>',foot:facts('Laura Prueba')+'<div class="notice warn"><strong>Para abrir</strong> · falta Año lectivo <button class="link">Configurar cobro del ciclo 2027</button></div>'})}</div>`},
+ 'Encendida: años lectivos': {why:'El cobro se configura una vez por carrera y ciclo lectivo, y alcanza a todas sus cohortes. Es el mismo aviso que ve Dirección en Facturación.',
+   html:()=>top_('Dirección')+`<div class="page">${head(on,'Años lectivos')}<h2>Cobro por ciclo lectivo</h2>
+   <div class="card"><div class="row between"><div><div class="row"><h3>Año lectivo 2027</h3><span class="pill warn">Sin configurar</span></div><div class="meta">2 cohortes · 51 inscriptos sin cuotas ni matrícula</div></div><button class="btn pri">Configurar cobro</button></div></div>
+   <div class="card"><div class="row between"><div><div class="row"><h3>Año lectivo 2028</h3><span class="pill">Sin cohortes</span></div><div class="meta">Se puede configurar por adelantado</div></div><button class="btn">Configurar cobro</button></div></div></div>`},
+ 'Configurar: cambios':{why:'Primer paso: la pantalla de cobro que ya existe (matrícula, cuotas, bloqueos), sumando el descuento de ingreso de cada cohorte, que sale del alta.',
+   html:()=>top_('Dirección')+`<div class="page"><div class="row between"><h1>Configurar cobro — 2027</h1><button class="btn">Cancelar</button></div>
+   <div class="steps"><span class="on"><i>1</i>Cambios</span>—<span><i>2</i>Confirmar</span></div>
+   <div class="card"><h3>Cuotas y matrícula</h3><div class="two"><label>Cuotas por año<input value="10"></label><label>Día de vencimiento<input value="10"></label></div><p class="meta">Resto de las opciones: igual que en la pantalla actual.</p></div>
+   <div class="card"><h3>Descuento de matrícula de ingreso</h3><div class="two"><label>Cohorte 1er semestre (%)<input value="0"></label><label>Cohorte 2do semestre (%)<input value="50"></label></div></div>
+   <div class="row between"><span></span><button class="btn pri">Revisar cambios</button></div></div>`},
+ 'Configurar: confirmar': {why:'Segundo paso, en página completa. Antes de guardar se ve qué cambia y a quién alcanza. Se crea el cobro y se asocia a las cohortes en una sola operación: o se hace todo, o nada.',
+   html:()=>top_('Dirección')+`<div class="page"><div class="row between"><h1>Configurar cobro — 2027</h1><button class="btn">Cancelar</button></div>
+   <div class="steps"><span><i>✓</i>Cambios</span>—<span class="on"><i>2</i>Confirmar</span></div>
+   <div class="card"><h3>Qué cambia</h3><div class="scroll"><table><thead><tr><th>Concepto</th><th>Hoy</th><th>Nuevo</th></tr></thead><tbody><tr><td>Cuotas por año</td><td>Sin configurar</td><td>10</td></tr><tr><td>Matrícula</td><td>Sin configurar</td><td>1 por año, en marzo</td></tr><tr><td>Vencimiento de cuota</td><td>Sin configurar</td><td>Día 10</td></tr></tbody></table></div></div>
+   <div class="card"><h3>A quién alcanza</h3><div class="scroll"><table><thead><tr><th>Cohorte</th><th class="num">Inscriptos</th><th>Matrícula de ingreso</th></tr></thead><tbody><tr><td>1er semestre 2027</td><td class="num">34</td><td>Sin descuento</td></tr><tr><td>2do semestre 2027</td><td class="num">17</td><td>50 % de descuento</td></tr></tbody></table></div></div>
+   <div class="notice warn"><strong>A definir antes de programar:</strong> desde qué mes se cobra a quienes ya venían cursando.</div>
+   <div class="row between"><button class="btn">Volver</button><button class="btn pri">Confirmar y configurar</button></div></div>`},
+ 'Otros estados': {why:'Vacío con facturación apagada y encendida, carga, falta de ciclo lectivo y vista sin permiso de edición.',
+   html:()=>top_('Estados')+`<div class="page"><div class="grid">
+   <div class="card empty"><h3>Sin cohortes</h3><p class="meta">Creá una cohorte de ingreso para empezar a recibir inscripciones.</p><button class="btn pri">+ Nueva cohorte</button></div>
+   <div class="card empty"><h3>Sin cohortes</h3><p class="meta">Creá la cohorte. El cobro del ciclo lectivo se puede configurar antes o después.</p><button class="btn pri">+ Nueva cohorte</button></div>
+   <div class="card"><div class="sk" style="width:45%"></div><div class="sk" style="width:70%"></div><div class="sk" style="width:30%"></div><div class="meta">Cargando</div></div>
+   <div class="card empty"><h3>Falta el ciclo lectivo</h3><p class="meta">No hay ningún ciclo lectivo cargado.</p><button class="btn">Ir a ciclos lectivos</button></div>
+   ${cohort({title:'Ingreso 1er semestre 2027',dates:d27,pill:'<span class="pill ok">Abierta</span>',extra:pendingPill,foot:facts('Laura Prueba')+'<p class="meta">Solo lectura: lo configura Dirección.</p>'})}
+   </div></div>`}
+};
+const bar = document.getElementById('screens'), frame = document.getElementById('frame'), why = document.getElementById('why');
+function show(name){frame.innerHTML = screens[name].html(); why.textContent = screens[name].why; bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', b.textContent===name));}
+Object.keys(screens).forEach(name=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(name);bar.appendChild(b)});
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{frame.style.maxWidth=b.dataset.w+'px';document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+show('Apagada: lista');
+</script>
+</body>
+</html>
