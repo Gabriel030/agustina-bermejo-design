@@ -171,6 +171,8 @@ Convenciones:
 | DR13 | Mora y recargo | Recargo diario con tasa versionada; suspensión por umbral de días y de cuotas | Se publica con Director o por propuesta | — | Ver AD13 | Mora | `LatePaymentTerms.java` | parcial |
 | DR14 | Constancias – decisión | No decide la propia ni la que ya se consumió | Aprueba (10..500 de motivo) | OWN_EXCEPTION_DECISION | No | Constancias | `CertificateExceptionDecider` | sí |
 | DR15 | Auditoría y backups | Con o sin permiso; con o sin datos | Muestra | Estados sin permiso, vacío, error, carga | No | Auditoría | prototipo | sí: `#auditoria-*`, `#backups-*` |
+| DR16 | Varios roles por persona | Alta o «Cambiar rol» con el permiso `identity.change_staff_role` (sin él, un solo rol) | Selección múltiple; usa un rol por vez y los permisos no se suman; listados y filtro muestran todos los roles (coincide cualquiera) | — | No | Personal / Roles y permisos | aviso | sí: `#personal`, `#roles-y-permisos` |
+| DR17 | Alta con varios roles | El alta crea con el primer rol y asigna el resto después (no atómico) | Si falla la asignación, queda con un solo rol | — | **Sí** (agregar desde Roles y permisos) | Personal | mensaje con los roles que faltan | no |
 
 Nota sobre permisos: el contexto de permisos sembrados y las reglas de rol que se enumeran en `domainErrorMessages.js` (ROLE_NOT_ASSIGNABLE_BY_ACTOR, DIRECTOR_ROLE_NOT_CHANGEABLE, FIXED_TO_DIRECTOR_PERMISSION_NOT_EDITABLE) no fueron leídas en el servicio. El informe anterior cuenta 270 permisos x 5 roles.
 

@@ -1438,6 +1438,9 @@ const STAFF = [
   ['Demo, Administrativo', 'administrativo.demo@agustinabermejo.edu.ar', '30100020', 'Administrativo', 'on', '2022-02-01'], ['Rinaldi, Paula', 'paula.rinaldi@agustinabermejo.edu.ar', '30100021', 'Administrativo', 'on', '2021-05-03'],
   ['Cano, Silvia', 'silvia.cano@agustinabermejo.edu.ar', '30100007', 'Docente', 'off', '2019-03-01', '2026-08-14', 'Cambio de institución'], ['Ríos, Ezequiel', 'ezequiel.rios@agustinabermejo.edu.ar', '30100013', 'Preceptor', 'off', '2020-03-02', '2026-03-01', 'Jubilación']
 ].map((p, i) => ({ id: i + 1, name: p[0], email: p[1], dni: p[2], role: p[3], state: p[4], since: p[5], left: p[6] || null, reason: p[7] || null }));
+STAFF[0].roles = ['Docente', 'Preceptor'];
+const rolesOf = (p) => p.roles || [p.role];
+const rolesText = (p) => rolesOf(p).join(' · ');
 
 const COVERAGE = [
   ['Política Cultural · 1.º A', 'Materia', 'gc', 'Mariana Sosa', 'ok'], ['Taller de Comunicación · 1.º B', 'Materia', 'gc', 'Mariana Sosa', 'ok'], ['Dramaturgia I · 2.º A', 'Materia', 'pe', 'Nahuel Quiroga', 'replaced', 'Daniela Vega'],
@@ -2177,7 +2180,7 @@ function vStaff() {
   const cols = [
     { h: 'Persona', type: 'text', v: (p) => p.name, cell: (p) => `<a class="name-link" href="#personal-${p.id}">${esc(p.name)}</a><div class="sub">${esc(p.email)}</div>` },
     { h: 'DNI', type: 'text', v: (p) => p.dni, cell: (p) => `<span class="mono">${p.dni}</span>` },
-    { h: 'Rol', type: 'category', v: (p) => p.role, cell: (p) => pill('neutral', p.role) },
+    { h: 'Rol', type: 'category', v: (p) => rolesOf(p), s: (p) => rolesText(p), cell: (p) => rolesOf(p).map((r) => pill('neutral', r)).join(' ') },
     { h: 'Desde', type: 'date', v: (p) => p.since, cell: (p) => fmtDate(p.since) }
   ].concat(seg === 'off' ? [{ h: 'Baja', type: 'date', v: (p) => p.left, cell: (p) => fd(p.left) }, { h: 'Motivo', type: 'category', v: (p) => p.reason, cell: (p) => esc(p.reason) }] : []).concat([chevCol2]);
   return pageHeader({ title: 'Personal', desc: 'Docentes, preceptores y administrativos del instituto.', action: primaryBtn('form', 'Nuevo personal', 'user-plus', 'data-form="newstaff"') })
@@ -2194,9 +2197,9 @@ function vStaffMember(id) {
   if (!p) return notFound('Persona no encontrada', 'Volver a Personal', '#personal');
   const comms = p.role === 'Docente' ? commsOf(p.name) : [];
   const act = p.state === 'off' ? disabledBtn({ id: 'react', label: 'Reactivar', reason: 'Solo Dirección puede reactivar personal dado de baja.' }) : actions(headMenu('hm-staff', 'Más acciones', [{ act: 'form', form: 'dropstaff', id: p.id, label: 'Dar de baja', danger: true }]), p.role === 'Docente' ? primaryBtn('form', 'Asignar comisión', 'plus', `data-form="assigncomm" data-id="${p.id}"`) : '');
-  return pageHeader({ crumbs: [['Personal', '#personal'], [p.name]], title: p.name, desc: `<span class="inl">${p.state === 'on' ? pill('success', 'Activo', 'check') : pill('neutral', 'Baja')}<span>${p.role} · desde ${fmtDate(p.since)}</span></span>`, action: act })
+  return pageHeader({ crumbs: [['Personal', '#personal'], [p.name]], title: p.name, desc: `<span class="inl">${p.state === 'on' ? pill('success', 'Activo', 'check') : pill('neutral', 'Baja')}<span>${rolesText(p)} · desde ${fmtDate(p.since)}</span></span>`, action: act })
     + (p.state === 'off' ? notice('info', '', `Baja registrada el ${fmtDate(p.left)} · ${esc(p.reason)}.`, { compact: true }) : '')
-    + `<section class="card card-pad"><h2 class="mb8">Datos</h2><div class="kv"><div class="k">DNI</div><div class="mono">${p.dni}</div><div class="k">Correo</div><div>${esc(p.email)}</div><div class="k">Rol</div><div>${p.role}</div></div></section>`
+    + `<section class="card card-pad"><h2 class="mb8">Datos</h2><div class="kv"><div class="k">DNI</div><div class="mono">${p.dni}</div><div class="k">Correo</div><div>${esc(p.email)}</div><div class="k">${rolesOf(p).length > 1 ? 'Roles' : 'Rol'}</div><div>${rolesText(p)}</div></div></section>`
     + (p.role === 'Administrativo' ? '' : staffSections(p, comms));
 }
 

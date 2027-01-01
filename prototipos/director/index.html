@@ -353,6 +353,13 @@ select.sel{width:100%;height:36px;border-radius:var(--r-control);border:1px soli
 .dialog .foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .opt{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:var(--r-control);margin-top:8px;cursor:pointer}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.fset.roles .opt .grow{flex:1;display:flex;flex-direction:column}
+.fset.roles .multi{display:none;margin-top:8px}
+.fset.roles input[role=switch]{appearance:none;flex:none;width:36px;height:20px;border-radius:999px;background:var(--border);position:relative;cursor:pointer}
+.fset.roles input[role=switch]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface)}
+.fset.roles input[role=switch]:checked{background:var(--accent)}
+.fset.roles input[role=switch]:checked::after{left:18px}
+.fset.roles .opt:has(input:checked) ~ .opt:has(input:checked) ~ .multi{display:flex}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg1);padding:10px 16px;border-radius:var(--r-control);box-shadow:var(--sh-toast);z-index:200;font-weight:600;font-size:13px}
 .section-title{font-size:var(--fs-16);font-weight:600;margin:24px 0 12px;font-family:'Sora',system-ui,sans-serif}
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
@@ -1424,10 +1431,10 @@ const WAVES = [
   { id: 3, name: 'Reinscripción 2027', career: 'Todas', invited: 412, accepted: 0, at: '2026-12-20', status: 'Programada' }
 ];
 const STAFF = [
-  { id: 1, name: 'Mariana Sosa', mail: 'mariana.sosa@agustinabermejo.edu.ar', role: 'Administrativo', since: '2024-03-01', last: '2026-12-14', active: true },
+  { id: 1, name: 'Mariana Sosa', mail: 'mariana.sosa@agustinabermejo.edu.ar', role: 'Administrativo', roles: ['Administrativo', 'Docente'], since: '2024-03-01', last: '2026-12-14', active: true },
   { id: 2, name: 'Administrativo Demo', mail: 'administrativo.demo@agustinabermejo.edu.ar', role: 'Administrativo', since: '2025-02-10', last: '2026-12-14', active: true },
   { id: 3, name: 'Rubén Aguilar', mail: 'ruben.aguilar@agustinabermejo.edu.ar', role: 'Subdirector', since: '2022-08-01', last: '2026-12-13', active: true },
-  { id: 4, name: 'Silvia Roldán', mail: 'silvia.roldan@agustinabermejo.edu.ar', role: 'Preceptor', since: '2023-03-06', last: '2026-12-12', active: true },
+  { id: 4, name: 'Silvia Roldán', mail: 'silvia.roldan@agustinabermejo.edu.ar', role: 'Preceptor', roles: ['Preceptor', 'Docente'], since: '2023-03-06', last: '2026-12-12', active: true },
   { id: 5, name: 'Preceptor Demo', mail: 'preceptor.demo@agustinabermejo.edu.ar', role: 'Preceptor', since: '2025-02-10', last: '2026-12-14', active: true },
   { id: 6, name: 'Elena Marsano', mail: 'elena.marsano@agustinabermejo.edu.ar', role: 'Docente', since: '2021-03-01', last: '2026-12-11', active: true },
   { id: 7, name: 'Diego Ledesma', mail: 'diego.ledesma@agustinabermejo.edu.ar', role: 'Docente', since: '2022-03-01', last: '2026-12-10', active: true },
@@ -1593,18 +1600,24 @@ const FORMS = {
   enroll: { title: 'Inscribir a materias', submit: 'Confirmar inscripción', fields: (id) => { const s = stById(id); const free = CAREERS[s.career].subjects.filter((n) => !s.courses.some((c) => c.name === n)); return [{ k: 'subjects', label: 'Materias disponibles', type: 'checks', options: stageOpts(free), check: (v) => (v.length ? '' : 'Elegí al menos una materia.'), empty: 'Ya está inscripto en todas las materias disponibles.' }]; },
     done: (F, id) => { const s = stById(id); F.subjects.forEach((n, i) => s.courses.push({ name: n, comm: 'Comisión A', held: 12, abs: 0, max: 25, last: '2026-12-11' })); S.tab.alumno = 'cursada'; return `Inscribiste a ${fullName(s)} a ${F.subjects.length} ${F.subjects.length === 1 ? 'materia' : 'materias'}.`; } }
 };
+const rolesOf = (s) => s.roles || [s.role];
+const rolesText = (roles) => roles.join(' · ');
+const rolePills = (s) => rolesOf(s).map((r) => pill('neutral', r)).join(' ');
+const ROLE_ORDER = ['Subdirector', 'Administrativo', 'Preceptor', 'Docente'];
+const ROLE_DESC = { Administrativo: 'Inscribe, atiende alumnos y cobra', Docente: 'Sus comisiones: asistencia y notas', Preceptor: 'Asistencia y seguimiento de alumnos', Subdirector: 'Casi todo, incluida la plata' };
 function fieldHtml(f) {
   const id = 'f-' + f.k; const lab = `<label for="${id}">${f.label}</label>`;
   const hint = f.hint ? `<div class="hint">${f.hint}</div>` : '';
   if (f.type === 'select') return `<div class="field">${lab}<select class="sel" id="${id}" data-f="${f.k}"${bad(f.k)}>${f.placeholder ? `<option value="">${f.placeholder}</option>` : ''}${f.options.map((o) => `<option value="${esc(o[0])}" ${S.form[f.k] === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${fieldErr(f.k)}</div>`;
   if (f.type === 'textarea') return `<div class="field">${lab}<textarea id="${id}" rows="3" data-f="${f.k}"${bad(f.k)}>${fv(f.k)}</textarea>${fieldErr(f.k)}</div>`;
+  if (f.variant === 'roles') return `<fieldset class="fset roles"><legend>${f.label}</legend>${f.options.map((o) => `<label class="opt"><span class="grow"><b>${o[0]}</b><span class="sub">${ROLE_DESC[o[0]]}</span></span><input type="checkbox" role="switch" data-fc="${f.k}" value="${o[0]}" ${(S.form[f.k] || []).includes(o[0]) ? 'checked' : ''}${bad(f.k)}></label>`).join('')}<div class="notice info compact multi"><div class="nb">Usa un rol por vez. Los permisos de cada uno no se suman.</div></div>${fieldErr(f.k)}</fieldset>`;
   if (f.type === 'checks') return `<fieldset class="fset"><legend>${f.label}</legend>${f.options.length ? f.options.map((o) => `<label class="opt"><input type="checkbox" data-fc="${f.k}" value="${esc(o[0])}" ${(S.form[f.k] || []).includes(o[0]) ? 'checked' : ''}${bad(f.k)}><span>${o[1]}</span></label>`).join('') : `<div class="muted">${f.empty}</div>`}${fieldErr(f.k)}</fieldset>`;
   return `<div class="field">${lab}<input type="${f.type || 'text'}" id="${id}" data-f="${f.k}" value="${fv(f.k)}" ${f.type === 'date' && !f.any ? `min="${TODAY}"` : ''}${bad(f.k)}>${hint}${fieldErr(f.k)}</div>`;
 }
 function buildForm() {
   const F = FORMS[S.formName]; const fs = F.fields(S.formCtx);
   const none = fs.length === 1 && fs[0].type === 'checks' && !fs[0].options.length;
-  return `<h2 id="dlg-title">${F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${typeof F.desc === 'function' ? F.desc(S.formCtx) : F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
+  return `<h2 id="dlg-title">${typeof F.title === 'function' ? F.title(S.formCtx) : F.title}</h2>${F.desc ? `<p class="muted" style="margin:0">${typeof F.desc === 'function' ? F.desc(S.formCtx) : F.desc}</p>` : ''}<form data-form="${S.formName}" novalidate>${F.pre ? F.pre(S.formCtx) : ''}${fs.map(fieldHtml).join('')}<div class="foot"><button type="button" class="btn" data-act="closedlg">${none ? 'Cerrar' : 'Cancelar'}</button>${none ? '' : `<button type="submit" class="btn ${F.danger ? 'danger' : 'primary'}">${F.submit}</button>`}</div></form>`;
 }
 function openForm(name, ctx, returnSel) {
   S.formName = name; S.formCtx = ctx; S.form = { err: null };
@@ -2382,7 +2395,7 @@ function permInit() {
   const initial = {}; const fields = {};
   PERMS.forEach((p) => PERM_ROLES.forEach((r) => { const k = p.id + '|' + r[0]; initial[k] = !!p[r[0]]; fields[k] = { label: `${p.name} · ${r[1]}`, fmt: (v) => (v ? 'Puede' : 'No puede') }; }));
   cfgInit('perms', { initial, fields, action: 'Cambio de permiso', entity: 'Roles y permisos', sensitive: true,
-    impact: (d) => { const ch = cfgChanged('perms'); const sens = ch.filter((k) => PERMS.find((p) => p.id === +k.split('|')[0]).sens).length; const people = new Set(); ch.forEach((k) => { const role = PERM_ROLES.find((r) => r[0] === k.split('|')[1])[1]; STAFF.filter((s) => s.role === role && s.active).forEach((s) => people.add(s.id)); }); return notice('warning', 'Alcance del cambio', `Afecta a ${people.size} ${people.size === 1 ? 'persona' : 'personas'} del personal${sens ? ` e incluye ${sens} ${sens === 1 ? 'permiso sensible' : 'permisos sensibles'}` : ''}.`, { compact: true }); },
+    impact: (d) => { const ch = cfgChanged('perms'); const sens = ch.filter((k) => PERMS.find((p) => p.id === +k.split('|')[0]).sens).length; const people = new Set(); ch.forEach((k) => { const role = PERM_ROLES.find((r) => r[0] === k.split('|')[1])[1]; STAFF.filter((s) => rolesOf(s).includes(role) && s.active).forEach((s) => people.add(s.id)); }); return notice('warning', 'Alcance del cambio', `Afecta a ${people.size} ${people.size === 1 ? 'persona' : 'personas'} del personal${sens ? ` e incluye ${sens} ${sens === 1 ? 'permiso sensible' : 'permisos sensibles'}` : ''}.`, { compact: true }); },
     commit: (d) => { PERMS.forEach((p) => PERM_ROLES.forEach((r) => { p[r[0]] = d[p.id + '|' + r[0]]; })); } });
 }
 function vPerms(state) {
@@ -2401,13 +2414,13 @@ function vPerms(state) {
     body = notice('info', '', 'El Director siempre tiene todos los permisos: su columna no se puede cambiar.', { compact: true, icon: 'lock' })
       + dtable({ id: 'perms', label: 'Permisos por rol', cols, rows: E(PERMS), ph: 'Buscar un permiso, por ejemplo «reembolsos»', search: (p) => p.name + ' ' + p.mod, emptyHtml: emptyInitial('shield', 'No hay permisos cargados', 'Cuando se registren, aparecen acá.') }) + cfgBar('perms');
   } else {
-    const rows = STAFF.map((s) => ({ s, extra: s.id % 4 === 0 ? 2 : s.id % 3 === 0 ? 1 : 0, dlg: regDetail('perm-' + s.id, { title: s.name, sub: `${s.role} · ${esc(s.mail)}`, kv: [['Rol', pill('neutral', s.role)], ['Permisos del rol', String(PERMS.filter((p) => p[{ Director: 'd', Subdirector: 's', Administrativo: 'a', Preceptor: 'p', Docente: 't' }[s.role]]).length)], ['Permisos propios', s.id % 4 === 0 ? '2' : s.id % 3 === 0 ? '1' : '0'], ['Último acceso', fmtDate(s.last)]] }) }));
-    body = dtable({ id: 'permp', label: 'Permisos por persona', rows, ph: 'Buscar persona', search: (r) => r.s.name + ' ' + r.s.role, emptyHtml: emptyInitial('users', 'No hay personal cargado', 'Cuando des de alta a alguien, aparece acá.'), cols: [
+    const rows = STAFF.map((s) => ({ s, extra: s.id % 4 === 0 ? 2 : s.id % 3 === 0 ? 1 : 0, dlg: regDetail('perm-' + s.id, { title: s.name, sub: `${rolesText(rolesOf(s))} · ${esc(s.mail)}`, kv: [[rolesOf(s).length > 1 ? 'Roles' : 'Rol', rolePills(s)], ...rolesOf(s).map((r) => [rolesOf(s).length > 1 ? `Permisos como ${r}` : 'Permisos del rol', String(PERMS.filter((p) => p[{ Director: 'd', Subdirector: 's', Administrativo: 'a', Preceptor: 'p', Docente: 't' }[r]]).length)]), ['Permisos propios', s.id % 4 === 0 ? '2' : s.id % 3 === 0 ? '1' : '0'], ['Último acceso', fmtDate(s.last)]] }) }));
+    body = dtable({ id: 'permp', label: 'Permisos por persona', rows, ph: 'Buscar persona', search: (r) => r.s.name + ' ' + rolesText(rolesOf(r.s)), emptyHtml: emptyInitial('users', 'No hay personal cargado', 'Cuando des de alta a alguien, aparece acá.'), cols: [
       { h: 'Persona', type: 'text', v: (r) => r.s.name, cell: (r) => detailBtn(r.dlg, esc(r.s.name)) + `<div class="sub">${esc(r.s.mail)}</div>` },
-      { h: 'Rol', type: 'category', v: (r) => r.s.role, order: ROLES, cell: (r) => pill('neutral', r.s.role) },
+      { h: 'Rol', type: 'category', v: (r) => rolesOf(r.s), s: (r) => rolesText(rolesOf(r.s)), order: ROLES, cell: (r) => rolePills(r.s) },
       { h: 'Permisos propios', type: 'number', v: (r) => r.extra, cell: (r) => r.extra },
       { h: 'Último acceso', type: 'date', v: (r) => r.s.last, cell: (r) => fmtDate(r.s.last) },
-      { sr: 'Acciones', type: 'action', cell: (r) => rowActions('pp-' + r.s.id, 'Acciones', [{ act: 'detail', v: r.dlg, label: 'Ver permisos', aria: `Ver permisos de ${r.s.name}` }]) }
+      { sr: 'Acciones', type: 'action', cell: (r) => rowActions('pp-' + r.s.id, 'Acciones', [{ act: 'detail', v: r.dlg, label: 'Ver permisos', aria: `Ver permisos de ${r.s.name}` }].concat(r.s.role === 'Director' ? [] : [{ act: 'role-change', id: r.s.id, label: 'Cambiar rol', aria: `Cambiar el rol de ${r.s.name}` }])) }
     ] });
   }
   return head + tabsCard('perm', [['rol', 'Por rol'], ['persona', 'Por persona']], tab, body);
@@ -2833,7 +2846,7 @@ function vStaff(state) {
   const rows = by(seg === 'active');
   const cols = [
     { h: 'Persona', type: 'text', v: (s) => s.name, cell: (s) => `<b>${esc(s.name)}</b><div class="sub">${esc(s.mail)}</div>` },
-    { h: 'Rol', type: 'category', v: (s) => s.role, order: ROLES, cell: (s) => pill('neutral', s.role) },
+    { h: 'Rol', type: 'category', v: (s) => rolesOf(s), s: (s) => rolesText(rolesOf(s)), order: ROLES, cell: (s) => rolePills(s) },
     { h: 'Alta', type: 'date', v: (s) => s.since, cell: (s) => fmtDate(s.since) },
     { h: 'Último acceso', type: 'date', v: (s) => s.last, cell: (s) => fmtDate(s.last) }
   ];
@@ -2911,6 +2924,7 @@ const DIRHANDLERS = {
   newwave: () => openForm('newwave', null, '[data-act=newwave]'),
   newstaff: () => openForm('newstaff', null, '[data-act=newstaff]'),
   'staff-reset': (el, v, id) => { const s = STAFF.find((x) => x.id === +id); logAudit('Reseteo de clave solicitado', 'Persona', s.name, true); S.focusSel = '#main'; rerender(); return toast(`Le enviamos a ${s.name} un correo para restablecer la clave.`); },
+  'role-change': (el, v, id) => openForm('rolechange', id, `[data-act=role-change][data-id="${id}"]`),
   'staff-off': (el, v, id) => openForm('offstaff', id, `[data-act=staff-off][data-id="${id}"]`),
   'assign-pre': (el, v, id) => openForm('assignpre', id, `[data-act=assign-pre][data-id="${id}"]`),
   react: (el, v, id) => { const s = stById(id); s.estado = 'activo'; s.baja = null; logAudit('Alumno reactivado', 'Persona', fullName(s), true); S.focusSel = '#main'; rerender(); return toast(`Reactivaste a ${fullName(s)}.`); }
@@ -3859,7 +3873,15 @@ FORMS.rejecttram.fields = (id) => { const t = TRAMITES.find((x) => x.id === +id)
 FORMS.rejecttram.pre = (id) => { const t = TRAMITES.find((x) => x.id === +id); return t && t.kind === 'oferta' ? '<p class="muted" style="margin:0">Preceptoría recibe este motivo para corregir el ciclo y volver a enviarlo.</p>' : ''; };
 FORMS.cfgconfirm.fields = (id) => [{ k: 'reason', label: 'Motivo del cambio', type: 'textarea', req: 'Contanos por qué hacés este cambio: queda en Auditoría.', check: (v) => { if (v.length < 5) return 'Contá el motivo con al menos 5 caracteres.'; if (v.length > 500) return 'El motivo admite hasta 500 caracteres.'; const gd = CFG[id].guard && CFG[id].guard(S.cfg[id].draft); return gd || ''; } }];
 FORMS.applyimport.fields = () => [{ k: 'word', label: 'Para confirmar, escribí IMPORTAR', req: 'Escribí la palabra IMPORTAR para confirmar.', check: (v) => (v === 'IMPORTAR' ? '' : 'Tiene que decir IMPORTAR, en mayúsculas.') }];
-FORMS.newstaff.fields = () => [{ k: 'name', label: 'Nombre y apellido', req: 'Ingresá el nombre.' }, { k: 'mail', label: 'Correo institucional', check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Ingresá un correo válido.') }, { k: 'role', label: 'Rol', type: 'select', hint: 'Dirección da de alta a Administrativos y Subdirectores. Docentes y Preceptores los da de alta Administración o Subdirección.', options: [['Administrativo', 'Administrativo'], ['Subdirector', 'Subdirector']] }];
+FORMS.newstaff.fields = () => [{ k: 'name', label: 'Nombre y apellido', req: 'Ingresá el nombre.' }, { k: 'mail', label: 'Correo institucional', check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Ingresá un correo válido.') }, { k: 'roles', label: 'Roles', type: 'checks', variant: 'roles', options: ROLE_ORDER.map((r) => [r, r]), check: (v) => (v.length ? '' : 'Elegí al menos un rol.') }];
+FORMS.newstaff.done = (F) => { const roles = ROLE_ORDER.filter((r) => F.roles.includes(r)); STAFF.push({ id: STAFF.length + 1, name: F.name.trim(), mail: F.mail.trim(), role: roles[0], roles, since: TODAY, last: '—', active: true }); logAudit('Alta de personal', 'Persona', F.name.trim(), false); return `${F.name.trim()} quedó dado de alta. Le enviamos un email con su contraseña temporal.`; };
+FORMS.rolechange = { title: (id) => `Roles de ${STAFF.find((x) => x.id === +id).name}`, submit: 'Revisar cambio',
+  fields: (id) => { const now = rolesOf(STAFF.find((x) => x.id === +id)); return [{ k: 'roles', label: 'Roles', type: 'checks', variant: 'roles', def: ROLE_ORDER.filter((r) => now.includes(r)), options: ROLE_ORDER.map((r) => [r, r]), check: (v) => (!v.length ? 'Elegí al menos un rol.' : v.length === now.length && v.every((r) => now.includes(r)) ? 'Cambiá algún rol para continuar.' : '') }]; },
+  done: (F, id) => { const roles = ROLE_ORDER.filter((r) => F.roles.includes(r)); setTimeout(() => { openForm('roleconfirm', { id, roles }, null); }); return null; } };
+FORMS.roleconfirm = { title: (c) => `Roles de ${STAFF.find((x) => x.id === +c.id).name}`, submit: 'Confirmar cambio',
+  pre: (c) => { const p = STAFF.find((x) => x.id === +c.id); const from = rolesOf(p); const label = from.length > 1 || c.roles.length > 1 ? 'Roles' : 'Rol'; return `<div class="table-wrap"><table><thead><tr><th></th><th>Hoy</th><th>Nuevo</th><th>Diferencia</th></tr></thead><tbody><tr><th scope="row">${label}</th><td>${rolesText(from)}</td><td>${rolesText(c.roles)}</td><td>Cambia</td></tr></tbody></table></div>${from.includes('Docente') && !c.roles.includes('Docente') ? notice('warning', 'Asignaciones docentes', 'Deja de ser Docente: revisá sus comisiones asignadas.', { compact: true }) : ''}${notice('warning', '', `<b>${esc(p.name)}</b> pierde la sesión abierta y tiene que volver a ingresar${c.roles.length > 1 ? ' y elegir con qué rol entrar' : ' con su nuevo rol'}.`, { compact: true })}`; },
+  fields: () => [{ k: 'reason', label: 'Motivo del cambio', type: 'textarea', req: 'Contanos por qué hacés este cambio: queda en Auditoría.' }],
+  done: (F, c) => { const p = STAFF.find((x) => x.id === +c.id); p.roles = c.roles; p.role = c.roles[0]; logAudit('Cambio de permiso', 'Roles y permisos', p.name, true); return `${p.name} ahora es ${rolesText(c.roles)}.`; } };
 const DYN = [
   [/^periodo-editar-(\d+)$/, (m) => vPeriodEdit(m[1])],
   [/^nota-de-credito-(\d+)-(\d+)$/, (m) => vCreditNote(m[1], m[2])],
@@ -4051,7 +4073,7 @@ document.addEventListener('submit', (e) => {
   if (Object.keys(err).length) { S.form.err = err; S.dialog = dlgHtml(buildForm()); S.dialogFresh = false; rerender(); document.querySelector('.dialog [aria-invalid=true]')?.focus(); return; }
   const F = FORMS[name]; const ctx = S.formCtx; const ret = S.returnSel; const f = S.form;
   S.dialog = null; S.formName = null; S.focusSel = ret && ret.startsWith('[data-pop') ? null : ret;
-  const msg = F.done(f, ctx); rerender(); toast(msg);
+  const msg = F.done(f, ctx); rerender(); if (msg) toast(msg);
 });
 document.addEventListener('click', (e) => {
   const row = e.target.closest('tr[data-dlg]');
