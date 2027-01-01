@@ -31,3 +31,9 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 ## Ficha del curso (issue #3169, segunda rebanada)
 
 Oferta académica > curso (y Gestión académica > curso) muestra la tabla paginada de todas sus comisiones: segmentado Vigentes / Pendiente de autorización / Próxima / Inscripción abierta / En curso / Finalizada / Todas, buscador por código y columnas Comisión, Inicio, Modalidad, Inscriptos, Estado y Preceptor (filtros en Modalidad y Preceptor). El código de la comisión abre su detalle. «Abrir comisión» solo lo ve Preceptoría y entra al alta existente con el curso precargado. Sin precios (#3171).
+
+Lista: 10 comisiones por página y detalle desplegable por fila (último día de cursada, inscripción, cupo, quién la creó). El clic en la fila abre la comisión.
+
+Alta desde la ficha del curso: un solo formulario con las tarjetas «Comisión» (período, nombre, modalidad, cupo, fechas, cuota del curso bloqueada, preceptores, régimen de asistencia) y «Docentes, aulas y horarios» (un bloque por materia), seguido de «Revisá antes de abrir». Al confirmar se crea y se envía a aprobación; si falla a mitad de camino queda el borrador con un enlace para retomarlo.
+
+Edición: el mismo formulario. Período, nombre y cuota van bloqueados con el motivo; las fechas bloqueadas explican por qué. Termina en Hoy / Nuevo. Pendiente: cuota por comisión y «Cambiar precio» (#3170).
