@@ -290,3 +290,12 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | RP2 | ¿Es un rol de sistema? | Solo «Restaurar base», y solo si difiere de la base | «Editar rol», «Quitar rol» y «Restaurar base» |
 | RP3 | Al copiar permisos de otro rol | Los permisos de plata no se marcan | — |
 | RP4 | ¿El rol a quitar tiene personas asignadas? | No se quita; ofrece «Ver personas» | Se quita con motivo |
+
+## Ficha de curso: tarjeta «Web» (app E7, issue 3176)
+
+- La ven quienes tienen `academicstructure.manage_courses`, antes de «Publicación».
+- Campos: frase corta, dirección de la página, destacar en la portada, mostrar cupos (apagado al crear) y las secciones plegables «Así se cursa», «Plan de estudio», «Certificado y salida laboral» y «Preguntas frecuentes», cada una con visibilidad y orden.
+- «Plan de estudio» sale del temario; «Certificado y salida laboral» sale de los datos que la ficha ya tiene.
+- Se edita aparte de los datos del curso, en dos pasos (tabla Hoy/Nuevo y confirmación). Mientras se editan los datos del curso queda bloqueada.
+- La dirección de la página no se repite entre cursos y admite solo minúsculas, números y guiones.
+- Desvíos contra el mockup aprobado: es una tarjeta y no una pestaña; faltan comentarios, empresas con logo y vista previa.
