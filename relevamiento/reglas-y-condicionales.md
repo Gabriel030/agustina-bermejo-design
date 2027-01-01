@@ -57,7 +57,9 @@ Convenciones:
 
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
 |---|---|---|
-| Inscribirse a un curso | No hay comisiones con inscripción abierta | Explicación y vuelta al curso |
+| Inscribirse a un curso | No hay comisiones con inscripción abierta o inscripción cerrada | Dice quién la abre (Administración o Dirección) o que se consulte en Secretaría, y vuelta al curso |
+| Inscribirse a un curso | El curso no tiene precio cargado | El envío queda deshabilitado y se indica que lo carga la Dirección: consultar en Secretaría |
+| Inscribir alumno a un curso (personal) | Sin cursos abiertos, curso sin módulos o módulo con todas las comisiones llenas | El texto dice que Administración o Dirección lo resuelve en la ficha del curso (fechas, módulos, cupo u otra comisión) |
 | Inscribirse a un curso (con varias comisiones abiertas) | Falta elegir la comisión | Selector «Comisión» (inicio, modalidad, lugares libres o lista de espera); con una sola abierta no se pide nada. Vale para el alumno (paso «Tus datos») y para el personal (Inscribir alumno, antes de los módulos) |
 | Inscribirse a materias | Matrícula del período impaga | Aviso con botón "Pagar matrícula" (lleva a la selección de pago) |
 | Inscribirse a materias o a un final | Cuotas vencidas por encima del umbral (por defecto 0, solo en modo FULL) | Mensaje: pagar en Pagos o pedir habilitación a Administración. No hay botón directo en la pantalla de inscripción. |
