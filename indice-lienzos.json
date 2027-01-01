@@ -2,8 +2,8 @@
  "indiceGeneral": {
   "slug": "4acd6b8d-1abb-4ca3-9466-27464d148790",
   "url": "https://claude.ai/artifact/AEk1KztdoRRLQeErVHeGo1",
-  "version": "1797425940-97e9",
-  "fecha": "2026-12-16T12:59:04.909Z"
+  "version": "1798729474-3f3c",
+  "fecha": "2026-12-31T15:04:38.761Z"
  },
  "lienzos": [
   {
@@ -621,14 +621,14 @@
    "descripcion": "Alta, ficha y baja del personal, asignación de comisiones a docentes (con conflicto de horario), cobertura de preceptoría por carrera, licencias y reemplazos.",
    "slug": "73254ece-0f3b-4191-9b47-6f1c7b782ff5",
    "url": "https://claude.ai/artifact/FDgfHHbcHziLysG9W5Pudn",
-   "version": "1797415926-d5a5",
+   "version": "1798729451-645b",
    "pantallas": 11,
    "componentes": 0,
-   "archivos": 140,
-   "bytes": 3600499,
+   "archivos": 142,
+   "bytes": 3840028,
    "pendientes": 1,
    "estado": "con ramas pendientes",
-   "fecha": "2026-12-16T10:12:56.331Z"
+   "fecha": "2026-12-31T15:04:16.571Z"
   },
   {
    "rol": "administrativo",
