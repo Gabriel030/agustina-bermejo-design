@@ -33,3 +33,12 @@ Fuente: `origin/develop` @ b791add3b, seed `ci`, `administrativo.demo` y `direct
 
 ## Pendiente
 Revisar las 20 pantallas no vistas; comparar lado a lado cada pantalla compartida entre roles; subpantallas; estados con datos.
+
+## Cursos: lista, calendario de inicios y fechas de cursada (app #3174)
+
+- Gestión académica > Cursos (administrativo) y Oferta académica > Cursos (director, preceptor): dos pestañas, «Cursos» y «Calendario de inicios».
+- Lista: Curso, Comisiones (no finalizadas), Próximo inicio, Ocupación, Avisos. Filtros «Todos / Con avisos» y filtros de columna. El «!» abre un cuadro con el motivo (sin precio, sin preceptor, completa con lista de espera) y el enlace donde se resuelve.
+- Calendario: tres meses de inicios, filtro por curso, dos inicios por mes y «Ver N más».
+- Catálogo (alumno): la tarjeta de curso muestra próximo inicio y precio; las demás fechas quedan detrás de la «i».
+- Mis comisiones (docente): columna «Cursada» con fecha de inicio y fin en cursos.
+- Pendiente de backend: fechas de cursada en «Mis cursos» del alumno.
