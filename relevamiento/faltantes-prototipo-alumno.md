@@ -6,17 +6,17 @@ Estado al 2026-12-14: todas las ramas de esta lista quedaron dibujadas en `proto
 
 | Flujo | Rama | Ruta | Cómo se llega desde el origen | Estado |
 |---|---|---|---|---|
-| Pagar una cuota | Elección de medio, tarjeta habilitada | `#pago-medio-1-con-tarjeta` | `#cuota-1` > Pagar cuota (diálogo) | dibujado |
+| Pagar una cuota | Elección de medio, tarjeta habilitada | `#pago-medio-1-con-tarjeta` | `#cuota-1` > Pagar cuota (pantalla con pasos) | dibujado |
 | Pagar una cuota | Tarjeta "Próximamente": solo transferencia | `#pago-medio-1-proximamente` | idem, con la tarjeta no habilitada por la plataforma | dibujado |
 | Pagar una cuota | Sin medios disponibles (sin tarjeta ni CBU) | `#pago-medio-1-sin-medios` | idem | dibujado, texto a confirmar |
-| Pagar una cuota | Tarjeta: esperando confirmación | `#pago-tarjeta-1` | diálogo > Tarjeta > Continuar | ya existía |
+| Pagar una cuota | Tarjeta: esperando confirmación | `#pago-tarjeta-1` | paso Medio > Tarjeta > Continuar | ya existía |
 | Pagar una cuota | Tarjeta: pago realizado | `#pago-exitoso-1` | `#pago-tarjeta-1` > Simular respuesta > Pago aprobado | dibujado |
-| Pagar una cuota | Pago fallido: "Intentar con otro método de pago" (bucle a la elección de medio) | `#pago-fallido-1` | `#pago-tarjeta-1` > Simular respuesta > Pago rechazado; el botón vuelve a `#pago-medio-1` | dibujado |
+| Pagar una cuota | Pago fallido: "Intentar con otro método de pago" (bucle a la elección de medio) | `#pago-fallido-1` | `#pago-tarjeta-1` > Simular respuesta > Pago rechazado; «Intentar de nuevo» vuelve a `#pago-medio-1` | dibujado |
 | Pagar una cuota | Comprobante en revisión | `#cuota-1-revision` | `#pago-transferencia-1` > Enviar comprobante | dibujado |
 | Pagar una cuota | Comprobante aprobado | `#cuota-1-aprobado` | demo | dibujado |
 | Pagar una cuota | Comprobante aprobado parcialmente (excedente a favor) | `#cuota-1-parcial` | demo | dibujado, significado a confirmar |
 | Pagar una cuota | Comprobante aplicado a deuda anterior | `#cuota-2-aplicado` | demo | dibujado, texto a confirmar |
-| Pagar una cuota | Comprobante rechazado con motivo; "Volver a pagar" (bucle: diálogo > transferencia > nuevo comprobante) | `#cuota-1-rechazado` | demo | dibujado |
+| Pagar una cuota | Comprobante rechazado con motivo; "Volver a pagar" (bucle: paso Medio > transferencia > nuevo comprobante) | `#cuota-1-rechazado` | demo | dibujado |
 | Pagar una cuota | Rechazado: la fecha de la transferencia no coincide | `#cuota-1-rechazado-fecha` | demo | dibujado |
 | Pagar una cuota | Cuota vencida con recargo por mora y cálculo | `#cuota-1-vencida` | `#pagos-deuda` > Pagar cuota vencida | dibujado, tasa y gracia de ejemplo |
 | Pagar una cuota | Comprobante subido antes del vencimiento (sin recargo) | `#cuota-1-mora-antes` | demo | dibujado |

@@ -28,3 +28,7 @@ Limitación: base reducida; los estados con muchas filas, errores o carga no se 
 - Sub-pantallas del alumno y estados con datos reales/errores/carga.
 - Modo oscuro y mobile.
 - "Oferta académica" (`/catalogo`).
+
+## Pagar cuota (app PR de #3129)
+
+Una sola pantalla con pasos según el medio (D-271). Transferencia: Medio · Transferir · Comprobante · Seguimiento. Tarjeta: Medio · Pago · Confirmación. El medio se elige en la pantalla, ya no en un diálogo. Con un comprobante en revisión o rechazado abre en Seguimiento. El retorno de Mercado Pago dice lo que informó Mercado Pago y no afirma que la cuota esté pagada.
