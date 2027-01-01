@@ -3096,9 +3096,28 @@ Object.keys(PLAN_OF).forEach((id) => { PLAN_VERSIONS[id] = [{ id: 1, name: 'Plan
 const PLAN_TITLES = { c1: [{ id: 1, name: 'Asistente en Gestión Cultural', year: 2 }] };
 const COHORTS = [['2024-1C', '2024-03-04', 48], ['2025-1C', '2025-03-03', 61], ['2026-1C', '2026-03-02', 74], ['2026-2C', '2026-08-03', 22], ['2027-1C', '2027-03-01', 0]];
 const prereqOf = (ck, subj) => PREREQ.filter((p) => p.ck === ck && p.subj === subj);
+function vCourseSheet(o) {
+  const phases = { Activo: ['success', 'En curso'], Borrador: ['neutral', 'En construcción'] };
+  const all = o.cycles.map((c, i) => ({ code: o.id.toUpperCase() + '-' + String(i + 1).padStart(2, '0'), start: c[1], phase: phases[c[3]][1], tone: phases[c[3]][0], mode: 'Presencial', enrolled: c[3] === 'Activo' ? 18 : 0, preceptor: 'Sin preceptor' }));
+  const groups = ['Vigentes', 'Pendiente de autorización', 'Próxima', 'Inscripción abierta', 'En curso', 'Finalizada', 'Todas'];
+  const inGroup = (r, g) => g === 'Todas' || (g === 'Vigentes' ? r.phase !== 'Finalizada' : r.phase === g);
+  const seg = U('course.seg', 'Vigentes');
+  return pageHeader({ crumbs: [['Oferta académica', '#oferta-academica'], [o.name]], title: o.name, desc: `Curso · ${o.dur}` })
+    + `<h2 class="section-title first">Comisiones</h2><div style="margin-bottom:16px">${segmented('Estado de la comisión', 'course.seg', groups.map((g) => [g, g, all.filter((r) => inGroup(r, g)).length]), seg, 'editions')}</div>`
+    + dtable({ id: 'editions', label: 'Comisiones', rows: all.filter((r) => inGroup(r, seg)), ph: 'Buscar por código', search: (r) => r.code, emptyHtml: emptyInitial('calendar', all.length ? 'No hay comisiones con esos filtros' : 'Todavía no tiene comisiones', ''), cols: [
+      { h: 'Comisión', type: 'text', v: (r) => r.code, cell: (r) => `<b>${r.code}</b>` },
+      { h: 'Inicio', type: 'date', v: (r) => r.start, cell: (r) => fmtDate(r.start) },
+      { h: 'Modalidad', type: 'category', v: (r) => r.mode, cell: (r) => r.mode },
+      { h: 'Inscriptos', type: 'number', v: (r) => r.enrolled, cell: (r) => r.enrolled },
+      { h: 'Estado', type: 'category', v: (r) => r.phase, cell: (r) => pill(r.tone, r.phase) },
+      { h: 'Preceptor', type: 'category', v: (r) => r.preceptor, cell: (r) => r.preceptor }
+    ] });
+}
+
 function vOfferDetail(id) {
   const o = OFFER.find((x) => x.id === id);
   if (!o) return pageHeader({ title: 'Oferta no encontrada' }) + empty('search', 'No encontramos esta oferta', 'Puede que el enlace esté desactualizado.', aBtn('#oferta-academica', 'Volver a Oferta académica'));
+  if (o.kind === 'Cursos') return vCourseSheet(o);
   const isC = o.kind === 'Carreras'; const ck = PLAN_OF[id];
   const head = pageHeader({ crumbs: [['Oferta académica', '#oferta-academica'], [o.name]], title: o.name, desc: `${isC ? 'Carrera' : 'Curso'} · ${o.dur}` });
   const cycles = dtable({ id: 'cycles', label: 'Ciclos', rows: o.cycles, emptyHtml: emptyInitial('calendar', 'Todavía no tiene ciclos', 'Los ciclos los crea Preceptoría y vos los aprobás desde Aprobaciones.'), cols: [

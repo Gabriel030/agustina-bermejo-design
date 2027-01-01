@@ -2334,9 +2334,28 @@ function vAcademic() {
   return head + kp + tl + panel('academic', tab, body);
 }
 
+function vCourseSheet(o) {
+  const phases = { Activo: ['success', 'En curso'], Borrador: ['neutral', 'En construcción'] };
+  const all = o.cycles.map((c, i) => ({ code: o.id.toUpperCase() + '-' + String(i + 1).padStart(2, '0'), start: c[1], phase: phases[c[3]][1], tone: phases[c[3]][0], mode: 'Presencial', enrolled: c[3] === 'Activo' ? 18 : 0, preceptor: 'Sin preceptor' }));
+  const groups = ['Vigentes', 'Pendiente de autorización', 'Próxima', 'Inscripción abierta', 'En curso', 'Finalizada', 'Todas'];
+  const inGroup = (r, g) => g === 'Todas' || (g === 'Vigentes' ? r.phase !== 'Finalizada' : r.phase === g);
+  const seg = U('course.seg', 'Vigentes');
+  return pageHeader({ crumbs: [['Gestión académica', '#gestion-academica'], [o.name]], title: o.name, desc: `Curso · ${o.dur}` })
+    + `<h2 class="section-title first">Comisiones</h2><div style="margin-bottom:16px">${segmented('Estado de la comisión', 'course.seg', groups.map((g) => [g, g, all.filter((r) => inGroup(r, g)).length]), seg, 'editions')}</div>`
+    + dtable({ id: 'editions', label: 'Comisiones', rows: all.filter((r) => inGroup(r, seg)), ph: 'Buscar por código', search: (r) => r.code, emptyHtml: emptyInitial('calendar', all.length ? 'No hay comisiones con esos filtros' : 'Todavía no tiene comisiones', ''), cols: [
+      { h: 'Comisión', type: 'text', v: (r) => r.code, cell: (r) => `<b>${r.code}</b>` },
+      { h: 'Inicio', type: 'date', v: (r) => r.start, cell: (r) => fmtDate(r.start) },
+      { h: 'Modalidad', type: 'category', v: (r) => r.mode, cell: (r) => r.mode },
+      { h: 'Inscriptos', type: 'number', v: (r) => r.enrolled, cell: (r) => r.enrolled },
+      { h: 'Estado', type: 'category', v: (r) => r.phase, cell: (r) => pill(r.tone, r.phase) },
+      { h: 'Preceptor', type: 'category', v: (r) => r.preceptor, cell: (r) => r.preceptor }
+    ] });
+}
+
 function vOffering(id) {
   const o = OFFER.find((x) => x.id === id);
   if (!o) return notFound('Oferta no encontrada', 'Volver a Gestión académica', '#gestion-academica');
+  if (o.kind === 'Cursos') return vCourseSheet(o);
   const ck = CAREER_KEYS.find((k) => CAREERS[k].name === o.name);
   const plan = ck ? SUBJECTS.filter((s) => s.career === ck && s.state === 'active').map((s, i) => ({ s, year: 1 + (i % 3) })) : [];
   return pageHeader({ crumbs: [['Gestión académica', '#gestion-academica'], [o.name]], title: o.name, desc: `<span class="inl">${pill({ Aprobado: 'success', 'En revisión': 'warning', Borrador: 'neutral' }[o.status], o.status)}<span>${o.kind === 'Carreras' ? 'Carrera' : 'Curso'} · ${o.dur}</span></span>`, action: primaryBtn('form', 'Iniciar alta de ciclo', 'plus', 'data-form="newcycle"') })
