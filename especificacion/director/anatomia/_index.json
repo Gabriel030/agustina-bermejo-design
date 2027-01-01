@@ -1,19 +1,5 @@
 [
  {
-  "route": "personal-1",
-  "viewport": 1280,
-  "items": 114,
-  "instances": 230,
-  "noComponent": 11
- },
- {
-  "route": "personal-1",
-  "viewport": 390,
-  "items": 84,
-  "instances": 207,
-  "noComponent": 9
- },
- {
   "route": "roles-y-permisos",
   "viewport": 1280,
   "items": 177,
@@ -26,5 +12,19 @@
   "items": 112,
   "instances": 577,
   "noComponent": 12
+ },
+ {
+  "route": "personal-1",
+  "viewport": 1280,
+  "items": 115,
+  "instances": 231,
+  "noComponent": 11
+ },
+ {
+  "route": "personal-1",
+  "viewport": 390,
+  "items": 88,
+  "instances": 208,
+  "noComponent": 9
  }
 ]
