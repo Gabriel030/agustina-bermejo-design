@@ -50,4 +50,9 @@ export const USECASES = [
     [/^(roles-y-permisos|preceptores|bloqueo-deuda|constancias-excepcion|ajustes-instituto|auditoria)(-|$)/], [], ['inicio-perfil', 'aprobaciones-notas-pedidos'], ['Subdirector', 'Director'])
 ];
 
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"subdirector","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Entra por la ruta de Administrativo. Con permiso sobre cursos: Editar, Revisar cambios, Aplicar cambios, Agregar módulo, Programa, Publicar / Retirar, Activar / Desactivar, Inscriptos; sin permiso, solo lectura.","actores":["Subdirector"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]},
+  {"id":"campanias","rol":"subdirector","titulo":"Campañas del CRM","descripcion":"Difusión de una definición de facturación a interesados. Subdirector: listado y detalle en solo lectura, sin «Nueva campaña» ni «Activar campaña».","actores":["Subdirector"],"rutas":[/^campani/],"reglas":[],"vecinos":[]}
+);
+
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));

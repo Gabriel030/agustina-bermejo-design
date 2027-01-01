@@ -5,5 +5,3 @@ Pantallas del app sin dibujar en el prototipo de este rol:
 
 - Asignar evaluación (`gestion-academica/asignar-evaluacion`)
 - Resolución y mapeo del plan (`gestion-academica/planes/:planId/resolucion`)
-- Planilla del curso (`gestion-academica/cursos/:id`)
-- Campañas (`crm/campanias`, alta y detalle)

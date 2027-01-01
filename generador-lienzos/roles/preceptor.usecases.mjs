@@ -111,4 +111,8 @@ export const USECASES = [
   }
 ];
 
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"preceptor","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Preceptor: solo lectura de datos, temario y publicación; botones «Iniciar alta de ciclo», Inscriptos y Programa.","actores":["Preceptor"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]}
+);
+
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));

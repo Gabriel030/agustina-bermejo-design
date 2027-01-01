@@ -165,4 +165,9 @@ export const USECASES = [
   }
 ];
 
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"administrativo","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Administrativo: Editar, Revisar cambios, Aplicar cambios, Agregar módulo, Programa, Publicar en catálogo / Retirar del catálogo, Activar / Desactivar, Inscriptos.","actores":["Administrativo"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]},
+  {"id":"campanias","rol":"administrativo","titulo":"Campañas del CRM","descripcion":"Difusión de una definición de facturación a interesados. Administrativo: listado y detalle en solo lectura, sin «Nueva campaña» ni «Activar campaña».","actores":["Administrativo"],"rutas":[/^campani/],"reglas":[],"vecinos":[]}
+);
+
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));
