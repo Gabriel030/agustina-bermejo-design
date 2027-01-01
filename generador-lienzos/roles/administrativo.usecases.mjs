@@ -39,9 +39,9 @@ export const USECASES = [
   },
   {
     id: 'solicitudes-inscripciones', rol: 'administrativo', titulo: 'Solicitudes, listas de espera y alumnos en riesgo',
-    descripcion: 'Solicitudes de ingreso (aprobar o rechazar con motivo), listas de espera con oferta de cupo, solicitudes de asistencia con adjunto y alumnos que superaron o están cerca del máximo de inasistencias.',
+    descripcion: 'Solicitudes de ingreso (aprobar o rechazar con motivo), listas de espera con oferta de cupo, pedidos de baja de curso, solicitudes de asistencia con adjunto y alumnos que superaron o están cerca del máximo de inasistencias.',
     actores: ['Administrativo'],
-    rutas: ['solicitudes-ingreso', 'solicitudes-ingreso-hist', 'solicitudes-ingreso-rechazar', 'solicitudes-ingreso-aprobada', 'listas-espera', 'listas-espera-ofrecida', 'solicitudes-asistencia', 'solicitudes-asistencia-resueltas', 'solicitudes-asistencia-rechazar', 'solicitudes-asistencia-adjunto', 'en-riesgo', 'en-riesgo-superaron', 'en-riesgo-vacio'],
+    rutas: ['solicitudes-ingreso', 'solicitudes-ingreso-hist', 'solicitudes-ingreso-rechazar', 'solicitudes-ingreso-aprobada', 'listas-espera', 'listas-espera-ofrecida', 'bajas-curso', 'bajas-curso-confirmar', 'solicitudes-asistencia', 'solicitudes-asistencia-resueltas', 'solicitudes-asistencia-rechazar', 'solicitudes-asistencia-adjunto', 'en-riesgo', 'en-riesgo-superaron', 'en-riesgo-vacio'],
     flujo: 'solicitudes-inscripciones',
     reglas: [],
     vecinos: ['padron-alumnos', 'cierres-comision', 'inicio-perfil']

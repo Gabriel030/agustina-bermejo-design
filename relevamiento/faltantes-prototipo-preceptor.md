@@ -42,3 +42,10 @@ El menú del prototipo sigue `roleMenu.js` de origin/develop (app#2621), pero es
 ## Ajustes de contraste E61 (PR app #2880)
 
 Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.
+
+## Pendiente tras la puesta al día del 31-dic (app #3181, develop `1530dfe3b`)
+
+Pantallas del app sin dibujar en el prototipo de este rol:
+
+- Planilla del curso (`oferta-academica/cursos/:cursoId`)
+- Campañas (`crm/campanias`, alta y detalle)

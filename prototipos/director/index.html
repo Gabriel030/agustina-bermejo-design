@@ -1528,6 +1528,10 @@ const HOLIDAYS = [['2026-01-01', 'Año Nuevo'], ['2026-02-16', 'Carnaval'], ['20
 const holidaysOf = (y) => HOLIDAYS.filter((h) => h.date.startsWith(String(y)));
 const holOf = (id) => HOLIDAYS.find((x) => x.id === +id);
 const FORMS = {
+  dropconfirm: { title: 'Dar de baja del curso', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}. Se da de baja el curso completo, con todos sus módulos. Conserva el historial académico.` + (d.waiting ? ` Se libera un lugar: hay ${d.waiting} personas en lista de espera.` : ''); }, submit: 'Dar de baja del curso', danger: true, fields: (id) => [{ k: 'date', label: 'Fecha de la baja (opcional, por defecto hoy)', type: 'date' }, { k: 'reason', label: 'Motivo', type: 'textarea', def: (COURSE_DROPS.find((x) => x.id === +id) || {}).reason, req: 'Escribí el motivo.' }, { k: 'word', label: 'Escribí BAJA para confirmar', type: 'text', check: (v) => (v.toUpperCase() === 'BAJA' ? '' : 'Escribí BAJA para confirmar.') }],
+    done: (F, id) => { resolveDrop(id, 'ok'); return 'Curso dado de baja.'; } },
+  dropreject: { title: 'Rechazar el pedido', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}`; }, submit: 'Rechazar pedido', fields: () => [{ k: 'note', label: 'Motivo para el alumno (obligatorio)', type: 'textarea', req: 'Escribí el motivo.' }],
+    done: (F, id) => { resolveDrop(id, 'no'); return 'Pedido rechazado.'; } },
   newholiday: { title: 'Agregar feriado', submit: 'Agregar feriado', fields: (d) => [
     { k: 'date', label: 'Fecha', type: 'date', any: true, def: d || '', check: (v) => (!v ? 'Elegí una fecha.' : HOLIDAYS.some((h) => h.date === v) ? 'Ya hay un feriado cargado ese día.' : '') },
     { k: 'name', label: 'Nombre', req: 'Ingresá el nombre.' }, { k: 'kind', label: 'Tipo', type: 'select', options: [['Nacional', 'Nacional'], ['Provincial', 'Provincial'], ['Institucional', 'Institucional']] }],
@@ -1806,6 +1810,33 @@ function vAsistReq(state) {
     ? [{ sr: 'Acciones', type: 'action', cell: (a) => rowActions('as-' + a.id, 'Acciones', [{ act: 'asist-no', id: a.id, label: 'Rechazar', aria: `Rechazar la solicitud de ${who(a)}` }, { act: 'asist-ok', id: a.id, label: 'Aprobar', primary: true, aria: `Aprobar la solicitud de ${who(a)}` }]) }]
     : [{ h: 'Resultado', type: 'category', v: (a) => a.status, label: (k) => (k === 'approved' ? 'Aprobada' : 'Rechazada'), cell: (a) => (a.status === 'approved' ? pill('success', 'Aprobada', 'check') : `${pill('danger', 'Rechazada', 'x-circle')}<div class="sub">${esc(a.note || '')}</div>`) }, { h: 'Resuelta', type: 'date', v: (a) => a.resolved, cell: (a) => fmtDate(a.resolved) }]);
   return head + segEl(pend.length) + dtable({ id: 'asist', label: isPend ? 'Solicitudes pendientes' : 'Solicitudes resueltas', cols, rows, ph: 'Buscar por alumno o materia', search: (a) => who(a) + ' ' + a.subject, emptyHtml: isPend ? emptyInitial('clipboard-check', 'No hay solicitudes pendientes', 'Cuando un docente o un alumno pida un cambio, la vas a ver acá y en tus notificaciones.') : emptyInitial('clipboard-check', 'Todavía no hay solicitudes resueltas', 'Acá queda el historial de lo que aprobaste o rechazaste.') });
+}
+
+const COURSE_DROPS = [
+  { id: 1, student: 'Lucía Benítez', course: 'Curso de Gestión de Museos', asked: '2026-11-03', reason: 'Se me superpone con el horario de trabajo.', waiting: 2 },
+  { id: 2, student: 'Tomás Aguirre', course: 'Curso de Comunicación Cultural', asked: '2026-11-08', reason: 'Me mudo a otra ciudad.', waiting: 0 }
+];
+const COURSE_DROP_HISTORY = [
+  { id: 3, student: 'Carla Medina', course: 'Curso de Gestión de Museos', resolved: '2026-10-20', status: 'ok' },
+  { id: 4, student: 'Julián Ríos', course: 'Curso de Comunicación Cultural', resolved: '2026-10-12', status: 'no' },
+  { id: 5, student: 'Mora Salas', course: 'Curso de Gestión de Museos', resolved: '2026-09-30', status: 'own' }
+];
+function vDrops() {
+  const head = pageHeader({ title: 'Bajas de curso', desc: 'Alumnos que piden darse de baja de un curso. La inscripción sigue hasta que confirmes.' });
+  const seg = S.ui['drops.seg'] || 'pend';
+  const bar = `<div style="margin-bottom:16px">${segmented('Ver pedidos', 'drops.seg', [['pend', 'Pendientes', COURSE_DROPS.length], ['hist', 'Historial', COURSE_DROP_HISTORY.length]], seg, 'drops')}</div>`;
+  const who = [{ h: 'Alumno', type: 'text', v: (d) => d.student, cell: (d) => `<b>${esc(d.student)}</b>` }, { h: 'Curso', type: 'category', v: (d) => d.course, cell: (d) => esc(d.course) }];
+  if (seg === 'hist') return head + bar + dtable({ id: 'drophist', label: 'Historial de pedidos de baja de curso', rows: COURSE_DROP_HISTORY, emptyHtml: emptyInitial('logout', 'Todavía no hay pedidos resueltos', 'Los confirmados, rechazados y cancelados quedan acá.'), cols: [...who,
+    { h: 'Resuelto', type: 'date', v: (d) => d.resolved, cell: (d) => fmtDate(d.resolved) },
+    { h: 'Resultado', type: 'category', v: (d) => ({ ok: 'Confirmada', no: 'Rechazada', own: 'Cancelada por el alumno' })[d.status], cell: (d) => (d.status === 'ok' ? pill('success', 'Confirmada') : d.status === 'no' ? pill('danger', 'Rechazada') : pill('neutral', 'Cancelada por el alumno')) }] });
+  return head + bar + dtable({ id: 'drop', label: 'Pedidos de baja de curso pendientes', rows: COURSE_DROPS, ph: 'Buscar por alumno o curso', search: (d) => d.student + ' ' + d.course, emptyHtml: emptyInitial('logout', 'No hay pedidos de baja', 'Cuando un alumno pida la baja de un curso, aparece acá.'), cols: [...who,
+    { h: 'Pedido', type: 'date', v: (d) => d.asked, cell: (d) => fmtDate(d.asked) },
+    { h: 'Motivo', type: 'text', v: (d) => d.reason, cell: (d) => esc(d.reason) },
+    { sr: 'Acciones', type: 'action', cell: (d) => `<button class="btn primary sm" data-act="drop-ok" data-id="${d.id}" aria-label="Confirmar la baja de ${esc(d.student)}">Confirmar</button> <button class="btn sm" data-act="drop-no" data-id="${d.id}" aria-label="Rechazar el pedido de ${esc(d.student)}">Rechazar</button>` }] });
+}
+function resolveDrop(id, status) {
+  const i = COURSE_DROPS.findIndex((d) => d.id === +id); const d = COURSE_DROPS.splice(i, 1)[0];
+  COURSE_DROP_HISTORY.unshift({ id: d.id, student: d.student, course: d.course, resolved: TODAY, status });
 }
 
 function vWaitlist(state) {
@@ -2095,6 +2126,8 @@ case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.
       Object.assign(s, { first, last: rest.join(' '), email: x.email, dni: x.dni, career: x.career, courses: [], debt: false, docsMissing: x.docs === 'Completa' ? [] : [x.docs.replace(/^Falta /, '').replace(/^./, (c) => c.toUpperCase())] }); STUDENTS.push(s);
       S.focusSel = '#tbl-adm'; rerender(); return toast(`${x.name} pasó al padrón como alumno activo.${s.docsMissing.length ? ' Quedó con documentación pendiente.' : ''}`);
     }
+    case 'drop-ok': return openForm('dropconfirm', id, `[data-act=drop-ok][data-id="${id}"]`);
+    case 'drop-no': return openForm('dropreject', id, `[data-act=drop-no][data-id="${id}"]`);
     case 'offer': { const w = WAITLIST.find((q) => q.id === +id); w.offered = true; S.focusSel = '#tbl-wait'; rerender(); return toast(`Le ofreciste el cupo a ${w.person}. Le avisamos por correo.`); }
     case 'docok': { const s = stById(id); const d = DOC_LIST[+v]; s.docsMissing = s.docsMissing.filter((x) => x !== d); S.focusSel = '#panel-alumno'; rerender(); return toast(`Registraste «${d}» como recibido.`); }
     case 'task-done': { const t = TASKS.find((q) => q.id === +id); t.done = true; S.focusSel = '#tbl-tasks'; rerender(); return toast('Completaste la tarea.'); }
@@ -2111,7 +2144,7 @@ const NAV = [
     ['Equipo', [['Personal', '#personal'], ['Cobertura de preceptores', '#preceptores']]],
     ['Comunicación', [['Comunicaciones', '#comunicaciones']]]] },
   { id: 'ing', label: 'Ingreso', sections: [
-    ['Solicitudes y espera', [['Listas de espera', '#listas-de-espera'], ['Reuniones informativas', '#reuniones-informativas']]],
+    ['Solicitudes y espera', [['Listas de espera', '#listas-de-espera'], ['Bajas de curso', '#bajas-de-curso'], ['Reuniones informativas', '#reuniones-informativas']]],
     ['Interesados (CRM)', [['Mis tareas', '#crm-mis-tareas'], ['Interesados', '#crm-interesados'], ['Resumen', '#crm-resumen'], ['Tablero', '#crm-tablero'], ['Contactos', '#crm-contactos'], ['Presupuesto de descuentos', '#crm-presupuesto']]]] },
   { id: 'cur', label: 'Cursada', sections: [
     ['Asistencia', [['Solicitudes de asistencia', '#solicitudes-de-asistencia'], ['Alumnos en riesgo', '#alumnos-en-riesgo']]],
@@ -3870,7 +3903,7 @@ function vHolidays() {
 const ROUTES = {
   feriados: vHolidays,
   alumnos: vPadron, 'alumnos-en-riesgo': vRisk, personal: vStaff, preceptores: vCoverage, invitaciones: vWaves,
-  'listas-de-espera': vWaitlist, 'reuniones-informativas': vMeetings, comunicaciones: vBroadcasts,
+  'listas-de-espera': vWaitlist, 'bajas-de-curso': vDrops, 'reuniones-informativas': vMeetings, comunicaciones: vBroadcasts,
   'crm-resumen': vCrmSummary, 'crm-tablero': vBoard, 'crm-interesados': vLeads, 'crm-mis-tareas': vTasks, 'crm-presupuesto': vBudget,
   'oferta-academica': vOffer, 'gestion-academica': vAcademicBank, periodos: vPeriods,
   'esquemas-de-evaluacion': vSchemes, 'mesas-de-examen': vMesas, 'cierres-de-comision': vClosures, 'solicitudes-de-asistencia': vAsistReq,

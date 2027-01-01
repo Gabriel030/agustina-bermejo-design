@@ -2517,6 +2517,33 @@ function vAdmissions(state) {
   return head + segEl(pend.length) + dtable({ id: 'adm', label: isPend ? 'Solicitudes de ingreso pendientes' : 'Historial de solicitudes de ingreso', cols, rows, ph: 'Buscar por nombre o DNI', search: (a) => a.name + ' ' + a.dni + ' ' + a.email, emptyHtml: isPend ? emptyInitial('inbox', 'No hay solicitudes por revisar', 'Cuando alguien pida inscribirse a una carrera, la vas a ver acá y en tus notificaciones.') : emptyInitial('inbox', 'Todavía no hay historial', 'Acá quedan las solicitudes que aprobaste o rechazaste.') });
 }
 
+const COURSE_DROPS = [
+  { id: 1, student: 'Lucía Benítez', course: 'Curso de Gestión de Museos', asked: '2026-11-03', reason: 'Se me superpone con el horario de trabajo.', waiting: 2 },
+  { id: 2, student: 'Tomás Aguirre', course: 'Curso de Comunicación Cultural', asked: '2026-11-08', reason: 'Me mudo a otra ciudad.', waiting: 0 }
+];
+const COURSE_DROP_HISTORY = [
+  { id: 3, student: 'Carla Medina', course: 'Curso de Gestión de Museos', resolved: '2026-10-20', status: 'ok' },
+  { id: 4, student: 'Julián Ríos', course: 'Curso de Comunicación Cultural', resolved: '2026-10-12', status: 'no' },
+  { id: 5, student: 'Mora Salas', course: 'Curso de Gestión de Museos', resolved: '2026-09-30', status: 'own' }
+];
+function vDrops() {
+  const head = pageHeader({ title: 'Bajas de curso', desc: 'Alumnos que piden darse de baja de un curso. La inscripción sigue hasta que confirmes.' });
+  const seg = S.ui['drops.seg'] || 'pend';
+  const bar = `<div style="margin-bottom:16px">${segmented('Ver pedidos', 'drops.seg', [['pend', 'Pendientes', COURSE_DROPS.length], ['hist', 'Historial', COURSE_DROP_HISTORY.length]], seg, 'drops')}</div>`;
+  const who = [{ h: 'Alumno', type: 'text', v: (d) => d.student, cell: (d) => `<b>${esc(d.student)}</b>` }, { h: 'Curso', type: 'category', v: (d) => d.course, cell: (d) => esc(d.course) }];
+  if (seg === 'hist') return head + bar + dtable({ id: 'drophist', label: 'Historial de pedidos de baja de curso', rows: COURSE_DROP_HISTORY, emptyHtml: emptyInitial('logout', 'Todavía no hay pedidos resueltos', 'Los confirmados, rechazados y cancelados quedan acá.'), cols: [...who,
+    { h: 'Resuelto', type: 'date', v: (d) => d.resolved, cell: (d) => fmtDate(d.resolved) },
+    { h: 'Resultado', type: 'category', v: (d) => ({ ok: 'Confirmada', no: 'Rechazada', own: 'Cancelada por el alumno' })[d.status], cell: (d) => (d.status === 'ok' ? pill('success', 'Confirmada') : d.status === 'no' ? pill('danger', 'Rechazada') : pill('neutral', 'Cancelada por el alumno')) }] });
+  return head + bar + dtable({ id: 'drop', label: 'Pedidos de baja de curso pendientes', rows: COURSE_DROPS, ph: 'Buscar por alumno o curso', search: (d) => d.student + ' ' + d.course, emptyHtml: emptyInitial('logout', 'No hay pedidos de baja', 'Cuando un alumno pida la baja de un curso, aparece acá.'), cols: [...who,
+    { h: 'Pedido', type: 'date', v: (d) => d.asked, cell: (d) => fmtDate(d.asked) },
+    { h: 'Motivo', type: 'text', v: (d) => d.reason, cell: (d) => esc(d.reason) },
+    { sr: 'Acciones', type: 'action', cell: (d) => `<button class="btn primary sm" data-act="drop-ok" data-id="${d.id}" aria-label="Confirmar la baja de ${esc(d.student)}">Confirmar</button> <button class="btn sm" data-act="drop-no" data-id="${d.id}" aria-label="Rechazar el pedido de ${esc(d.student)}">Rechazar</button>` }] });
+}
+function resolveDrop(id, status) {
+  const i = COURSE_DROPS.findIndex((d) => d.id === +id); const d = COURSE_DROPS.splice(i, 1)[0];
+  COURSE_DROP_HISTORY.unshift({ id: d.id, student: d.student, course: d.course, resolved: TODAY, status });
+}
+
 function vWaitlist(state) {
   const head = pageHeader({ title: 'Listas de espera', desc: 'Quién espera lugar, en qué orden y hasta cuándo.' });
   if (state === 'vacio') return head + empty('users', 'Nadie está esperando', 'Cuando una comisión se llene y alguien se anote, aparece acá.');
@@ -2716,7 +2743,7 @@ const GROUPS = [
     ['Equipo', [['Personal', '#personal'], ['Cobertura de preceptores', '#preceptores']]],
     ['Comunicación', [['Comunicaciones', '#comunicaciones']]]] },
   { id: 'ing', label: 'Ingreso', sections: [
-    ['Solicitudes y espera', [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera']]],
+    ['Solicitudes y espera', [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera'], ['Bajas de curso', '#bajas-de-curso']]],
     ['Interesados (CRM)', [['Mis tareas', '#crm-mis-tareas'], ['Interesados', '#crm-interesados'], ['Resumen', '#crm-resumen'], ['Tablero', '#crm-tablero'], ['Presupuesto de descuentos', '#crm-presupuesto']]]] },
   { id: 'cur', label: 'Cursada', sections: [
     ['Asistencia', [['Solicitudes de asistencia', '#solicitudes-asistencia'], ['Alumnos en riesgo', '#en-riesgo']]],
@@ -2917,6 +2944,7 @@ function render() {
   else if (route === 'solicitudes-asistencia') page = vAsistReq(state);
   else if (route === 'solicitudes-ingreso') page = vAdmissions(state);
   else if (route === 'listas-espera') page = vWaitlist(state);
+  else if (route === 'bajas-de-curso') page = vDrops();
   else if (route === 'crm-resumen') page = vCrmSummary();
   else if (route === 'crm-tablero') page = vBoard(state);
   else if (route === 'crm-interesados') page = vLeads();
@@ -2990,6 +3018,10 @@ function closeDialog() { NV.onClose(); S.dialog = null; S.mf = null; S.formName 
 
 const stageOpts = (arr) => arr.map((a) => [a, a]);
 const FORMS = {
+  dropconfirm: { title: 'Dar de baja del curso', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}. Se da de baja el curso completo, con todos sus módulos. Conserva el historial académico.` + (d.waiting ? ` Se libera un lugar: hay ${d.waiting} personas en lista de espera.` : ''); }, submit: 'Dar de baja del curso', danger: true, fields: (id) => [{ k: 'date', label: 'Fecha de la baja (opcional, por defecto hoy)', type: 'date' }, { k: 'reason', label: 'Motivo', type: 'textarea', def: (COURSE_DROPS.find((x) => x.id === +id) || {}).reason, req: 'Escribí el motivo.' }, { k: 'word', label: 'Escribí BAJA para confirmar', type: 'text', check: (v) => (v.toUpperCase() === 'BAJA' ? '' : 'Escribí BAJA para confirmar.') }],
+    done: (F, id) => { resolveDrop(id, 'ok'); return 'Curso dado de baja.'; } },
+  dropreject: { title: 'Rechazar el pedido', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}`; }, submit: 'Rechazar pedido', fields: () => [{ k: 'note', label: 'Motivo para el alumno (obligatorio)', type: 'textarea', req: 'Escribí el motivo.' }],
+    done: (F, id) => { resolveDrop(id, 'no'); return 'Pedido rechazado.'; } },
   newstudent: { title: 'Nuevo alumno', submit: 'Crear alumno', fields: () => [
     { k: 'last', label: 'Apellido', req: 'Ingresá el apellido.' }, { k: 'first', label: 'Nombre', req: 'Ingresá el nombre.' },
     { k: 'dni', label: 'DNI', hint: 'Solo números, sin puntos.', check: (v) => (/^\d{7,8}$/.test(v) ? '' : 'El DNI tiene 7 u 8 números.') },
@@ -3154,6 +3186,8 @@ case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.
       Object.assign(s, { first, last: rest.join(' '), email: x.email, dni: x.dni, career: x.career, courses: [], debt: false, docsMissing: x.docs === 'Completa' ? [] : [x.docs.replace(/^Falta /, '').replace(/^./, (c) => c.toUpperCase())] }); STUDENTS.push(s);
       S.focusSel = '#tbl-adm'; rerender(); return toast(`${x.name} pasó al padrón como alumno activo.${s.docsMissing.length ? ' Quedó con documentación pendiente.' : ''}`);
     }
+    case 'drop-ok': return openForm('dropconfirm', id, `[data-act=drop-ok][data-id="${id}"]`);
+    case 'drop-no': return openForm('dropreject', id, `[data-act=drop-no][data-id="${id}"]`);
     case 'offer': { const w = WAITLIST.find((q) => q.id === +id); w.offered = true; S.focusSel = '#tbl-wait'; rerender(); return toast(`Le ofreciste el cupo a ${w.person}. Le avisamos por correo.`); }
     case 'docok': { const s = stById(id); const d = DOC_LIST[+v]; s.docsMissing = s.docsMissing.filter((x) => x !== d); S.focusSel = '#panel-alumno'; rerender(); return toast(`Registraste «${d}» como recibido.`); }
     case 'task-done': { const t = TASKS.find((q) => q.id === +id); t.done = true; S.focusSel = '#tbl-tasks'; rerender(); return toast('Completaste la tarea.'); }
