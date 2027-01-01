@@ -2,16 +2,16 @@
  {
   "route": "roles-y-permisos",
   "viewport": 1280,
-  "items": 177,
-  "instances": 613,
-  "noComponent": 14
+  "items": 181,
+  "instances": 617,
+  "noComponent": 15
  },
  {
   "route": "roles-y-permisos",
   "viewport": 390,
-  "items": 112,
-  "instances": 577,
-  "noComponent": 12
+  "items": 116,
+  "instances": 581,
+  "noComponent": 13
  },
  {
   "route": "personal-1",

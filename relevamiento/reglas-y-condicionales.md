@@ -295,3 +295,15 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | RP2 | ¿Es un rol de sistema? | Solo «Restaurar base», y solo si difiere de la base | «Editar rol», «Quitar rol» y «Restaurar base» |
 | RP3 | Al copiar permisos de otro rol | Los permisos de plata no se marcan | — |
 | RP4 | ¿El rol a quitar tiene personas asignadas? | No se quita; ofrece «Ver personas» | Se quita con motivo |
+| RP5 | ¿Hay personas con permisos propios sobre el rol? | La columna y la lista de roles muestran el contador | Sin contador |
+| RP6 | ¿Guardar la grilla vuelve redundante algún permiso propio? | La revisión avisa cuántos se archivan; se archivan al guardar, con actor Sistema | Sin aviso |
+| RP7 | Al «Restaurar base» | Archiva los redundantes sin aviso previo | — |
+
+## ADMIN: roles nuevos usables (app #3266)
+
+| # | Condición | Si se cumple | Si no |
+|---|---|---|---|
+| RN1 | ¿El rol de la persona no es Alumno ni Plataforma? | Entra al espacio de personal | Alumno y Plataforma usan su propio espacio |
+| RN2 | Persona con un rol nuevo | Inicio y Calendario comunes; el resto del menú sale de sus permisos, con los grupos del ADMIN | Los roles de sistema conservan su menú |
+| RN3 | ¿El ADMIN da de alta o cambia el rol de alguien? | Ofrece también los roles nuevos del catálogo | — |
+| RN4 | Acciones que todavía miran el rol base (abrir curso, coordinar preceptores, grabar asistencia docente) | No aparecen para un rol nuevo (pendiente R15) | — |
