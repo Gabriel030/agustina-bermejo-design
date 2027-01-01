@@ -27,3 +27,6 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
+
+## Editar comisión de un curso
+En la ficha del curso, dentro de una comisión, «Editar comisión» lo ven Preceptoría y Dirección (Director y Subdirector) salvo en comisiones cerradas. Se editan Modalidad, Cupo (nunca menor que los inscriptos), fechas de inscripción y cursada, Preceptores (solo con permiso), Docente titular y, en borrador o rechazada, aula y horario por módulo. En aprobadas el aula y horario siguen el pedido «Modificar horario» (con autorización; Dirección lo ve en solo lectura) y en revisión quedan en solo lectura. Con la comisión empezada no cambian el inicio ni la apertura de inscripción; con cuotas emitidas no cambia el inicio. Guardado en dos pasos con tabla Hoy / Nuevo / Diferencia. Sin precio.
