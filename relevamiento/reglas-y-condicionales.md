@@ -281,3 +281,12 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | PP2 | ¿Tiene `identity.manage_person_permissions`, no es sobre sí mismo ni sobre el ADMIN? | Otorgar, quitar y volver a lo del rol | Solo lectura con motivo |
 | PP3 | ¿El permiso es de plata? | Fecha de vencimiento obligatoria | Vencimiento opcional |
 | PP4 | ¿El permiso es sensible? | Pide confirmación reforzada | Solo motivo |
+
+## ADMIN: grilla de roles (app #3254)
+
+| # | Condición | Si se cumple | Si no |
+|---|---|---|---|
+| RP1 | ¿Tiene `identity.manage_roles`? | «Nuevo rol» y menú por rol | Solo se ve la grilla |
+| RP2 | ¿Es un rol de sistema? | Solo «Restaurar base», y solo si difiere de la base | «Editar rol», «Quitar rol» y «Restaurar base» |
+| RP3 | Al copiar permisos de otro rol | Los permisos de plata no se marcan | — |
+| RP4 | ¿El rol a quitar tiene personas asignadas? | No se quita; ofrece «Ver personas» | Se quita con motivo |
