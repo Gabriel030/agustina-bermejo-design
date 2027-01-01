@@ -272,3 +272,12 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | Sin `crm.manage_campaign` (de base solo Director lo tiene) | Solo lectura, sin crear ni activar |
 | Borrador | Se puede activar, con confirmación |
 | Vencida la vigencia | Finaliza sola |
+
+## ADMIN: grilla de roles (app #3254)
+
+| # | Condición | Si se cumple | Si no |
+|---|---|---|---|
+| RP1 | ¿Tiene `identity.manage_roles`? | «Nuevo rol» y menú por rol | Solo se ve la grilla |
+| RP2 | ¿Es un rol de sistema? | Solo «Restaurar base», y solo si difiere de la base | «Editar rol», «Quitar rol» y «Restaurar base» |
+| RP3 | Al copiar permisos de otro rol | Los permisos de plata no se marcan | — |
+| RP4 | ¿El rol a quitar tiene personas asignadas? | No se quita; ofrece «Ver personas» | Se quita con motivo |

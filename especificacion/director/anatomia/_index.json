@@ -1,16 +1,16 @@
 [
  {
-  "route": "inicio",
+  "route": "roles-y-permisos",
   "viewport": 1280,
-  "items": 127,
-  "instances": 189,
-  "noComponent": 12
+  "items": 177,
+  "instances": 613,
+  "noComponent": 14
  },
  {
-  "route": "inicio",
+  "route": "roles-y-permisos",
   "viewport": 390,
-  "items": 108,
-  "instances": 166,
+  "items": 112,
+  "instances": 577,
   "noComponent": 12
  }
 ]
