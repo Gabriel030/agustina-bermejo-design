@@ -281,6 +281,11 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | PP2 | ¿Tiene `identity.manage_person_permissions`, no es sobre sí mismo ni sobre el ADMIN? | Otorgar, quitar y volver a lo del rol | Solo lectura con motivo |
 | PP3 | ¿El permiso es de plata? | Fecha de vencimiento obligatoria | Vencimiento opcional |
 | PP4 | ¿El permiso es sensible? | Pide confirmación reforzada | Solo motivo |
+| PP5 | ¿Tiene `identity.change_staff_role` y gestiona los roles de la persona (activa, sin rol ADMIN)? | «Editar roles» abre el diálogo de dos pasos | Botón deshabilitado con motivo y quién puede |
+| PP6 | ¿La persona está dada de baja? | Aviso con «Ir a reactivar» (si puede) | Dice que la reactiva el ADMIN |
+| PP7 | ¿Hay asignaciones docentes que impiden el cambio de rol? | Acceso a Oferta académica, Cierres de comisión o Mesas de examen | Dice que lo reasigna el ADMIN |
+| PP8 | ¿La persona tiene permisos personalizados? | «Por persona» muestra «N personalizados», que lleva a su pestaña | Sin pastilla |
+| PP9 | Permiso personalizado | Muestra «Otorgado por» | — |
 
 ## ADMIN: grilla de roles (app #3254)
 
