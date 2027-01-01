@@ -11,6 +11,7 @@ const FILL = [
 ];
 
 export const AREAS = [
+  { id: 'acceso', name: 'Ingreso y registro', title: 'Alumno · Ingreso y registro' },
   { id: 'inicio', name: 'Inicio y perfil', title: 'Alumno · Inicio y perfil' },
   { id: 'estudios', name: 'Estudios', title: 'Alumno · Estudios (carreras, carrera, materia, cursos)' },
   { id: 'pagos', name: 'Pagos', title: 'Alumno · Pagos' },
@@ -19,6 +20,19 @@ export const AREAS = [
 ];
 
 export const SCREENS = [
+  S('ingreso', 'ingreso', 'Ingreso', 'acceso', 'Usuario y contraseña, o Google'),
+  S('ingreso-google', 'ingreso-google', 'Ingreso · Google sin cuenta', 'acceso', '«Continuar» lleva al registro'),
+  S('registro', 'registro', 'Registro por email', 'acceso', 'Mayor de edad'),
+  S('registro-menor', 'registro-menor', 'Registro por email · menor', 'acceso', 'Pide los datos del responsable'),
+  S('registro-error', 'registro-error', 'Registro · mismo correo', 'acceso', 'El correo del responsable coincide con el del alumno'),
+  S('registro-catalogo', 'registro-catalogo', 'Catálogo · cuenta nueva', 'acceso', 'Destino de un mayor recién registrado'),
+  S('registro-google', 'registro-google', 'Registro con Google', 'acceso', 'Mayor de edad'),
+  S('registro-google-menor', 'registro-google-menor', 'Registro con Google · menor', 'acceso', 'Pide responsable'),
+  S('registro-google-vencido', 'registro-google-vencido', 'Registro con Google · venció', 'acceso', 'El ingreso de Google venció'),
+  S('responsable-espera', 'responsable-espera', 'Menor · esperando confirmación', 'acceso', 'No puede usar el sistema'),
+  S('responsable-reenviado', 'responsable-reenviado', 'Menor · correo reenviado', 'acceso', 'Reenvío con espera'),
+  S('responsable-ok', 'responsable-ok', 'Responsable · confirmación registrada', 'acceso', 'Lo ve el responsable al abrir el enlace'),
+  S('responsable-error', 'responsable-error', 'Responsable · enlace inválido', 'acceso', 'Enlace incompleto'),
   S('inicio', 'inicio', 'Inicio', 'inicio', 'Sin deuda · términos pendientes (aviso visible)'),
   S('inicio-mas-tarde', 'inicio', 'Inicio · términos pospuestos', 'inicio', 'Se pulsó "Más tarde": el aviso se oculta', { pre: ['[data-act=later]'] }),
   S('inicio-aceptado', 'inicio', 'Inicio · términos aceptados', 'inicio', 'Se pulsó Aceptar en el aviso: el aviso desaparece y aparece la confirmación', { pre: ['.banner [data-act=accept-terms]'] }),
@@ -119,6 +133,7 @@ export const COMPONENTS = [
 export const MANUAL_DEST = {};
 
 export const AUTO_AREAS = [
+  [/^(ingreso|registro|responsable)/, 'acceso'],
   [/^(pagos|cuota|pago|notas-credito|bloqueado|inscripcion)/, 'pagos'],
   [/^(carrera|carreras|materia|cursos)/, 'estudios'],
   [/^(calendario|certificados)/, 'calendario'],

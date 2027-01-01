@@ -1,6 +1,6 @@
 {
   "alumno": {
-    "extra": [
+    "extra": ["ingreso", "ingreso-google", "registro", "registro-menor", "registro-error", "registro-catalogo", "registro-google", "registro-google-menor", "registro-google-vencido", "responsable-espera", "responsable-reenviado", "responsable-ok", "responsable-error", 
       "materia-dm01",
       "materia-dm02",
       "cuota-matricula",

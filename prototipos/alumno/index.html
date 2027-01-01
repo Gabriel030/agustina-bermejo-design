@@ -235,6 +235,31 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 /* Page header */
 .page{padding-top:20px;padding-bottom:48px}
+.auth-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 16px}
+.auth{width:100%;max-width:480px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.auth.narrow{max-width:420px;text-align:center}
+.auth h1{font-size:var(--fs-page-title);text-align:center}
+.auth .lead{margin:0;text-align:center;color:var(--ink-soft);font-size:13px}
+.auth label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft);text-align:left}
+.auth input[type=text],.auth input[type=email],.auth input[type=password],.auth input[type=date]{height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--r-control);background:transparent;color:var(--ink);font:inherit;width:100%}
+.auth input[aria-invalid=true]{border-color:var(--danger)}
+.auth fieldset{margin:0;padding:12px;border:1px solid var(--border);border-radius:var(--r-control);display:flex;flex-direction:column;gap:12px}
+.auth legend{font-size:13px;font-weight:700;padding:0 6px}
+.auth .box{border:1px solid var(--border);border-radius:var(--r-control);padding:12px;text-align:left}
+.auth .box.acc{background:var(--accent-soft)}
+.auth .check{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.auth .check span{font-weight:600}
+.auth .btn{height:44px;width:100%;font-weight:700}
+.auth .btn.off{opacity:.5}
+.auth .two{display:flex;gap:8px;margin-top:10px}
+.auth .hint{margin:0;font-size:12px;color:var(--ink-soft)}
+.auth .err{margin:0;font-size:12px;font-weight:600;color:var(--danger-ink)}
+.auth .or,.auth .foot-link{text-align:center;font-size:12px;color:var(--ink-soft)}
+.auth .big{margin:0 auto;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.auth .big svg.i{width:28px;height:28px}
+.auth .big.ok{background:var(--success-bg);color:var(--success)}
+.auth .big.bad{background:var(--danger-bg);color:var(--danger)}
+@media(max-width:480px){.auth{padding:24px}}
 .crumbs{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);margin-bottom:8px;flex-wrap:wrap}
 .crumbs a{color:var(--ink-soft);font-weight:500}.crumbs a:hover{color:var(--accent);text-decoration:underline}
 .crumbs .cur{color:var(--ink);font-weight:600}
@@ -722,6 +747,8 @@ const RTC = [
     'Justificación rechazada: vuelve a Ausente con motivo (AttendanceJustificationRejector); el texto del motivo es de ejemplo.'
   ]]
 ];
+RTC.push([/^responsable/, ['Hoy abrir el enlace del correo ya registra la confirmación, sin botón.', 'Ni el correo ni la página de confirmación enlazan los términos ni la política de privacidad.']]);
+DEMO.push(['Ingreso y registro', [['#ingreso', 'Ingreso'], ['#ingreso-google', 'Google sin cuenta'], ['#registro', 'Alta por email'], ['#registro-menor', 'Alta de menor'], ['#registro-error', 'Mismo correo'], ['#registro-catalogo', 'Cuenta creada'], ['#registro-google', 'Alta con Google'], ['#registro-google-menor', 'Google, menor'], ['#registro-google-vencido', 'Google vencido'], ['#responsable-espera', 'Menor esperando'], ['#responsable-ok', 'Responsable confirma'], ['#responsable-error', 'Enlace inválido']]]);
 function demoPanel() {
   const h = (location.hash || '#inicio').replace(/^#/, '');
   const rtc = RTC.filter((x) => x[0].test(h)).flatMap((x) => x[1]);
@@ -1162,9 +1189,38 @@ function applyState(r) {
   else if (r === 'carrera-1-mesas') S.careerTab = 'mesas';
   else if ((m = /^materia-dm\d+-asistencia-(riesgo|pendiente|rechazada|justificada)$/.exec(r))) { S.risk = m[1] === 'riesgo'; S.just = m[1] === 'riesgo' ? 'ausente' : m[1]; }
 }
+const field = (label, type, value, attrs = '') => `<label>${label}<input type="${type}" value="${value}" ${attrs}></label>`;
+const authLink = (href, label, cls = 'primary') => `<a class="btn ${cls}" href="#${href}">${label}</a>`;
+const consent = `<div class="box"><label class="check"><input type="checkbox" onchange="const c=this.closest('.auth');c.querySelector('[data-need]').hidden=this.checked;c.querySelector('[data-submit]').classList.toggle('off',!this.checked)"><span>Acepto recibir avisos institucionales (novedades, fechas y calendario), los <u>Términos y condiciones</u> y la <u>Política de privacidad</u>.</span></label></div>`;
+const guardian = (mail, bad) => `<fieldset><legend>Responsable (obligatorio para menores de 18)</legend>${field('Nombre del responsable', 'text', 'Responsable Demo')}${field('Correo del responsable', 'email', mail, bad ? 'aria-invalid="true"' : '')}${bad ? '<p class="err" role="alert">El correo del responsable tiene que ser distinto del tuyo.</p>' : ''}${field('Vínculo con el responsable', 'text', 'Madre')}<p class="hint">La aceptación de los documentos la confirma tu responsable desde el correo que le enviamos.</p></fieldset>`;
+const authCard = (body, narrow) => `<main class="auth-page"><div class="card auth ${narrow ? 'narrow' : ''}">${body}</div></main>`;
+function vIngreso(noAccount) {
+  return authCard(`<p class="lead"><b>Agustina Bermejo</b></p><h1>Ingresá a tu cuenta</h1>${field('Usuario', 'text', '', 'placeholder="DNI o email"')}${field('Contraseña', 'password', '')}<p class="hint" style="text-align:right">¿Olvidaste tu contraseña?</p>${authLink('inicio', 'Ingresar')}
+  ${noAccount ? `<div class="box acc">No encontramos una cuenta con ese email. ¿Querés crear una cuenta nueva?<div class="two">${authLink('ingreso', 'Cancelar', '')}${authLink('registro-google', 'Continuar')}</div></div>` : `<div class="or">o continuá con</div>${authLink('ingreso-google', 'Continuar con Google', '')}`}
+  <div class="foot-link">¿No tenés cuenta? <a href="#registro">Registrate</a><br>¿Problemas para ingresar? Consultá en Secretaría.</div>`);
+}
+function vRegistro(r) {
+  const google = r.startsWith('registro-google');
+  if (r === 'registro-google-vencido') return authCard(`<h1>Creá tu cuenta</h1><p class="lead">Registrate para solicitar una carrera o anotarte a un curso</p><div class="notice danger" role="alert">${ic('alert')}<div>Tu ingreso con Google venció. Volvé a ingresar con Google para terminar; los datos del formulario se cargan de nuevo.</div></div>${authLink('ingreso', 'Volver al ingreso')}<p class="hint" style="text-align:center">O <a href="#registro">completá el formulario con email y contraseña</a>.</p>`);
+  const minor = r === 'registro-menor' || r === 'registro-google-menor' || r === 'registro-error';
+  const next = minor ? 'responsable-espera' : 'registro-catalogo';
+  const head = google
+    ? `<h1>Completá tu cuenta</h1><p class="lead">Nos faltan unos datos antes de crearla</p><div class="box acc"><b>Alumno Demo</b><br><span class="hint">alumno@mail.com · cuenta de Google</span><br><a href="#ingreso">Usar otra cuenta</a></div>`
+    : `<h1>Creá tu cuenta</h1><p class="lead">Registrate para solicitar una carrera o anotarte a un curso</p>${field('Nombre', 'text', 'Alumno')}${field('Apellido', 'text', 'Demo')}${field('Email', 'email', 'alumno@mail.com')}<p class="hint">Este email va a ser tu usuario para ingresar.</p>${field('Contraseña', 'password', 'Demo1234')}${field('Repetir contraseña', 'password', 'Demo1234')}<p class="hint">Mínimo 8 caracteres, con una mayúscula y un número.</p>`;
+  return authCard(`${head}${field('Fecha de nacimiento', 'date', minor ? '2011-05-14' : '1998-03-02')}${minor ? guardian(r === 'registro-error' ? 'alumno@mail.com' : 'responsable@mail.com', r === 'registro-error') : ''}${consent}<p class="hint" data-need>Marcá la casilla de aceptación para crear la cuenta.</p><a class="btn primary off" data-submit href="#${next}">Crear cuenta</a>${google ? '' : '<p class="or">Al crear tu cuenta entrás directo. Te enviamos un enlace para verificar tu email: lo necesitás para reservar charlas o pedir una carrera.</p>'}<div class="foot-link">¿Ya tenés cuenta? <a href="#ingreso">Ingresá</a></div>`);
+}
+function vResponsable(r) {
+  if (r === 'responsable-ok') return authCard(`<div class="big ok">${ic('check')}</div><h1>Confirmación registrada</h1><p class="lead">Gracias. Ya registramos tu confirmación: la persona menor a tu cargo puede usar el sistema.</p><a href="#ingreso">Ir a ingresar</a>`, true);
+  if (r === 'responsable-error') return authCard(`<div class="big bad">${ic('x')}</div><h1>No pudimos confirmar</h1><p class="lead" role="alert">El enlace está incompleto. Abrilo desde el correo que recibiste.</p><a href="#ingreso">Ir a ingresar</a>`, true);
+  return authCard(`<div class="big">${ic('info')}</div><h1>Tu responsable tiene que confirmar</h1><p class="lead">Como sos menor de 18 años, tu madre, padre o tutor tiene que confirmar los términos y la política de privacidad desde el correo que le enviamos. Hasta entonces no podés usar el sistema.</p>${r === 'responsable-reenviado' ? '<p class="hint" role="status">Listo, le reenviamos el correo a tu responsable.</p><button class="btn primary" disabled>Reenviar correo en 1:00</button>' : authLink('responsable-reenviado', 'Reenviar correo al responsable')}${authLink('ingreso', 'Salir', '')}`, true);
+}
+const vCatalogoNuevo = () => `<main class="wrap page"><h1>Catálogo</h1><p class="muted">Cuenta recién creada, todavía sin rol de alumno.</p><div class="card card-pad" style="margin-top:12px"><h2>Carrera de ejemplo</h2><p class="muted">Inscripción abierta</p></div><div class="card card-pad" style="margin-top:12px"><h2>Curso de ejemplo</h2><p class="muted">Inscripción abierta</p></div></main>`;
+const vAcceso = (r) => r === 'registro-catalogo' ? vCatalogoNuevo() : r.startsWith('ingreso') ? vIngreso(r === 'ingreso-google') : r.startsWith('registro') ? vRegistro(r) : vResponsable(r);
+
 function render() {
   document.getElementById('live-pop')?.remove();
   const r = (location.hash || '#inicio').replace(/^#/, '') || 'inicio'; let m, page, route = r;
+  if (/^(ingreso|registro|responsable)/.test(r)) { document.getElementById('app').innerHTML = vAcceso(r) + demoPanel(); render.same = false; return; }
   if (r === 'pagos-deuda') { S.debt = true; route = 'pagos'; }
   else if (r === 'pagos-sin-deuda') { S.debt = false; S.yearOpen = false; route = 'pagos'; }
   else if (r === 'pagos-anio') { S.yearOpen = true; route = 'pagos'; }
