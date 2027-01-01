@@ -273,6 +273,15 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | Borrador | Se puede activar, con confirmación |
 | Vencida la vigencia | Finaliza sola |
 
+## ADMIN y Subdirector: permisos por persona en la ficha del personal (app #3252)
+
+| # | Condición | Si se cumple | Si no |
+|---|---|---|---|
+| PP1 | ¿Tiene `identity.read_person_permissions`? | Pestaña «Roles y permisos» | La pestaña no se muestra |
+| PP2 | ¿Tiene `identity.manage_person_permissions`, no es sobre sí mismo ni sobre el ADMIN? | Otorgar, quitar y volver a lo del rol | Solo lectura con motivo |
+| PP3 | ¿El permiso es de plata? | Fecha de vencimiento obligatoria | Vencimiento opcional |
+| PP4 | ¿El permiso es sensible? | Pide confirmación reforzada | Solo motivo |
+
 ## ADMIN: grilla de roles (app #3254)
 
 | # | Condición | Si se cumple | Si no |

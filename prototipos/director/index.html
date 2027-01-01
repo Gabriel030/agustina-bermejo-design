@@ -2849,7 +2849,7 @@ function vStaff(state) {
   const all = E(STAFF); const seg = U('staff.seg', 'active'); const by = (a) => all.filter((s) => s.active === a);
   const rows = by(seg === 'active');
   const cols = [
-    { h: 'Persona', type: 'text', v: (s) => s.name, cell: (s) => `<b>${esc(s.name)}</b><div class="sub">${esc(s.mail)}</div>` },
+    { h: 'Persona', type: 'text', v: (s) => s.name, cell: (s) => `<a class="name-link" href="#personal-${s.id}">${esc(s.name)}</a><div class="sub">${esc(s.mail)}</div>` },
     { h: 'Rol', type: 'category', v: (s) => s.role, order: ROLES, cell: (s) => pill('neutral', s.role) },
     { h: 'Alta', type: 'date', v: (s) => s.since, cell: (s) => fmtDate(s.since) },
     { h: 'Último acceso', type: 'date', v: (s) => s.last, cell: (s) => fmtDate(s.last) }
@@ -2858,6 +2858,31 @@ function vStaff(state) {
   return head + segEl('Estado del personal', 'staff.seg', [['active', 'Activos', by(true).length], ['off', 'Bajas', by(false).length]], seg, 'staff-' + seg)
     + dtable({ id: 'staff-' + seg, label: 'Personal', rows, cols, ph: 'Buscar por nombre o correo', search: (s) => s.name + ' ' + s.mail, sort: { k: 'persona', dir: 'asc' }, emptyHtml: emptyInitial('users', seg === 'active' ? 'No hay personal activo' : 'Nadie fue dado de baja', 'Cuando alguien entre en esta lista, aparece acá.') });
 }
+const OWN_PERMS = {};
+function vStaffPerson(id) {
+  const s = STAFF.find((x) => x.id === +id);
+  if (!s) return vStaff();
+  const key = { Director: 'D', Subdirector: 'S', Administrativo: 'A', Preceptor: 'P', Docente: 'T' }[s.role];
+  const own = OWN_PERMS[s.id] || (OWN_PERMS[s.id] = { 'Editar precios': { state: 'Agregado', until: '2027-03-31', why: 'Cubre la carga de aranceles' }, 'Tomar asistencia': { state: 'Quitado', why: 'No toma asistencia' } });
+  const readOnly = s.role === 'Director';
+  const rows = PERMS.map((p) => ({ p, o: own[p.name], base: !!p[key.toLowerCase()] })).filter((r) => r.base || r.o);
+  const tab = tabOf('person', 'perms');
+  const body = tab === 'data' ? `<div class="kv"><div class="k">Correo</div><div>${esc(s.mail)}</div><div class="k">Rol</div><div>${esc(s.role)}</div></div>`
+    : (readOnly ? notice('info', '', 'Solo lectura: los permisos del ADMIN no se cambian.', { compact: true, icon: 'lock' }) : `<div class="actrow" style="margin-bottom:12px"><button class="btn" data-act="person-grant" data-id="${s.id}">${ic('plus')}Otorgar permiso</button></div>`)
+    + dtable({ id: 'pperm', label: 'Permisos efectivos', rows, ph: 'Buscar permiso', search: (r) => r.p.name, emptyHtml: emptyInitial('shield', 'Sin permisos', 'Su rol no tiene permisos.'), cols: [
+      { h: 'Permiso', type: 'text', v: (r) => r.p.name, cell: (r) => `<b>${esc(r.p.name)}</b>${r.o ? `<div class="sub">${esc(r.o.why)}${r.o.until ? ` · vence ${fmtDate(r.o.until)}` : ''}</div>` : ''}` },
+      { h: 'Módulo', type: 'category', v: (r) => r.p.mod, cell: (r) => r.p.mod },
+      { h: 'Origen', type: 'category', v: (r) => (r.o ? r.o.state : 'Del rol'), order: ['Agregado', 'Quitado', 'Del rol'], cell: (r) => pill(r.o ? (r.o.state === 'Agregado' ? 'success' : 'danger') : 'neutral', r.o ? r.o.state : 'Del rol') },
+      { sr: 'Acciones', type: 'action', cell: (r) => (readOnly ? '' : rowActions('pm-' + r.p.id, 'Acciones', [r.o ? { act: 'person-reset', id: s.id, v: r.p.id, label: 'Volver a lo del rol' } : { act: 'person-revoke', id: s.id, v: r.p.id, label: 'Quitar', danger: true }])) }
+    ] });
+  return pageHeader({ crumbs: [['Personal', '#personal'], [s.name]], title: s.name, desc: `${esc(s.role)} · ${esc(s.mail)}` }) + `<section class="card tabbed-card">${tabsCard('person', [['data', 'Datos'], ['perms', 'Roles y permisos']], tab, body)}</section>`;
+}
+const personDiff = (today, next) => `<table class="diff"><thead><tr><th scope="col">Permiso</th><th scope="col">Hoy</th><th scope="col">Nuevo</th></tr></thead><tbody><tr><td>Este permiso</td><td class="was">${today}</td><td class="now">${next}</td></tr></tbody></table>`;
+const personReason = { k: 'reason', label: 'Motivo', type: 'textarea', req: 'Contanos el motivo: queda en Auditoría.' };
+const personDone = (msg) => (F) => { logAudit('Cambio de permiso por persona', 'Persona', F.reason.trim(), true); return msg; };
+FORMS['person-grant'] = { title: 'Otorgar permiso', wide: true, submit: 'Otorgar', pre: () => personDiff('No puede', 'Puede'), fields: () => [{ k: 'perm', label: 'Permiso', type: 'select', options: PERMS.map((p) => [String(p.id), p.name]) }, { k: 'until', label: 'Vence (obligatorio si es de plata)', type: 'date' }, personReason], done: personDone('Otorgaste el permiso.') };
+FORMS['person-revoke'] = { title: 'Quitar permiso', submit: 'Quitar', pre: () => personDiff('Puede', 'No puede'), fields: () => [personReason], done: personDone('Quitaste el permiso.') };
+FORMS['person-reset'] = { title: 'Volver a lo del rol', submit: 'Volver a lo del rol', pre: () => personDiff('Personalizado', 'Lo que da su rol'), fields: () => [personReason], done: personDone('El permiso vuelve a seguir al rol.') };
 FORMS.newstaff = { title: 'Nuevo integrante del personal', submit: 'Dar de alta', fields: () => [{ k: 'name', label: 'Nombre y apellido', req: 'Ingresá el nombre.' }, { k: 'mail', label: 'Correo institucional', check: (v) => (/^\S+@\S+\.\S+$/.test(v) ? '' : 'Ingresá un correo válido.') }, { k: 'role', label: 'Rol', type: 'select', options: [['Docente', 'Docente'], ['Preceptor', 'Preceptor'], ['Administrativo', 'Administrativo']] }],
   done: (F) => { STAFF.push({ id: STAFF.length + 1, name: F.name.trim(), mail: F.mail.trim(), role: F.role, since: TODAY, last: '—', active: true }); logAudit('Alta de personal', 'Persona', F.name.trim(), false); return `Diste de alta a ${F.name.trim()}. Le enviamos la invitación.`; } };
 FORMS.offstaff = { title: 'Dar de baja al personal', submit: 'Dar de baja', danger: true, fields: () => [], pre: (id) => `<p class="muted" style="margin:0">${esc(STAFF.find((s) => s.id === +id).name)} deja de poder entrar al sistema. Su historial se conserva.</p>`,
@@ -2929,6 +2954,9 @@ const DIRHANDLERS = {
   newstaff: () => openForm('newstaff', null, '[data-act=newstaff]'),
   'staff-reset': (el, v, id) => { const s = STAFF.find((x) => x.id === +id); logAudit('Reseteo de clave solicitado', 'Persona', s.name, true); S.focusSel = '#main'; rerender(); return toast(`Le enviamos a ${s.name} un correo para restablecer la clave.`); },
   'staff-off': (el, v, id) => openForm('offstaff', id, `[data-act=staff-off][data-id="${id}"]`),
+  'person-grant': (el, v, id) => openForm('person-grant', id, '[data-act=person-grant]'),
+  'person-revoke': (el, v, id) => openForm('person-revoke', id, '#main'),
+  'person-reset': (el, v, id) => openForm('person-reset', id, '#main'),
   'role-new': () => openForm('role-new', null, '[data-act=role-new]'),
   'role-edit': (el, v, id) => openForm('role-edit', id, '#main'),
   'role-remove': (el, v, id) => openForm('role-remove', id, '#main'),
@@ -3979,6 +4007,7 @@ function render() {
   else if (X81.match(route)) page = X81.view(route);
   else if ((m = /^oferta-(.+)$/.exec(route))) page = vOfferDetail(m[1]);
   else if ((m = /^mesa-(\d+)$/.exec(route))) page = vMesa(m[1]);
+  else if ((m = /^personal-(\d+)$/.exec(route))) page = vStaffPerson(m[1]);
   else if ((m = /^importacion-(\d+)$/.exec(route))) page = vImport(m[1]);
   else if (DYN.some((d) => d[0].test(route))) { const d = DYN.find((x) => x[0].test(route)); page = d[1](d[0].exec(route)); }
   else { route = 'inicio'; page = vInicio(); }

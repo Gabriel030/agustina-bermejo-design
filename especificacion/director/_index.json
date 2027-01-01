@@ -1,5 +1,12 @@
 [
  {
+  "route": "personal-1",
+  "file": "personal-1.spec.json",
+  "bytes": 232416,
+  "nodes1280": 230,
+  "off": 9
+ },
+ {
   "route": "roles-y-permisos",
   "file": "roles-y-permisos.spec.json",
   "bytes": 630165,
