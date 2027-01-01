@@ -1,114 +1,16 @@
 [
  {
-  "route": "inicio",
+  "route": "personal",
   "viewport": 1280,
-  "items": 123,
-  "instances": 177,
-  "noComponent": 14
- },
- {
-  "route": "inicio",
-  "viewport": 390,
-  "items": 105,
-  "instances": 157,
-  "noComponent": 14
- },
- {
-  "route": "perfil",
-  "viewport": 1280,
-  "items": 59,
-  "instances": 69,
-  "noComponent": 9
- },
- {
-  "route": "perfil",
-  "viewport": 390,
-  "items": 42,
-  "instances": 49,
-  "noComponent": 8
- },
- {
-  "route": "novedades",
-  "viewport": 1280,
-  "items": 85,
-  "instances": 189,
-  "noComponent": 13
- },
- {
-  "route": "novedades",
-  "viewport": 390,
-  "items": 76,
-  "instances": 169,
-  "noComponent": 13
- },
- {
-  "route": "novedades-vacio",
-  "viewport": 1280,
-  "items": 54,
-  "instances": 61,
-  "noComponent": 9
- },
- {
-  "route": "novedades-vacio",
-  "viewport": 390,
-  "items": 38,
-  "instances": 41,
-  "noComponent": 8
- },
- {
-  "route": "novedades-error",
-  "viewport": 1280,
-  "items": 55,
-  "instances": 63,
-  "noComponent": 9
- },
- {
-  "route": "novedades-error",
-  "viewport": 390,
-  "items": 40,
-  "instances": 43,
-  "noComponent": 9
- },
- {
-  "route": "novedades-aviso",
-  "viewport": 1280,
-  "items": 142,
-  "instances": 207,
-  "noComponent": 18
- },
- {
-  "route": "novedades-aviso",
-  "viewport": 390,
-  "items": 124,
-  "instances": 187,
-  "noComponent": 18
- },
- {
-  "route": "novedades-aviso-varias",
-  "viewport": 1280,
-  "items": 146,
+  "items": 109,
   "instances": 217,
-  "noComponent": 18
+  "noComponent": 10
  },
  {
-  "route": "novedades-aviso-varias",
+  "route": "personal",
   "viewport": 390,
-  "items": 126,
-  "instances": 197,
-  "noComponent": 18
- },
- {
-  "route": "personal-1",
-  "viewport": 1280,
-  "items": 95,
-  "instances": 108,
-  "noComponent": 18
- },
- {
-  "route": "personal-1",
-  "viewport": 390,
-  "items": 70,
-  "instances": 81,
-  "noComponent": 14
+  "items": 73,
+  "instances": 163,
+  "noComponent": 8
  }
 ]
