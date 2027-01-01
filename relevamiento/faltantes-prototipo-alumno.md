@@ -76,3 +76,16 @@ Reglas A14, A15, A21 y A22 de `reglas-y-condicionales.md` (programa activo, comi
 ## Ajustes de contraste E61 (PR app #2880)
 
 Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de la semana como grupo segmentado Lunes/Domingo y aviso «Faltan feriados de {año}» con «Cargar feriados» solo con permiso. Ruta del app: `/<rol>/calendario`. Pendiente decidir si se completa el prototipo.
+
+## Condición de baja en el curso de pago único (PR app [#3145](https://github.com/Gabriel030/agustina-bermejo-app/pull/3145), abierto al 2026-12-31)
+
+Sin dibujar en el prototipo: no tiene ningún pago de curso (`#cursos` está vacío y los pagos de ejemplo son cuotas, matrícula y año completo de la carrera), ni la pantalla «¿Cómo querés pagar?» como página (la elección de medio es un diálogo). Ruta del app: `/alumno/pagos/:invoiceId/seleccion`. Pendiente decidir si se agrega al prototipo un curso de pago único.
+
+| Estado | Comportamiento en el app | Estado |
+|---|---|---|
+| Aceptación pendiente | Antes de los medios de pago, una tarjeta con casilla y el texto «Si te das de baja, no se te devuelve ni se acredita nada de lo que ya pagaste de este curso.». Transferencia y tarjeta quedan deshabilitadas hasta marcarla | sin dibujar |
+| Elegir un medio con la casilla marcada | Se registra la aceptación y recién entonces se pasa al medio elegido | sin dibujar |
+| Falla al registrar la aceptación | «No pudimos registrar tu aceptación. Probá de nuevo.» | sin dibujar |
+| Falla al cargar las condiciones | Estado de error con reintento («las condiciones del curso»); no se muestran los medios de pago | sin dibujar |
+| Ya aceptada, o la factura no la requiere | No se muestra la casilla | sin dibujar |
+| Entrada directa a `.../transferencia` o `.../online` sin aceptar | Vuelve a la elección de medio de pago | sin dibujar |
