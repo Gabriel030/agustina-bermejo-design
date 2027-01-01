@@ -21,6 +21,7 @@ Estado al 2026-12-14: todas las ramas de esta lista quedaron dibujadas en `proto
 | Pagar una cuota | Cuota vencida con recargo por mora y cálculo | `#cuota-1-vencida` | `#pagos-deuda` > Pagar cuota vencida | dibujado, tasa y gracia de ejemplo |
 | Pagar una cuota | Comprobante subido antes del vencimiento (sin recargo) | `#cuota-1-mora-antes` | demo | dibujado |
 | Pagar una cuota | Comprobante subido después del vencimiento (recargo hasta la fecha de subida) | `#cuota-1-mora-despues` | demo | dibujado |
+| Inscribirse a un curso | Selector de comisión y aviso de sin comisiones abiertas | `/catalogo/cursos/:id/inscribirme` | app | no dibujado |
 | Inscribirse a una materia | Lista de materias con la regla evaluada en orden | `#inscripcion-materias` | `#carrera-1` > Inscribirme a materias | dibujado |
 | Inscribirse a una materia | Sin bloqueos | `#inscripcion-sin-bloqueos` | demo | dibujado |
 | Inscribirse a una materia | Matrícula impaga, con "Pagar matrícula" | `#inscripcion-matricula-impaga` | demo; el botón lleva a `#cuota-matricula` | dibujado |

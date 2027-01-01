@@ -28,6 +28,10 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 ## Mecanismos de selección de vista (conteo de archivos, no pantallas)
 `ui/tabs` 47, `ChoiceChip` 18, `KpiFilterChip` 12, `KpiSegmentedGroup` 9, `ToggleGroup`/`Toggle` 8.
 
+## Ficha del curso (issue #3169, segunda rebanada)
+
+Oferta académica > curso (y Gestión académica > curso) muestra la tabla paginada de todas sus comisiones: segmentado Vigentes / Pendiente de autorización / Próxima / Inscripción abierta / En curso / Finalizada / Todas, buscador por código y columnas Comisión, Inicio, Modalidad, Inscriptos, Estado y Preceptor (filtros en Modalidad y Preceptor). El código de la comisión abre su detalle. «Abrir comisión» solo lo ve Preceptoría y entra al alta existente con el curso precargado. Sin precios (#3171).
+
 ## Comisión asignada: asistencia sin docente y avisos (31-dic-2026)
 
 Mockup aprobado: https://claude.ai/artifact/MuytVWms63qv9vsj87BCgp. Se entra desde Oferta académica, pantalla de inscriptos de la comisión.
