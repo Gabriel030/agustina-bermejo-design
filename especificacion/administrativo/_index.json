@@ -1,9 +1,58 @@
 [
  {
-  "route": "personal",
-  "file": "personal.spec.json",
-  "bytes": 202678,
+  "route": "inicio",
+  "file": "inicio.spec.json",
+  "bytes": 170080,
+  "nodes1280": 177,
+  "off": 5
+ },
+ {
+  "route": "perfil",
+  "file": "perfil.spec.json",
+  "bytes": 67231,
+  "nodes1280": 69,
+  "off": 5
+ },
+ {
+  "route": "novedades",
+  "file": "novedades.spec.json",
+  "bytes": 180804,
+  "nodes1280": 189,
+  "off": 11
+ },
+ {
+  "route": "novedades-vacio",
+  "file": "novedades-vacio.spec.json",
+  "bytes": 56409,
+  "nodes1280": 61,
+  "off": 5
+ },
+ {
+  "route": "novedades-error",
+  "file": "novedades-error.spec.json",
+  "bytes": 58466,
+  "nodes1280": 63,
+  "off": 5
+ },
+ {
+  "route": "novedades-aviso",
+  "file": "novedades-aviso.spec.json",
+  "bytes": 199311,
+  "nodes1280": 207,
+  "off": 5
+ },
+ {
+  "route": "novedades-aviso-varias",
+  "file": "novedades-aviso-varias.spec.json",
+  "bytes": 208854,
   "nodes1280": 217,
-  "off": 12
+  "off": 5
+ },
+ {
+  "route": "personal-1",
+  "file": "personal-1.spec.json",
+  "bytes": 100567,
+  "nodes1280": 108,
+  "off": 8
  }
 ]
