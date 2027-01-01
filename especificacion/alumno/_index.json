@@ -107,23 +107,23 @@
  {
   "route": "pago-medio-1-con-tarjeta",
   "file": "pago-medio-1-con-tarjeta.spec.json",
-  "bytes": 81625,
-  "nodes1280": 78,
-  "off": 6
+  "bytes": 60147,
+  "nodes1280": 61,
+  "off": 8
  },
  {
   "route": "pago-medio-1-proximamente",
   "file": "pago-medio-1-proximamente.spec.json",
-  "bytes": 83916,
-  "nodes1280": 79,
-  "off": 7
+  "bytes": 62581,
+  "nodes1280": 62,
+  "off": 9
  },
  {
   "route": "pago-medio-1-sin-medios",
   "file": "pago-medio-1-sin-medios.spec.json",
-  "bytes": 88126,
-  "nodes1280": 83,
-  "off": 6
+  "bytes": 51866,
+  "nodes1280": 55,
+  "off": 5
  },
  {
   "route": "pago-tarjeta-1",
@@ -387,9 +387,9 @@
  {
   "route": "pago-medio-1",
   "file": "pago-medio-1.spec.json",
-  "bytes": 81601,
-  "nodes1280": 78,
-  "off": 6
+  "bytes": 60123,
+  "nodes1280": 61,
+  "off": 8
  },
  {
   "route": "materia-dm03",
@@ -401,9 +401,9 @@
  {
   "route": "pago-transferencia-1",
   "file": "pago-transferencia-1.spec.json",
-  "bytes": 74402,
-  "nodes1280": 72,
-  "off": 5
+  "bytes": 85942,
+  "nodes1280": 87,
+  "off": 7
  },
  {
   "route": "inscripcion-materias",

@@ -448,6 +448,12 @@ select.sel{width:100%;height:36px;border-radius:var(--r-control);border:1px soli
 .field .hint{color:var(--ink-soft);font-size:12px;margin-top:4px}
 .steps{margin:8px 0 0;padding-left:20px;color:var(--ink-soft)}
 .steps li{margin:4px 0}
+.paysteps{display:flex;gap:8px;justify-content:space-between;list-style:none;margin:0 0 16px;padding:0;max-width:560px}
+.paysteps li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--ink-soft)}
+.paysteps .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--surface)}
+.paysteps .now{color:var(--ink);font-weight:600}
+.paysteps .now .n{background:var(--primary);color:#fff;border-color:var(--primary)}
+.paysteps .done .n{background:var(--success-bg);color:var(--success-ink);border-color:var(--success-bg)}
 .spin{width:56px;height:56px;border-radius:50%;border:4px solid var(--neutral-bg);border-top-color:var(--accent);animation:rot 1s linear infinite;margin-bottom:8px}
 @keyframes rot{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
@@ -1004,26 +1010,46 @@ function vCuota(id) {
       ${rcCard(f, rc)}${mora}</div></div>`;
 }
 function payable(id) { return id === 'anio' ? { label: 'Pago del año completo', amount: YEAR_PRICE, back: '#pagos' } : (() => { const f = fees().find((x) => x.id === id); return { label: f.concept, amount: f.amount, back: '#cuota-' + id }; })(); }
+function paySteps(labels, current, done) {
+  return `<ol class="paysteps" aria-label="Pasos del pago">${labels.map((l, i) => `<li class="${done || i < current ? 'done' : i === current ? 'now' : ''}" ${!done && i === current ? 'aria-current="step"' : ''}><span class="n">${done || i < current ? ic('check') : i + 1}</span><span>${l}</span></li>`).join('')}</ol>`;
+}
+const TRANSFER_STEPS = ['Medio', 'Transferir', 'Comprobante', 'Seguimiento'];
+const CARD_STEPS = ['Medio', 'Pago', 'Confirmación'];
+function payHead(id, steps, current, done) {
+  const p = payable(id);
+  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], ['Pagar cuota']], title: 'Pagar cuota', desc: `${p.label} · ${money(p.amount)}` }) + paySteps(steps, current, done);
+}
+function vPagoMedio(id) {
+  const first = S.mp ? 'tarjeta' : S.cbu ? 'transferencia' : '';
+  const picked = S.method && (S.method === 'tarjeta' ? S.mp : S.cbu) ? S.method : S.cbu ? 'transferencia' : first;
+  const opt = (v, on, title, body, extra) => `<label class="opt ${on ? '' : 'off'}"><input type="radio" name="m" value="${v}" ${on ? '' : 'disabled'} ${picked === v ? 'checked' : ''}><span><b>${title}</b>${extra || ''}<br><span class="muted">${body}</span></span></label>`;
+  return payHead(id, picked === 'tarjeta' ? CARD_STEPS : TRANSFER_STEPS, 0) +
+    (first ? `<form class="card card-pad" data-pay-method="${id}">
+      ${S.cbu ? opt('transferencia', true, 'Transferencia bancaria', 'Transferís a nuestra cuenta y subís el comprobante.') : ''}
+      ${opt('tarjeta', S.mp, 'Tarjeta, con Mercado Pago', S.mp ? 'Crédito o débito. Podés elegir cuotas.' : 'Todavía no está disponible.', S.mp ? '' : ' <span class="pill neutral">Próximamente</span>')}
+      <div class="foot"><button type="button" class="btn primary" data-act="paycontinue" data-id="${id}">Continuar</button></div></form>`
+      : '<div class="notice warning" role="alert">' + ic('alert') + '<div><div class="nt">No hay medios de pago disponibles</div><div class="nb">Contactate con administración para pagar.</div></div></div>');
+}
 function vPagoTarjeta(id) {
   const p = payable(id);
-  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], ['Esperando confirmación']], title: 'Esperando confirmación', desc: `${p.label} · ${money(p.amount)}` }) +
+  return payHead(id, CARD_STEPS, 1) +
     `<div class="card"><div class="empty" role="status"><div class="spin" aria-hidden="true"></div><div class="et">Estamos esperando la confirmación de tu tarjeta</div><div class="eb">Completaste el pago en el sitio del medio de pago. Cuando nos confirmen la operación, la cuota pasa a Pagada. Mientras tanto queda En revisión y no hace falta que hagas nada más.</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px"><a class="btn primary" href="${p.back}">Ver la cuota</a><a class="btn" href="#pagos">Volver a Pagos</a></div></div></div>
     <div class="demo sim"><div><span class="muted">Simular la respuesta del medio de pago (solo prototipo):</span><a href="#pago-exitoso-${id}">Pago aprobado</a><a href="#pago-fallido-${id}">Pago rechazado</a></div></div>`;
 }
 function vPagoResultado(id, ok) {
   const p = payable(id);
   const ico = ok ? `<div class="ic" style="background:var(--success-bg);color:var(--success-ink)">${ic('check')}</div>` : `<div class="ic" style="background:var(--danger-bg);color:var(--danger-ink)">${ic('alert')}</div>`;
-  const title = ok ? 'Pago realizado' : 'Pago fallido';
-  const body = ok ? 'Recibimos la confirmación de tu tarjeta. La cuota ya figura como Pagada y te mandamos el comprobante por mail.' : 'No pudimos procesar el pago con tu tarjeta y no se te cobró nada. La cuota sigue pendiente: probá con otro método de pago.';
-  const acts = ok ? `<a class="btn primary" href="${p.back}">Ver la cuota</a><a class="btn" href="#pagos">Volver a Pagos</a>` : `<a class="btn primary" href="#pago-medio-${id}">Intentar con otro método de pago</a><a class="btn" href="${p.back}">Volver a la cuota</a>`;
-  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], [title]], title, desc: `${p.label} · ${money(p.amount)}` }) +
+  const title = ok ? 'Mercado Pago informó el pago' : 'El pago no se completó';
+  const body = ok ? 'La cuota se actualiza en breve. No hace falta que pagues de nuevo.' : 'Podés intentarlo de nuevo o usar otro medio de pago.';
+  const acts = ok ? `<a class="btn primary" href="${p.back}">Ver la cuota</a><a class="btn" href="#pagos">Volver a Pagos</a>` : `<a class="btn primary" href="#pago-medio-${id}">Intentar de nuevo</a><a class="btn" href="${p.back}">Volver a la cuota</a>`;
+  return payHead(id, CARD_STEPS, 2) +
     `<div class="card"><div class="empty" role="${ok ? 'status' : 'alert'}">${ico}<div class="et">${title}</div><div class="eb">${body}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">${acts}</div></div></div>`;
 }
 function vPagoTransf(id) {
   const p = payable(id); const F = S.form;
   const fld = (k, lbl, type, hint, req) => `<div class="field"><label for="f-${k}">${lbl}</label><input id="f-${k}" data-form="${k}" type="${type}" value="${esc(F[k])}" ${F.err && req && !F[k] ? 'aria-invalid="true" aria-describedby="e-' + k + '"' : ''}>${F.err && req && !F[k] ? `<div class="err" id="e-${k}">Completá este dato.</div>` : hint ? `<div class="hint">${hint}</div>` : ''}</div>`;
   const prev = S.rc[id] && (S.rc[id].kind === 'rejected' || S.rc[id].kind === 'rejected-date') ? S.rc[id] : null;
-  return pageHeader({ crumbs: [['Pagos', '#pagos'], [p.label, p.back], ['Pagar por transferencia']], title: 'Pagar por transferencia', desc: `${p.label} · ${money(p.amount)}` }) +
+  return payHead(id, TRANSFER_STEPS, 2) +
     (prev ? notice('danger', `Tu comprobante anterior fue rechazado: ${RC_REASON[prev.kind]}`, 'Cargá uno nuevo con los datos correctos.') : '') + `
   <div class="grid g2" style="align-items:start">
     <form class="card card-pad" data-form-submit="${id}" novalidate><h2>Cargá tu comprobante</h2><p class="muted" style="margin:4px 0 0">Transferí ${money(p.amount)} a la cuenta del instituto y completá estos datos.</p>
@@ -1152,7 +1178,6 @@ function applyState(r) {
     else if (v === 'mora-despues') { S.debt = true; S.rc[id] = RCX('review', { uploaded: '2026-11-24' }); }
   } else if ((m = /^pago-medio-(\d+|anio|matricula)(?:-(con-tarjeta|proximamente|sin-medios))?$/.exec(r))) {
     if (m[2]) { S.mp = m[2] === 'con-tarjeta'; S.cbu = m[2] !== 'sin-medios'; }
-    S.dialog = dialogHtml(payDialog(m[1])); S.returnSel = '[data-act=pay]'; S.dialogFresh = true;
   } else if ((m = /^pago-(fallido|exitoso)-([a-z0-9]+)$/.exec(r))) {
     if (m[1] === 'fallido') unmarkReview(m[2]); else markPaid(m[2]);
   } else if (r === 'inscripcion-sin-bloqueos') resetScenario();
@@ -1165,16 +1190,6 @@ function applyState(r) {
   else if (r === 'carrera-1-mesas') S.careerTab = 'mesas';
   else if ((m = /^materia-dm\d+-asistencia-(riesgo|pendiente|rechazada|justificada)$/.exec(r))) { S.risk = m[1] === 'riesgo'; S.just = m[1] === 'riesgo' ? 'ausente' : m[1]; }
 }
-function payDialog(id) {
-  const p = payable(id); const first = S.mp ? 'tarjeta' : S.cbu ? 'transferencia' : '';
-  const opt = (v, on, title, body, extra) => `<label class="opt ${on ? '' : 'off'}"><input type="radio" name="m" value="${v}" ${on ? '' : 'disabled'} ${first === v ? 'checked' : ''}><span><b>${title}</b>${extra || ''}<br><span class="muted">${body}</span></span></label>`;
-  return `<h2 id="dlg-title">Elegí cómo pagar</h2><p class="muted" style="margin:0">${p.label} · <b>${money(p.amount)}</b></p>
-    ${opt('tarjeta', S.mp, 'Tarjeta de crédito o débito', S.mp ? 'Te llevamos al sitio del medio de pago y esperamos su confirmación.' : 'Por ahora podés pagar por transferencia.', S.mp ? '' : ' <span class="pill neutral">Próximamente</span>')}
-    ${opt('transferencia', S.cbu, 'Transferencia bancaria', S.cbu ? 'Después cargás el comprobante y Administración lo revisa.' : 'Todavía no hay datos de cuenta para transferir.')}
-    ${first ? '' : '<div class="notice warning" role="alert" style="margin:12px 0 0">' + ic('alert') + '<div><div class="nt">No hay medios de pago disponibles</div><div class="nb">Contactate con administración para pagar.</div></div></div>'}
-    <div class="foot"><button class="btn" data-act="closedlg">Cancelar</button><button class="btn primary" data-act="paycontinue" data-id="${id}" ${first ? '' : 'disabled'}>Continuar</button></div>`;
-}
-
 const field = (label, type, value, attrs = '') => `<label>${label}<input type="${type}" value="${value}" ${attrs}></label>`;
 const authLink = (href, label, cls = 'primary') => `<a class="btn ${cls}" href="#${href}">${label}</a>`;
 const consent = `<div class="box"><label class="check"><input type="checkbox" onchange="const c=this.closest('.auth');c.querySelector('[data-need]').hidden=this.checked;c.querySelector('[data-submit]').classList.toggle('off',!this.checked)"><span>Acepto recibir avisos institucionales (novedades, fechas y calendario), los <u>Términos y condiciones</u> y la <u>Política de privacidad</u>.</span></label></div>`;
@@ -1224,7 +1239,7 @@ function render() {
   else if (r === 'notas-credito') page = vNotasCredito();
   else if (r === 'bloqueado-deuda' || r.startsWith('inscripcion-')) { route = 'inscripcion-materias'; page = vInscripcion(); }
   else if ((m = /^pago-(fallido|exitoso)-([a-z0-9]+)$/.exec(r))) page = vPagoResultado(m[2], m[1] === 'exitoso');
-  else if ((m = /^pago-medio-(\d+|anio|matricula)/.exec(r))) { route = m[1] === 'anio' ? 'pagos' : 'cuota-' + m[1]; page = m[1] === 'anio' ? vPagos() : vCuota(m[1]); }
+  else if ((m = /^pago-medio-(\d+|anio|matricula)/.exec(r))) { route = m[1] === 'anio' ? 'pagos' : 'cuota-' + m[1]; page = vPagoMedio(m[1]); }
   else if ((m = /^pago-tarjeta-(.+)$/.exec(r))) page = vPagoTarjeta(m[1]);
   else if ((m = /^pago-transferencia-(.+)$/.exec(r))) page = vPagoTransf(m[1]);
   else if ((m = /^cuota-([a-z0-9]+)(?:-[a-z-]+)?$/.exec(r))) page = vCuota(m[1]);
@@ -1357,9 +1372,14 @@ function handle(el) {
     }
   }
 }
-function openPay(id, ret) {
-  openDialog(payDialog(id), ret);
+function openPay(id) {
+  location.hash = 'pago-medio-' + id;
 }
+document.addEventListener('change', (e) => {
+  if (e.target.name !== 'm' || !e.target.closest('[data-pay-method]')) return;
+  S.method = e.target.value; render.same = true; render();
+  document.querySelector(`input[name=m][value=${S.method}]`)?.focus();
+});
 window.addEventListener('hashchange', () => { S.openMenu = null; S.pop = null; S.dialog = null; S.mnav = false; render(); });
 render();
 

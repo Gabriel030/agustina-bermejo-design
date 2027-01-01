@@ -34,3 +34,7 @@ Limitación: base reducida; los estados con muchas filas, errores o carga no se 
 - Rutas `#ingreso`, `#registro*` y `#responsable-*`: alta por email y confirmación del responsable, según la app actual.
 - Propuesta sin implementar: `#ingreso-google` y `#registro-google*`. Hoy el alta con Google crea la cuenta sin fecha de nacimiento, responsable ni aceptación.
 - A confirmar: abrir el enlace del correo ya registra la confirmación del responsable, y ni el correo ni la página enlazan los términos ni la privacidad.
+
+## Pagar cuota (app PR de #3129)
+
+Una sola pantalla con pasos según el medio (D-271). Transferencia: Medio · Transferir · Comprobante · Seguimiento. Tarjeta: Medio · Pago · Confirmación. El medio se elige en la pantalla, ya no en un diálogo. Con un comprobante en revisión o rechazado abre en Seguimiento. El retorno de Mercado Pago dice lo que informó Mercado Pago y no afirma que la cuota esté pagada.

@@ -212,44 +212,44 @@
  {
   "route": "pago-medio-1-con-tarjeta",
   "viewport": 1280,
-  "items": 69,
-  "instances": 78,
-  "noComponent": 10
+  "items": 55,
+  "instances": 61,
+  "noComponent": 7
  },
  {
   "route": "pago-medio-1-con-tarjeta",
   "viewport": 390,
-  "items": 60,
-  "instances": 69,
-  "noComponent": 8
+  "items": 46,
+  "instances": 52,
+  "noComponent": 6
  },
  {
   "route": "pago-medio-1-proximamente",
   "viewport": 1280,
-  "items": 70,
-  "instances": 79,
-  "noComponent": 10
+  "items": 56,
+  "instances": 62,
+  "noComponent": 7
  },
  {
   "route": "pago-medio-1-proximamente",
   "viewport": 390,
-  "items": 61,
-  "instances": 70,
-  "noComponent": 8
+  "items": 47,
+  "instances": 53,
+  "noComponent": 6
  },
  {
   "route": "pago-medio-1-sin-medios",
   "viewport": 1280,
-  "items": 74,
-  "instances": 83,
-  "noComponent": 10
+  "items": 50,
+  "instances": 55,
+  "noComponent": 7
  },
  {
   "route": "pago-medio-1-sin-medios",
   "viewport": 390,
-  "items": 65,
-  "instances": 74,
-  "noComponent": 8
+  "items": 41,
+  "instances": 46,
+  "noComponent": 6
  },
  {
   "route": "pago-tarjeta-1",
@@ -772,16 +772,16 @@
  {
   "route": "pago-medio-1",
   "viewport": 1280,
-  "items": 69,
-  "instances": 78,
-  "noComponent": 10
+  "items": 55,
+  "instances": 61,
+  "noComponent": 7
  },
  {
   "route": "pago-medio-1",
   "viewport": 390,
-  "items": 60,
-  "instances": 69,
-  "noComponent": 8
+  "items": 46,
+  "instances": 52,
+  "noComponent": 6
  },
  {
   "route": "materia-dm03",
@@ -800,16 +800,16 @@
  {
   "route": "pago-transferencia-1",
   "viewport": 1280,
-  "items": 55,
-  "instances": 72,
-  "noComponent": 7
+  "items": 68,
+  "instances": 87,
+  "noComponent": 11
  },
  {
   "route": "pago-transferencia-1",
   "viewport": 390,
-  "items": 48,
-  "instances": 63,
-  "noComponent": 6
+  "items": 61,
+  "instances": 78,
+  "noComponent": 10
  },
  {
   "route": "inscripcion-materias",
