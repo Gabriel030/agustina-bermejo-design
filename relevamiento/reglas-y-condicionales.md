@@ -295,3 +295,13 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | RP2 | ¿Es un rol de sistema? | Solo «Restaurar base», y solo si difiere de la base | «Editar rol», «Quitar rol» y «Restaurar base» |
 | RP3 | Al copiar permisos de otro rol | Los permisos de plata no se marcan | — |
 | RP4 | ¿El rol a quitar tiene personas asignadas? | No se quita; ofrece «Ver personas» | Se quita con motivo |
+
+## Inscripción tardía a un curso (app #3170)
+
+| # | Condición | Si se cumple | Si no |
+|---|---|---|---|
+| IT1 | Alta por el personal en una comisión ya empezada, con cupo y facturación prendida | Aviso «El curso ya empezó» y botón «Reservar lugar» | «Confirmar inscripción» |
+| IT2 | Mismo caso con facturación apagada | Aviso: queda inscripto sin cobro y no se cobra lo anterior | — |
+| IT3 | ¿La inscripción quedó con plazo de pago? | «Pendiente de pago» con fecha límite y «Ver lo que falta pagar» | «Inscripto» o «En lista de espera» |
+| IT4 | Legajo, pestaña Académico, curso con reserva | Aviso con fecha límite y, en el menú, «Cancelar reserva» | Menú «Dar de baja del curso» |
+| IT5 | El alumno pide entrar tarde y hay más de un mes para pagar | Aviso con los meses y el total que calcula el backend | Monto de la primera cuota |
