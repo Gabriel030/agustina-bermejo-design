@@ -52,3 +52,9 @@ Una sola pantalla en `pagos` (D-187), sin columna de saldo corrido (D-200 queda 
 
 Desvío: el prototipo del alumno, sus especificaciones y lienzos siguen mostrando la lista y el detalle anteriores (`pagos`, `cuota-*`); falta regenerarlos.
 
+
+## Mis cursos: fechas de cursada (app #3174)
+
+Cada tarjeta muestra, bajo el nombre del curso, las fechas de cursada de su comisión: «Cursada del dd/mm/aaaa al dd/mm/aaaa»; con una sola fecha, «Cursada desde el» o «Cursada hasta el»; sin comisión o sin fechas no muestra nada.
+
+Desvío: el prototipo y los lienzos del alumno todavía no lo muestran.
