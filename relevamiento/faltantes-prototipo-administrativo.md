@@ -27,6 +27,7 @@ Ya dibujado y enlazado en los lienzos: Inicio con pendientes, menús y términos
 | Precios, descuentos y avisos | AD13 | Mensaje de una sola propuesta abierta por tema | `#precio-<id>` | estado no dibujado |
 | Aprobaciones y notas de crédito | AD8 | Pedir nota de crédito desde la cuenta; CREDIT_NOTE_DIRECTOR_APPROVAL_REQUIRED | `#cuenta-<id>` | estado no dibujado |
 | Aprobaciones y notas de crédito | AD9 | Reembolso con REFUND_BLOCKED_BY_OVERDUE_DEBT y mismo medio del original | `#cuenta-<id>` | estado no dibujado |
+| Aprobaciones y notas de crédito | AD9b | Diálogo «Marcar como hecho» de un reembolso, con método de solo lectura (mismo método o transferencia por pasarela no disponible) y aviso si cambia la pasarela | `#cuenta-<id>` | estado no dibujado |
 | Constancias y firmantes | AD12 | Errores CERTIFICATE_EXCEPTION_ALREADY_OPEN, NO_DEBT_TO_EXCEPT y OWN_EXCEPTION_DECISION; estados de excepción usada y vencida | `#constancias-excepcion` | estado no dibujado |
 | Ajustes e importación | importación inicial | Pantalla de importación inicial con lotes, validación y deshacer | `#importacion-inicial` | estado no dibujado |
 | Ajustes e importación | roles y permisos | Vista de permisos del rol | `#permisos` | regla a confirmar |
