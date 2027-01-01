@@ -31,8 +31,8 @@ Limitación: base reducida; los estados con muchas filas, errores o carga no se 
 
 ## Ingreso y registro (agregado al prototipo)
 
-- Rutas `#ingreso`, `#registro*` y `#responsable-*`: alta por email y confirmación del responsable, según la app actual.
-- Propuesta sin implementar: `#ingreso-google` y `#registro-google*`. Hoy el alta con Google crea la cuenta sin fecha de nacimiento, responsable ni aceptación.
+- Rutas `#ingreso*`, `#registro*` y `#responsable-*`: ingreso, alta por email o con Google y confirmación del responsable, según la app actual.
+- El alta con Google pide fecha de nacimiento, responsable (si es menor) y aceptación antes de crear la cuenta (app PR #3185).
 - A confirmar: abrir el enlace del correo ya registra la confirmación del responsable, y ni el correo ni la página enlazan los términos ni la privacidad.
 
 ## Pagar cuota (app PR de #3129)

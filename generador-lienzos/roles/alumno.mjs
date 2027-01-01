@@ -21,14 +21,14 @@ export const AREAS = [
 
 export const SCREENS = [
   S('ingreso', 'ingreso', 'Ingreso', 'acceso', 'Usuario y contraseña, o Google'),
-  S('ingreso-google', 'ingreso-google', 'Ingreso · Google sin cuenta', 'acceso', 'Propuesta: «Continuar» lleva al registro'),
+  S('ingreso-google', 'ingreso-google', 'Ingreso · Google sin cuenta', 'acceso', '«Continuar» lleva al registro'),
   S('registro', 'registro', 'Registro por email', 'acceso', 'Mayor de edad'),
   S('registro-menor', 'registro-menor', 'Registro por email · menor', 'acceso', 'Pide los datos del responsable'),
   S('registro-error', 'registro-error', 'Registro · mismo correo', 'acceso', 'El correo del responsable coincide con el del alumno'),
   S('registro-catalogo', 'registro-catalogo', 'Catálogo · cuenta nueva', 'acceso', 'Destino de un mayor recién registrado'),
-  S('registro-google', 'registro-google', 'Registro con Google', 'acceso', 'Propuesta: mayor de edad'),
-  S('registro-google-menor', 'registro-google-menor', 'Registro con Google · menor', 'acceso', 'Propuesta: pide responsable'),
-  S('registro-google-vencido', 'registro-google-vencido', 'Registro con Google · venció', 'acceso', 'Propuesta: el ingreso de Google venció'),
+  S('registro-google', 'registro-google', 'Registro con Google', 'acceso', 'Mayor de edad'),
+  S('registro-google-menor', 'registro-google-menor', 'Registro con Google · menor', 'acceso', 'Pide responsable'),
+  S('registro-google-vencido', 'registro-google-vencido', 'Registro con Google · venció', 'acceso', 'El ingreso de Google venció'),
   S('responsable-espera', 'responsable-espera', 'Menor · esperando confirmación', 'acceso', 'No puede usar el sistema'),
   S('responsable-reenviado', 'responsable-reenviado', 'Menor · correo reenviado', 'acceso', 'Reenvío con espera'),
   S('responsable-ok', 'responsable-ok', 'Responsable · confirmación registrada', 'acceso', 'Lo ve el responsable al abrir el enlace'),

@@ -747,7 +747,6 @@ const RTC = [
     'Justificación rechazada: vuelve a Ausente con motivo (AttendanceJustificationRejector); el texto del motivo es de ejemplo.'
   ]]
 ];
-RTC.push([/^(ingreso-google|registro-google)/, ['Propuesta sin implementar: hoy «registrarse con Google» crea la cuenta sin fecha de nacimiento, responsable ni aceptación.']]);
 RTC.push([/^responsable/, ['Hoy abrir el enlace del correo ya registra la confirmación, sin botón.', 'Ni el correo ni la página de confirmación enlazan los términos ni la política de privacidad.']]);
 DEMO.push(['Ingreso y registro', [['#ingreso', 'Ingreso'], ['#ingreso-google', 'Google sin cuenta'], ['#registro', 'Alta por email'], ['#registro-menor', 'Alta de menor'], ['#registro-error', 'Mismo correo'], ['#registro-catalogo', 'Cuenta creada'], ['#registro-google', 'Alta con Google'], ['#registro-google-menor', 'Google, menor'], ['#registro-google-vencido', 'Google vencido'], ['#responsable-espera', 'Menor esperando'], ['#responsable-ok', 'Responsable confirma'], ['#responsable-error', 'Enlace inválido']]]);
 function demoPanel() {
@@ -1202,7 +1201,7 @@ function vIngreso(noAccount) {
 }
 function vRegistro(r) {
   const google = r.startsWith('registro-google');
-  if (r === 'registro-google-vencido') return authCard(`<h1>Creá tu cuenta</h1><div class="notice warning" role="alert">${ic('alert')}<div>Tu ingreso con Google venció. Volvé a ingresar con Google para terminar; los datos del formulario se cargan de nuevo.</div></div>${authLink('ingreso', 'Volver al ingreso')}`);
+  if (r === 'registro-google-vencido') return authCard(`<h1>Creá tu cuenta</h1><p class="lead">Registrate para solicitar una carrera o anotarte a un curso</p><div class="notice danger" role="alert">${ic('alert')}<div>Tu ingreso con Google venció. Volvé a ingresar con Google para terminar; los datos del formulario se cargan de nuevo.</div></div>${authLink('ingreso', 'Volver al ingreso')}<p class="hint" style="text-align:center">O <a href="#registro">completá el formulario con email y contraseña</a>.</p>`);
   const minor = r === 'registro-menor' || r === 'registro-google-menor' || r === 'registro-error';
   const next = minor ? 'responsable-espera' : 'registro-catalogo';
   const head = google

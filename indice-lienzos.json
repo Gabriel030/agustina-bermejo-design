@@ -2,8 +2,8 @@
  "indiceGeneral": {
   "slug": "4acd6b8d-1abb-4ca3-9466-27464d148790",
   "url": "https://claude.ai/artifact/AEk1KztdoRRLQeErVHeGo1",
-  "version": "1798729474-3f3c",
-  "fecha": "2026-12-31T15:04:38.761Z"
+  "version": "1798810334-2cfc",
+  "fecha": "2027-01-01T13:32:18.863Z"
  },
  "lienzos": [
   {
@@ -205,14 +205,14 @@
    "descripcion": "Entrar, crear la cuenta por email o con Google y, si es menor, la confirmación del responsable.",
    "slug": "5369d4de-c91e-4f4f-b634-3007b4ff042b",
    "url": "https://claude.ai/artifact/BJR1yGr1gfhj4DFPyMTo4v",
-   "version": "1798681497-43a5",
+   "version": "1798810326-5f5c",
    "pantallas": 13,
    "componentes": 0,
    "archivos": 145,
-   "bytes": 892813,
+   "bytes": 900266,
    "pendientes": 0,
    "estado": "completo",
-   "fecha": "2026-12-31T01:45:05.887Z"
+   "fecha": "2027-01-01T13:32:11.149Z"
   },
   {
    "rol": "docente",

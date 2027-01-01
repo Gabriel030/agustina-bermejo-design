@@ -8,13 +8,13 @@ const X = (from, to, label, o = {}) => ({ from, to, label, ...o });
 export const FLOWS = [
   {
     id: 'ingreso-registro', title: 'Ingreso y registro',
-    intro: 'Alta por email (implementada) y con Google (propuesta). Un menor no puede usar el sistema hasta que su responsable confirma.',
+    intro: 'Alta por email o con Google. Un menor no puede usar el sistema hasta que su responsable confirma.',
     nodes: [
       SC('ingreso', 0, 1, 'ingreso', 'Ingreso'),
       D('como', 1, 1, '¿Cómo se registra?'),
       SC('email', 2, 0, 'registro', 'Registro por email'),
-      SC('gaviso', 2, 2, 'ingreso-google', 'Google sin cuenta (propuesta)'),
-      SC('gform', 3, 2, 'registro-google', 'Completá tu cuenta (propuesta)'),
+      SC('gaviso', 2, 2, 'ingreso-google', 'Google sin cuenta'),
+      SC('gform', 3, 2, 'registro-google', 'Completá tu cuenta'),
       D('edad', 4, 1, '¿Es menor de 18?'),
       SC('menor', 5, 0, 'registro-menor', 'Datos del responsable'),
       SC('espera', 6, 0, 'responsable-espera', 'Menor esperando'),
@@ -23,7 +23,7 @@ export const FLOWS = [
       SC('gmenor', 6, 2, 'registro-google-menor', 'Google · datos del responsable'),
       SC('invalido', 8, 0, 'responsable-error', 'Enlace inválido'),
       SC('mismo', 5, 3, 'registro-error', 'Error: mismo correo'),
-      SC('vencido', 4, 3, 'registro-google-vencido', 'Google venció (propuesta)'),
+      SC('vencido', 4, 3, 'registro-google-vencido', 'Google venció'),
       E('fin', 9, 1, 'Cuenta lista')
     ],
     edges: [
