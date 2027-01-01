@@ -1322,6 +1322,33 @@ function vAdmissions(state) {
   return head + segEl(pend.length) + dtable({ id: 'adm', label: isPend ? 'Solicitudes de ingreso pendientes' : 'Historial de solicitudes de ingreso', cols, rows, ph: 'Buscar por nombre o DNI', search: (a) => a.name + ' ' + a.dni + ' ' + a.email, emptyHtml: isPend ? emptyInitial('inbox', 'No hay solicitudes por revisar', 'Cuando alguien pida inscribirse a una carrera, la vas a ver acá y en tus notificaciones.') : emptyInitial('inbox', 'Todavía no hay historial', 'Acá quedan las solicitudes que aprobaste o rechazaste.') });
 }
 
+const COURSE_DROPS = [
+  { id: 1, student: 'Lucía Benítez', course: 'Curso de Gestión de Museos', asked: '2026-11-03', reason: 'Se me superpone con el horario de trabajo.', waiting: 2 },
+  { id: 2, student: 'Tomás Aguirre', course: 'Curso de Comunicación Cultural', asked: '2026-11-08', reason: 'Me mudo a otra ciudad.', waiting: 0 }
+];
+const COURSE_DROP_HISTORY = [
+  { id: 3, student: 'Carla Medina', course: 'Curso de Gestión de Museos', resolved: '2026-10-20', status: 'ok' },
+  { id: 4, student: 'Julián Ríos', course: 'Curso de Comunicación Cultural', resolved: '2026-10-12', status: 'no' },
+  { id: 5, student: 'Mora Salas', course: 'Curso de Gestión de Museos', resolved: '2026-09-30', status: 'own' }
+];
+function vDrops() {
+  const head = pageHeader({ title: 'Bajas de curso', desc: 'Alumnos que piden darse de baja de un curso. La inscripción sigue hasta que confirmes.' });
+  const seg = S.ui['drops.seg'] || 'pend';
+  const bar = `<div style="margin-bottom:16px">${segmented('Ver pedidos', 'drops.seg', [['pend', 'Pendientes', COURSE_DROPS.length], ['hist', 'Historial', COURSE_DROP_HISTORY.length]], seg, 'drops')}</div>`;
+  const who = [{ h: 'Alumno', type: 'text', v: (d) => d.student, cell: (d) => `<b>${esc(d.student)}</b>` }, { h: 'Curso', type: 'category', v: (d) => d.course, cell: (d) => esc(d.course) }];
+  if (seg === 'hist') return head + bar + dtable({ id: 'drophist', label: 'Historial de pedidos de baja de curso', rows: COURSE_DROP_HISTORY, emptyHtml: emptyInitial('logout', 'Todavía no hay pedidos resueltos', 'Los confirmados, rechazados y cancelados quedan acá.'), cols: [...who,
+    { h: 'Resuelto', type: 'date', v: (d) => d.resolved, cell: (d) => fmtDate(d.resolved) },
+    { h: 'Resultado', type: 'category', v: (d) => ({ ok: 'Confirmada', no: 'Rechazada', own: 'Cancelada por el alumno' })[d.status], cell: (d) => (d.status === 'ok' ? pill('success', 'Confirmada') : d.status === 'no' ? pill('danger', 'Rechazada') : pill('neutral', 'Cancelada por el alumno')) }] });
+  return head + bar + dtable({ id: 'drop', label: 'Pedidos de baja de curso pendientes', rows: COURSE_DROPS, ph: 'Buscar por alumno o curso', search: (d) => d.student + ' ' + d.course, emptyHtml: emptyInitial('logout', 'No hay pedidos de baja', 'Cuando un alumno pida la baja de un curso, aparece acá.'), cols: [...who,
+    { h: 'Pedido', type: 'date', v: (d) => d.asked, cell: (d) => fmtDate(d.asked) },
+    { h: 'Motivo', type: 'text', v: (d) => d.reason, cell: (d) => esc(d.reason) },
+    { sr: 'Acciones', type: 'action', cell: (d) => `<button class="btn primary sm" data-act="drop-ok" data-id="${d.id}" aria-label="Confirmar la baja de ${esc(d.student)}">Confirmar</button> <button class="btn sm" data-act="drop-no" data-id="${d.id}" aria-label="Rechazar el pedido de ${esc(d.student)}">Rechazar</button>` }] });
+}
+function resolveDrop(id, status) {
+  const i = COURSE_DROPS.findIndex((d) => d.id === +id); const d = COURSE_DROPS.splice(i, 1)[0];
+  COURSE_DROP_HISTORY.unshift({ id: d.id, student: d.student, course: d.course, resolved: TODAY, status });
+}
+
 function vWaitlist(state) {
   const head = pageHeader({ title: 'Listas de espera', desc: 'Quién espera lugar, en qué orden y hasta cuándo.' });
   if (state === 'vacio') return head + empty('users', 'Nadie está esperando', 'Cuando una comisión se llene y alguien se anote, aparece acá.');
@@ -1473,7 +1500,7 @@ function vOffer() {
   return pageHeader({ title: 'Oferta académica', desc: 'Carreras y cursos que ofrece el instituto, y sus ciclos.', action: `<button class="btn primary" data-act="newcycle">${ic('plus')}Iniciar alta de ciclo</button>` })
     + `<div style="margin-bottom:16px">${segmented('Tipo de oferta', 'offer.seg', [['Carreras', 'Carreras', cnt('Carreras')], ['Cursos', 'Cursos', cnt('Cursos')]], seg, 'offer')}</div>`
     + dtable({ id: 'offer', label: seg, rows, ph: seg === 'Carreras' ? 'Buscar carrera' : 'Buscar curso', search: (o) => o.name, emptyHtml: emptyInitial('book', 'Todavía no hay ' + seg.toLowerCase(), 'Cuando se cargue una, aparece acá.'), cols: [
-      { h: seg === 'Carreras' ? 'Carrera' : 'Curso', k: 'name', type: 'text', v: (o) => o.name, cell: (o) => `<a class="name-link" href="#oferta-${o.id}">${esc(o.name)}</a>` },
+      { h: seg === 'Carreras' ? 'Carrera' : 'Curso', k: 'name', type: 'text', v: (o) => o.name, cell: (o) => `<a class="name-link" href="#${/^k/.test(o.id) ? 'curso-' : 'oferta-'}${o.id}">${esc(o.name)}</a>` },
       { h: 'Duración', type: 'category', v: (o) => o.dur, cell: (o) => o.dur },
       { h: 'Estado', type: 'category', v: (o) => o.status, order: ['Aprobado', 'En revisión', 'Borrador'], cell: (o) => pill(tone[o.status][0], o.status, tone[o.status][1]) }
     ] });
@@ -1580,7 +1607,7 @@ function vProfile() {
 const GROUPS = [
   { id: 'per', label: 'Personas', sections: [['', [['Alumnos', '#alumnos']]]] },
   { id: 'ing', label: 'Ingreso', sections: [
-    ['Solicitudes y espera', [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera'], ['Reuniones informativas', '#reuniones']]],
+    ['Solicitudes y espera', [['Solicitudes de ingreso', '#solicitudes-ingreso'], ['Listas de espera', '#listas-espera'], ['Bajas de curso', '#bajas-de-curso'], ['Reuniones informativas', '#reuniones']]],
     ['Interesados (CRM)', [['Mis tareas', '#crm-mis-tareas'], ['Interesados', '#crm-interesados'], ['Resumen', '#crm-resumen'], ['Tablero', '#crm-tablero'], ['Presupuesto de descuentos', '#crm-presupuesto']]]] },
   { id: 'cur', label: 'Cursada', sections: [
     ['Asistencia', [['Solicitudes de asistencia', '#solicitudes-asistencia'], ['Alumnos en riesgo', '#en-riesgo']]],
@@ -1725,6 +1752,7 @@ function render() {
   else if (route === 'solicitudes-asistencia') page = vAsistReq(state);
   else if (route === 'solicitudes-ingreso') page = vAdmissions(state);
   else if (route === 'listas-espera') page = vWaitlist(state);
+  else if (route === 'bajas-de-curso') page = vDrops();
   else if (route === 'reuniones') page = vMeetings();
   else if (route === 'crm-resumen') page = vCrmSummary();
   else if (route === 'crm-tablero') page = vBoard(state);
@@ -1733,6 +1761,7 @@ function render() {
   else if (route === 'crm-mis-tareas') page = vTasks();
   else if (route === 'crm-presupuesto') page = vBudget();
   else if (route === 'oferta') page = vOffer();
+  else if (X81.match(route)) page = X81.view(route);
   else if ((m = /^oferta-(.+)$/.exec(route))) page = vOfferDetail(m[1]);
   else if (route === 'mesas') page = vMesas(state);
   else if ((m = /^mesa-(\d+)$/.exec(route))) page = vMesa(m[1]);
@@ -1769,6 +1798,10 @@ function closeDialog() { NV.onClose(); S.dialog = null; S.mf = null; S.formName 
 
 const stageOpts = (arr) => arr.map((a) => [a, a]);
 const FORMS = {
+  dropconfirm: { title: 'Dar de baja del curso', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}. Se da de baja el curso completo, con todos sus módulos. Conserva el historial académico.` + (d.waiting ? ` Se libera un lugar: hay ${d.waiting} personas en lista de espera.` : ''); }, submit: 'Dar de baja del curso', danger: true, fields: (id) => [{ k: 'date', label: 'Fecha de la baja (opcional, por defecto hoy)', type: 'date' }, { k: 'reason', label: 'Motivo', type: 'textarea', def: (COURSE_DROPS.find((x) => x.id === +id) || {}).reason, req: 'Escribí el motivo.' }, { k: 'word', label: 'Escribí BAJA para confirmar', type: 'text', check: (v) => (v.toUpperCase() === 'BAJA' ? '' : 'Escribí BAJA para confirmar.') }],
+    done: (F, id) => { resolveDrop(id, 'ok'); return 'Curso dado de baja.'; } },
+  dropreject: { title: 'Rechazar el pedido', desc: (id) => { const d = COURSE_DROPS.find((x) => x.id === +id); return `${d.student} · ${d.course}`; }, submit: 'Rechazar pedido', fields: () => [{ k: 'note', label: 'Motivo para el alumno (obligatorio)', type: 'textarea', req: 'Escribí el motivo.' }],
+    done: (F, id) => { resolveDrop(id, 'no'); return 'Pedido rechazado.'; } },
   newstudent: { title: 'Nuevo alumno', submit: 'Crear alumno', fields: () => [
     { k: 'last', label: 'Apellido', req: 'Ingresá el apellido.' }, { k: 'first', label: 'Nombre', req: 'Ingresá el nombre.' },
     { k: 'dni', label: 'DNI', hint: 'Solo números, sin puntos.', check: (v) => (/^\d{7,8}$/.test(v) ? '' : 'El DNI tiene 7 u 8 números.') },
@@ -1931,6 +1964,8 @@ case 'pp-go': S.dialog = null; S.mnav = false; location.hash = '#' + el.dataset.
       Object.assign(s, { first, last: rest.join(' '), email: x.email, dni: x.dni, career: x.career, courses: [], debt: false, docsMissing: x.docs === 'Completa' ? [] : [x.docs.replace(/^Falta /, '').replace(/^./, (c) => c.toUpperCase())] }); STUDENTS.push(s);
       S.focusSel = '#tbl-adm'; rerender(); return toast(`${x.name} pasó al padrón como alumno activo.${s.docsMissing.length ? ' Quedó con documentación pendiente.' : ''}`);
     }
+    case 'drop-ok': return openForm('dropconfirm', id, `[data-act=drop-ok][data-id="${id}"]`);
+    case 'drop-no': return openForm('dropreject', id, `[data-act=drop-no][data-id="${id}"]`);
     case 'offer': { const w = WAITLIST.find((q) => q.id === +id); w.offered = true; S.focusSel = '#tbl-wait'; rerender(); return toast(`Le ofreciste el cupo a ${w.person}. Le avisamos por correo.`); }
     case 'docok': { const s = stById(id); const d = DOC_LIST[+v]; s.docsMissing = s.docsMissing.filter((x) => x !== d); S.focusSel = '#panel-alumno'; rerender(); return toast(`Registraste «${d}» como recibido.`); }
     case 'task-done': { const t = TASKS.find((q) => q.id === +id); t.done = true; S.focusSel = '#tbl-tasks'; rerender(); return toast('Completaste la tarea.'); }
@@ -2144,6 +2179,129 @@ const NV = {
 };
 window.addEventListener('hashchange', () => { S.openMenu = null; S.pop = null; S.dialog = null; S.mf = null; S.mnav = false; render.nav = true; render(); });
 NV.boot();
+const X81 = (() => {
+  const CFG = {"back":["#oferta","Oferta académica"],"edit":false,"cycle":true,"campaigns":false,"manage":false};
+  const st = { step: 'ver', draft: null, pub: true, active: true, camp: null, form: { name: '', def: '', scope: 'program', from: '2027-02-01', to: '2027-03-31', channels: ['Ficha del interesado'] }, err: '' };
+  const course = { name: 'Taller de Fotografía Cultural', capacity: '30', price: '42000', mode: 'Presencial', area: 'Extensión', months: '3', hours: '48', title: 'Constancia de taller', audience: 'Personas que quieren documentar actividades culturales.', requirements: 'Mayores de 16 años.', schedule: 'Sábados de 10 a 13', from: '01/12/2026', to: '15/01/2027' };
+  const SECTIONS = [
+    ['Datos del curso', [['name', 'Nombre'], ['capacity', 'Cupo del curso'], ['price', 'Cuota mensual'], ['mode', 'Modalidad'], ['area', 'Categoría'], ['months', 'Duración (meses)'], ['hours', 'Carga horaria (horas)']]],
+    ['Título y perfil', [['title', 'Título que otorga'], ['audience', 'A quién va dirigido y qué se aprende'], ['requirements', 'Requisitos de admisión']]],
+    ['Inscripción y catálogo', [['schedule', 'Horario que muestra el catálogo'], ['from', 'Inicio de inscripción'], ['to', 'Cierre de inscripción']]]
+  ];
+  const DEFS = [['Promo cohorte 2027', 'Promoción de cohorte', '15 %', 'Cuota mensual'], ['Ingreso anticipado 2027', 'Ingreso de cohorte', '50 %', 'Inscripción']];
+  const CAMPS = [
+    { id: 1, name: 'Ingreso 2027 Gestión Cultural', def: 0, program: 'Tecnicatura en Gestión Cultural', cohort: 'Todas', from: '2026-11-01', to: '2027-02-28', status: 'Vigente', channels: ['Ficha del interesado', 'Oferta académica'], reached: 84, enrolled: 21 },
+    { id: 2, name: 'Becas de verano', def: 1, program: 'Profesorado de Educación Inicial', cohort: 'Cohorte 2027', from: '2027-01-15', to: '2027-03-15', status: 'Borrador', channels: ['Comunicación'] },
+    { id: 3, name: 'Cierre de año 2026', def: 0, program: 'Tecnicatura en Producción Escénica', cohort: 'Todas', from: '2026-09-01', to: '2026-10-31', status: 'Finalizada', channels: ['Ficha del interesado'], reached: 40, enrolled: 6 }
+  ];
+  const btn = (k, label, cls = '', extra = '') => `<button class="btn ${cls}" data-x="${k}" ${extra}>${label}</button>`;
+  const card = (title, body) => `<section class="card card-pad" style="margin-bottom:16px"><h2 style="margin-bottom:12px">${title}</h2>${body}</section>`;
+  const kv = (rows) => `<div class="kv">${rows.map(([k, v]) => `<div class="k">${k}</div><div>${v}</div>`).join('')}</div>`;
+  const row = (b) => `<div class="actrow" style="margin-top:12px">${b}</div>`;
+  const field = (id, label, control) => `<div class="field"><label for="${id}">${label}</label>${control}</div>`;
+  const input = (id, value, type = 'text') => `<input class="input" id="${id}" data-xf="${id}" type="${type}" value="${esc(value)}">`;
+  const select = (id, value, options) => `<select class="sel" id="${id}" data-xf="${id}">${options.map(([v, l]) => `<option value="${v}" ${String(v) === String(value) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const show = (k, v) => (k === 'price' ? '$ ' + Number(v).toLocaleString('es-AR') : esc(v));
+
+  function sheet() {
+    const editing = st.step === 'editar';
+    const head = pageHeader({ crumbs: [[CFG.back[1], CFG.back[0]], [course.name]], title: course.name,
+      desc: `<span class="inl"><span>${course.months} meses · ${course.area}</span>${pill(st.active ? 'success' : 'neutral', st.active ? 'Activo' : 'Inactivo')}${pill(st.pub ? 'success' : 'neutral', st.pub ? 'En catálogo' : 'No publicado')}${editing ? pill('warning', 'Editando') : ''}</span>`,
+      action: `<div class="actrow">${CFG.cycle ? btn('cycle', 'Iniciar alta de ciclo', 'primary', editing ? 'disabled' : '') : ''}${CFG.edit && st.step === 'ver' ? btn('edit', 'Editar') : ''}${editing ? btn('cancel', 'Salir de la edición') + btn('review', 'Revisar cambios', 'primary') : ''}</div>` });
+    if (st.step === 'revisar') {
+      const changed = SECTIONS.flatMap((s) => s[1]).filter(([k]) => st.draft[k] !== course[k]);
+      return head + card('Revisá los cambios', `<table><thead><tr><th>Dato</th><th>Hoy</th><th>Nuevo</th></tr></thead><tbody>${changed.map(([k, l]) => `<tr><td>${l}</td><td>${show(k, course[k])}</td><td><b>${show(k, st.draft[k])}</b></td></tr>`).join('')}</tbody></table><p class="muted" style="margin-top:12px">Los datos nuevos quedan vigentes al aplicar.</p>${row(btn('back', 'Volver') + btn('apply', 'Aplicar cambios', 'primary'))}`);
+    }
+    const locked = editing ? 'disabled' : '';
+    const section = ([t, fs]) => card(t, editing ? fs.map(([k, l]) => field('c-' + k, l, input('c-' + k, st.draft[k]))).join('') : kv(fs.map(([k, l]) => [l, show(k, course[k])])));
+    const ro = CFG.edit ? '' : `<div style="margin-bottom:16px">${notice('info', 'Solo lectura.', 'Los datos, el temario y la publicación los cambia quien tiene permiso sobre cursos.')}</div>`;
+    const hint = editing ? '<p class="muted" style="margin-bottom:12px">Terminá o salí de la edición para usar las demás acciones.</p>' : '';
+    return head + ro + hint
+      + card('Comisión del ciclo vigente', kv([['Comisión', 'Única · FOTO-A'], ['Cupo de la comisión', '30 alumnos'], ['Aula', 'Aula 3'], ['Horario', 'Sábado de 10:00 a 13:00'], ['Docente', 'Laura Ibáñez'], ['Preceptores', pill('warning', 'Sin preceptor')]]) + row(btn('roster', 'Inscriptos', 'sm', locked)))
+      + card('Solicitudes y lista de espera', kv([['Solicitudes pendientes', '2'], ['En lista de espera', '1']]) + row('<a class="btn sm" href="#listas-de-espera">Ver listas de espera</a>'))
+      + SECTIONS.slice(0, 2).map(section).join('')
+      + card('Temario', kv([['1. Luz y composición', btn('program', 'Programa', 'sm', locked)], ['2. Registro de eventos', btn('program', 'Programa', 'sm', locked)], ['Reglas de aprobación', 'No son por curso: se asignan al temario o a la comisión.']]) + (CFG.edit ? row(btn('module', 'Agregar módulo', 'sm', locked)) : ''))
+      + section(SECTIONS[2])
+      + card('Publicación', kv([['Catálogo', (st.pub ? 'El curso aparece en el catálogo de inscripciones. ' : 'El curso no aparece en el catálogo. ') + (CFG.edit ? btn('pub', st.pub ? 'Retirar del catálogo' : 'Publicar en catálogo', 'sm', locked) : '')], ['Estado', (st.active ? 'El curso está activo. ' : 'El curso está inactivo; se puede volver a activar. ') + (CFG.edit ? btn('act', st.active ? 'Desactivar' : 'Activar', 'sm', locked) : '')]]));
+  }
+
+  const readOnly = () => (CFG.manage ? '' : `<div style="margin-bottom:16px">${notice('info', 'Solo lectura.', 'Tu rol puede ver las campañas pero no gestionarlas: las gestiona Dirección.')}</div>`);
+  const tone = (s) => (s === 'Vigente' ? 'success' : 'neutral');
+  function list() {
+    const seg = S.ui['camp.seg'] || 'all';
+    const rows = CAMPS.filter((c) => seg === 'all' || c.status === seg);
+    return pageHeader({ title: 'Campañas', desc: 'Difundí una promoción de facturación a los interesados y medí cuántos se inscriben.', action: CFG.manage ? '<a class="btn primary" href="#campania-nueva">Nueva campaña</a>' : '' }) + readOnly()
+      + `<div style="margin-bottom:16px">${segmented('Estado de la campaña', 'camp.seg', [['all', 'Todas', CAMPS.length], ...[['Borrador', 'Borradores'], ['Vigente', 'Vigentes'], ['Finalizada', 'Finalizadas']].map(([v, l]) => [v, l, CAMPS.filter((c) => c.status === v).length])], seg, 'camp')}</div>`
+      + dtable({ id: 'camp', label: 'Campañas', rows, ph: 'Buscar campaña', search: (c) => c.name + ' ' + c.program, emptyHtml: '<div class="empty"><div class="et">Ninguna campaña coincide</div></div>', cols: [
+        { h: 'Campaña', type: 'text', v: (c) => c.name, cell: (c) => `<a class="name-link" href="#campania-${c.id}">${esc(c.name)}</a>` },
+        { h: 'Definición de facturación', type: 'category', v: (c) => DEFS[c.def][0], cell: (c) => DEFS[c.def][0] },
+        { h: 'Carrera / cohorte', type: 'text', v: (c) => c.program, cell: (c) => `${esc(c.program)}<div class="sub">${c.cohort}</div>` },
+        { h: 'Vigencia', type: 'date', v: (c) => c.from, cell: (c) => `${fmtDate(c.from)} a ${fmtDate(c.to)}` },
+        { h: 'Estado', type: 'category', v: (c) => c.status, cell: (c) => pill(tone(c.status), c.status) }] });
+  }
+  const defKv = (d) => kv([['Definición', d[0]], ['Tipo', d[1]], ['Descuento', `<b>${d[2]}</b>`], ['Se aplica sobre', d[3]]]);
+  function create() {
+    if (!CFG.manage) return list();
+    const f = st.form;
+    return pageHeader({ crumbs: [['Campañas', '#campanias'], ['Nueva campaña']], title: 'Nueva campaña', desc: 'Elegí una definición de Facturación y a quiénes se la mostrás.' })
+      + (st.err ? `<div style="margin-bottom:16px">${notice('danger', 'Faltan datos.', st.err)}</div>` : '')
+      + card('Datos de la campaña', field('name', 'Nombre', input('name', f.name)))
+      + card('Definición de Facturación', field('def', 'Definición', select('def', f.def, [['', 'Elegí una definición'], ...DEFS.map((d, i) => [i, d[0]])])) + (f.def === '' ? '' : defKv(DEFS[f.def])))
+      + card('Alcance', field('scope', 'A quiénes', select('scope', f.scope, [['program', 'Toda la carrera'], ['cohort', 'Una cohorte']])) + field('program', 'Carrera', '<select class="sel" id="program"><option>Tecnicatura en Gestión Cultural</option></select>') + (f.scope === 'cohort' ? field('cohort', 'Cohorte', '<select class="sel" id="cohort"><option>Cohorte 2027</option></select>') : ''))
+      + card('Vigencia de la campaña', field('from', 'Desde', input('from', f.from, 'date')) + field('to', 'Hasta', input('to', f.to, 'date')))
+      + card('Canales de difusión', ['Ficha del interesado', 'Oferta académica', 'Comunicación'].map((c) => `<label style="display:block;margin-bottom:8px"><input type="checkbox" data-xc="${c}" ${f.channels.includes(c) ? 'checked' : ''}> ${c}</label>`).join(''))
+      + row('<a class="btn" href="#campanias">Cancelar</a>' + btn('save', 'Crear campaña', 'primary'));
+  }
+  function detail(id) {
+    const c = CAMPS.find((x) => x.id === +id);
+    if (!c) return list();
+    const spread = c.status === 'Borrador'
+      ? `<p>${CFG.manage ? 'Cuando actives la campaña, los interesados del alcance la van a ver en los canales elegidos y vas a ver acá cuántos se inscriben.' : 'Cuando Dirección la active, vas a ver acá cuántos interesados alcanzó y cuántos se inscribieron.'}</p>${CFG.manage ? row(st.camp === c.id ? btn('nope', 'Cancelar') + btn('ok', 'Sí, activar', 'primary', `data-id="${c.id}"`) : btn('ask', 'Activar campaña', 'primary', `data-id="${c.id}"`)) : ''}${st.camp === c.id ? `<p class="muted" style="margin-top:8px">¿Activar la campaña? ${esc(c.name)} empieza a difundirse hoy a los interesados del alcance, en los canales elegidos.</p>` : ''}`
+      : kv([['Alcanzados', c.reached || 0], ['Inscriptos', c.enrolled || 0], ['Conversión', c.reached ? Math.round((c.enrolled / c.reached) * 100) + ' %' : '—']]);
+    return pageHeader({ crumbs: [['Campañas', '#campanias'], [c.name]], title: c.name, desc: pill(tone(c.status), c.status) }) + readOnly()
+      + (c.status === 'Finalizada' ? `<div style="margin-bottom:16px">${notice('info', 'Campaña finalizada.', `Esta campaña finalizó el ${fmtDate(c.to)}.`)}</div>` : '')
+      + card('Difusión', spread) + card('Definición de Facturación', defKv(DEFS[c.def]))
+      + card('Alcance y difusión', kv([['Carrera', c.program], ['Cohorte', c.cohort], ['Vigencia', `${fmtDate(c.from)} a ${fmtDate(c.to)}`], ['Canales', c.channels.join(', ')]]) + '<p class="muted" style="margin-top:8px">La campaña finaliza sola al vencer su vigencia. No se finaliza a mano.</p>');
+  }
+
+  const match = (r) => /^curso-/.test(r) || (CFG.campaigns && /^campani/.test(r));
+  const view = (r) => (/^curso-/.test(r) ? sheet() : r === 'campanias' ? list() : r === 'campania-nueva' ? create() : detail(r.split('-')[1]));
+
+  document.addEventListener('input', (e) => {
+    const k = e.target.dataset && e.target.dataset.xf;
+    if (e.target.dataset && e.target.dataset.xc) { const c = e.target.dataset.xc; st.form.channels = e.target.checked ? [...st.form.channels, c] : st.form.channels.filter((x) => x !== c); return; }
+    if (!k) return;
+    if (k.startsWith('c-')) st.draft[k.slice(2)] = e.target.value;
+    else { st.form[k] = e.target.value; if (k === 'def' || k === 'scope') rerender(); }
+  });
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-x]'); if (!el || el.disabled) return;
+    const k = el.dataset.x;
+    if (k === 'edit') { st.draft = { ...course }; st.step = 'editar'; }
+    else if (k === 'cancel') st.step = 'ver';
+    else if (k === 'review') { if (Object.keys(course).every((x) => course[x] === st.draft[x])) return toast('Todavía no cambiaste nada.'); st.step = 'revisar'; }
+    else if (k === 'back') st.step = 'editar';
+    else if (k === 'apply') { Object.assign(course, st.draft); st.step = 'ver'; return toast('Cambios aplicados'); }
+    else if (k === 'pub') { st.pub = !st.pub; return toast(st.pub ? 'El curso ahora aparece en el catálogo de inscripciones' : 'El curso fue retirado del catálogo. Los alumnos actuales no se ven afectados.'); }
+    else if (k === 'act') { st.active = !st.active; return toast(st.active ? 'Curso activado' : 'Curso desactivado'); }
+    else if (k === 'cycle') return toast('Abre el alta de ciclo.');
+    else if (k === 'roster') return toast('Abre los inscriptos de la comisión.');
+    else if (k === 'program') return toast('Abre el programa del módulo.');
+    else if (k === 'module') return toast('Abre el panel «Agregar módulo».');
+    else if (k === 'ask') st.camp = +el.dataset.id;
+    else if (k === 'nope') st.camp = null;
+    else if (k === 'ok') { const c = CAMPS.find((x) => x.id === +el.dataset.id); c.status = 'Vigente'; c.reached = 0; c.enrolled = 0; st.camp = null; return toast('Activaste la campaña.'); }
+    else if (k === 'save') {
+      const f = st.form;
+      if (!f.name.trim() || f.def === '' || !f.channels.length || f.to < f.from) { st.err = 'Completá nombre, definición, vigencia válida y al menos un canal.'; return rerender(); }
+      CAMPS.push({ id: CAMPS.length + 1, name: f.name, def: +f.def, program: 'Tecnicatura en Gestión Cultural', cohort: f.scope === 'cohort' ? 'Cohorte 2027' : 'Todas', from: f.from, to: f.to, status: 'Borrador', channels: f.channels });
+      st.err = ''; f.name = ''; location.hash = 'campania-' + CAMPS.length; return;
+    }
+    rerender();
+  });
+  return { match, view };
+})();
+
 render();
 
 </script>

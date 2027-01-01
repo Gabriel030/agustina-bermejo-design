@@ -84,6 +84,7 @@ Convenciones:
 | D11 | Confirmar cierre de comisión | ¿Todas las notas publicadas? | TEACHER_CONFIRMED | PUBLISHED_GRADES_INCOMPLETE / ALREADY_CONFIRMED / ALREADY_CLOSED | No | Cierre | `B/evaluation/.../ClosureStatus`; ver "cierres" | parcial: no hay ruta de cierre en el prototipo docente |
 | D12 | Vencimiento del plazo de cierre | Más de 14 días desde el fin del período | Cierre automático si hay notas cargadas; escalamiento y recordatorios | Dentro de la gracia: espera | No | Notificaciones | `TermEndGracePolicy.GRACE_DAYS = 14`, `CommissionClosureAutoCloser`, jobs 08:30 y 09:00 | no |
 | D13 | Mesa de examen | ¿Mesa tomada (fecha pasada)? ¿Alumno libre por inasistencias? | Carga notas finales | EXAM_BOARD_NOT_YET_TAKEN / FINAL_EXAM_BLOCKED_BY_ABSENCES **[msg]** | No | Mesa | mensajes en `domainErrorMessages.js` | sí: `#mesas`, `#mesa-mN` |
+| D14 | Enviar ahora un aviso programado | ¿Sigue programado, el docente dicta la comisión y el grupo tiene alumnos hoy? | Confirma «¿Enviar ahora?» con la cantidad de alumnos y lo envía | Sin alumnos: no se puede enviar («Editá el aviso y elegí otro grupo»). Ya enviado: ANNOUNCEMENT_ALREADY_SENT («Este aviso ya se envió.») | No | Detalle de comisión, pestaña Avisos; al editar un programado, «Cuándo: Ahora» guarda y pide la misma confirmación | app PR #3201: `PublishAnnouncementTransaction`, `SendNowDialog` | no: el prototipo no tiene la pestaña Avisos |
 
 ### Casos de bloqueo (docente)
 | Qué no puede hacer | Por qué | Qué le ofrece la app |
@@ -143,6 +144,7 @@ Convenciones:
 | AD17 | Conflictos de horario docente | Docente con comisiones solapadas | INSTRUCTOR_SCHEDULE_CONFLICT | OK | No | Toast | git log `18d9fbe76` (#533) y mensaje | no |
 | AD18 | Cierre de comisión | Docente confirmó y pasó el fin del período | Cierra | CLOSURE_NOT_CONFIRMED / CLOSURE_BEFORE_TERM_END; reabrir exige motivo ≥ 10 | Sí: reabrir y volver a cerrar | Cierres | `ClosureStatus`; mensajes | sí: `#cierres`, `#cierre-<id>` |
 | AD19 | Excepción de matrícula | Director o Administrativo con motivo | Habilita | — | No | Alumno | R D-027 | no |
+| AD20 | Precio inicial de un curso o carrera | ¿Quien lo carga necesita aprobación? (no la necesitan Director ni Subdirector, ni la facturación sin modo completo) | Se elige «Rige desde» (posterior a hoy) y queda pendiente: no se publica en el catálogo ni acepta inscripciones hasta que el Director apruebe | Sin aprobación: vigente desde hoy | **Sí**: rechazado o vencido → se carga de nuevo (curso: «Editar»; carrera: «Precios»). Con la propuesta pendiente el precio del curso queda bloqueado y el resto se edita | Alta: resumen de lo que se envía. Ficha: «Precio pendiente» / «Sin precio aprobado» / «Precio aprobado sin vigencia» | R D-218; app #3128 y #3213 | no |
 
 ---
 
@@ -237,3 +239,32 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 - **Umbral de deuda para el bloqueo:** configurable; se expresa como cantidad de cuotas impagas.
 - **Subdirector:** sí se prototipa.
 - **Director:** el prototipo está incompleto. Faltan los reportes financieros que ve el Director, la parte de backups (con muchas configuraciones), la creación de carreras y la creación de materias. Esos flujos pueden ser flujos puntuales de ciertos roles.
+
+## Bajas de curso (app develop `1530dfe3b`, ruta `inscripciones/bajas-de-curso`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permiso `enrollment.read_course_enrollments` | No se ve la pantalla |
+| Sin permiso `enrollment.withdraw_enrollment` | Ve los pedidos, sin Confirmar ni Rechazar, con el aviso de que confirmarlos requiere el permiso |
+| Confirmar | Fecha opcional (por defecto hoy, dentro del rango de la inscripción), motivo y la palabra `BAJA` |
+| Hay lista de espera | Avisa cuántas personas esperan el lugar que se libera |
+| Rechazar | Motivo para el alumno obligatorio (hasta 500 caracteres) |
+| Historial | Confirmada, Rechazada o Cancelada por el alumno, paginado |
+
+## Planilla del curso (app develop `1530dfe3b`)
+
+| Condición | Resultado |
+|---|---|
+| Sin permisos de edición de cursos | Aviso de solo lectura, sin «Editar», publicación ni módulos |
+| Editando | Se bloquean las demás acciones hasta terminar o salir |
+| Aplicar | Paso previo con tabla de valores actuales y nuevos |
+| Preceptor | Ve «Iniciar alta de ciclo» |
+
+## Campañas (app develop `1530dfe3b`, ruta `crm/campanias`)
+
+| Condición | Resultado |
+|---|---|
+| Sin `crm.read_campaign` | Sin acceso |
+| Sin `crm.manage_campaign` (de base solo Director lo tiene) | Solo lectura, sin crear ni activar |
+| Borrador | Se puede activar, con confirmación |
+| Vencida la vigencia | Finaliza sola |

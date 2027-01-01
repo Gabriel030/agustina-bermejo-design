@@ -93,11 +93,11 @@ export const USECASES = [
   },
   {
     id: 'oferta-planes', rol: 'director', titulo: 'Oferta académica: planes, versiones y correlativas',
-    descripcion: 'Carreras y cursos, y el detalle de una carrera con ciclos, plan de estudios (materias y correlativas), versiones, años lectivos y cohortes; esquemas de evaluación que pasan por aprobación.',
+    descripcion: 'Carreras y cursos, y el detalle de una carrera con ciclos, plan de estudios (materias y correlativas), versiones, años lectivos y cohortes; esquemas de evaluación que pasan por aprobación. La ficha avisa si el precio de un curso o carrera espera su aprobación.',
     actores: ['Director', 'Preceptor (inicia el ciclo)'],
     rutas: [/^oferta/, /^esquemas/],
     flujo: 'oferta-planes',
-    reglas: ['DR5', 'DR9'],
+    reglas: ['DR5', 'DR9', 'AD20'],
     vecinos: ['crear-carrera', 'periodos-feriados', 'aprobaciones-tramites']
   },
   {
@@ -165,9 +165,9 @@ export const USECASES = [
   },
   {
     id: 'alumnos-asistencia', rol: 'director', titulo: 'Alumnos, asistencia, mesas y cierres',
-    descripcion: 'Padrón y ficha de alumnos, alumnos en riesgo, solicitudes de asistencia, listas de espera y reuniones informativas, mesas de examen y cierre de comisión.',
+    descripcion: 'Padrón y ficha de alumnos, alumnos en riesgo, solicitudes de asistencia, listas de espera, bajas de curso y reuniones informativas, mesas de examen y cierre de comisión.',
     actores: ['Director', 'Preceptor', 'Docente'],
-    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/],
+    rutas: [/^alumnos/, /^alumno-1/, /^riesgo/, /^espera/, /^bajas-curso/, /^reunion/, /^asistencia/, /^mesas?(-|$)/, /^cierre/],
     flujo: 'alumnos-asistencia',
     reglas: ['DR3'],
     vecinos: ['bloqueo-deuda', 'aprobaciones-tramites', 'titulaciones']
@@ -182,5 +182,10 @@ export const USECASES = [
     vecinos: ['reportes-matriz', 'aprobaciones-tramites']
   }
 ];
+
+USECASES.push(
+  {"id":"planilla-del-curso","rol":"director","titulo":"Planilla del curso","descripcion":"Ficha de un curso con comisión vigente, solicitudes y lista de espera, datos, temario y publicación. Director: Editar, Revisar cambios, Aplicar cambios, Agregar módulo, Programa, Publicar en catálogo / Retirar del catálogo, Activar / Desactivar, Inscriptos.","actores":["Director"],"rutas":[/^curso-/],"reglas":[],"vecinos":[]},
+  {"id":"campanias","rol":"director","titulo":"Campañas del CRM","descripcion":"Difusión de una definición de facturación a interesados. Director: listado por estado, «Nueva campaña» (definición, alcance, vigencia, canales), detalle y «Activar campaña» con confirmación. La campaña finaliza sola al vencer.","actores":["Director"],"rutas":[/^campani/],"reglas":[],"vecinos":[]}
+);
 
 export const matchesRoute = (r, s) => (typeof r === 'string' ? r === s.k : r.test(s.k) || r.test(s.h));

@@ -20,6 +20,7 @@ Ya dibujado y enlazado en los lienzos: Inicio (con y sin pendientes), términos 
 | Mis pedidos de corrección | D10 | Rechazo por permiso cuando la comisión no es del docente | `#pedido-<id>` | estado no dibujado |
 | Mesas de examen | D13 | Carga del acta (presente y nota final por inscripto) y error EXAM_BOARD_NOT_YET_TAKEN | `#mesa-<id>` | estado no dibujado |
 | Mesas de examen | D13 | Bloqueo FINAL_EXAM_BLOCKED_BY_ABSENCES para alumno libre al cargar la nota final; sin evidencia verificada en el código | `#mesa-<id>` | regla a confirmar |
+| Mis comisiones y su detalle | D14 | Pestaña Avisos completa en el detalle de comisión (lista, nuevo, editar) con «Enviar ahora» y su confirmación | `#comision-<id>-avisos` | estado no dibujado |
 
 Notas:
 - El botón "Cargar acta" existe pero está siempre deshabilitado en mesas agendadas; no hay pantalla de acta editable.
