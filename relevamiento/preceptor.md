@@ -31,3 +31,12 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 ## Ficha del curso (issue #3169, segunda rebanada)
 
 Oferta académica > curso (y Gestión académica > curso) muestra la tabla paginada de todas sus comisiones: segmentado Vigentes / Pendiente de autorización / Próxima / Inscripción abierta / En curso / Finalizada / Todas, buscador por código y columnas Comisión, Inicio, Modalidad, Inscriptos, Estado y Preceptor (filtros en Modalidad y Preceptor). El código de la comisión abre su detalle. «Abrir comisión» solo lo ve Preceptoría y entra al alta existente con el curso precargado. Sin precios (#3171).
+
+## Bloqueos de cursos e inscripción (app issue #3244)
+
+- Inscribir a un curso sin módulos: «Cargar módulos» abre la ficha del curso con el alta de módulo; sin permiso sobre cursos se dice quién lo carga.
+- Módulo sin comisión o con todas llenas: se nombran los módulos y se ofrece «Abrir comisión». Bajo «Revisar inscripción» se lee qué falta elegir.
+- Abrir comisión sin módulos o sin períodos: «Cargar módulos» o «Cargar período».
+- Ficha de curso sin comisiones: «Abrir la primera comisión».
+- Aprobación con comisión de curso sin preceptor: «Asignar preceptor» abre esa comisión; sin acceso, «Lo asigna Dirección».
+- La selección de la inscripción (curso, comisión) queda en la URL y se conserva al volver.
