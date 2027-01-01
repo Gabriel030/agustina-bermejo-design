@@ -12,11 +12,11 @@ export const USECASES = [
   },
   {
     id: 'mis-comisiones', rol: 'docente', titulo: 'Mis comisiones y su detalle',
-    descripcion: 'Listado de comisiones en curso con filtro de atención, detalle por pestañas (resumen, alumnos, asistencia, notas), rol titular o suplente y estados vacío, carga y error. En la pestaña Avisos (sin dibujar en el prototipo), el docente puede enviar ahora un aviso programado, con confirmación de cuántos alumnos lo reciben.',
+    descripcion: 'Listado de comisiones en curso con filtro de atención, detalle por pestañas (resumen, alumnos, asistencia, notas), rol titular o suplente y estados vacío, carga y error. En la pestaña Avisos (sin dibujar en el prototipo), el docente puede enviar ahora un aviso programado, cancelar su envío para dejarlo en Borradores, filtrar por estado y publicar o programar un borrador.',
     actores: ['Docente'],
     rutas: ['comisiones', 'comisiones-atencion', 'comisiones-vacio', 'comisiones-carga', 'comisiones-error', 'comision-dm01', 'comision-dm01-alumnos', 'comision-dm01-asistencia', 'comision-dm01-notas', 'comision-dm07', 'comision-dm07-notas', 'comision-ev05'],
     flujo: 'mis-comisiones',
-    reglas: ['D6', 'D14'],
+    reglas: ['D6', 'D14', 'D15', 'D16'],
     vecinos: ['tomar-asistencia', 'cargar-notas', 'notas-devueltas-cierre']
   },
   {
