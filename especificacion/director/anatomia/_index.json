@@ -1,16 +1,16 @@
 [
  {
-  "route": "inicio",
+  "route": "personal-1",
   "viewport": 1280,
-  "items": 127,
-  "instances": 189,
-  "noComponent": 12
+  "items": 114,
+  "instances": 230,
+  "noComponent": 11
  },
  {
-  "route": "inicio",
+  "route": "personal-1",
   "viewport": 390,
-  "items": 108,
-  "instances": 166,
-  "noComponent": 12
+  "items": 84,
+  "instances": 207,
+  "noComponent": 9
  }
 ]

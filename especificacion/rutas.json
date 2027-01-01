@@ -133,7 +133,7 @@
     "seed": [
       "inicio"
     ],
-    "extra": [
+    "extra": ["personal-1", 
       "feriados",
       "reportes",
       "reportes-matriz-de-estados",
