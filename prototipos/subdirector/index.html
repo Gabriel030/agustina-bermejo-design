@@ -2155,7 +2155,7 @@ function vClosures() {
     + dtable({ id: 'closures', label: 'Cierres de comisión', rows, ph: 'Buscar por materia o comisión', search: (c) => c.subject + ' ' + c.comm + ' ' + c.teacher, sort: { k: 'estado', dir: 'asc' }, emptyHtml: emptyInitial('clipboard-check', 'Todavía no hay comisiones para cerrar', 'Cuando termine el término, cada comisión aparece acá.'), cols: [
       { h: 'Materia y comisión', k: 'materia', type: 'text', v: (c) => c.subject + ' ' + c.comm, cell: (c) => `<a class="name-link" href="#cierre-${c.id}">${esc(c.subject)}</a><div class="sub">${c.comm}</div>` },
       { h: 'Término', type: 'category', v: (c) => c.term, cell: (c) => c.term },
-      { h: 'Docente', type: 'category', v: (c) => c.teacher, cell: (c) => esc(c.teacher) },
+      { h: 'Docente', type: 'text', v: (c) => c.teacher, cell: (c) => esc(c.teacher) },
       { h: 'Alumnos', type: 'number', v: (c) => c.students, cell: (c) => c.students },
       { h: 'Notas cargadas', type: 'number', v: (c) => Math.round(c.graded / c.students * 100), cell: (c) => `${c.graded} de ${c.students}` },
       { h: 'Estado', type: 'category', v: (c) => c.state, label: (k) => CLOSURE_LABEL[k], order: ['review', 'pending', 'reopened', 'closed'], cell: (c) => statusPill(CLOSURE_LABEL, CLOSURE_TONE, closureIcon, c.state) },

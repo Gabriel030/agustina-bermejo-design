@@ -2801,7 +2801,7 @@ function vClosures(state) {
   const ST = { ready: ['success', 'Lista para cerrar', 'check'], open: ['warning', 'Con notas pendientes', 'alert'], closed: ['neutral', 'Cerrada'] };
   const cols = [
     { h: 'Comisión', type: 'text', v: (c) => c.comm, cell: (c) => `<b>${esc(c.comm)}</b>${c.why ? `<div class="sub warnink">${ic('alert')}${c.why}</div>` : ''}` },
-    { h: 'Docente', type: 'category', v: (c) => c.teacher, cell: (c) => c.teacher },
+    { h: 'Docente', type: 'text', v: (c) => c.teacher, cell: (c) => c.teacher },
     { h: 'Término', type: 'category', v: (c) => c.term, cell: (c) => c.term },
     { h: 'Alumnos', type: 'number', v: (c) => c.students, cell: (c) => c.students },
     { h: 'Estado', type: 'category', v: (c) => c.status, label: (k) => ST[k][1], cell: (c) => pill(...ST[c.status]) }
