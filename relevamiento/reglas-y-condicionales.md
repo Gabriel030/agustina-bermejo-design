@@ -286,6 +286,7 @@ Huecos más grandes: todo el circuito de inscripción a materias y finales del a
 | PP7 | ¿Hay asignaciones docentes que impiden el cambio de rol? | Acceso a Oferta académica, Cierres de comisión o Mesas de examen | Dice que lo reasigna el ADMIN |
 | PP8 | ¿La persona tiene permisos personalizados? | «Por persona» muestra «N personalizados», que lleva a su pestaña | Sin pastilla |
 | PP9 | Permiso personalizado | Muestra «Otorgado por» | — |
+| PP10 | En el diálogo de cambio de rol, ¿hay varios roles antes o después? (app #3282) | La revisión muestra «Roles», «Rol al ingresar» (primero por orden del catálogo) y «Permisos», comparando el rol de ingreso de antes y de después, con la nota «Los permisos comparan el rol con el que ingresa por defecto. Si elige otro de sus roles, ve solo los permisos de ese rol.» Si el rol de ingreso no cambia, esa fila dice «Sin diferencia» | Filas «Rol» y «Permisos», sin nota |
 
 ## ADMIN: grilla de roles (app #3254)
 
