@@ -49,3 +49,7 @@ Calendario sin dibujar en el prototipo: selectores de Mes y Año, primer día de
 Pantallas del app sin dibujar en el prototipo de este rol:
 
 - Campañas (`crm/campanias`): la ruta admite Preceptor, pero el permiso `crm.read_campaign` no viene de base para ese rol; sin prototipo
+
+## Pantallas de comisión sin prototipo (31-dic-2026)
+
+El prototipo del preceptor no dibuja la comisión, así que no refleja todavía lo aprobado en https://claude.ai/artifact/MuytVWms63qv9vsj87BCgp: tomar asistencia (con sus estados docente sin marcar, permitido y ya cargada) y los avisos con alta, edición y borrado propios. Tampoco se regeneraron especificación, anatomía, catálogo ni lienzos para estas rutas.

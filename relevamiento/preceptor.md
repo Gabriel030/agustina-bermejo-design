@@ -31,3 +31,15 @@ Mi script marcó "tabla sin paginar" por no ver controles de paginación. Es un 
 ## Ficha del curso (issue #3169, segunda rebanada)
 
 Oferta académica > curso (y Gestión académica > curso) muestra la tabla paginada de todas sus comisiones: segmentado Vigentes / Pendiente de autorización / Próxima / Inscripción abierta / En curso / Finalizada / Todas, buscador por código y columnas Comisión, Inicio, Modalidad, Inscriptos, Estado y Preceptor (filtros en Modalidad y Preceptor). El código de la comisión abre su detalle. «Abrir comisión» solo lo ve Preceptoría y entra al alta existente con el curso precargado. Sin precios (#3171).
+
+## Comisión asignada: asistencia sin docente y avisos (31-dic-2026)
+
+Mockup aprobado: https://claude.ai/artifact/MuytVWms63qv9vsj87BCgp. Se entra desde Oferta académica, pantalla de inscriptos de la comisión.
+
+| Caso de uso | Ruta del app | Reglas |
+|---|---|---|
+| Tomar asistencia | `oferta-academica/ciclos/:cycleId/comisiones/:sectionId/asistencia` | Solo en comisiones o cohortes asignadas, y con el docente ausente o justificado (o sin docente). Si el docente ya la cargó, solo lectura. Queda registrado quién la tomó |
+| Registrar al docente | misma pantalla | Botón «Guardar docente», separado de «Guardar asistencia» |
+| Marcar varios alumnos | misma pantalla | Filas seleccionables con acciones en la barra inferior; al desplegar una fila, Presente, Tarde o Ausente |
+| Publicar un aviso | `.../avisos/nuevo` | Solo en comisiones asignadas |
+| Editar o eliminar un aviso | `.../avisos/:avisoId/editar` | Solo los propios; los del docente son de lectura y muestran «Publicó: …» |
