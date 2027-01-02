@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novedades: versiones colapsables y buscador</title>
+<style>
+:root {
+  --bg1: oklch(94.8% 0.007 265);
+  --bg2: oklch(94.8% 0.007 265);
+  --bg3: oklch(94.8% 0.007 265);
+  --surface: oklch(100% 0 0);
+  --table-head: oklch(95.8% 0.006 258);
+  --border: oklch(83.5% 0.016 265);
+  --ink: oklch(20.6% 0.024 274);
+  --ink-soft: oklch(42.8% 0.034 270);
+  --ink-faint: oklch(49.2% 0.033 270);
+  --accent: oklch(41.8% 0.071 211);
+  --accent-soft: oklch(92.4% 0.028 205);
+  --on-accent: oklch(100% 0 0);
+  --highlight: oklch(58.2% 0.150 40);
+  --highlight-bg: oklch(95.0% 0.018 40);
+  --highlight-ink: oklch(47.4% 0.124 40);
+  --on-highlight: oklch(100% 0 0);
+  --accent-ink: oklch(37.2% 0.062 210);
+  --success: oklch(49.6% 0.108 158);
+  --success-bg: oklch(95.2% 0.022 160);
+  --success-ink: oklch(38.8% 0.08 160);
+  --warning: oklch(50.8% 0.108 65);
+  --warning-bg: oklch(95.8% 0.038 85);
+  --warning-ink: oklch(43.4% 0.096 68);
+  --danger: oklch(52.2% 0.174 30);
+  --danger-bg: oklch(93.9% 0.025 27);
+  --danger-ink: oklch(47.0% 0.158 30);
+  --neutral-bg: oklch(91.8% 0.01 261);
+  --neutral-ink: oklch(41.3% 0.032 271);
+  --dialog-bg: var(--surface);
+  --shimmer-hi: oklch(100% 0 0 / 0.7);
+  --sh-overlay: 0 8px 24px -8px oklch(23% 0.024 274 / 0.18);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 88%, black);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, black);
+  --row-hover: oklch(96.5% 0.006 258);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(23.3% 0.024 274 / 0.45);
+  --camera-bg: oklch(15% 0.01 270);
+  --table-head-border: var(--border);
+  --overlay-bg-sheet: var(--overlay-bg);
+  --overlay-bg-menu: var(--overlay-bg);
+  --on-overlay: oklch(99% 0 0);
+  --sh-popover: var(--sh-overlay);
+  --sh-sticky-left: 6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-sticky-right: -6px 0 8px -6px color-mix(in oklch, var(--ink) 25%, transparent);
+  --sh-highlight-row: inset 3px 0 0 var(--accent), inset -3px 0 0 var(--accent);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 40ms;
+  --stagger-max: 6;
+  --enter-distance: 8px;
+  --r-small: 0.375rem;
+  --r-medium: 0.5rem;
+  --r-large: 0.75rem;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-page-title: 24px;
+  --fs-greeting: 36px;
+  --r-sm: var(--r-small);
+  --r-control: var(--r-medium);
+  --r-card: var(--r-large);
+  --r-dialog: 1rem;
+  --r-btn-primary: var(--r-medium);
+  --r-seg: var(--r-medium);
+  --r-seg-indicator: var(--r-small);
+  --sh-card: none;
+  --ring-surface: var(--border);
+  --page-bg: var(--bg1);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-shadow: 0 0 0 0 transparent;
+  --btn-primary-shadow-hover: 0 0 0 0 transparent;
+  --btn-lift-y: 0px;
+  --card-lift-y: 0px;
+  --seg-indicator-bg: var(--accent);
+  --seg-indicator-shadow: 0 0 0 0 transparent;
+  --nav-indicator-bg: var(--accent-soft);
+  --nav-active-fg: var(--accent);
+  --seg-active-fg: var(--on-accent);
+  --control-bg: var(--surface);
+  --table-head-bg: var(--table-head);
+  --table-head-size: var(--fs-12);
+  --pill-success-fg: var(--success-ink);
+  --pill-warning-fg: var(--warning-ink);
+  --pill-danger-fg: var(--danger-ink);
+  --pill-neutral-fg: var(--neutral-ink);
+  --tone-neutral-bg: var(--neutral-bg);
+  --tone-neutral-fg: var(--neutral-ink);
+  --tone-neutral-mark: var(--ink-faint);
+  --tone-accent-bg: var(--accent-soft);
+  --tone-accent-fg: var(--accent-ink);
+  --tone-accent-mark: var(--accent);
+  --tone-success-bg: var(--success-bg);
+  --tone-success-fg: var(--success-ink);
+  --tone-success-mark: var(--success);
+  --tone-warning-bg: var(--warning-bg);
+  --tone-warning-fg: var(--warning-ink);
+  --tone-warning-mark: var(--warning);
+  --tone-danger-bg: var(--danger-bg);
+  --tone-danger-fg: var(--danger-ink);
+  --tone-danger-mark: var(--danger);
+  --row-h: 48px;
+  --shell-pad: 0px;
+  --shell-gap: 0px;
+  --focus-ring: var(--accent);
+  --disabled-fg: oklch(57.5% 0.02 270);
+  --disabled-bg: oklch(91.8% 0.01 261);
+  --popover-edge: oklch(62.5% 0.015 265);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(36.8% 0 0);
+  --toast-cancel-bg: oklch(0% 0 0 / 0.08);
+}
+
+:root[data-theme='dark'] {
+  --bg1: oklch(19.2% 0.015 272);
+  --bg2: oklch(19.2% 0.015 272);
+  --bg3: oklch(19.2% 0.015 272);
+  --surface: oklch(23.2% 0.020 272);
+  --table-head: oklch(27.0% 0.023 270);
+  --border: oklch(32.6% 0.026 270);
+  --ink: oklch(94.9% 0.008 271);
+  --ink-soft: oklch(78.7% 0.023 272);
+  --ink-faint: oklch(67.1% 0.029 272);
+  --accent: oklch(75.8% 0.094 204);
+  --accent-soft: oklch(28.5% 0.038 204);
+  --on-accent: oklch(19.2% 0.015 272);
+  --highlight: oklch(75.5% 0.122 44);
+  --highlight-bg: oklch(30.0% 0.040 44);
+  --highlight-ink: var(--highlight);
+  --on-highlight: oklch(19.2% 0.015 272);
+  --accent-ink: oklch(82.9% 0.076 203);
+  --success: oklch(76.1% 0.135 157);
+  --success-bg: oklch(28.3% 0.045 154);
+  --success-ink: var(--success);
+  --warning: oklch(79.4% 0.134 81);
+  --warning-bg: oklch(29.1% 0.041 85);
+  --warning-ink: var(--warning);
+  --danger: oklch(74.0% 0.126 28);
+  --danger-bg: oklch(27.0% 0.046 27);
+  --danger-ink: var(--danger);
+  --neutral-bg: oklch(28.6% 0.023 271);
+  --neutral-ink: oklch(78.7% 0.023 272);
+  --dialog-bg: oklch(26.0% 0.021 272);
+  --shimmer-hi: oklch(50% 0.02 260 / 0.9);
+  --sh-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.5);
+  --sh-dialog: var(--sh-overlay);
+  --btn-primary-bg-hover: color-mix(in oklch, var(--accent) 90%, white);
+  --btn-primary-border: color-mix(in oklch, var(--accent) 78%, white);
+  --row-hover: oklch(26.0% 0.021 271);
+  --row-selected: var(--accent-soft);
+  --overlay-bg: oklch(0% 0 0 / 0.6);
+  --camera-bg: oklch(15% 0.01 270);
+  --table-head-border: var(--border);
+  --disabled-fg: oklch(66% 0.025 272);
+  --disabled-bg: oklch(28.6% 0.023 271);
+  --popover-edge: oklch(56% 0.025 270);
+  --sh-toast: 0 4px 12px rgb(0 0 0 / 0.1);
+  --toast-description: oklch(93.2% 0 0);
+  --toast-cancel-bg: oklch(100% 0 0 / 0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page-bg);color:var(--ink);font-family:'Manrope Variable',Manrope,system-ui,sans-serif;font-size:14px;line-height:1.5}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+h1,h2{font-family:'Sora Variable',Sora,system-ui,sans-serif}
+svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.mockbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;padding:8px 12px;border-bottom:1px dashed var(--border);font-size:12px;color:var(--ink-soft)}
+.mockbar button,.mockbar select{border:1px solid var(--border);border-radius:var(--r-control);padding:4px 10px;background:var(--surface);min-height:28px}
+.mockbar button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.frame{container-type:inline-size;margin:0 auto;max-width:100%}
+.frame.phone{width:390px;border-inline:1px solid var(--border)}
+.app{max-width:1280px;margin:0 auto;padding:16px 16px 48px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px}
+.top .side{display:flex;align-items:center;gap:8px}
+.logo{width:36px;height:36px;border-radius:var(--r-control);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.nav{display:flex;gap:2px}
+.nav span{padding:6px 10px;font-size:13px;font-weight:600;color:var(--ink-soft);display:flex;gap:4px;align-items:center}
+.icon{width:40px;height:40px;border:1px solid var(--border);border-radius:var(--r-control);display:grid;place-items:center}
+.av{width:36px;height:36px;border-radius:var(--r-control);background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.menu{display:none}
+main{max-width:1248px;margin:24px auto 0;display:flex;flex-direction:column;gap:24px}
+h1{font-size:28px;letter-spacing:-.02em;line-height:1.25}
+.desc{color:var(--ink-soft)}
+.notice{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--neutral-bg);color:var(--ink-soft);font-size:13px}
+.seg{position:relative;display:flex;flex-wrap:wrap;width:fit-content;max-width:100%;gap:2px;padding:4px;background:var(--neutral-bg);border-radius:var(--r-seg)}
+.seg button{position:relative;z-index:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:var(--r-seg-indicator);font-size:13px;font-weight:600;color:var(--ink-soft);white-space:nowrap;transition:color var(--dur-base) var(--ease-out)}
+.seg b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--surface);color:var(--ink);font-size:12px;line-height:1;font-variant-numeric:tabular-nums}
+.seg button[aria-pressed=false]:hover{background:var(--row-hover)}
+.seg button[aria-pressed=true]{color:var(--seg-active-fg)}
+.seg button[aria-pressed=true] b{background:color-mix(in oklch,var(--on-accent) 20%,transparent);color:var(--seg-active-fg)}
+.ind{position:absolute;top:0;left:0;z-index:0;pointer-events:none;border-radius:var(--r-seg-indicator);background:var(--seg-indicator-bg);box-shadow:var(--seg-indicator-shadow);transition:transform var(--dur-base) var(--ease-out),width var(--dur-base) var(--ease-out),height var(--dur-base) var(--ease-out)}
+.search{position:relative;width:33%;min-width:224px;max-width:320px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-faint);pointer-events:none}
+.search input{width:100%;height:32px;padding:0 10px 0 36px;border:1px solid var(--border);border-radius:var(--r-control);background:var(--surface);font-size:14px}
+.rel{overflow:hidden}
+.rel h2{font-size:16px;font-weight:600}
+.head{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-align:left;min-height:52px}
+.head:focus-visible{outline-offset:-3px}
+.head:hover{background:var(--row-hover)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.date,.count{font-family:'Manrope Variable',Manrope,system-ui,sans-serif;font-size:13px;font-weight:400;color:var(--ink-faint)}
+.chev{color:var(--ink-faint);transition:transform var(--dur-fast)}
+.head[aria-expanded=true] .chev{transform:rotate(180deg)}
+.rel ul{list-style:none;border-top:1px solid var(--border)}
+.note{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-top:1px solid var(--border)}
+.note:first-child{border-top:0}
+.note h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.note p{font-size:13.5px;color:var(--ink-soft)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.pill svg{width:14px;height:14px}
+.accent{background:var(--tone-accent-bg);color:var(--tone-accent-fg)}
+.success{background:var(--tone-success-bg);color:var(--tone-success-fg)}
+.hl{background:var(--highlight-bg);color:var(--highlight-ink)}
+.manual{display:inline-flex;align-items:center;gap:4px;width:fit-content;min-height:32px;color:var(--accent-ink);font-size:13.5px;font-weight:600;text-decoration:none}
+mark{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:4px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:32px 24px;text-align:center}
+.tile{width:48px;height:48px;display:grid;place-items:center;border-radius:var(--r-card);margin-bottom:4px}
+.tile.initial{background:var(--accent-soft);color:var(--accent-ink)}.tile.filtered{background:var(--neutral-bg);color:var(--ink-soft)}.tile.error{background:var(--danger-bg);color:var(--ink)}
+.tile svg{width:24px;height:24px}
+.empty strong{font-family:'Sora Variable',Sora,system-ui,sans-serif;font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.empty p{font-size:13.5px;color:var(--ink-faint);max-width:380px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);border-radius:var(--r-control);padding:0 10px;height:32px;font-size:14px;font-weight:500;background:var(--control-bg);white-space:nowrap}
+.btn.default{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.btn.default:hover{background:color-mix(in oklch,var(--accent) 80%,transparent)}
+.btn:disabled{color:var(--disabled-fg);background:var(--disabled-bg);cursor:default}
+.empty .btn{margin-top:8px}
+.pager{display:flex;flex-direction:column;align-items:center;gap:8px;border-top:1px solid var(--border);padding:12px 16px;font-size:12.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.pager div{display:flex;align-items:center;justify-content:center;gap:12px}
+.pager .btn{height:28px;padding:0 12px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.pager .btn:disabled{color:var(--disabled-fg)}
+.summary{font-size:12.5px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.summary:empty{display:none}
+.list{display:flex;flex-direction:column;gap:24px}
+.sk{height:14px;border-radius:var(--r-sm);background:var(--neutral-bg)}
+.prop{max-width:1248px;margin:32px auto 0;padding:16px;border:1px dashed var(--border);border-radius:var(--r-card);font-size:13px;color:var(--ink-soft)}
+.prop ul{padding-left:18px}
+@container (min-width:640px){.pager{flex-direction:row;justify-content:space-between}}
+@container (max-width:767px){.empty .btn,.pager .btn{height:auto;min-height:44px}}
+@container (min-width:700px) and (max-width:1099px){.nav{display:none}.menu{display:grid}}
+@container (max-width:699px){
+ .nav{display:none}.menu{display:grid}
+ h1{font-size:24px}
+ .icon,.av{width:44px;height:44px}
+ }
+@container (max-width:639px){
+ .seg{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr)}
+ .seg button{justify-content:center;gap:6px;padding:0 8px}
+ .seg button span{white-space:normal}
+}
+@container (max-width:699px){
+ .search{width:100%;max-width:none}.search input{height:44px;font-size:16px}
+ .manual{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="mockbar" aria-label="Controles del boceto">
+  <span>Controles del boceto:</span>
+  <button type="button" id="theme" aria-pressed="false">Modo oscuro</button>
+  <button type="button" id="phone" aria-pressed="false">Ver a 390 px</button>
+  <label>Estado <select id="state"><option value="ok">Con novedades</option><option value="loading">Cargando</option><option value="error">Error</option><option value="none">Sin novedades</option></select></label>
+  <span>Probar búsqueda:</span><button type="button" data-try="mesa">mesa</button><button type="button" data-try="inscripcion">inscripcion</button><button type="button" data-try="helicóptero">sin resultados</button>
+</div>
+<div class="frame" id="frame">
+<div class="app">
+  <header class="card top">
+    <div class="side">
+      <span class="icon menu" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+      <span class="logo">AB</span>
+      <nav class="nav"><span>Inicio</span><span>Personas ▾</span><span>Admisión ▾</span><span>Académico ▾</span><span>Facturación ▾</span><span>Titulación ▾</span><span>Instituto ▾</span></nav>
+    </div>
+    <div class="side">
+      <span class="icon" aria-label="Tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></span>
+      <span class="icon" aria-label="Notificaciones"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span>
+      <span class="av">DD</span>
+    </div>
+  </header>
+  <main>
+    <div><h1>Novedades</h1><p class="desc">Lo que cambió en el sistema, versión por versión.</p></div>
+    <div class="notice" role="note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Ves solo las novedades que aplican a tu rol (Director).</span></div>
+    <div class="list" id="tools">
+      <div class="seg" role="group" aria-label="Tipo de novedad" id="seg"></div>
+      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input type="search" id="q" placeholder="Buscar en las novedades…" aria-label="Buscar en las novedades"></div>
+    </div>
+    <p class="summary" role="status" id="live"></p>
+    <div class="list" id="out"></div>
+  </main>
+  <aside class="prop" aria-label="Propuesta para aprobar (no es parte de la pantalla)">
+    <b>Propuesta para aprobar (no es parte de la pantalla)</b>
+    <ul>
+      <li><b>Qué arranca abierto:</b> las versiones marcadas «Nueva» (sin ver). Si ya viste todas, solo la más reciente. El resto, colapsado.</li>
+      <li><b>Al buscar:</b> se filtra por título y texto de cada fila, en todas las versiones (no solo la página actual), sin distinguir mayúsculas ni acentos. Las versiones con coincidencias se muestran abiertas, con la cantidad y el texto resaltado; las demás se ocultan.</li>
+      <li><b>Al borrar la búsqueda:</b> cada versión vuelve a como estaba antes de buscar.</li>
+      <li><b>Filtro y buscador</b> se combinan; los contadores de «Todas / Nuevo / Arreglado» son fijos, sobre el total.</li>
+      <li><b>Paginación:</b> 10 versiones, solo sin búsqueda. Buscando se muestran todas las versiones con coincidencias, con el resumen arriba.</li>
+    </ul>
+  </aside>
+</div>
+</div>
+<script>
+const N=(t,title,body,m)=>({t,title,body,m});
+const R=[
+ {r:58,d:'30 de diciembre de 2026',isNew:true,n:[N('new','Imagen para carreras y cursos','Cargá una imagen desde la ficha y se ve en el catálogo y en el detalle.',1),N('new','Derecho de examen en la mesa','La inscripción a la mesa muestra el importe antes de confirmar.'),N('fix','Comprobantes sin protección','Los comprobantes en PDF vuelven a abrirse sin contraseña.')]},
+ {r:57,d:'22 de diciembre de 2026',isNew:true,n:[N('new','Cupo y tribunal de mesa','Definí el cupo de cada mesa y quiénes integran el tribunal.',1),N('new','Ingreso con huella o rostro','Desde tu perfil podés activar el ingreso rápido en tu dispositivo.'),N('fix','Correlativas por momento','La inscripción valida la correlativa según cuándo se pide.')]},
+ {r:56,d:'15 de diciembre de 2026',n:[N('new','Programa de materias y módulos','Cada materia tiene su programa descargable.'),N('fix','Fechas de las mesas','El calendario ya no corre la fecha de la mesa un día.')]},
+ {r:55,d:'8 de diciembre de 2026',n:[N('new','Cargo suelto','Sumá un cargo puntual a una cuenta sin tocar las cuotas.'),N('fix','Asistencia en reuniones','La asistencia se guarda aunque se corte la conexión.')]},
+ {r:54,d:'1 de diciembre de 2026',n:[N('new','Calendario del docente','Las clases y mesas aparecen juntas en un calendario.')]},
+ {r:53,d:'24 de noviembre de 2026',n:[N('new','Alta de instituto','Cada instituto se crea con sus feriados cargados.')]},
+ {r:52,d:'17 de noviembre de 2026',n:[N('fix','Lista de espera','El orden respeta la fecha de inscripción.')]},
+ {r:51,d:'10 de noviembre de 2026',n:[N('new','Cierre de comisión','Se avisa qué notas faltan antes de cerrar.')]},
+ {r:50,d:'3 de noviembre de 2026',n:[N('fix','Avisos duplicados','Cada aviso llega una sola vez.')]},
+ {r:49,d:'27 de octubre de 2026',n:[N('new','Informe de egresos','Exportá el listado de egresos por cohorte.')]},
+ {r:48,d:'20 de octubre de 2026',n:[N('fix','Búsqueda de personas','Encuentra nombres con y sin tilde.')]},
+ {r:47,d:'13 de octubre de 2026',n:[N('new','Actas de mesa','Las actas incluyen notas escrita y oral.')]}
+];
+const $=s=>document.querySelector(s);
+let type='all',page=1,open={},searchOpen={},st='ok';
+R.forEach(e=>open[e.r]=!!e.isNew);
+if(!R.some(e=>e.isNew))open[R[0].r]=true;
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mark(s,q){
+ if(!q)return esc(s);
+ let map=[],f='';
+ [...s].forEach((c,i)=>{for(const x of fold(c)){f+=x;map.push(i)}});
+ let out='',last=0,i=f.indexOf(q);
+ while(i>=0){const a=map[i],b=map[i+q.length-1]+1;out+=esc(s.slice(last,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';last=b;i=f.indexOf(q,i+q.length)}
+ return out+esc(s.slice(last));
+}
+const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const NEW=ico('<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>');
+const FIX=ico('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L15 12l-3-3z"/>');
+const empty=(v,icon,title,desc,btn)=>`<div class="card empty"${v==='error'?' role="alert"':''}><div class="tile ${v}">${ico(icon)}</div><strong>${title}</strong>${desc?`<p>${desc}</p>`:''}${btn?`<button type="button" class="btn${v==='error'?' default':''}" id="act">${btn}</button>`:''}</div>`;
+const FILTERS=[['all','Todas'],['new','Nuevo'],['fix','Arreglado']];
+const ALL=R.flatMap(e=>e.n);
+$('#seg').innerHTML='<span class="ind" aria-hidden="true"></span>'+FILTERS.map(([id,l])=>`<button type="button" data-type="${id}"><span>${l}</span><b>${ALL.filter(n=>id==='all'||n.t===id).length}</b></button>`).join('');
+function syncSeg(){
+ document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===type));
+ const a=$('#seg [aria-pressed=true]');
+ Object.assign($('#seg .ind').style,{transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`,width:a.offsetWidth+'px',height:a.offsetHeight+'px'});
+}
+new ResizeObserver(syncSeg).observe($('#seg'));
+function render(){
+ const raw=$('#q').value.trim(),q=fold(raw),out=$('#out');
+ $('#tools').hidden=st!=='ok';$('#live').textContent='';
+ if(st==='loading'){out.innerHTML='<div class="card" aria-busy="true" style="padding:16px;display:flex;flex-direction:column;gap:16px"><span class="sr">Cargando novedades</span>'+[40,90,75].map(w=>`<div class="sk" style="width:${w}%"></div>`).join('')+'</div>';return}
+ if(st==='error'){out.innerHTML=empty('error','<path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>','No pudimos cargar las novedades','Es un problema de conexión o del servidor. Podés reintentar en un momento.','Reintentar');return}
+ if(st==='none'){out.innerHTML=empty('initial','<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>','Todavía no hay novedades','Cuando el sistema se actualice, vas a ver acá qué cambió.');return}
+ const found=R.map(e=>({...e,n:e.n.filter(n=>!q||fold(n.title).includes(q)||fold(n.body).includes(q))}));
+ syncSeg();
+ const list=found.map(e=>({...e,n:e.n.filter(n=>type==='all'||n.t===type)})).filter(e=>e.n.length);
+ if(!list.length){
+  const both=q&&type!=='all';
+  out.innerHTML=empty('filtered','<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M13.5 8.5l-5 5M8.5 8.5l5 5"/>',q?`No encontramos novedades con «${esc(raw)}»`:'No hay novedades de este tipo',both?'Probá con otra palabra o quitá el filtro de tipo.':q?'Probá con otra palabra.':'Probá con otro filtro.',both?'Limpiar filtros':q?'Limpiar búsqueda':'Limpiar filtro');
+  $('#live').textContent='Sin resultados';return}
+ const total=list.reduce((a,e)=>a+e.n.length,0);
+ if(q)$('#live').textContent=`${total} ${total===1?'coincidencia':'coincidencias'} en ${list.length} ${list.length===1?'versión':'versiones'}`;
+ const pages=q?1:Math.ceil(list.length/10);page=Math.min(page,pages);
+ const items=(q?list:list.slice((page-1)*10,page*10)).map(e=>{
+  const o=q?(searchOpen[e.r]??true):open[e.r],c=e.n.length,w=q?(c===1?'coincidencia':'coincidencias'):(c===1?'cambio':'cambios');
+  return `<section class="card rel" aria-label="Versión ${e.r}"><h2><button type="button" class="head" data-r="${e.r}" aria-expanded="${!!o}" aria-controls="v${e.r}"><span class="meta">Versión ${e.r}<span class="date">${e.d}</span>${e.isNew?'<span class="pill hl">Nueva</span>':''}<span class="count">· ${c} ${w}</span></span>${ico('<path d="m6 9 6 6 6-6"/>').replace('<svg','<svg class="chev"')}</button></h2><ul id="v${e.r}" ${o?'':'hidden'}>${e.n.map(n=>`<li class="note"><h3><span class="pill ${n.t==='new'?'accent':'success'}">${n.t==='new'?NEW+'Nuevo':FIX+'Arreglado'}</span><span>${mark(n.title,q)}</span></h3><p>${mark(n.body,q)}</p>${n.m?'<a class="manual" href="#" onclick="return false">Ver en el manual ›</a>':''}</li>`).join('')}</ul></section>`}).join('');
+ const from=(page-1)*10+1,to=Math.min(page*10,list.length);
+ out.innerHTML=items+(q?'':`<div class="pager"><p role="status">Mostrando versiones ${from}–${to} de ${list.length}</p>${pages>1?`<div><button type="button" class="btn" data-pg="-1" ${page===1?'disabled':''}>← Anterior</button><span>Página ${page} de ${pages}</span><button type="button" class="btn" data-pg="1" ${page===pages?'disabled':''}>Siguiente →</button></div>`:''}</div>`);
+}
+function reset(){page=1;searchOpen={}}
+$('#q').addEventListener('input',()=>{reset();render()});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.type){type=b.dataset.type;page=1}
+ else if(b.dataset.r){const r=b.dataset.r,v=b.getAttribute('aria-expanded')!=='true';($('#q').value.trim()?searchOpen:open)[r]=v}
+ else if(b.dataset.pg)page+=+b.dataset.pg;
+ else if(b.dataset.try){$('#q').value=b.dataset.try;$('#state').value=st='ok';reset()}
+ else if(b.id==='act'){if(st==='ok'){$('#q').value='';type='all';reset()}else{$('#state').value=st='ok'}}
+ else if(b.id==='theme'){const d=document.documentElement,on=d.dataset.theme!=='dark';d.dataset.theme=on?'dark':'light';b.setAttribute('aria-pressed',on);return}
+ else if(b.id==='phone'){const on=$('#frame').classList.toggle('phone');b.setAttribute('aria-pressed',on);return}
+ else return;
+ const sel=b.dataset.r?`[data-r="${b.dataset.r}"]`:b.dataset.type?`[data-type="${b.dataset.type}"]`:null;
+ render();if(sel)$(sel)?.focus();
+});
+$('#state').addEventListener('change',e=>{st=e.target.value;render()});
+if(matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.dataset.theme='dark';$('#theme').setAttribute('aria-pressed',true)}
+render();
+</script>
+</body>
+</html>
